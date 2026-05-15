@@ -11,6 +11,7 @@ const navLinks = [
   { href: "/projects", label: "프로젝트" },
   { href: "/archive", label: "아카이브" },
   { href: "/docs", label: "문서" },
+  { href: "/wiki", label: "위키" },
 ]
 
 export function Navbar() {
