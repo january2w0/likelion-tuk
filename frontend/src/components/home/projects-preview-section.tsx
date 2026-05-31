@@ -104,7 +104,7 @@ export function ProjectsPreviewSection() {
     if (!isHovered) {
       timerRef.current = setInterval(() => {
         nextSlide();
-      }, 3500); // 3.5초 주기 롤링
+      }, 1800); // 주기를 1.8초로 단축하여 카드가 더 자주 빠르게 순환하도록 설정
     }
 
     return () => {
@@ -223,9 +223,9 @@ export function ProjectsPreviewSection() {
                   }}
                   style={{
                     ...cardStyle,
-                    // design-system/page.tsx 공식 spring Easing 베지에 물리엔진 적용
+                    // 카드가 넘어가는 무빙은 650ms로 늘려 3D 공간 상에서 쫀쫀하고 부드럽게 미끄러지도록 연출
                     transition:
-                      "transform 550ms cubic-bezier(0.16, 1, 0.3, 1), opacity 550ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 300ms ease, border-color 300ms ease",
+                      "transform 650ms cubic-bezier(0.16, 1, 0.3, 1), opacity 650ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 300ms ease, border-color 300ms ease",
                   }}
                   // design-system/page.tsx의 radius-xl(16px -> rounded-2xl) 스펙 적용
                   className={`absolute w-full h-full rounded-2xl bg-card border border-white/10 overflow-hidden shadow-2xl ${project.glowColor} group`}
