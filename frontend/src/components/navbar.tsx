@@ -75,6 +75,9 @@ export function Navbar() {
               )}
             </Link>
           ))}
+          <Button variant="outline" size="sm" className="glass border-border/50 text-xs font-semibold rounded-full hover:text-primary hover:border-primary/50 transition-colors" asChild>
+            <Link href="/login">로그인</Link>
+          </Button>
         </div>
 
         {/* Mobile Menu Button */}
@@ -108,6 +111,10 @@ export function Navbar() {
                 {link.label}
               </Link>
             ))}
+            <div className="h-px bg-border/30 my-2" />
+            <Button variant="outline" className="w-full glass border-border/50 text-sm font-semibold rounded-lg hover:text-primary" onClick={() => setIsMobileMenuOpen(false)} asChild>
+              <Link href="/login">로그인</Link>
+            </Button>
           </div>
         </div>
       )}
