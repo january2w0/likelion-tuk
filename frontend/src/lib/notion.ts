@@ -4,10 +4,11 @@ import type {
   RichTextItemResponse,
 } from "@notionhq/client/build/src/api-endpoints";
 
+// 1. 커스텀 Notion SDK 클라이언트 초기화
 export const notion = new Client({ auth: process.env.NOTION_API_KEY });
 
-// 데이터 소스 ID (Notion DB의 컬렉션 ID)
-const DATA_SOURCE_ID = "189ea153-5e48-4889-92df-310753be25d9";
+// .env.local 의 환경변수 e4aaa9ce1074... 값을 우선적으로 참조하도록 개선합니다.
+const DATA_SOURCE_ID = process.env.NOTION_DATABASE_ID || "189ea153-5e48-4889-92df-310753be25d9";
 
 export type Member = {
   id: string;
@@ -24,81 +25,70 @@ export type Member = {
   notionPageId: string;
 };
 
+// 2. 가독성을 높이고 안전하게 노션 프로퍼티를 파싱해오는 헬퍼 함수들
 function extractText(richText: RichTextItemResponse[]): string {
   return richText.map((t) => t.plain_text).join("");
 }
 
+function getTitle(page: PageObjectResponse, key: string): string {
+  const prop = page.properties[key];
+  if (prop?.type === "title") {
+    return extractText(prop.title);
+  }
+  return "";
+}
+
+function getRichText(page: PageObjectResponse, key: string): string {
+  const prop = page.properties[key];
+  if (prop?.type === "rich_text") {
+    return extractText(prop.rich_text);
+  }
+  return "";
+}
+
+function getSelect(page: PageObjectResponse, key: string): string {
+  const prop = page.properties[key];
+  if (prop?.type === "select") {
+    return prop.select?.name ?? "";
+  }
+  return "";
+}
+
+function getNumber(page: PageObjectResponse, key: string): number {
+  const prop = page.properties[key];
+  if (prop?.type === "number") {
+    return prop.number ?? 0;
+  }
+  return 0;
+}
+
+function getCheckbox(page: PageObjectResponse, key: string): boolean {
+  const prop = page.properties[key];
+  if (prop?.type === "checkbox") {
+    return prop.checkbox ?? false;
+  }
+  return false;
+}
+
+// 3. 노션 데이터소스 Row -> 서비스 Member 객체 매핑
 function pageToMember(page: PageObjectResponse): Member {
-  const props = page.properties;
-
-  const get = (key: string) => props[key];
-
-  const name =
-    get("이름")?.type === "title"
-      ? extractText((get("이름") as Extract<typeof props[string], { type: "title" }>).title)
-      : "";
-
-  const slug =
-    get("슬러그")?.type === "rich_text"
-      ? extractText((get("슬러그") as Extract<typeof props[string], { type: "rich_text" }>).rich_text)
-      : "";
-
-  const studentId =
-    get("학번")?.type === "rich_text"
-      ? extractText((get("학번") as Extract<typeof props[string], { type: "rich_text" }>).rich_text)
-      : "";
-
-  const department =
-    get("학과")?.type === "rich_text"
-      ? extractText((get("학과") as Extract<typeof props[string], { type: "rich_text" }>).rich_text)
-      : "";
-
-  const part =
-    get("파트")?.type === "select"
-      ? ((get("파트") as Extract<typeof props[string], { type: "select" }>).select?.name ?? "")
-      : "";
-
-  const cohort =
-    get("기수")?.type === "number"
-      ? ((get("기수") as Extract<typeof props[string], { type: "number" }>).number ?? 0)
-      : 0;
-
-  const leader =
-    get("파트장")?.type === "rich_text"
-      ? extractText((get("파트장") as Extract<typeof props[string], { type: "rich_text" }>).rich_text)
-      : "";
-
-  const isExecutive =
-    get("임원")?.type === "checkbox"
-      ? (get("임원") as Extract<typeof props[string], { type: "checkbox" }>).checkbox
-      : false;
-
-  const isActive =
-    get("활동여부")?.type === "checkbox"
-      ? (get("활동여부") as Extract<typeof props[string], { type: "checkbox" }>).checkbox
-      : false;
-
-  const attendedOT =
-    get("OT참석")?.type === "checkbox"
-      ? (get("OT참석") as Extract<typeof props[string], { type: "checkbox" }>).checkbox
-      : false;
-
   return {
     id: page.id,
-    slug,
-    name,
-    studentId,
-    department,
-    part,
-    cohort,
-    leader,
-    isExecutive,
-    isActive,
-    attendedOT,
+    slug: getRichText(page, "슬러그"),
+    name: getTitle(page, "이름"),
+    studentId: getRichText(page, "학번"),
+    department: getRichText(page, "학과"),
+    part: getSelect(page, "파트"),
+    cohort: getNumber(page, "기수"),
+    leader: getRichText(page, "파트장"),
+    isExecutive: getCheckbox(page, "임원"),
+    isActive: getCheckbox(page, "활동여부"),
+    attendedOT: getCheckbox(page, "OT참석"),
     notionPageId: page.id,
   };
 }
 
+// 4. 전체 멤버 가져오기 (커스텀 dataSources.query API 활용)
 export async function getAllMembers(): Promise<Member[]> {
   const response = await notion.dataSources.query({
     data_source_id: DATA_SOURCE_ID,
@@ -110,6 +100,7 @@ export async function getAllMembers(): Promise<Member[]> {
     .map(pageToMember);
 }
 
+// 5. 슬러그로 멤버 가져오기
 export async function getMemberBySlug(slug: string): Promise<Member | null> {
   const response = await notion.dataSources.query({
     data_source_id: DATA_SOURCE_ID,
@@ -124,6 +115,7 @@ export async function getMemberBySlug(slug: string): Promise<Member | null> {
   return pageToMember(pages[0]);
 }
 
+// 6. 학번으로 멤버 가져오기
 export async function getMemberByStudentId(studentId: string): Promise<Member | null> {
   const response = await notion.dataSources.query({
     data_source_id: DATA_SOURCE_ID,
@@ -138,11 +130,13 @@ export async function getMemberByStudentId(studentId: string): Promise<Member | 
   return pageToMember(pages[0]);
 }
 
+// 7. 마크다운 가져오기 (커스텀 pages.retrieveMarkdown API 활용)
 export async function getPageMarkdown(pageId: string): Promise<string> {
   const response = await notion.pages.retrieveMarkdown({ page_id: pageId });
   return response.markdown;
 }
 
+// 8. 마크다운 업데이트하기 (커스텀 pages.updateMarkdown API 활용)
 export async function updatePageMarkdown(pageId: string, content: string): Promise<void> {
   await notion.pages.updateMarkdown({
     page_id: pageId,

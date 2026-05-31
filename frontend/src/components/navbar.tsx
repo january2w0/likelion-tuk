@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react"
 import Link from "next/link"
+import Image from "next/image"
 import { usePathname } from "next/navigation"
 import { Menu, X } from "lucide-react"
 import { cn } from "@/lib/utils"
@@ -30,10 +31,10 @@ export function Navbar() {
   return (
     <header
       className={cn(
-        "fixed top-0 left-0 right-0 z-50 transition-all duration-300",
+        "fixed top-0 left-0 right-0 z-50 transition-all duration-300 py-4",
         isScrolled
-          ? "glass-strong py-3"
-          : "bg-transparent py-5"
+          ? "bg-card/40 backdrop-blur-md border-b border-border/30 shadow-sm"
+          : "bg-transparent border-b border-transparent"
       )}
     >
       <nav className="container mx-auto px-4 flex items-center justify-between">
@@ -43,9 +44,13 @@ export function Navbar() {
           className="flex items-center gap-3 group"
           onClick={() => setIsMobileMenuOpen(false)}
         >
-          <div className="relative size-10 rounded-lg bg-gradient-to-br from-primary to-secondary flex items-center justify-center font-bold text-primary-foreground text-lg glow-orange group-hover:scale-105 transition-transform">
-            L
-          </div>
+          <Image
+            src="/likelion_logo1.png"
+            alt="멋쟁이사자처럼 로고"
+            width={28}
+            height={28}
+            className="inline-block object-contain size-6 sm:size-7"
+          />
           <span className="font-semibold text-lg tracking-tight">
             LIKELION <span className="text-muted-foreground font-normal">TUK</span>
           </span>

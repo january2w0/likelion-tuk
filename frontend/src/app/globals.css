@@ -8,56 +8,78 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  /* Deep Dark Theme - Always dark */
-  --background: oklch(0.1 0.01 260);
-  --foreground: oklch(0.95 0 0);
-  --card: oklch(0.15 0.01 260);
-  --card-foreground: oklch(0.95 0 0);
-  --popover: oklch(0.12 0.01 260);
-  --popover-foreground: oklch(0.95 0 0);
+  /* Deep Dark Theme - Always dark, optimized with elegant deep indigo black */
+  --background: oklch(0.08 0.008 240);
+  --foreground: oklch(0.95 0.005 240);
+  --card: oklch(0.12 0.01 240);
+  --card-foreground: oklch(0.95 0.005 240);
+  --popover: oklch(0.10 0.01 240);
+  --popover-foreground: oklch(0.95 0.005 240);
   
-  /* Primary: Mandarin Orange (감귤색) */
-  --primary: oklch(0.75 0.20 55);
-  --primary-foreground: oklch(0.1 0 0);
+  /* Primary: Bright Sky Blue (브라이트 스카이 블루) - 신비롭고 활력 있는 메인 포인트 (채도 C 극대화) */
+  --primary: oklch(0.78 0.23 220);
+  --primary-foreground: oklch(0.08 0.008 240);
   
-  /* Secondary: Deep Sky Blue (깊은 하늘색) */
-  --secondary: oklch(0.68 0.18 225);
-  --secondary-foreground: oklch(0.1 0 0);
+  /* Secondary: Luminous Teal (루미너스 아쿠아 민트) - 세련된 청록 보조 액센트 (채도 C 극대화) */
+  --secondary: oklch(0.78 0.23 170);
+  --secondary-foreground: oklch(0.08 0.008 240);
   
-  --muted: oklch(0.2 0.01 260);
-  --muted-foreground: oklch(0.65 0 0);
-  --accent: oklch(0.2 0.02 260);
-  --accent-foreground: oklch(0.95 0 0);
+  --muted: oklch(0.16 0.01 240);
+  --muted-foreground: oklch(0.65 0.02 240);
+  --accent: oklch(0.18 0.02 240);
+  --accent-foreground: oklch(0.95 0.01 240);
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.95 0 0);
-  --border: oklch(0.25 0.01 260);
-  --input: oklch(0.2 0.01 260);
-  --ring: oklch(0.75 0.20 55);
+  --border: oklch(0.20 0.01 240);
+  --input: oklch(0.16 0.01 240);
+  --ring: oklch(0.78 0.23 220);
   
-  /* Charts */
-  --chart-1: oklch(0.75 0.20 55);
-  --chart-2: oklch(0.68 0.18 225);
-  --chart-3: oklch(0.7 0.15 150);
-  --chart-4: oklch(0.8 0.12 80);
-  --chart-5: oklch(0.65 0.2 300);
+  /* Charts - Brand Mesh Harmony (Deep Blue Saturation Maximized, Bright Parts Left Intact) */
+  --chart-1: oklch(0.88 0.07 205); /* 크리스탈 아이스 블루 (밝은 부분 유지) */
+  --chart-2: oklch(0.78 0.23 220); /* 브라이트 스카이 블루 (밝은 부분 유지, 채도 C 극대화) */
+  --chart-3: oklch(0.78 0.23 170); /* 루미너스 아쿠아 민트 (밝은 부분 유지, 채도 C 극대화) */
+  --chart-4: oklch(0.56 0.32 250); /* 일렉트릭 코발트 블루 (진한 부분 채도 C 극대화 0.23 -> 0.32) */
+  --chart-5: oklch(0.48 0.31 245); /* 딥 사파이어 블루 (진한 부분 채도 C 극대화 0.22 -> 0.31) */
   
   --radius: 0.75rem;
+
+  /* ══ Motion 토큰 — 일관된 물리 모델 ══ */
+  /* Duration: 의미 기반 — 크기/복잡도에 비례 */
+  --duration-instant: 100ms;
+  --duration-fast: 150ms;
+  --duration-normal: 250ms;
+  --duration-slow: 400ms;
+  --duration-enter: 500ms;    /* 등장 (entrance) */
+  --duration-exit: 200ms;     /* 퇴장 (exit) — 등장보다 빨라야 자연스러움 */
   
-  /* Track accent colors - 트랙별 고유 색상 */
-  --track-design: oklch(0.68 0.22 350);
-  --track-design-end: oklch(0.62 0.22 12);
-  --track-frontend-end: oklch(0.78 0.17 80);
-  --track-backend-end: oklch(0.68 0.17 155);
+  /* Easing: 물리 모델 기반 — 목적별 곡선 */
+  --ease-default: cubic-bezier(0.25, 0.1, 0.25, 1);       /* 범용 */
+  --ease-spring: cubic-bezier(0.16, 1, 0.3, 1);            /* 과감한 감속 — 등장/강조 */
+  --ease-decel: cubic-bezier(0, 0, 0.2, 1);                 /* 순수 감속 — 진입 */
+  --ease-accel: cubic-bezier(0.4, 0, 1, 1);                 /* 가속 — 퇴장 */
+  --ease-emphasized: cubic-bezier(0.2, 0, 0, 1);            /* 강조형 감속 — 히어로 모션 */
+  
+  /* Scale: 변환 크기 토큰 */
+  --scale-press: 0.97;        /* 버튼 누름 피드백 */
+  --scale-hover-lift: 1.02;   /* 카드/요소 리프트 */
+  --translate-hover-lift: -2px; /* 카드 Y축 리프트 */
+  --translate-reveal: 20px;   /* 등장 애니메이션 시작 오프셋 */
+  
+  /* Track accent colors - 트랙별 세련된 메쉬 그라데이션 */
+  --track-design: oklch(0.88 0.07 205);     /* 크리스탈 아이스 블루 */
+  --track-design-end: oklch(0.78 0.23 220); /* 브라이트 스카이 블루 */
+  --track-frontend-end: oklch(0.78 0.23 170); /* 루미너스 아쿠아 민트 */
+  --track-backend-end: oklch(0.48 0.31 245);  /* 딥 사파이어 블루 (진한 부분 채도 C 극대화) */
   
   /* Sidebar */
-  --sidebar: oklch(0.12 0.01 260);
-  --sidebar-foreground: oklch(0.95 0 0);
-  --sidebar-primary: oklch(0.75 0.20 55);
-  --sidebar-primary-foreground: oklch(0.1 0 0);
-  --sidebar-accent: oklch(0.18 0.01 260);
-  --sidebar-accent-foreground: oklch(0.95 0 0);
-  --sidebar-border: oklch(0.25 0.01 260);
-  --sidebar-ring: oklch(0.75 0.20 55);
+  --sidebar: oklch(0.10 0.01 240);
+  --sidebar-foreground: oklch(0.95 0.005 240);
+  --sidebar-primary: oklch(0.78 0.23 220);
+  --sidebar-primary-foreground: oklch(0.08 0.008 240);
+  --sidebar-accent: oklch(0.15 0.01 240);
+  --sidebar-accent-foreground: oklch(0.95 0.005 240);
+  --sidebar-border: oklch(0.20 0.01 240);
+  --sidebar-ring: oklch(0.78 0.23 220);
 }
 
 @theme inline {
@@ -111,6 +133,69 @@
   }
   body {
     @apply bg-background text-foreground;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+  /* 스무스 스크롤 — 앵커 네비 체험 향상 */
+  html {
+    scroll-behavior: smooth;
+  }
+  /* scroll-margin-top on anchor headings (web-design-guidelines) */
+  [id] {
+    scroll-margin-top: 6rem;
+  }
+  /* ══ 포커스 링 통일 — 접근성 + 브랜드 일관성 ══ */
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+    border-radius: inherit;
+  }
+
+  /* ══ 텍스트 선택 — 브랜드 경험 확장 ══ */
+  ::selection {
+    background: oklch(0.78 0.23 220 / 0.3);
+    color: oklch(0.95 0.005 240);
+  }
+
+  /* ══ 스크롤바 미니멀 — 다크 테마 전용 ══ */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: oklch(0.25 0.01 240);
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: oklch(0.35 0.01 240);
+  }
+
+  /* ══ 모든 버튼(HTML button 및 shadcn [data-slot="button"])에 호버, select(active), 포인터 효과 일괄 적용 ══ */
+  button,
+  [data-slot="button"] {
+    cursor: pointer;
+    transition: 
+      background-color var(--duration-fast) var(--ease-default),
+      border-color var(--duration-fast) var(--ease-default),
+      color var(--duration-fast) var(--ease-default),
+      transform var(--duration-fast) var(--ease-default),
+      box-shadow var(--duration-normal) var(--ease-default),
+      opacity var(--duration-fast) var(--ease-default);
+    will-change: transform;
+  }
+
+  button:hover:not(:disabled):not([class*="underline"]),
+  [data-slot="button"]:hover:not(:disabled):not([class*="underline"]) {
+    transform: scale(1.02);
+  }
+
+  button:active:not(:disabled):not([class*="underline"]),
+  [data-slot="button"]:active:not(:disabled):not([class*="underline"]) {
+    transform: scale(var(--scale-press));
   }
 }
 
@@ -124,39 +209,766 @@
     @apply bg-card/80 backdrop-blur-2xl border border-border/60;
   }
   
+  /* 블루톤 프리미엄 브랜드 텍스트 메쉬 그라데이션 (배경 메쉬와 위치 및 색상 1:1 완벽 싱크 적용 - 고채도 및 유기적 사선 레이아웃) */
   .gradient-text {
-    background: linear-gradient(to right in oklab, var(--primary), var(--secondary));
+    background-color: #ffffff;
+    background-image: 
+      radial-gradient(circle at 20% 20%, rgba(103, 232, 249, 0.95) 0%, rgba(103, 232, 249, 0) 55%), /* 비대칭 중앙 유입 */
+      radial-gradient(circle at 60% 25%, rgba(56, 189, 248, 0.90) 0%, rgba(56, 189, 248, 0) 50%), /* 중앙부 유기적 흐름 */
+      radial-gradient(circle at 85% 35%, rgba(20, 184, 166, 0.92) 0%, rgba(20, 184, 166, 0) 55%), /* 우측 사선 유입 */
+      radial-gradient(circle at 80% 80%, rgba(0, 102, 204, 0.98) 0%, rgba(0, 102, 204, 0) 65%), /* 우하단 중심 안쪽 이동 */
+      radial-gradient(circle at 25% 75%, rgba(0, 132, 255, 0.98) 0%, rgba(0, 132, 255, 0) 60%), /* 좌하단 중심 안쪽 이동 */
+      radial-gradient(circle at 45% 60%, rgba(0, 102, 204, 0.85) 0%, rgba(0, 102, 204, 0) 60%); /* 중앙 완충 지대 생성 */
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
+    display: inline-block;
+    background-size: 200% auto;
+    transition: background-position var(--duration-slow) var(--ease-default), transform var(--duration-slow) var(--ease-spring);
+  }
+  .gradient-text:hover {
+    background-position: right center;
+    transform: scale(1.02);
   }
   
   .gradient-border {
     position: relative;
   }
   
+  /* 블루톤 그라데이션 보더 — hex 기반 표준 문법 - 고채도 */
   .gradient-border::before {
     content: '';
     position: absolute;
     inset: 0;
     padding: 1px;
     border-radius: inherit;
-    background: linear-gradient(135deg in oklab, oklch(0.75 0.20 55), oklch(0.68 0.18 225));
+    background: linear-gradient(
+      135deg,
+      #67e8f9 0%,
+      #0ea5e9 25%,
+      #14b8a6 50%,
+      #0066cc 75%,
+      #0084ff 100%
+    );
     -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
     mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
     -webkit-mask-composite: xor;
     mask-composite: exclude;
+    transition: filter var(--duration-slow) var(--ease-default), opacity var(--duration-slow) var(--ease-default);
+  }
+  .gradient-border:hover::before {
+    filter: brightness(1.2) drop-shadow(0 0 8px rgba(56, 189, 248, 0.4));
+    opacity: 0.9;
   }
   
+  /* 브랜드 글로우 — 블루 톤 */
   .glow-orange {
-    box-shadow: 0 0 40px oklch(0.75 0.20 55 / 0.3);
+    box-shadow: 0 0 40px oklch(0.78 0.16 220 / 0.25);
   }
   
   .glow-aqua {
-    box-shadow: 0 0 40px oklch(0.68 0.18 225 / 0.3);
+    box-shadow: 0 0 40px oklch(0.78 0.16 170 / 0.25);
+  }
+
+  /* 노이즈 질감 오버레이 (업계 표준: SVG feTurbulence 인라인) */
+  .bg-noise-overlay {
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    background-repeat: repeat;
+  }
+
+  /* 다크 메쉬 백그라운드 (앱비언트 글로우 추가) */
+  .bg-mesh-dark {
+    background-color: var(--background);
+    background-image: 
+      radial-gradient(at 0% 0%, oklch(0.78 0.16 220 / 0.10) 0px, transparent 50%),
+      radial-gradient(at 100% 0%, oklch(0.78 0.16 170 / 0.08) 0px, transparent 50%),
+      radial-gradient(at 50% 100%, oklch(0.48 0.22 245 / 0.06) 0px, transparent 50%);
+  }
+
+  /* 페이지 앵비언트 레이어 — 상단에서 하단으로 스며드는 브랜드 글로우 */
+  .bg-ambient-page {
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% 0%, oklch(0.78 0.16 220 / 0.06) 0%, transparent 50%),
+      radial-gradient(ellipse 60% 40% at 80% 30%, oklch(0.78 0.16 170 / 0.04) 0%, transparent 50%),
+      radial-gradient(ellipse 50% 30% at 10% 60%, oklch(0.56 0.23 250 / 0.03) 0%, transparent 50%);
+  }
+
+  /* 블루톤 radial-gradient 메쉬 (보조용 — 블러 오브가 주력) */
+  .bg-mesh-band {
+    background-color: var(--background);
+    background-image: 
+      radial-gradient(at 0% 0%, oklch(0.88 0.07 205 / 0.18) 0px, transparent 70%),
+      radial-gradient(at 50% 0%, oklch(0.78 0.16 220 / 0.20) 0px, transparent 70%),
+      radial-gradient(at 100% 0%, oklch(0.78 0.16 170 / 0.18) 0px, transparent 70%),
+      radial-gradient(at 100% 100%, oklch(0.56 0.23 250 / 0.25) 0px, transparent 70%),
+      radial-gradient(at 0% 100%, oklch(0.48 0.22 245 / 0.22) 0px, transparent 70%);
+  }
+
+  /* 블루톤 프리미엄 메쉬 그라데이션 (위치 자연스럽게 조율 & 맑고 선명한 색상 구분 - 고채도 및 유기적 사선 레이아웃) */
+  .bg-premium-mesh {
+    background-color: #f0f9ff; /* 맑고 화사한 초경량 스카이 베이스 (흰색 대비 눈부심 줄임) */
+    background-image: 
+      radial-gradient(circle at 20% 20%, rgba(165, 243, 252, 0.65) 0%, rgba(165, 243, 252, 0) 55%), /* 모서리 고정을 풀고 중앙/안쪽으로 자연스럽게 침투 */
+      radial-gradient(circle at 60% 25%, rgba(56, 189, 248, 0.55) 0%, rgba(56, 189, 248, 0) 50%), /* 비대칭 유연 흐름 */
+      radial-gradient(circle at 85% 35%, rgba(45, 212, 191, 0.58) 0%, rgba(45, 212, 191, 0) 55%),
+      radial-gradient(circle at 80% 80%, rgba(0, 102, 204, 0.96) 0%, rgba(0, 102, 204, 0) 65%), /* 모서리 고정을 풀고 중앙/안쪽으로 자연스럽게 침투 */
+      radial-gradient(circle at 25% 75%, rgba(0, 132, 255, 0.93) 0%, rgba(0, 132, 255, 0) 60%), /* 모서리 고정을 풀고 중앙/안쪽으로 자연스럽게 침투 */
+      radial-gradient(circle at 45% 60%, rgba(0, 102, 204, 0.60) 0%, rgba(0, 102, 204, 0) 60%); /* 중앙 완충 지대로 흐름 연결 */
   }
   
   .text-balance {
     text-wrap: balance;
+  }
+  .text-pretty {
+    text-wrap: pretty;
+  }
+  /* tabular-nums for number columns (web-design-guidelines: font-variant-numeric) */
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ══ Vercel-style Pill 버튼 (rounded.pill = 100px) ══
+     Motion: duration-fast + ease-default 통일
+     Press: active 시 scale(--scale-press) 촉각 피드백  */
+  .btn-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-weight: 500;
+    transition:
+      background-color var(--duration-fast) var(--ease-default),
+      border-color var(--duration-fast) var(--ease-default),
+      color var(--duration-fast) var(--ease-default),
+      transform var(--duration-fast) var(--ease-default),
+      box-shadow var(--duration-normal) var(--ease-default);
+    border-radius: 100px;
+    padding: 0 24px;
+    height: 48px;
+    font-size: 16px;
+    line-height: 24px;
+    cursor: pointer;
+    will-change: transform;
+  }
+  .btn-pill:active {
+    transform: scale(var(--scale-press));
+  }
+
+  .btn-pill-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-weight: 500;
+    transition:
+      background-color var(--duration-fast) var(--ease-default),
+      border-color var(--duration-fast) var(--ease-default),
+      transform var(--duration-fast) var(--ease-default),
+      box-shadow var(--duration-normal) var(--ease-default);
+    border-radius: 100px;
+    padding: 0 24px;
+    height: 48px;
+    font-size: 16px;
+    line-height: 24px;
+    background-color: oklch(0.15 0.01 240);
+    color: #ffffff;
+    cursor: pointer;
+    will-change: transform;
+  }
+  .btn-pill-primary:hover {
+    background-color: oklch(0.20 0.01 240);
+    box-shadow: 0 0 0 1px oklch(0.30 0.01 240);
+    transform: scale(1.02);
+  }
+  .btn-pill-primary:active {
+    transform: scale(var(--scale-press));
+  }
+
+  .btn-pill-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-weight: 500;
+    transition:
+      background-color var(--duration-fast) var(--ease-default),
+      border-color var(--duration-fast) var(--ease-default),
+      color var(--duration-fast) var(--ease-default),
+      transform var(--duration-fast) var(--ease-default),
+      box-shadow var(--duration-normal) var(--ease-default);
+    border-radius: 100px;
+    padding: 0 24px;
+    height: 48px;
+    font-size: 16px;
+    line-height: 24px;
+    background-color: oklch(0.12 0.01 240);
+    color: oklch(0.95 0.005 240);
+    border: 1px solid oklch(0.25 0.01 240);
+    cursor: pointer;
+    will-change: transform;
+  }
+  .btn-pill-secondary:hover {
+    background-color: oklch(0.16 0.01 240);
+    border-color: oklch(0.35 0.01 240);
+    transform: scale(1.02);
+  }
+  .btn-pill-secondary:active {
+    transform: scale(var(--scale-press));
+  }
+
+  .btn-pill-sm {
+    border-radius: 100px;
+    padding: 0 16px;
+    height: 36px;
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 500;
+  }
+
+
+  /* ══ Stacked Shadow 엘리베이션 (Vercel 스타일 — 다크 표면용) ══ */
+  .elevation-0 {
+    box-shadow: none;
+  }
+
+  .elevation-1 {
+    box-shadow: 
+      inset 0 0 0 1px oklch(0.25 0.01 240 / 0.5),
+      0px 1px 1px oklch(0 0 0 / 0.08),
+      0px 2px 2px oklch(0 0 0 / 0.06);
+  }
+
+  .elevation-2 {
+    box-shadow: 
+      inset 0 0 0 1px oklch(0.25 0.01 240 / 0.5),
+      0px 1px 1px oklch(0 0 0 / 0.08),
+      0px 2px 4px oklch(0 0 0 / 0.08),
+      0px 8px 8px -8px oklch(0 0 0 / 0.10);
+  }
+
+  .elevation-3 {
+    box-shadow: 
+      inset 0 0 0 1px oklch(0.25 0.01 240 / 0.5),
+      0px 2px 2px oklch(0 0 0 / 0.08),
+      0px 8px 16px -4px oklch(0 0 0 / 0.12);
+  }
+
+  .elevation-4 {
+    box-shadow: 
+      inset 0 0 0 1px oklch(0.25 0.01 240 / 0.5),
+      0px 1px 1px oklch(0 0 0 / 0.06),
+      0px 8px 16px -4px oklch(0 0 0 / 0.12),
+      0px 24px 32px -8px oklch(0 0 0 / 0.16);
+  }
+
+  /* ══ 섹션 하이라인 디바이더 ══ */
+  .section-hairline {
+    border-bottom: 1px solid oklch(0.20 0.01 240);
+  }
+
+  /* ══ 섹션 헤더 하단 액센트 바 (2px gradient micro-bar) ══ */
+  .section-accent-bar {
+    height: 2px;
+    margin-top: 8px;
+    width: 48px;
+    border-radius: 1px;
+    background: linear-gradient(90deg, oklch(0.78 0.23 220), oklch(0.78 0.23 170));
+    opacity: 0.7;
+  }
+
+  /* ══ 토큰 스워치 ══ */
+  .token-swatch {
+    @apply rounded-lg border border-white/5;
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+  }
+
+  /* ══ 스펙 테이블 ══
+     Motion: duration-fast + ease-default 토큰 사용
+     행 호버: accent bar 슬라이드인 + 배경 페이드 */
+  .spec-table {
+    @apply w-full text-sm;
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+  }
+  .spec-table th {
+    @apply text-left font-mono text-xs font-semibold uppercase tracking-wider py-3 px-4;
+    color: oklch(0.55 0.04 220);
+    border-bottom: 1px solid oklch(0.20 0.01 240);
+  }
+  .spec-table td {
+    @apply py-3 px-4 text-sm;
+    border-bottom: 1px solid oklch(0.14 0.01 240);
+  }
+  .spec-table td:first-child {
+    border-left: 2px solid transparent;
+    transition: border-left-color var(--duration-normal) var(--ease-spring);
+  }
+  .spec-table tr:last-child td {
+    border-bottom: none;
+  }
+  .spec-table tbody tr {
+    transition: background-color var(--duration-fast) var(--ease-default);
+  }
+  .spec-table tbody tr:hover {
+    background-color: oklch(0.12 0.01 240 / 0.5);
+  }
+  .spec-table tbody tr:hover td:first-child {
+    border-left-color: oklch(0.78 0.23 220);
+  }
+
+  /* ═══════════════════════════════════════════════════════
+     마이크로 애니메이션 키프레임 — Motion 토큰 기반 체계
+     
+     명명 규칙: [동사]-[방향/속성]
+       reveal-up, scale-in, blur-in   → 등장 (entrance)
+       fade-out                        → 퇴장 (exit)
+       pulse-glow, shimmer-slide       → 루프 (ambient)
+     
+     Duration/Easing은 :root 토큰 참조 → 전체 일관성 보장
+     ═══════════════════════════════════════════════════════ */
+
+  /* ── 등장 (Entrance) ── */
+  @keyframes reveal-up {
+    from {
+      opacity: 0;
+      transform: translateY(var(--translate-reveal));
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes scale-in {
+    from {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  /* blur-in: compositor-friendly (web-design-guidelines: transform/opacity만 애니메이트)
+     filter:blur() 대신 scale(0.96)+opacity 조합으로 비슷한 시각 효과 달성 */
+  @keyframes blur-in {
+    from {
+      opacity: 0;
+      transform: scale(0.96);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  /* ── 강조/루프 (Ambient) ── */
+  @keyframes pulse-glow {
+    0%, 100% {
+      opacity: 0.6;
+      box-shadow: 0 0 0 0 oklch(0.78 0.23 220 / 0);
+    }
+    50% {
+      opacity: 1;
+      box-shadow: 0 0 16px 4px oklch(0.78 0.23 220 / 0.12);
+    }
+  }
+
+  @keyframes shimmer-slide {
+    from {
+      transform: translateX(-100%);
+    }
+    to {
+      transform: translateX(100%);
+    }
+  }
+
+  @keyframes subtle-float {
+    0%, 100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-3px);
+    }
+  }
+
+  /* ── 피드백 (Feedback) ── */
+  @keyframes copy-success {
+    0% {
+      transform: scale(1);
+    }
+    50% {
+      transform: scale(1.1);
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+
+  /* ── 레거시 호환 (기존 네이밍 유지) ── */
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes slideInLeft {
+    from {
+      opacity: 0;
+      transform: translateX(-12px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  /* ── 애니메이션 유틸리티 클래스 ── */
+  .animate-reveal {
+    animation: reveal-up var(--duration-enter) var(--ease-spring) both;
+  }
+
+  .animate-scale-in {
+    animation: scale-in var(--duration-slow) var(--ease-spring) both;
+  }
+
+  .animate-blur-in {
+    animation: blur-in var(--duration-slow) var(--ease-decel) both;
+  }
+
+  /* ── 스태거 그리드 ──
+     .stagger-grid > * 에 CSS 변수 --i 기반 animation-delay 적용
+     frontend-design: "one well-orchestrated page load with staggered reveals" */
+  .stagger-grid > * {
+    animation: reveal-up var(--duration-enter) var(--ease-spring) both;
+    animation-delay: calc(var(--i, 0) * 80ms);
+  }
+
+  .animate-fade-in-up {
+    animation: fadeInUp var(--duration-enter) var(--ease-decel) both;
+  }
+
+  .animate-slide-in-left {
+    animation: slideInLeft var(--duration-slow) var(--ease-decel) both;
+  }
+
+  .animate-pulse-glow {
+    animation: pulse-glow 3s var(--ease-default) infinite;
+  }
+
+  .animate-subtle-float {
+    animation: subtle-float 4s var(--ease-default) infinite;
+  }
+
+  .animate-copy-success {
+    animation: copy-success var(--duration-normal) var(--ease-spring);
+  }
+
+  /* ── 스크롤 트리거 등장 (IntersectionObserver 연동) ──
+     초기: 투명 + 아래 오프셋 | .is-visible 추가 시 reveal-up 발동 */
+  .scroll-reveal {
+    opacity: 0;
+    transform: translateY(var(--translate-reveal));
+  }
+  .scroll-reveal.is-visible {
+    animation: reveal-up var(--duration-enter) var(--ease-spring) both;
+  }
+
+  /* 시머 데코레이터 — ::after에 적용하는 로딩/장식용 빛 슬라이드 */
+  .shimmer-decorator {
+    position: relative;
+    overflow: hidden;
+  }
+  .shimmer-decorator::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      oklch(0.95 0 0 / 0.04) 40%,
+      oklch(0.95 0 0 / 0.08) 50%,
+      oklch(0.95 0 0 / 0.04) 60%,
+      transparent 100%
+    );
+    animation: shimmer-slide 3s var(--ease-default) infinite;
+    pointer-events: none;
+  }
+
+  /* ═══════════════════════════════════════════════════════
+     컴포넌트 인터랙션 — 카드 리프트 / 글래스 보더 반응
+     ═══════════════════════════════════════════════════════ */
+
+  /* 카드 호버 리프트 — 부드러운 translateY + scale + shadow 변환 (딱딱함 제거) */
+  .card-interactive {
+    transition:
+      transform var(--duration-slow) var(--ease-spring),
+      box-shadow var(--duration-slow) var(--ease-default),
+      border-color var(--duration-fast) var(--ease-default),
+      background-color var(--duration-fast) var(--ease-default);
+    will-change: transform;
+  }
+  .card-interactive:hover {
+    transform: translateY(var(--translate-hover-lift)) scale(1.01);
+  }
+
+  /* 글래스 보더 반응 — 호버 시 보더 밝기 상승 */
+  .glass-interactive {
+    transition:
+      border-color var(--duration-fast) var(--ease-default),
+      background-color var(--duration-fast) var(--ease-default),
+      transform var(--duration-slow) var(--ease-spring),
+      box-shadow var(--duration-slow) var(--ease-default);
+  }
+  .glass-interactive:hover {
+    border-color: oklch(0.30 0.02 220 / 0.4);
+  }
+
+  /* ══ 아이브로우 라벨 (Vercel mono caption 스타일) ══ */
+  .eyebrow {
+    @apply font-mono text-xs font-semibold uppercase tracking-widest;
+    letter-spacing: 0.14em;
+    color: oklch(0.55 0.04 220);
+  }
+
+  /* ══ 리치 보더 (NVIDIA corner-square 참조 — 브랜드 포인트 마커) ══ */
+  .corner-accent {
+    position: relative;
+  }
+  .corner-accent::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 12px;
+    height: 12px;
+    background: linear-gradient(135deg, oklch(0.78 0.23 220), oklch(0.78 0.23 170));
+    border-radius: 0 0 4px 0;
+    transition: transform var(--duration-fast) var(--ease-spring);
+  }
+  .corner-accent:hover::after {
+    transform: scale(1.2);
+  }
+
+  /* ═══════════════════════════════════════════════════════
+     Phase 6: 컴포넌트 인터랙션 디테일 유틸리티
+     모든 Duration/Easing은 :root 토큰 참조 → 체계 일관성
+     ═══════════════════════════════════════════════════════ */
+
+  /* ── 1. 애니메이티드 인라인 링크 ──
+     기본 상태: 밑줄 없음, ::after width:0
+     호버: ::after width:100% (좌→우 슬라이드인) */
+  .link-animated {
+    position: relative;
+    text-decoration: none;
+    color: var(--primary);
+    transition: color var(--duration-fast) var(--ease-default);
+  }
+  .link-animated::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -2px;
+    width: 0;
+    height: 1px;
+    background: var(--primary);
+    transition: width var(--duration-normal) var(--ease-spring);
+  }
+  .link-animated:hover::after {
+    width: 100%;
+  }
+  .link-animated:hover {
+    color: oklch(0.85 0.20 220);
+  }
+
+  /* ── 2. 네비게이션 링크 (하단 인디케이터) ──
+     호버 시 하단에 2px 브랜드 바 슬라이드인 */
+  .nav-link {
+    position: relative;
+    padding-bottom: 4px;
+    transition: color var(--duration-fast) var(--ease-default);
+  }
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    width: 0;
+    height: 2px;
+    background: var(--primary);
+    border-radius: 1px;
+    transition:
+      width var(--duration-normal) var(--ease-spring),
+      left var(--duration-normal) var(--ease-spring);
+  }
+  .nav-link:hover::after {
+    width: 100%;
+    left: 0;
+  }
+
+  /* ── 3. 뱃지 인터랙티브 ──
+     호버 시 미세 스케일 + 배경 밝기 상승 */
+  .badge-interactive {
+    transition:
+      transform var(--duration-fast) var(--ease-spring),
+      background-color var(--duration-fast) var(--ease-default),
+      border-color var(--duration-fast) var(--ease-default);
+    cursor: default;
+  }
+  .badge-interactive:hover {
+    transform: scale(1.05);
+  }
+
+  /* ── 4. 아바타 인터랙티브 ──
+     호버 시 브랜드 링 글로우 확산 */
+  .avatar-interactive {
+    transition:
+      box-shadow var(--duration-normal) var(--ease-default),
+      border-color var(--duration-fast) var(--ease-default);
+    cursor: pointer;
+  }
+  .avatar-interactive:hover {
+    box-shadow: 0 0 0 3px oklch(0.78 0.23 220 / 0.25);
+    border-color: oklch(0.78 0.23 220 / 0.6) !important;
+  }
+
+  /* ── 5. 스탯 숫자 인터랙티브 ──
+     호버 시 텍스트 글로우 + 미세 스케일 */
+  .stat-interactive {
+    transition:
+      transform var(--duration-fast) var(--ease-spring),
+      text-shadow var(--duration-normal) var(--ease-default);
+  }
+  .stat-interactive:hover {
+    transform: scale(1.05);
+    text-shadow: 0 0 24px oklch(0.78 0.23 220 / 0.4);
+  }
+
+  /* ── 6. 리스트 아이템 슬라이드 ──
+     Do's/Don'ts 항목 호버 시 좌측으로 인덴트 + 배경 하이라이트 */
+  .list-item-slide {
+    transition:
+      transform var(--duration-fast) var(--ease-spring),
+      background-color var(--duration-fast) var(--ease-default);
+    padding: 6px 8px;
+    margin: -6px -8px;
+    border-radius: 8px;
+  }
+  .list-item-slide:hover {
+    transform: translateX(4px);
+    background-color: oklch(0.12 0.01 240 / 0.5);
+  }
+
+  /* ── 7. 컬러 스워치 인포 슬라이드업 ──
+     호버 시 하단에서 정보 패널이 올라오는 효과 */
+  .swatch-info-enter {
+    transform: translateY(8px);
+    opacity: 0;
+    transition:
+      transform var(--duration-normal) var(--ease-spring),
+      opacity var(--duration-fast) var(--ease-default);
+  }
+  .group\/swatch:hover .swatch-info-enter {
+    transform: translateY(0);
+    opacity: 1;
+  }
+
+  /* ── 8. 브레드크럼 세퍼레이터 ──
+     슬래시 사이 간격에 미세한 호버 효과 */
+  .breadcrumb-link {
+    transition: color var(--duration-fast) var(--ease-default);
+    cursor: pointer;
+  }
+  .breadcrumb-link:hover {
+    color: var(--foreground);
+  }
+
+  /* ── 9. 인풋 포커스 글로우 ──
+     focus-within 시 브랜드 ring glow 확산
+     web-design-guidelines: focus-visible 준수 */
+  .input-focus-glow {
+    transition: box-shadow var(--duration-normal) var(--ease-default);
+  }
+  .input-focus-glow:focus-within {
+    box-shadow: 0 0 0 4px oklch(0.78 0.23 220 / 0.15);
+  }
+
+  /* ── 10. 타이포 캐스케이드 행 호버 ──
+     각 행 호버 시 좌측 accent bar 등장 + 배경 하이라이트 */
+  .typo-row-hover {
+    position: relative;
+    transition: background-color var(--duration-fast) var(--ease-default);
+  }
+  .typo-row-hover::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 3px;
+    height: 0;
+    background: var(--primary);
+    border-radius: 2px;
+    transition: height var(--duration-normal) var(--ease-spring);
+  }
+  .typo-row-hover:hover {
+    background-color: oklch(0.12 0.01 240 / 0.3);
+  }
+  .typo-row-hover:hover::before {
+    height: 60%;
+  }
+
+  /* ═══════════════════════════════════════════════════════
+     Docs 페이지 — 에디토리얼 타이포그래피 유틸리티
+     OpenAI API docs 스타일의 절제되고 가독성 높은 문서 레이아웃.
+     디자인 시스템 토큰(body-md, section-title) 기반.
+     ═══════════════════════════════════════════════════════ */
+
+  /* 문서 본문 아티클 컨테이너 */
+  .doc-article {
+    font-size: 14px;
+    line-height: 1.7;
+    color: oklch(0.82 0.01 240);
+  }
+
+  /* 섹션 제목 — section-title 토큰 기반 */
+  .doc-heading-2 {
+    font-size: 20px;
+    font-weight: 600;
+    color: oklch(0.95 0.005 240);
+    letter-spacing: -0.02em;
+    margin-top: 2.5rem;
+    margin-bottom: 0.75rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid oklch(0.20 0.01 240 / 0.5);
+  }
+
+  .doc-heading-2:first-child {
+    margin-top: 0;
+  }
+
+  /* 문서 본문 텍스트 — body-md 기반 */
+  .doc-body {
+    font-size: 14px;
+    line-height: 1.7;
+    color: oklch(0.65 0.02 240);
+    margin-bottom: 1rem;
+  }
+}
+
+/* ══ 접근성: prefers-reduced-motion (web-design-guidelines) ══ */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
