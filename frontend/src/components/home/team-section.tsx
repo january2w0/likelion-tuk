@@ -249,7 +249,7 @@ export function TeamSection() {
         {/* 섹션 헤더 (디자인 시스템 에센셜 및 단색 타이포 위계) */}
         <div className="max-w-3xl mx-auto text-center mb-20 scroll-reveal is-visible">
           <h2 className="text-[28px] sm:text-[42px] font-extrabold text-white tracking-tight leading-tight text-balance">
-            성장을 함께하는,
+            성장을 함께할
             <br />
             <span className="text-primary font-black">운영진들</span>을 소개합니다
           </h2>

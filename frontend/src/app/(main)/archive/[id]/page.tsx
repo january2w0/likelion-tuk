@@ -184,22 +184,27 @@ export default function SessionDetailPage() {
             <section className="space-y-4">
               <SessionSectionHeader index="02 / CURRICULUM" title="주차별 세부 학습 계획" />
               
-              <div className="grid gap-4 mt-4">
+              <div className="mt-4 p-6 sm:p-8 rounded-3xl border border-white/10 bg-[#0d0e12]/60 backdrop-blur-xl shadow-2xl space-y-6">
                 {session.detailedPlan.map((plan, idx) => (
                   <div
                     key={idx}
-                    className="p-5 rounded-2xl border border-white/5 bg-white/[0.01] hover:bg-white/[0.03] hover:border-white/10 transition-all duration-300 group flex gap-4 items-start"
+                    className="flex flex-col sm:flex-row sm:items-start gap-2 sm:gap-8 py-2 group transition-all duration-200"
                   >
-                    <div className="size-10 rounded-xl bg-gradient-to-br from-primary/10 to-secondary/10 flex items-center justify-center text-[11px] font-bold text-primary font-mono shrink-0 group-hover:scale-105 transition-all">
+                    {/* 주차 번호 */}
+                    <span className="text-sm font-semibold text-neutral-400 shrink-0 w-16 tracking-wider font-sans">
                       {plan.week}
-                    </div>
-                    <div className="space-y-1.5">
-                      <h4 className="text-sm font-bold text-white group-hover:text-primary transition-colors">
+                    </span>
+                    
+                    {/* 학습 내용 */}
+                    <div className="space-y-1 flex-1">
+                      <h4 className="text-sm sm:text-[15px] font-semibold text-neutral-200 group-hover:text-white transition-colors duration-200">
                         {plan.title}
                       </h4>
-                      <p className="text-xs text-muted-foreground/75 leading-relaxed">
-                        {plan.description}
-                      </p>
+                      {plan.description && (
+                        <p className="text-xs text-neutral-500 group-hover:text-neutral-400 leading-relaxed transition-colors duration-200 max-w-2xl font-light">
+                          {plan.description}
+                        </p>
+                      )}
                     </div>
                   </div>
                 ))}
