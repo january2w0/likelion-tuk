@@ -84,3 +84,39 @@
 - **Typography**: 한글 프리텐다드(Pretendard) 및 영문 가이스트(Geist) 폰트의 듀얼 스택 활용
 - **컴포넌트 (Components)**: shadcn/ui 기반으로 디자인 토큰과 유틸리티 클래스를 조합하여 일관된 스타일링 적용
 - **디자인 시스템 페이지 (`/design-system`)**: 전체 디자인 토큰, 타이포그래피, 유틸리티 클래스 및 복합 패턴을 실시간으로 확인하고 테스트할 수 있는 카탈로그 페이지 제공
+
+---
+
+## 🔗 레퍼런스 (References)
+
+타 지부 및 IT 단체 등의 웹사이트 레퍼런스 목록입니다.
+
+- [yonsei.likelion](http://yonsei.likelion.org/)
+- [cau-likelion](https://cau-likelion.org/)
+- [forif](https://forif.org/)
+- [cecom](https://cecom.dev/)
+- [kucc](https://kucc.co.kr/)
+- [mash-up](https://mash-up.kr/)
+- [depromeet](https://www.depromeet.com/)
+- [dnd](https://dnd.ac/)
+- [prography](https://prography.org/)
+- [bside](https://bside.best/)
+- [umc](https://umc.makeus.in/)
+- [likelion](https://likelion.university/)
+- [tukcbu](https://www.tukcbu.com/)
+- [nexters](https://nexters.co.kr/)
+- [antigravity](https://antigravity.google/)
+- [cotato](https://www.cotato.kr/)
+- [sopt](https://www.sopt.org/)
+- [f-lab](https://f-lab.kr/)
+- [heropy](https://www.heropy.dev/p/B74sNE)
+- [posthog](https://posthog.com/)
+
+- [raycast](https://www.raycast.com/)
+- [clay](https://www.clay.com/)
+- [vercel](https://vercel.com/)
+- [expo](https://expo.dev/)
+- [composio](https://composio.dev/)
+- [miro](https://miro.com/ko/)
+- [lovable](https://lovable.dev/ko)
+- [together.ai](https://www.together.ai/)

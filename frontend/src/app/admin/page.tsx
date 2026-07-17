@@ -16,6 +16,7 @@ import {
   Layers
 } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
+import { Button } from "@/components/ui/button"
 
 // 대시보드 KPI 목업 데이터
 const kpiStats = [
@@ -97,18 +98,18 @@ export default function AdminPage() {
 
           {/* 헤더 액션 */}
           <div className="flex items-center gap-2.5">
-            <button className="btn-pill-sm btn-pill-secondary flex items-center gap-1.5 active:scale-[var(--scale-press)] py-2 text-xs">
-              <Bell className="size-3.5 text-muted-foreground" />
+            <Button type="button" variant="path-secondary" size="path-sm">
+              <Bell data-icon="inline-start" className="text-muted-foreground" />
               <span>알림 3</span>
-            </button>
-            <button className="btn-pill-sm btn-pill-secondary flex items-center gap-1.5 active:scale-[var(--scale-press)] py-2 text-xs">
-              <Settings className="size-3.5 text-muted-foreground" />
+            </Button>
+            <Button type="button" variant="path-secondary" size="path-sm">
+              <Settings data-icon="inline-start" className="text-muted-foreground" />
               <span>설정</span>
-            </button>
-            <button className="btn-pill-sm btn-pill-primary flex items-center gap-1.5 active:scale-[var(--scale-press)] py-2 text-xs font-semibold">
-              <Plus className="size-3.5" />
+            </Button>
+            <Button type="button" variant="path" size="path-sm">
+              <Plus data-icon="inline-start" />
               <span>신규 등록</span>
-            </button>
+            </Button>
           </div>
         </header>
 
@@ -243,3 +244,4 @@ export default function AdminPage() {
     </div>
   )
 }
+

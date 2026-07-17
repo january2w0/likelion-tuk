@@ -1,0 +1,51 @@
+export const componentCatalog = [
+  {
+    name: "Button",
+    sectionId: "buttons",
+    source: "@/components/ui/button",
+    states: ["default", "secondary", "outline", "ghost", "destructive", "disabled", "icon"],
+    note: "기능형 버튼은 shadcn primitive, 대표 CTA와 필터는 angular Action Sky로 제한",
+  },
+  {
+    name: "Input",
+    sectionId: "inputs",
+    source: "@/components/ui/input",
+    states: ["default", "with icon", "disabled", "error-ready"],
+    note: "bg-input, border, focus ring 토큰 동기화",
+  },
+  {
+    name: "Tabs",
+    sectionId: "tabs",
+    source: "@/components/ui/tabs",
+    states: ["2-way", "chip filter", "segmented control"],
+    note: "보기 전환과 선택된 필터 상태가 결과 영역과 연결될 때만 사용",
+  },
+  {
+    name: "Badge",
+    sectionId: "badges",
+    source: "@/components/ui/badge",
+    states: ["default", "secondary", "outline", "track", "status"],
+    note: "기수, 트랙, 상태 표시에 쓰이는 작은 정보 단위",
+  },
+  {
+    name: "Card",
+    sectionId: "cards",
+    source: "@/components/ui/card",
+    states: ["record", "artifact", "media", "selected", "empty-ready"],
+    note: "프로젝트명, 일정, 상태, 외부 링크가 장식보다 먼저 읽혀야 함",
+  },
+  {
+    name: "Avatar",
+    sectionId: "avatar",
+    source: "@/components/ui/avatar",
+    states: ["fallback", "track dot", "stack"],
+    note: "운영진/팀원 카드에서 반복되는 식별자",
+  },
+  {
+    name: "Empty",
+    sectionId: "empty",
+    source: "@/components/ui/empty",
+    states: ["neutral", "actionable", "data-empty"],
+    note: "프로젝트, 상세, 관리자 화면의 빈 상태를 공통화",
+  },
+] as const

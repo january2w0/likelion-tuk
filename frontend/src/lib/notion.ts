@@ -7,8 +7,9 @@ import type {
 // 1. 커스텀 Notion SDK 클라이언트 초기화
 export const notion = new Client({ auth: process.env.NOTION_API_KEY });
 
-// .env.local 의 환경변수 e4aaa9ce1074... 값을 우선적으로 참조하도록 개선합니다.
-const DATA_SOURCE_ID = process.env.NOTION_DATABASE_ID || "189ea153-5e48-4889-92df-310753be25d9";
+// .env.local에는 Notion database id를 넣습니다. SDK v5는 row query에 data source id가 필요합니다.
+const NOTION_DATABASE_ID = process.env.NOTION_DATABASE_ID || "189ea153-5e48-4889-92df-310753be25d9";
+let cachedDataSourceId: string | null = null;
 
 export type Member = {
   id: string;
@@ -70,6 +71,33 @@ function getCheckbox(page: PageObjectResponse, key: string): boolean {
   return false;
 }
 
+async function getDataSourceId(): Promise<string> {
+  if (cachedDataSourceId) return cachedDataSourceId;
+
+  try {
+    const database = await notion.databases.retrieve({
+      database_id: NOTION_DATABASE_ID,
+    });
+
+    if ("data_sources" in database && database.data_sources.length > 0) {
+      cachedDataSourceId = database.data_sources[0].id;
+      return cachedDataSourceId;
+    }
+
+    throw new Error(`Notion database ${NOTION_DATABASE_ID} has no data sources.`);
+  } catch (error) {
+    try {
+      await notion.dataSources.retrieve({
+        data_source_id: NOTION_DATABASE_ID,
+      });
+      cachedDataSourceId = NOTION_DATABASE_ID;
+      return cachedDataSourceId;
+    } catch {
+      throw error;
+    }
+  }
+}
+
 // 3. 노션 데이터소스 Row -> 서비스 Member 객체 매핑
 function pageToMember(page: PageObjectResponse): Member {
   return {
@@ -90,8 +118,9 @@ function pageToMember(page: PageObjectResponse): Member {
 
 // 4. 전체 멤버 가져오기 (커스텀 dataSources.query API 활용)
 export async function getAllMembers(): Promise<Member[]> {
+  const dataSourceId = await getDataSourceId();
   const response = await notion.dataSources.query({
-    data_source_id: DATA_SOURCE_ID,
+    data_source_id: dataSourceId,
     sorts: [{ property: "기수", direction: "ascending" }],
   });
 
@@ -102,8 +131,9 @@ export async function getAllMembers(): Promise<Member[]> {
 
 // 5. 슬러그로 멤버 가져오기
 export async function getMemberBySlug(slug: string): Promise<Member | null> {
+  const dataSourceId = await getDataSourceId();
   const response = await notion.dataSources.query({
-    data_source_id: DATA_SOURCE_ID,
+    data_source_id: dataSourceId,
     filter: {
       property: "슬러그",
       rich_text: { equals: slug },
@@ -117,8 +147,9 @@ export async function getMemberBySlug(slug: string): Promise<Member | null> {
 
 // 6. 학번으로 멤버 가져오기
 export async function getMemberByStudentId(studentId: string): Promise<Member | null> {
+  const dataSourceId = await getDataSourceId();
   const response = await notion.dataSources.query({
-    data_source_id: DATA_SOURCE_ID,
+    data_source_id: dataSourceId,
     filter: {
       property: "학번",
       rich_text: { equals: studentId },

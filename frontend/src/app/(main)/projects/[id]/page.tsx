@@ -11,6 +11,7 @@ import {
   EmptyTitle,
   EmptyDescription,
 } from "@/components/ui/empty"
+import { Button } from "@/components/ui/button"
 
 /* ─── 디자인 시스템 기반의 공통 에디토리얼 섹션 헤더 컴포넌트 ─── */
 function ProjectSectionHeader({ index, title }: { index: string; title: string }) {
@@ -78,13 +79,16 @@ export default function ProjectDetailPage() {
               </EmptyDescription>
             </EmptyHeader>
             <div className="mt-6">
-              <button
+              <Button
+                type="button"
+                variant="path"
+                size="path"
+                className="w-full"
                 onClick={() => router.push("/projects")}
-                className="btn-pill-primary w-full flex items-center justify-center gap-2 py-2.5 cursor-pointer font-bold active:scale-[var(--scale-press)] transition-transform"
               >
-                <ArrowLeft className="size-4" />
+                <ArrowLeft data-icon="inline-start" />
                 목록으로 돌아가기
-              </button>
+              </Button>
             </div>
           </Empty>
         </div>
@@ -277,3 +281,4 @@ export default function ProjectDetailPage() {
     </div>
   )
 }
+

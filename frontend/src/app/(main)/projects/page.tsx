@@ -3,8 +3,8 @@
 import { useState } from "react"
 import Link from "next/link"
 import { FolderOpen } from "lucide-react"
-import { cn } from "@/lib/utils"
 import { Badge } from "@/components/ui/badge"
+import { Button } from "@/components/ui/button"
 import {
   Empty,
   EmptyHeader,
@@ -42,17 +42,16 @@ export default function ProjectsPage() {
         {/* Filter Bar */}
         <div className="flex items-center justify-center gap-2 mb-12 flex-wrap">
           {cohorts.map((cohort) => (
-            <button
+            <Button
               key={cohort}
+              type="button"
+              variant={selectedCohort === cohort ? "path" : "path-secondary"}
+              size="path-sm"
+              className={selectedCohort === cohort ? undefined : "text-muted-foreground hover:text-foreground"}
               onClick={() => setSelectedCohort(cohort)}
-              className={
-                selectedCohort === cohort
-                  ? "btn-pill-sm btn-pill-primary active:scale-[var(--scale-press)] font-semibold"
-                  : "btn-pill-sm btn-pill-secondary active:scale-[var(--scale-press)] font-medium text-muted-foreground hover:text-foreground"
-              }
             >
               {cohort}
-            </button>
+            </Button>
           ))}
         </div>
 
@@ -135,3 +134,4 @@ export default function ProjectsPage() {
     </div>
   )
 }
+

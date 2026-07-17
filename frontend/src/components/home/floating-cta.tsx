@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react"
 import Link from "next/link"
 import { ArrowRight } from "lucide-react"
-import { Button } from "@/components/ui/button"
+import { buttonVariants } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 
 export function FloatingCTA() {
@@ -53,19 +53,17 @@ export function FloatingCTA() {
         transitionTimingFunction: "cubic-bezier(0.16, 1, 0.3, 1)"
       }}
     >
-      <Button
-        asChild
-        size="lg"
-        className="bg-premium-mesh text-slate-900 font-semibold rounded-xl border border-white/30 relative overflow-hidden transition-all duration-500 hover:brightness-110 hover:-translate-y-1 hover:shadow-[0_0_24px_oklch(0.88_0.07_205/0.4),0_0_40px_oklch(0.78_0.23_220/0.2)] hover:border-white/50 group"
+      <Link
+        href="/apply"
+        className={cn(buttonVariants({ variant: "premium", size: "lg" }))}
       >
-        <Link href="/apply" className="flex items-center gap-1.5">
           {/* 생동감을 더하는 동적 빛 반사(Sweep) 효과 - 끊김 없는 자연스러운 루프 */}
           <div className="absolute inset-0 w-[150%] bg-gradient-to-r from-transparent via-white/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 group-hover:animate-[shimmer-slide_2.5s_linear_infinite] pointer-events-none mix-blend-overlay" />
           
           <span className="relative z-10">지원하기</span>
-          <ArrowRight data-icon="inline-end" className="size-4 shrink-0 relative z-10 transition-transform duration-300 group-hover:translate-x-1" />
-        </Link>
-      </Button>
+          <ArrowRight data-icon="inline-end" className="relative z-10 transition-transform duration-300 group-hover:translate-x-1" />
+        
+      </Link>
     </div>
   )
 }

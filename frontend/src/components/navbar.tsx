@@ -6,7 +6,7 @@ import Image from "next/image"
 import { usePathname } from "next/navigation"
 import { Menu, X } from "lucide-react"
 import { cn } from "@/lib/utils"
-import { Button } from "@/components/ui/button"
+import { Button, buttonVariants } from "@/components/ui/button"
 
 const navLinks = [
   { href: "/projects", label: "프로젝트" },
@@ -75,9 +75,14 @@ export function Navbar() {
               )}
             </Link>
           ))}
-          <Button variant="outline" size="sm" className="glass border-border/50 text-xs font-semibold rounded-full hover:text-primary hover:border-primary/50 transition-colors" asChild>
-            <Link href="/login">로그인</Link>
-          </Button>
+          <Link
+            href="/login"
+            className={cn(
+              buttonVariants({ variant: "path-secondary", size: "path-sm" })
+            )}
+          >
+            로그인
+          </Link>
         </div>
 
         {/* Mobile Menu Button */}
@@ -112,9 +117,16 @@ export function Navbar() {
               </Link>
             ))}
             <div className="h-px bg-border/30 my-2" />
-            <Button variant="outline" className="w-full glass border-border/50 text-sm font-semibold rounded-lg hover:text-primary" onClick={() => setIsMobileMenuOpen(false)} asChild>
-              <Link href="/login">로그인</Link>
-            </Button>
+            <Link
+              href="/login"
+              className={cn(
+                buttonVariants({ variant: "path-secondary", size: "path" }),
+                "w-full"
+              )}
+              onClick={() => setIsMobileMenuOpen(false)}
+            >
+              로그인
+            </Link>
           </div>
         </div>
       )}
