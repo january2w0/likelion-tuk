@@ -21,8 +21,15 @@ import {
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { Field, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
+import {
+  InputGroup,
+  InputGroupAddon,
+  InputGroupInput,
+} from "@/components/ui/input-group";
 import { Textarea } from "@/components/ui/textarea";
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { cn } from "@/lib/utils";
 
 import { SectionHeader } from "../_components/section-header";
@@ -119,40 +126,53 @@ export function WikiPatternSpecimen() {
                   </p>
                 </div>
                 <div className="flex flex-wrap items-center gap-2">
+                  <ToggleGroup
+                    type="single"
+                    defaultValue="14기"
+                    aria-label="위키 범위 필터"
+                    className="flex flex-wrap gap-2"
+                  >
                   {["전체", "14기", "프론트엔드", "편집 가능"].map(
-                    (filter, index) => (
-                      <button
+                    (filter) => (
+                      <ToggleGroupItem
                         key={filter}
-                        type="button"
+                        value={filter}
                         className={cn(
-                          "rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors duration-[var(--duration-fast)]",
-                          index === 1
-                            ? "border-sky-300/25 bg-sky-300/10 text-sky-100"
-                            : "border-white/[0.08] bg-white/[0.025] text-muted-foreground hover:text-white",
+                          "h-8 flex-none rounded-md border border-white/[0.08] bg-white/[0.025] px-3 text-xs font-semibold text-muted-foreground hover:text-white",
+                          "data-[state=on]:border-sky-300/25 data-[state=on]:bg-sky-300/10 data-[state=on]:text-sky-100",
                         )}
                       >
                         {filter}
-                      </button>
+                      </ToggleGroupItem>
                     ),
                   )}
-                  <button
+                  </ToggleGroup>
+                  <Button
                     type="button"
-                    className="flex size-8 items-center justify-center rounded-full border border-white/[0.08] bg-white/[0.035] text-muted-foreground hover:text-white"
+                    size="icon-sm"
+                    variant="ghost"
+                    className="border border-white/[0.08] bg-white/[0.035] text-muted-foreground hover:text-white"
                     aria-label="필터 열기"
                   >
-                    <Filter className="size-3.5" />
-                  </button>
+                    <Filter className="size-3.5" aria-hidden="true" />
+                  </Button>
                 </div>
               </div>
-              <label className="mt-4 flex items-center gap-2 rounded-xl border border-white/[0.06] bg-black/18 px-3 py-2.5 text-sm text-muted-foreground input-focus-glow">
-                <Search className="size-4 text-muted-foreground/50" />
-                <Input
+              <Field className="mt-4 gap-2">
+                <FieldLabel htmlFor="wiki-directory-search" className="sr-only">위키 검색</FieldLabel>
+                <InputGroup className="h-10 border-white/[0.06] bg-black/18">
+                  <InputGroupAddon aria-hidden="true">
+                    <Search className="size-4 text-muted-foreground/50" />
+                  </InputGroupAddon>
+                  <InputGroupInput
+                  id="wiki-directory-search"
+                  name="wiki-directory-search"
                   readOnly
                   value="김태희"
-                  className="h-auto border-0 bg-transparent p-0 text-sm text-white shadow-none focus-visible:ring-0"
-                  aria-label="위키 검색"
-                />
-              </label>
+                  className="text-sm text-white"
+                  />
+                </InputGroup>
+              </Field>
             </div>
 
             <div className="overflow-x-auto">
@@ -349,15 +369,19 @@ export function WikiPatternSpecimen() {
               </p>
             </div>
             <div className="flex flex-col gap-4">
-              <label className="flex flex-col gap-1.5 text-sm font-medium text-foreground">
-                학번
+              <Field className="gap-1.5">
+                <FieldLabel htmlFor="wiki-student-id">학번</FieldLabel>
                 <Input
-                  placeholder="예: 2024156040"
+                  id="wiki-student-id"
+                  name="student-id"
+                  inputMode="numeric"
+                  autoComplete="off"
+                  placeholder="예: 2024156040…"
                   className="border-border bg-input"
                 />
-              </label>
+              </Field>
               <Button className="w-full justify-center">
-                <KeyRound className="size-4" />
+                <KeyRound className="size-4" aria-hidden="true" />
                 인증하기
               </Button>
             </div>

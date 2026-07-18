@@ -1,18 +1,16 @@
 import Link from "next/link";
 import Image from "next/image";
-import { Camera, MessageCircle } from "lucide-react";
 
 export function Footer() {
   return (
-    <footer className="relative border-t border-border/50 bg-card/30">
-      {/* Gradient top border */}
-      <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-primary/50 to-transparent" />
-
-      <div className="container mx-auto px-4 py-12">
-        <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-8">
-          {/* Left: Brand & Info */}
-          <div className="flex flex-col gap-4">
-            <Link href="/" className="flex items-center gap-3 group">
+    <footer className="border-t border-border bg-background">
+      <div className="container mx-auto px-4 py-10">
+        <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
+          <div>
+            <Link
+              href="/"
+              className="inline-flex items-center gap-3 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+            >
               <Image
                 src="/likelion_logo1.png"
                 alt="멋쟁이사자처럼 로고"
@@ -20,59 +18,46 @@ export function Footer() {
                 height={28}
                 className="inline-block object-contain size-6 sm:size-7"
               />
-              <span className="font-semibold tracking-tight">
-                멋쟁이사자처럼 한국공학대학교
+              <span className="text-xl font-semibold tracking-tight">
+                LIKELION{" "}
+                <span className="font-normal text-muted-foreground">TUK</span>
               </span>
             </Link>
-            <p className="text-muted-foreground text-sm max-w-md">
+            <p className="mt-4 max-w-md text-sm leading-6 text-muted-foreground">
               함께 성장하고, 함께 도전하는 IT 창업 동아리
-            </p>
-            <p className="text-muted-foreground/60 text-xs">
-              Copyright &copy; {new Date().getFullYear()} LIKELION TUK. All
-              rights reserved.
             </p>
           </div>
 
-          {/* Right: Social Links */}
-          <div className="flex items-center gap-4">
-            <a
-              href="https://pf.kakao.com/_example"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="size-10 rounded-lg glass flex items-center justify-center text-muted-foreground hover:text-primary hover:glow-orange transition-all"
-              aria-label="카카오톡 채널"
+          <nav
+            className="flex flex-wrap items-center gap-x-6 gap-y-3 text-sm"
+            aria-label="푸터 이동"
+          >
+            <Link
+              href="/projects"
+              className="whitespace-nowrap text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary active:text-secondary"
             >
-              <MessageCircle className="size-5" />
-            </a>
+              프로젝트
+            </Link>
+            <Link
+              href="/docs"
+              className="whitespace-nowrap text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary active:text-secondary"
+            >
+              문서
+            </Link>
             <a
               href="https://instagram.com/likelion_tuk"
               target="_blank"
               rel="noopener noreferrer"
-              className="size-10 rounded-lg glass flex items-center justify-center text-muted-foreground hover:text-secondary hover:glow-aqua transition-all"
-              aria-label="인스타그램"
+              className="whitespace-nowrap text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary active:text-secondary"
             >
-              <Camera className="size-5" />
+              Instagram ↗
             </a>
-          </div>
+          </nav>
         </div>
 
-        {/* Bottom Links */}
-        <div className="mt-8 pt-8 border-t border-border/30 flex flex-wrap gap-6 text-sm text-muted-foreground">
-          <Link
-            href="/projects"
-            className="hover:text-primary transition-colors"
-          >
-            프로젝트
-          </Link>
-          <Link
-            href="/archive"
-            className="hover:text-primary transition-colors"
-          >
-            아카이브
-          </Link>
-          <Link href="/docs" className="hover:text-primary transition-colors">
-            문서
-          </Link>
+        <div className="mt-8 flex flex-col gap-2 border-t border-border pt-4 font-mono text-[10px] text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
+          <p>한국공학대학교 · 멋쟁이사자처럼</p>
+          <p>Copyright &copy; {new Date().getFullYear()} LIKELION TUK</p>
         </div>
       </div>
     </footer>

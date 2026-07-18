@@ -3,6 +3,8 @@ version: alpha
 name: LIKELION-TUK-design-system
 description: |
   LIKELION TUK 웹사이트를 위한 전용 디자인 시스템. 기본 방향은 "Midnight Ice Product"이고, 라이트 모드는 문서/본문형 화면을 위한 "Signal Ice Manual"이다. NVIDIA식 two-mode surface 원칙을 참고하되, 색상 정체성은 aqua/sky 한 계열로 제한한다. 기본 런타임은 짙은 배경 위에 차가운 aqua action을 얹고, 라이트 모드는 밝은 제품 매뉴얼처럼 프로젝트와 문서를 검수할 때 사용한다. 검은 배경 위에 더 깊은 검정 카드를 반복해서 쌓는 방식, pill badge 남발, gradient headline, glass/elevation 반복은 금지한다.
+tokenSource: "_data/tokens.ts"
+tokenSourceRule: "코드와 specimen은 tokens.ts를 기준으로 삼고 이 문서는 설명과 결정 기록만 유지한다."
 
 colors:
   mode-default: "dark"
@@ -50,9 +52,11 @@ colors:
   deep-sky-dark: "#0085bc"
   command-navy: "#002c42"
   command-navy-dark: "#003e5a"
-  warning: "#f59e0b"
+  warning: "oklch(0.63 0.15 75)"
+  warning-dark: "oklch(0.80 0.15 80)"
   destructive: "oklch(0.577 0.245 27.325)"
-  success: "oklch(0.42 0.13 238)"
+  success: "oklch(0.48 0.14 155)"
+  success-dark: "oklch(0.76 0.14 155)"
   selected-text-bg: "oklch(0.63 0.18 235 / 0.18)"
   mesh-base: "#f2fcff"
   mesh-ice: "oklch(0.94 0.045 205 / 0.86)"

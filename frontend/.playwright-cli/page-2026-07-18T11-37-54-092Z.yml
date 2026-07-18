@@ -1,0 +1,1704 @@
+- generic [active] [ref=e1]:
+  - banner [ref=e2]:
+    - navigation [ref=e3]:
+      - link "멋쟁이사자처럼 로고 LIKELION TUK" [ref=e4] [cursor=pointer]:
+        - /url: /
+        - img "멋쟁이사자처럼 로고" [ref=e5]
+        - generic [ref=e6]: LIKELION TUK
+      - generic [ref=e7]:
+        - link "프로젝트" [ref=e8] [cursor=pointer]:
+          - /url: /projects
+        - link "아카이브" [ref=e9] [cursor=pointer]:
+          - /url: /archive
+        - link "문서" [ref=e10] [cursor=pointer]:
+          - /url: /docs
+        - link "위키" [ref=e11] [cursor=pointer]:
+          - /url: /wiki
+        - link "로그인" [ref=e12] [cursor=pointer]:
+          - /url: /login
+  - main [ref=e13]:
+    - generic [ref=e14]:
+      - link "디자인 시스템 본문으로 건너뛰기" [ref=e15] [cursor=pointer]:
+        - /url: "#design-system-content"
+      - generic [ref=e16]:
+        - generic [ref=e18]:
+          - generic [ref=e19]:
+            - paragraph [ref=e20]: Core · production standard
+            - heading "LIKELION TUK의 화면 기준." [level=1] [ref=e21]
+            - paragraph [ref=e22]: 색, 글자, 간격, 상태와 페이지 문법을 한곳에서 검수합니다. 이후의 소개·프로젝트·문서·운영 화면은 이 기준을 공유하고, 반복 근거가 없는 연출은 Lab에 남깁니다.
+            - generic [ref=e23]:
+              - link "기준 살펴보기" [ref=e24] [cursor=pointer]:
+                - /url: "#identity"
+              - link "실험실 보기" [ref=e25] [cursor=pointer]:
+                - /url: /design-system/lab
+          - generic [ref=e26]:
+            - generic [ref=e27]:
+              - term [ref=e28]: 인상
+              - definition [ref=e29]: 차가운 제품 표면 위에 학생들의 실제 기록과 산출물을 둡니다.
+            - generic [ref=e30]:
+              - term [ref=e31]: 증거
+              - definition [ref=e32]: 장식보다 프로젝트, 세션, 사람, 문서와 다음 행동을 먼저 보여줍니다.
+            - generic [ref=e33]:
+              - term [ref=e34]: 제한
+              - definition [ref=e35]: 강한 시각 연출은 한 화면에 하나만 허용하고 반복 요소에는 쓰지 않습니다.
+        - navigation "디자인 시스템 목차" [ref=e36]:
+          - generic [ref=e37]:
+            - generic [ref=e38]:
+              - heading "정체성" [level=2] [ref=e39]
+              - paragraph [ref=e40]: 브랜드가 어떤 인상과 언어를 반복해야 하는지 정합니다.
+            - list [ref=e41]:
+              - listitem [ref=e42]:
+                - link "01 브랜드" [ref=e43] [cursor=pointer]:
+                  - /url: "#identity"
+                  - generic [ref=e44]: "01"
+                  - generic [ref=e45]: 브랜드
+                  - generic [ref=e46]: ↘
+          - generic [ref=e47]:
+            - generic [ref=e48]:
+              - heading "기초 체계" [level=2] [ref=e49]
+              - paragraph [ref=e50]: 색, 글자, 레이아웃, 간격과 움직임의 공통 단위입니다.
+            - list [ref=e51]:
+              - listitem [ref=e52]:
+                - link "02 색상" [ref=e53] [cursor=pointer]:
+                  - /url: "#colors"
+                  - generic [ref=e54]: "02"
+                  - generic [ref=e55]: 색상
+                  - generic [ref=e56]: ↘
+              - listitem [ref=e57]:
+                - link "03 타입" [ref=e58] [cursor=pointer]:
+                  - /url: "#typography"
+                  - generic [ref=e59]: "03"
+                  - generic [ref=e60]: 타입
+                  - generic [ref=e61]: ↘
+              - listitem [ref=e62]:
+                - link "04 레이아웃" [ref=e63] [cursor=pointer]:
+                  - /url: "#layout"
+                  - generic [ref=e64]: "04"
+                  - generic [ref=e65]: 레이아웃
+                  - generic [ref=e66]: ↘
+              - listitem [ref=e67]:
+                - link "05 간격" [ref=e68] [cursor=pointer]:
+                  - /url: "#spacing"
+                  - generic [ref=e69]: "05"
+                  - generic [ref=e70]: 간격
+                  - generic [ref=e71]: ↘
+              - listitem [ref=e72]:
+                - link "06 깊이" [ref=e73] [cursor=pointer]:
+                  - /url: "#elevation"
+                  - generic [ref=e74]: "06"
+                  - generic [ref=e75]: 깊이
+                  - generic [ref=e76]: ↘
+              - listitem [ref=e77]:
+                - link "07 형태" [ref=e78] [cursor=pointer]:
+                  - /url: "#shapes"
+                  - generic [ref=e79]: "07"
+                  - generic [ref=e80]: 형태
+                  - generic [ref=e81]: ↘
+              - listitem [ref=e82]:
+                - link "08 모션" [ref=e83] [cursor=pointer]:
+                  - /url: "#motion"
+                  - generic [ref=e84]: "08"
+                  - generic [ref=e85]: 모션
+                  - generic [ref=e86]: ↘
+          - generic [ref=e87]:
+            - generic [ref=e88]:
+              - heading "기본 요소" [level=2] [ref=e89]
+              - paragraph [ref=e90]: 서비스 전역에서 같은 상태와 조작법을 갖는 UI입니다.
+            - list [ref=e91]:
+              - listitem [ref=e92]:
+                - link "09 버튼" [ref=e93] [cursor=pointer]:
+                  - /url: "#buttons"
+                  - generic [ref=e94]: "09"
+                  - generic [ref=e95]: 버튼
+                  - generic [ref=e96]: ↘
+              - listitem [ref=e97]:
+                - link "10 입력" [ref=e98] [cursor=pointer]:
+                  - /url: "#inputs"
+                  - generic [ref=e99]: "10"
+                  - generic [ref=e100]: 입력
+                  - generic [ref=e101]: ↘
+              - listitem [ref=e102]:
+                - link "11 탭" [ref=e103] [cursor=pointer]:
+                  - /url: "#tabs"
+                  - generic [ref=e104]: "11"
+                  - generic [ref=e105]: 탭
+                  - generic [ref=e106]: ↘
+              - listitem [ref=e107]:
+                - link "12 배지" [ref=e108] [cursor=pointer]:
+                  - /url: "#badges"
+                  - generic [ref=e109]: "12"
+                  - generic [ref=e110]: 배지
+                  - generic [ref=e111]: ↘
+              - listitem [ref=e112]:
+                - link "13 카드" [ref=e113] [cursor=pointer]:
+                  - /url: "#cards"
+                  - generic [ref=e114]: "13"
+                  - generic [ref=e115]: 카드
+                  - generic [ref=e116]: ↘
+              - listitem [ref=e117]:
+                - link "14 내비게이션" [ref=e118] [cursor=pointer]:
+                  - /url: "#navigation"
+                  - generic [ref=e119]: "14"
+                  - generic [ref=e120]: 내비게이션
+                  - generic [ref=e121]: ↘
+              - listitem [ref=e122]:
+                - link "15 프로필" [ref=e123] [cursor=pointer]:
+                  - /url: "#avatar"
+                  - generic [ref=e124]: "15"
+                  - generic [ref=e125]: 프로필
+                  - generic [ref=e126]: ↘
+              - listitem [ref=e127]:
+                - link "16 빈 상태" [ref=e128] [cursor=pointer]:
+                  - /url: "#empty"
+                  - generic [ref=e129]: "16"
+                  - generic [ref=e130]: 빈 상태
+                  - generic [ref=e131]: ↘
+              - listitem [ref=e132]:
+                - link "17 링크" [ref=e133] [cursor=pointer]:
+                  - /url: "#links"
+                  - generic [ref=e134]: "17"
+                  - generic [ref=e135]: 링크
+                  - generic [ref=e136]: ↘
+              - listitem [ref=e137]:
+                - link "18 상태" [ref=e138] [cursor=pointer]:
+                  - /url: "#states"
+                  - generic [ref=e139]: "18"
+                  - generic [ref=e140]: 상태
+                  - generic [ref=e141]: ↘
+          - generic [ref=e142]:
+            - generic [ref=e143]:
+              - heading "페이지 문법" [level=2] [ref=e144]
+              - paragraph [ref=e145]: 소개, 탐색, 상세, 문서와 운영 화면을 조립하는 기준입니다.
+            - list [ref=e146]:
+              - listitem [ref=e147]:
+                - link "19 페이지 문법" [ref=e148] [cursor=pointer]:
+                  - /url: "#product-patterns"
+                  - generic [ref=e149]: "19"
+                  - generic [ref=e150]: 페이지 문법
+                  - generic [ref=e151]: ↘
+          - generic [ref=e152]:
+            - generic [ref=e153]:
+              - heading "운영 기준" [level=2] [ref=e154]
+              - paragraph [ref=e155]: 새 패턴을 채택하고 반응형 품질을 검수하는 규칙입니다.
+            - list [ref=e156]:
+              - listitem [ref=e157]:
+                - link "20 승격 기준" [ref=e158] [cursor=pointer]:
+                  - /url: "#pattern-standards"
+                  - generic [ref=e159]: "20"
+                  - generic [ref=e160]: 승격 기준
+                  - generic [ref=e161]: ↘
+              - listitem [ref=e162]:
+                - link "21 적용 원칙" [ref=e163] [cursor=pointer]:
+                  - /url: "#guidelines"
+                  - generic [ref=e164]: "21"
+                  - generic [ref=e165]: 적용 원칙
+                  - generic [ref=e166]: ↘
+              - listitem [ref=e167]:
+                - link "22 반응형" [ref=e168] [cursor=pointer]:
+                  - /url: "#responsive"
+                  - generic [ref=e169]: "22"
+                  - generic [ref=e170]: 반응형
+                  - generic [ref=e171]: ↘
+        - navigation "디자인 시스템 그룹 이동" [ref=e172]:
+          - generic [ref=e173]:
+            - link "정체성" [ref=e174] [cursor=pointer]:
+              - /url: "#identity"
+            - link "기초 체계" [ref=e175] [cursor=pointer]:
+              - /url: "#colors"
+            - link "기본 요소" [ref=e176] [cursor=pointer]:
+              - /url: "#buttons"
+            - link "페이지 문법" [ref=e177] [cursor=pointer]:
+              - /url: "#product-patterns"
+            - link "운영 기준" [ref=e178] [cursor=pointer]:
+              - /url: "#pattern-standards"
+        - main [ref=e179]:
+          - generic [ref=e180]:
+            - generic [ref=e181]:
+              - heading "브랜드 언어" [level=2] [ref=e182]
+              - paragraph [ref=e183]: 동아리의 인상은 장식이 아니라 반복되는 색, 문장, 이미지와 정보의 우선순위에서 만들어집니다.
+            - generic [ref=e184]:
+              - generic [ref=e185]:
+                - img "멋쟁이사자처럼 한국공학대학교 심볼" [ref=e186]
+                - generic [ref=e187]:
+                  - paragraph [ref=e188]: 멋쟁이사자처럼
+                  - strong [ref=e189]: 한국공학대학교
+              - paragraph [ref=e190]: 차가운 제품 표면 위에학생들의 작업을 남깁니다.
+              - generic [ref=e191]:
+                - generic [ref=e192]:
+                  - term [ref=e193]: 기억할 인상
+                  - definition [ref=e194]: 정확함 · 젊음 · 제작 과정 · 공개된 결과
+                - generic [ref=e195]:
+                  - term [ref=e196]: 시각적 증거
+                  - definition [ref=e197]: 실제 프로젝트, 세션 자료, 사람, 수정 기록
+                - generic [ref=e198]:
+                  - term [ref=e199]: 금지하는 기본값
+                  - definition [ref=e200]: 추상 mesh 썸네일, 의미 없는 glow, 같은 모양의 카드 반복
+            - generic [ref=e201]:
+              - generic [ref=e202]:
+                - generic [ref=e204]:
+                  - heading "콘텐츠와 문체" [level=3] [ref=e205]
+                  - paragraph [ref=e206]: 브랜드는 문장 안의 명사와 동사에서도 반복되어야 합니다.
+                - generic [ref=e208]:
+                  - generic [ref=e209]:
+                    - term [ref=e210]: 먼저 쓰는 말
+                    - definition [ref=e211]: 14기 모집 · 정규 세션 · 팀 프로젝트 · 데모데이 · 운영진 위키
+                  - generic [ref=e212]:
+                    - term [ref=e213]: 피하는 말
+                    - definition [ref=e214]: 혁신 · 시너지 · 새로운 경험 · 압도적인 성장처럼 근거 없는 추상어
+                  - generic [ref=e215]:
+                    - term [ref=e216]: 문장 방식
+                    - definition [ref=e217]: 짧은 한국어 문장으로 대상, 현재 상태와 다음 행동을 순서대로 적습니다.
+              - generic [ref=e218]:
+                - generic [ref=e220]:
+                  - heading "표현 재료" [level=3] [ref=e221]
+                  - paragraph [ref=e222]: 같은 아이콘과 이미지 규칙을 모든 페이지에서 공유합니다.
+                - list [ref=e224]:
+                  - listitem [ref=e225]:
+                    - generic [ref=e228]:
+                      - strong [ref=e229]: 타입
+                      - text: 한국어는 Pretendard, 경로와 토큰은 Geist Mono
+                  - listitem [ref=e230]:
+                    - generic [ref=e236]:
+                      - strong [ref=e237]: 아이콘
+                      - text: Lucide 한 종류, 기본 16px·1.5px stroke
+                  - listitem [ref=e238]:
+                    - generic [ref=e243]:
+                      - strong [ref=e244]: 이미지
+                      - text: 실제 산출물 우선, 비율과 대체 텍스트 고정
+                  - listitem [ref=e245]:
+                    - generic [ref=e249]:
+                      - strong [ref=e250]: 문서
+                      - text: 제목, 수정일, 권한과 다음 행동을 함께 표시
+          - generic [ref=e251]:
+            - generic [ref=e252]:
+              - heading "색상" [level=2] [ref=e253]
+              - paragraph [ref=e254]: 강조색은 행동과 포커스에만 사용하고, 콘텐츠 대부분은 차가운 navy 표면과 높은 글자 대비로 구성합니다.
+            - generic [ref=e255]:
+              - paragraph [ref=e256]: 토큰 기준 원천
+              - generic [ref=e257]:
+                - code [ref=e258]: "@/app/(main)/design-system/_data/tokens.ts"
+                - paragraph [ref=e259]: 코드와 specimen은 이 파일을 기준으로 삼고 Markdown은 설명과 결정 기록만 유지합니다.
+            - generic [ref=e260]:
+              - article [ref=e261]:
+                - generic "Signal Ice 라이트와 다크 색상" [ref=e262]
+                - generic [ref=e265]:
+                  - heading "Signal Ice" [level=3] [ref=e266]
+                  - paragraph [ref=e267]: 빈 상태, 안내 표면, 얕은 강조
+                  - button "--secondary 토큰 복사" [ref=e268]: "--secondary"
+              - article [ref=e273]:
+                - generic "Action Sky 라이트와 다크 색상" [ref=e274]
+                - generic [ref=e277]:
+                  - heading "Action Sky" [level=3] [ref=e278]
+                  - paragraph [ref=e279]: CTA, active, focus, corner mark
+                  - button "--primary 토큰 복사" [ref=e280]: "--primary"
+              - article [ref=e285]:
+                - generic "Process Cyan 라이트와 다크 색상" [ref=e286]
+                - generic [ref=e289]:
+                  - heading "Process Cyan" [level=3] [ref=e290]
+                  - paragraph [ref=e291]: 진행, 자료 수, 보조 active
+                  - button "--chart-3 토큰 복사" [ref=e292]: "--chart-3"
+              - article [ref=e297]:
+                - generic "Deep Sky 라이트와 다크 색상" [ref=e298]
+                - generic [ref=e301]:
+                  - heading "Deep Sky" [level=3] [ref=e302]
+                  - paragraph [ref=e303]: 차트, 링크 hover, 강한 정보 신호
+                  - button "--chart-4 토큰 복사" [ref=e304]: "--chart-4"
+              - article [ref=e309]:
+                - generic "Command Navy 라이트와 다크 색상" [ref=e310]
+                - generic [ref=e313]:
+                  - heading "Command Navy" [level=3] [ref=e314]
+                  - paragraph [ref=e315]: 헤드라인, 코드 표면, 높은 대비 기준색
+                  - button "--chart-5 토큰 복사" [ref=e316]: "--chart-5"
+            - generic [ref=e321]:
+              - table [ref=e324]:
+                - rowgroup [ref=e325]:
+                  - row [ref=e326]:
+                    - columnheader "Token" [ref=e327]
+                    - columnheader "Light" [ref=e328]
+                    - columnheader "Dark" [ref=e329]
+                    - columnheader "Usage" [ref=e330]
+                - rowgroup [ref=e331]:
+                  - row [ref=e332]:
+                    - cell [ref=e333]:
+                      - button "--background 토큰 복사" [ref=e336]: "--background"
+                    - cell "oklch(0.985 0.012 214)" [ref=e341]
+                    - cell "oklch(0.115 0.02 232)" [ref=e342]
+                    - cell "페이지 바닥. 기본 런타임은 dark, light는 문서/본문형 화면용" [ref=e343]
+                  - row [ref=e344]:
+                    - cell [ref=e345]:
+                      - button "--card 토큰 복사" [ref=e348]: "--card"
+                    - cell "oklch(0.998 0.004 214)" [ref=e353]
+                    - cell "oklch(0.155 0.024 232)" [ref=e354]
+                    - cell "반복 카드와 정보 패널" [ref=e355]
+                  - row [ref=e356]:
+                    - cell [ref=e357]:
+                      - button "--muted 토큰 복사" [ref=e360]: "--muted"
+                    - cell "oklch(0.965 0.01 215)" [ref=e365]
+                    - cell "oklch(0.20 0.026 232)" [ref=e366]
+                    - cell "카드 내부 보조 행, skeleton, disabled" [ref=e367]
+                  - row [ref=e368]:
+                    - cell [ref=e369]:
+                      - button "--accent 토큰 복사" [ref=e372]: "--accent"
+                    - cell "oklch(0.94 0.045 205)" [ref=e377]
+                    - cell "oklch(0.235 0.048 228)" [ref=e378]
+                    - cell "선택된 탭, hover 행, 현재 필터" [ref=e379]
+                  - row [ref=e380]:
+                    - cell [ref=e381]:
+                      - button "--border 토큰 복사" [ref=e384]: "--border"
+                    - cell "oklch(0.88 0.018 220)" [ref=e389]
+                    - cell "oklch(0.30 0.036 230)" [ref=e390]
+                    - cell "구획선과 낮은 대비 border" [ref=e391]
+                  - row [ref=e392]:
+                    - cell [ref=e393]:
+                      - button "--input 토큰 복사" [ref=e396]: "--input"
+                    - cell "oklch(0.965 0.01 215)" [ref=e401]
+                    - cell "oklch(0.18 0.026 232)" [ref=e402]
+                    - cell "검색, 폼, 편집 입력 표면" [ref=e403]
+              - table [ref=e406]:
+                - rowgroup [ref=e407]:
+                  - row [ref=e408]:
+                    - columnheader "Token" [ref=e409]
+                    - columnheader "Light" [ref=e410]
+                    - columnheader "Dark" [ref=e411]
+                    - columnheader "Usage" [ref=e412]
+                - rowgroup [ref=e413]:
+                  - row [ref=e414]:
+                    - cell [ref=e415]:
+                      - button "--foreground 토큰 복사" [ref=e418]: "--foreground"
+                    - cell "oklch(0.20 0.035 232)" [ref=e423]
+                    - cell "oklch(0.96 0.008 220)" [ref=e424]
+                    - cell "기본 텍스트 · 헤드라인, 본문" [ref=e425]
+                  - row [ref=e426]:
+                    - cell [ref=e427]:
+                      - button "--muted-foreground 토큰 복사" [ref=e430]: "--muted-foreground"
+                    - cell "oklch(0.48 0.035 225)" [ref=e435]
+                    - cell "oklch(0.74 0.035 220)" [ref=e436]
+                    - cell "보조 텍스트 · 캡션, 메타데이터" [ref=e437]
+                  - row [ref=e438]:
+                    - cell [ref=e439]:
+                      - button "--primary 토큰 복사" [ref=e442]: "--primary"
+                    - cell "oklch(0.63 0.18 235)" [ref=e447]
+                    - cell "oklch(0.72 0.16 232)" [ref=e448]
+                    - cell "주요 행동과 focus 신호" [ref=e449]
+                  - row [ref=e450]:
+                    - cell [ref=e451]:
+                      - button "--secondary 토큰 복사" [ref=e454]: "--secondary"
+                    - cell "oklch(0.94 0.045 205)" [ref=e459]
+                    - cell "oklch(0.82 0.08 205)" [ref=e460]
+                    - cell "안내, 선택 배경, 부드러운 상태 신호" [ref=e461]
+                  - row [ref=e462]:
+                    - cell [ref=e463]:
+                      - button "--ds-status-success 토큰 복사" [ref=e466]: "--ds-status-success"
+                    - cell "oklch(0.48 0.14 155)" [ref=e471]
+                    - cell "oklch(0.76 0.14 155)" [ref=e472]
+                    - cell "완료 · 공개 · 정상 동기화" [ref=e473]
+                  - row [ref=e474]:
+                    - cell [ref=e475]:
+                      - button "--ds-status-warning 토큰 복사" [ref=e478]: "--ds-status-warning"
+                    - cell "oklch(0.63 0.15 75)" [ref=e483]
+                    - cell "oklch(0.8 0.15 80)" [ref=e484]
+                    - cell "주의 · 보완 필요 · 지연" [ref=e485]
+                  - row [ref=e486]:
+                    - cell [ref=e487]:
+                      - button "--destructive 토큰 복사" [ref=e490]: "--destructive"
+                    - cell "oklch(0.577 0.245 27.3)" [ref=e495]
+                    - cell "oklch(0.68 0.20 25)" [ref=e496]
+                    - cell "에러 · 삭제 · 위험 동작" [ref=e497]
+                  - row [ref=e498]:
+                    - cell [ref=e499]:
+                      - button "--ring 토큰 복사" [ref=e502]: "--ring"
+                    - cell "oklch(0.63 0.18 235)" [ref=e507]
+                    - cell "oklch(0.72 0.16 232)" [ref=e508]
+                    - cell "포커스 링 · 접근성 표시" [ref=e509]
+          - generic [ref=e510]:
+            - generic [ref=e511]:
+              - heading "타이포그래피" [level=2] [ref=e512]
+              - paragraph [ref=e513]: 한국어 문장은 Pretendard로 정확하게 읽히고, 경로·토큰·날짜에만 Geist Mono를 사용합니다.
+            - table [ref=e516]:
+              - rowgroup [ref=e517]:
+                - row [ref=e518]:
+                  - columnheader "Token" [ref=e519]
+                  - columnheader "Size" [ref=e520]
+                  - columnheader "Weight" [ref=e521]
+                  - columnheader "Line" [ref=e522]
+                  - columnheader "Usage" [ref=e523]
+              - rowgroup [ref=e524]:
+                - row [ref=e525]:
+                  - cell [ref=e526]:
+                    - button "hero-display 토큰 복사" [ref=e527]: hero-display
+                  - cell "36px mobile / 56px desktop" [ref=e532]
+                  - cell "700" [ref=e533]
+                  - cell "1.08" [ref=e534]
+                  - cell "홈 hero처럼 첫 화면의 정체성을 말할 때만" [ref=e535]
+                - row [ref=e536]:
+                  - cell [ref=e537]:
+                    - button "section-title 토큰 복사" [ref=e538]: section-title
+                  - cell "24px mobile / 28px desktop" [ref=e543]
+                  - cell "700" [ref=e544]
+                  - cell "1.15" [ref=e545]
+                  - cell "페이지 섹션 제목" [ref=e546]
+                - row [ref=e547]:
+                  - cell [ref=e548]:
+                    - button "title-lg 토큰 복사" [ref=e549]: title-lg
+                  - cell "20px (text-xl)" [ref=e554]
+                  - cell "600-700" [ref=e555]
+                  - cell "1.3" [ref=e556]
+                  - cell "카드 제목, 서브섹션, 상세 블록" [ref=e557]
+                - row [ref=e558]:
+                  - cell [ref=e559]:
+                    - button "title-md 토큰 복사" [ref=e560]: title-md
+                  - cell "18px (text-lg)" [ref=e565]
+                  - cell "600" [ref=e566]
+                  - cell "1.4" [ref=e567]
+                  - cell "팀원 이름, 라벨" [ref=e568]
+                - row [ref=e569]:
+                  - cell [ref=e570]:
+                    - button "body-md 토큰 복사" [ref=e571]: body-md
+                  - cell "14px (text-sm)" [ref=e576]
+                  - cell "400" [ref=e577]
+                  - cell "1.67" [ref=e578]
+                  - cell "본문, 설명, 기본 텍스트" [ref=e579]
+                - row [ref=e580]:
+                  - cell [ref=e581]:
+                    - button "caption 토큰 복사" [ref=e582]: caption
+                  - cell "12px (text-xs)" [ref=e587]
+                  - cell "500" [ref=e588]
+                  - cell "1.33" [ref=e589]
+                  - cell "캡션, 메타데이터, 기수" [ref=e590]
+                - row [ref=e591]:
+                  - cell [ref=e592]:
+                    - button "mono 토큰 복사" [ref=e593]: mono
+                  - cell "14px (text-sm)" [ref=e598]
+                  - cell "400" [ref=e599]
+                  - cell "1.5" [ref=e600]
+                  - cell "코드, 토큰명, 기술 라벨" [ref=e601]
+            - generic [ref=e602]:
+              - generic [ref=e603]:
+                - generic [ref=e604]:
+                  - generic [ref=e605]:
+                    - paragraph [ref=e606]: type scale
+                    - heading "홈 첫 문장" [level=3] [ref=e607]
+                  - generic "관련 토큰" [ref=e608]:
+                    - code [ref=e609]: text-5xl
+                    - code [ref=e610]: font-semibold
+                    - code [ref=e611]: text-balance
+                - paragraph [ref=e613]: 프로젝트 경험을 시스템으로 남깁니다.
+              - generic [ref=e614]:
+                - generic [ref=e615]:
+                  - generic [ref=e616]:
+                    - paragraph [ref=e617]: type scale
+                    - heading "섹션 제목" [level=3] [ref=e618]
+                  - generic "관련 토큰" [ref=e619]:
+                    - code [ref=e620]: text-2xl
+                    - code [ref=e621]: letter-spacing-0
+                - paragraph [ref=e623]: 활동과 산출물을 같은 기준으로 정리합니다
+              - generic [ref=e624]:
+                - generic [ref=e625]:
+                  - generic [ref=e626]:
+                    - paragraph [ref=e627]: type scale
+                    - heading "Body & Caption" [level=3] [ref=e628]
+                  - generic "관련 토큰" [ref=e629]:
+                    - code [ref=e630]: text-sm
+                    - code [ref=e631]: text-xs
+                    - code [ref=e632]: font-mono
+                - generic [ref=e634]:
+                  - paragraph [ref=e635]: 본문은 충분한 line-height와 muted foreground로 장시간 읽어도 부담이 없게 유지합니다.
+                  - paragraph [ref=e636]: caption / metadata / token
+          - generic [ref=e637]:
+            - generic [ref=e638]:
+              - heading "레이아웃" [level=2] [ref=e639]
+              - paragraph [ref=e640]: 모든 페이지는 같은 컨테이너, 열 구조와 섹션 간격을 공유하되 정보 목적에 따라 밀도를 바꿉니다.
+            - generic [ref=e641]:
+              - generic [ref=e642]:
+                - generic [ref=e643]:
+                  - heading "페이지 그리드" [level=3] [ref=e644]
+                  - paragraph [ref=e645]: 페이지 바깥, 공통 컨테이너, 읽기 본문을 세 단계로 나눕니다.
+                - generic "관련 토큰" [ref=e646]:
+                  - code [ref=e647]: 16 / 24px gutter
+                  - code [ref=e648]: 12 columns
+                  - code [ref=e649]: max 1152px
+                  - code [ref=e650]: 65ch body
+              - generic "12열 페이지 그리드 예시" [ref=e652]:
+                - generic [ref=e653]:
+                  - generic [ref=e654]: page field
+                  - strong [ref=e655]: 화면 전체 배경
+                - generic [ref=e656]:
+                  - generic [ref=e657]: container
+                  - strong [ref=e658]: 최대 1152px · 12열
+                - generic [ref=e659]:
+                  - generic [ref=e660]: reading measure
+                  - strong [ref=e661]: 본문 45–65자
+            - generic [ref=e662]:
+              - generic [ref=e663]:
+                - generic [ref=e665]:
+                  - heading "페이지 유형" [level=3] [ref=e666]
+                  - paragraph [ref=e667]: 페이지마다 다른 장식을 만들지 않고 목적에 맞는 구조를 선택합니다.
+                - generic [ref=e669]:
+                  - generic [ref=e670]:
+                    - term [ref=e671]: 소개
+                    - definition [ref=e672]: 한 개의 대표 장면 → 활동 증거 → 프로젝트 → 참여 방법
+                  - generic [ref=e673]:
+                    - term [ref=e674]: 탐색
+                    - definition [ref=e675]: 검색과 필터 → 결과 수 → 비교 가능한 목록 → 빈 결과
+                  - generic [ref=e676]:
+                    - term [ref=e677]: 상세
+                    - definition [ref=e678]: 제목과 상태 → 본문과 산출물 → 팀 정보 → 외부 행동
+                  - generic [ref=e679]:
+                    - term [ref=e680]: 문서
+                    - definition [ref=e681]: 목차와 검색 → 읽기 본문 → 편집 상태 → 이전·다음 문서
+                  - generic [ref=e682]:
+                    - term [ref=e683]: 운영
+                    - definition [ref=e684]: 기간과 판단 기준 → 예외 항목 → 처리 행동 → 변경 기록
+              - generic [ref=e685]:
+                - generic [ref=e687]:
+                  - heading "화면 폭 계약" [level=3] [ref=e688]
+                  - paragraph [ref=e689]: 정보를 숨기지 않고 열 수와 배치만 바꿉니다.
+                - generic [ref=e691]:
+                  - generic [ref=e692]:
+                    - term [ref=e693]: "320"
+                    - definition [ref=e694]: 한 열 · 16px 바깥 여백 · 표는 정보 행으로 전환
+                  - generic [ref=e695]:
+                    - term [ref=e696]: "768"
+                    - definition [ref=e697]: 두 열 허용 · 24px 바깥 여백 · 보조 패널을 본문 아래 배치
+                  - generic [ref=e698]:
+                    - term [ref=e699]: 1280+
+                    - definition [ref=e700]: 12열 · 최대 1152px · 본문과 정보 허브를 분리
+          - generic [ref=e701]:
+            - generic [ref=e702]:
+              - heading "간격" [level=2] [ref=e703]
+              - paragraph [ref=e704]: 4px 단위의 간격을 조합해 요소 내부와 페이지 구획의 리듬을 구분합니다.
+            - table [ref=e707]:
+              - rowgroup [ref=e708]:
+                - row [ref=e709]:
+                  - columnheader "Token" [ref=e710]
+                  - columnheader "Value" [ref=e711]
+                  - columnheader "Preview" [ref=e712]
+                  - columnheader "Usage" [ref=e713]
+              - rowgroup [ref=e714]:
+                - row [ref=e715]:
+                  - cell [ref=e716]:
+                    - button "xxs 토큰 복사" [ref=e717]: xxs
+                  - cell "2px" [ref=e722]
+                  - cell [ref=e723]
+                  - cell "인라인 micro-gap, 아이콘 오프셋" [ref=e726]
+                - row [ref=e727]:
+                  - cell [ref=e728]:
+                    - button "xs 토큰 복사" [ref=e729]: xs
+                  - cell "4px" [ref=e734]
+                  - cell [ref=e735]
+                  - cell "스워치 내부 패딩, 토글 인셋" [ref=e738]
+                - row [ref=e739]:
+                  - cell [ref=e740]:
+                    - button "sm 토큰 복사" [ref=e741]: sm
+                  - cell "8px" [ref=e746]
+                  - cell [ref=e747]
+                  - cell "뱃지 패딩, 인라인 gap, 카드 내부 micro" [ref=e750]
+                - row [ref=e751]:
+                  - cell [ref=e752]:
+                    - button "md 토큰 복사" [ref=e753]: md
+                  - cell "12px" [ref=e758]
+                  - cell [ref=e759]
+                  - cell "입력 필드 패딩, 버튼 내부 gap" [ref=e762]
+                - row [ref=e763]:
+                  - cell [ref=e764]:
+                    - button "lg 토큰 복사" [ref=e765]: lg
+                  - cell "16px" [ref=e770]
+                  - cell [ref=e771]
+                  - cell "카드 패딩 compact, 네비 아이템 gap" [ref=e774]
+                - row [ref=e775]:
+                  - cell [ref=e776]:
+                    - button "xl 토큰 복사" [ref=e777]: xl
+                  - cell "24px" [ref=e782]
+                  - cell [ref=e783]
+                  - cell "카드 패딩 default, 그리드 거터" [ref=e786]
+                - row [ref=e787]:
+                  - cell [ref=e788]:
+                    - button "xxl 토큰 복사" [ref=e789]: xxl
+                  - cell "32px" [ref=e794]
+                  - cell [ref=e795]
+                  - cell "카드 패딩 spacious, 섹션 내부 gap" [ref=e798]
+                - row [ref=e799]:
+                  - cell [ref=e800]:
+                    - button "section 토큰 복사" [ref=e801]: section
+                  - cell "64px" [ref=e806]
+                  - cell [ref=e807]
+                  - cell "Core 문서 섹션 간 수직 리듬" [ref=e810]
+          - generic [ref=e811]:
+            - generic [ref=e812]:
+              - heading "표면과 깊이" [level=2] [ref=e813]
+              - paragraph [ref=e814]: 깊이는 그림자보다 표면 명도와 경계선으로 만들며, 겹침이 필요한 UI에만 높은 단계를 사용합니다.
+            - generic [ref=e815]:
+              - generic [ref=e816]:
+                - generic [ref=e817]: elevation-0
+                - heading "Flat" [level=3] [ref=e818]
+                - paragraph [ref=e819]: 문서 본문, 구획선만 있는 표면
+                - paragraph [ref=e820]: shadow 없음
+              - generic [ref=e821]:
+                - generic [ref=e822]: elevation-1
+                - heading "Panel" [level=3] [ref=e823]
+                - paragraph [ref=e824]: 기본 카드, 테이블, 폼 표면
+                - paragraph [ref=e825]: inset hairline + 2px shadow
+              - generic [ref=e826]:
+                - generic [ref=e827]: elevation-2
+                - heading "Raised" [level=3] [ref=e828]
+                - paragraph [ref=e829]: 선택된 카드, 중요한 artifact
+                - paragraph [ref=e830]: 낮은 drop shadow
+              - generic [ref=e831]:
+                - generic [ref=e832]: elevation-3
+                - heading "Overlay" [level=3] [ref=e833]
+                - paragraph [ref=e834]: popover, dropdown, sticky info hub
+                - paragraph [ref=e835]: 중간 overlay shadow
+              - generic [ref=e836]:
+                - generic [ref=e837]: elevation-4
+                - heading "Modal" [level=3] [ref=e838]
+                - paragraph [ref=e839]: dialog, modal, command surface
+                - paragraph [ref=e840]: 가장 높은 overlay shadow
+          - generic [ref=e841]:
+            - generic [ref=e842]:
+              - heading "형태" [level=2] [ref=e843]
+              - paragraph [ref=e844]: 작은 radius를 기본으로 사용해 제품 도구의 정확한 인상을 유지합니다.
+            - generic [ref=e845]:
+              - generic [ref=e847]:
+                - generic [ref=e848]:
+                  - heading "radius-sm" [level=3] [ref=e849]
+                  - paragraph [ref=e850]: 배지, 테이블 행, 작은 상태 칩
+                - generic "관련 토큰" [ref=e851]:
+                  - code [ref=e852]: calc(0.375rem - 4px)
+              - generic [ref=e856]:
+                - generic [ref=e857]:
+                  - heading "radius-md" [level=3] [ref=e858]
+                  - paragraph [ref=e859]: 입력 필드, segmented control
+                - generic "관련 토큰" [ref=e860]:
+                  - code [ref=e861]: calc(0.375rem - 2px)
+              - generic [ref=e865]:
+                - generic [ref=e866]:
+                  - heading "radius-lg" [level=3] [ref=e867]
+                  - paragraph [ref=e868]: 버튼, 카드 내부 미디어
+                - generic "관련 토큰" [ref=e869]:
+                  - code [ref=e870]: 0.375rem
+              - generic [ref=e874]:
+                - generic [ref=e875]:
+                  - heading "radius-xl" [level=3] [ref=e876]
+                  - paragraph [ref=e877]: 큰 제품 표면과 specimen frame
+                - generic "관련 토큰" [ref=e878]:
+                  - code [ref=e879]: calc(0.375rem + 4px)
+              - generic [ref=e883]:
+                - generic [ref=e884]:
+                  - heading "pill" [level=3] [ref=e885]
+                  - paragraph [ref=e886]: 기존 클래스명은 유지하지만 시각적으로 pill을 만들지 않는다.
+                - generic "관련 토큰" [ref=e887]:
+                  - code [ref=e888]: deprecated
+              - generic [ref=e892]:
+                - generic [ref=e893]:
+                  - heading "full" [level=3] [ref=e894]
+                  - paragraph [ref=e895]: 아바타, 원형 아이콘 버튼
+                - generic "관련 토큰" [ref=e896]:
+                  - code [ref=e897]: 9999px
+          - generic [ref=e900]:
+            - generic [ref=e901]:
+              - heading "모션" [level=2] [ref=e902]
+              - paragraph [ref=e903]: 움직임은 저장, 전환, 진행처럼 상태가 바뀌는 순간만 설명합니다.
+            - generic [ref=e904]:
+              - table [ref=e907]:
+                - rowgroup [ref=e908]:
+                  - row [ref=e909]:
+                    - columnheader "Token" [ref=e910]
+                    - columnheader "Value" [ref=e911]
+                    - columnheader "Usage" [ref=e912]
+                - rowgroup [ref=e913]:
+                  - row [ref=e914]:
+                    - cell [ref=e915]:
+                      - button "--duration-fast 토큰 복사" [ref=e916]: "--duration-fast"
+                    - cell "160ms" [ref=e921]
+                    - cell "hover, color, compact feedback" [ref=e922]
+                  - row [ref=e923]:
+                    - cell [ref=e924]:
+                      - button "--duration-normal 토큰 복사" [ref=e925]: "--duration-normal"
+                    - cell "260ms" [ref=e930]
+                    - cell "card shadow, state transitions" [ref=e931]
+                  - row [ref=e932]:
+                    - cell [ref=e933]:
+                      - button "--duration-enter 토큰 복사" [ref=e934]: "--duration-enter"
+                    - cell "520ms" [ref=e939]
+                    - cell "section reveal, first paint rhythm" [ref=e940]
+                  - row [ref=e941]:
+                    - cell [ref=e942]:
+                      - button "--ease-default 토큰 복사" [ref=e943]: "--ease-default"
+                    - cell "cubic-bezier(0.25, 0.1, 0.25, 1)" [ref=e948]
+                    - cell "general UI" [ref=e949]
+                  - row [ref=e950]:
+                    - cell [ref=e951]:
+                      - button "--ease-spring 토큰 복사" [ref=e952]: "--ease-spring"
+                    - cell "cubic-bezier(0.22, 1, 0.36, 1)" [ref=e957]
+                    - cell "lift, entrance, emphasis" [ref=e958]
+                  - row [ref=e959]:
+                    - cell [ref=e960]:
+                      - button "--scale-press 토큰 복사" [ref=e961]: "--scale-press"
+                    - cell "0.97" [ref=e966]
+                    - cell "button active feedback" [ref=e967]
+              - generic [ref=e968]:
+                - generic [ref=e969]:
+                  - generic [ref=e970]:
+                    - heading "Motion Contract" [level=3] [ref=e971]
+                    - paragraph [ref=e972]: 모션은 장식보다 저장, 복사, 선택처럼 상태가 바뀌는 순간에 먼저 배정합니다.
+                  - generic "관련 토큰" [ref=e973]:
+                    - code [ref=e974]: feedback
+                    - code [ref=e975]: affordance
+                - generic [ref=e977]:
+                  - button "변경사항 저장" [ref=e978] [cursor=pointer]
+                  - generic [ref=e979]:
+                    - paragraph [ref=e980]: 상태 피드백
+                    - paragraph [ref=e981]: hover는 border와 색만 조정하고, 성공/오류 전환에 motion budget을 우선 사용합니다.
+          - generic [ref=e982]:
+            - generic [ref=e983]:
+              - heading "버튼" [level=2] [ref=e984]
+              - paragraph [ref=e985]: 행동의 중요도와 결과에 따라 한 화면의 대표 버튼 수를 제한합니다.
+            - generic [ref=e986]:
+              - generic [ref=e987]:
+                - generic [ref=e988]:
+                  - generic [ref=e989]:
+                    - heading "기본 버튼" [level=3] [ref=e990]
+                    - paragraph [ref=e991]: 버튼 변형, 아이콘 정렬, 비활성 상태, 포커스 처리를 하나의 간결한 리듬으로 맞춥니다.
+                  - generic "관련 토큰" [ref=e992]:
+                    - code [ref=e993]: variant
+                    - code [ref=e994]: size
+                    - code [ref=e995]: focus-visible
+                - generic [ref=e997]:
+                  - generic [ref=e998]:
+                    - generic [ref=e999]: 기본 변형
+                    - generic [ref=e1000]: 36 / 32 / 40
+                  - generic [ref=e1001]:
+                    - button "기본" [ref=e1002] [cursor=pointer]
+                    - button "보조" [ref=e1003] [cursor=pointer]
+                    - button "외곽선" [ref=e1004] [cursor=pointer]
+                    - button "고스트" [ref=e1005] [cursor=pointer]
+                    - button "삭제" [ref=e1006] [cursor=pointer]
+                    - button "검색" [ref=e1007] [cursor=pointer]
+                    - button "비활성" [disabled]
+                  - generic [ref=e1008]:
+                    - button "작게" [ref=e1009] [cursor=pointer]
+                    - button "큰 동작" [ref=e1010] [cursor=pointer]
+                    - paragraph [ref=e1011]: 채워진 버튼은 대표 행동에만 쓰고, 보조 행동은 어두운 캔버스 위에서 조용하게 유지합니다.
+              - generic [ref=e1012]:
+                - generic [ref=e1013]:
+                  - generic [ref=e1014]:
+                    - heading "경로 액션" [level=3] [ref=e1015]
+                    - paragraph [ref=e1016]: 경로 단위 CTA도 기본 버튼과 시각 리듬을 맞추되, 모든 행동이 강한 glow처럼 보이지 않게 제한합니다.
+                  - generic "관련 토큰" [ref=e1017]:
+                    - code [ref=e1018]: variant=path
+                    - code [ref=e1019]: variant=path-secondary
+                    - code [ref=e1020]: size=path
+                    - code [ref=e1021]: size=path-sm
+                - generic [ref=e1023]:
+                  - generic [ref=e1025]:
+                    - button "지원하기" [ref=e1026] [cursor=pointer]
+                    - button "가이드 내려받기" [ref=e1027] [cursor=pointer]
+                    - button "작은 보조" [ref=e1028] [cursor=pointer]
+                  - generic [ref=e1029]:
+                    - button "선택됨" [ref=e1030] [cursor=pointer]
+                    - button "기본" [ref=e1031] [cursor=pointer]
+                    - button "압축형" [ref=e1032] [cursor=pointer]
+                    - button "저장 중 저장 중…" [disabled]:
+                      - status "저장 중"
+                      - text: 저장 중…
+          - generic [ref=e1033]:
+            - generic [ref=e1034]:
+              - heading "입력과 폼" [level=2] [ref=e1035]
+              - paragraph [ref=e1036]: 라벨, 도움말, 오류와 포커스 상태가 같은 기준선을 유지해야 합니다.
+            - generic [ref=e1037]:
+              - generic [ref=e1038]:
+                - generic [ref=e1039]:
+                  - generic [ref=e1040]:
+                    - heading "검색 입력" [level=3] [ref=e1041]
+                    - paragraph [ref=e1042]: 아이콘, 단축키, 보조 설명, 포커스 링을 더하되 불필요한 장식 재료는 늘리지 않습니다.
+                  - generic "관련 토큰" [ref=e1043]:
+                    - code [ref=e1044]: Input
+                    - code [ref=e1045]: search
+                    - code [ref=e1046]: focus
+                - generic [ref=e1048]:
+                  - group [ref=e1049]:
+                    - generic [ref=e1050]: 디자인 시스템 검색
+                    - group [ref=e1051]:
+                      - group [ref=e1052]
+                      - searchbox "디자인 시스템 검색" [ref=e1056]
+                      - group [ref=e1057]:
+                        - generic [ref=e1058]: ⌘ K
+                  - generic [ref=e1059]:
+                    - generic [ref=e1060]: 검색 입력은 한 줄 높이를 고정해 주변 레이아웃을 흔들지 않습니다.
+                    - generic [ref=e1061]: 준비됨
+              - generic [ref=e1062]:
+                - generic [ref=e1063]:
+                  - generic [ref=e1064]:
+                    - heading "입력 상태" [level=3] [ref=e1065]
+                    - paragraph [ref=e1066]: 기본, 비활성, 오류 상태는 같은 기준선을 유지하고 원인만 또렷하게 바꿉니다.
+                  - generic "관련 토큰" [ref=e1067]:
+                    - code [ref=e1068]: default
+                    - code [ref=e1069]: disabled
+                    - code [ref=e1070]: invalid
+                - generic [ref=e1072]:
+                  - group [ref=e1073]:
+                    - generic [ref=e1074]: 기본 입력
+                    - textbox "기본 입력" [ref=e1075]:
+                      - /placeholder: "예: 캠퍼스 맵 빌더…"
+                    - paragraph [ref=e1076]: 프로젝트 목록과 상세 화면에서 같은 이름을 사용합니다.
+                  - group [ref=e1077]:
+                    - generic [ref=e1078]: 비활성 입력
+                    - textbox "비활성 입력" [disabled]:
+                      - /placeholder: 승인 후 입력할 수 있습니다…
+                  - group [ref=e1079]:
+                    - generic [ref=e1080]: 오류 입력
+                    - textbox "오류 입력" [invalid] [ref=e1083]:
+                      - /placeholder: "예: TUK-000…"
+                    - alert [ref=e1084]: TUK-000 형식으로 다시 입력하세요.
+                  - group [ref=e1085]:
+                    - generic [ref=e1086]: 트랙 선택
+                    - combobox "트랙 선택" [ref=e1087]:
+                      - generic: 프론트엔드
+          - generic [ref=e1089]:
+            - generic [ref=e1090]:
+              - heading "탭과 필터" [level=2] [ref=e1091]
+              - paragraph [ref=e1092]: 같은 화면 안의 보기 전환과 다중 필터를 서로 다른 컨트롤로 구분합니다.
+            - generic [ref=e1093]:
+              - generic [ref=e1094]:
+                - generic [ref=e1095]:
+                  - generic [ref=e1096]:
+                    - heading "분할 탭" [level=3] [ref=e1097]
+                    - paragraph [ref=e1098]: 탭은 조용한 segmented control로 두고, 선택 상태만 명확하게 보이도록 합니다.
+                  - generic "관련 토큰" [ref=e1099]:
+                    - code [ref=e1100]: Tabs
+                    - code [ref=e1101]: selected
+                    - code [ref=e1102]: content
+                - generic [ref=e1104]:
+                  - tablist [ref=e1105]:
+                    - tab "요약" [selected] [ref=e1106]
+                    - tab "멤버" [ref=e1107]
+                    - tab "설정" [ref=e1108]
+                  - tabpanel "요약" [ref=e1109]:
+                    - generic [ref=e1110]:
+                      - generic [ref=e1111]: 선택 상태가 콘텐츠 범위를 바꿉니다
+                      - generic [ref=e1115]: 선택됨
+              - generic [ref=e1116]:
+                - generic [ref=e1117]:
+                  - generic [ref=e1118]:
+                    - heading "필터 칩" [level=3] [ref=e1119]
+                    - paragraph [ref=e1120]: 칩은 작은 컨트롤이므로 선택 fill, 글자 대비, 숫자 간격, 테두리 무게가 모두 읽혀야 합니다.
+                  - generic "관련 토큰" [ref=e1121]:
+                    - code [ref=e1122]: filter
+                    - code [ref=e1123]: count
+                    - code [ref=e1124]: selected
+                - generic [ref=e1126]:
+                  - generic [ref=e1127]: 필터 세트
+                  - group "프로젝트 필터" [ref=e1130]:
+                    - button "전체 필터" [pressed] [ref=e1131]:
+                      - text: 전체
+                      - generic [ref=e1132]: "18"
+                    - button "Frontend 필터" [ref=e1133]:
+                      - text: Frontend
+                      - generic [ref=e1134]: "8"
+                    - button "Backend 필터" [ref=e1135]:
+                      - text: Backend
+                      - generic [ref=e1136]: "6"
+                    - button "React 필터" [ref=e1137]:
+                      - text: React
+                      - generic [ref=e1138]: "5"
+                    - button "검수 완료 필터" [ref=e1139]:
+                      - text: 검수 완료
+                      - generic [ref=e1140]: "12"
+          - generic [ref=e1141]:
+            - generic [ref=e1142]:
+              - heading "상태 배지" [level=2] [ref=e1143]
+              - paragraph [ref=e1144]: 배지는 상태와 분류만 전달하며 장식용 꼬리표로 사용하지 않습니다.
+            - generic [ref=e1145]:
+              - generic [ref=e1147]:
+                - heading "배지 용어" [level=3] [ref=e1148]
+                - paragraph [ref=e1149]: 기수, 트랙, 기술 스택, 상태를 같은 크기와 밀도로 보여줍니다. 의미 없는 장식 badge는 만들지 않습니다.
+              - generic [ref=e1151]:
+                - generic [ref=e1152]: 13기
+                - generic [ref=e1153]: 세션
+                - generic [ref=e1154]: 자료 공개
+                - generic [ref=e1155]: Frontend
+                - generic [ref=e1156]: Backend
+                - generic [ref=e1157]: React
+                - generic [ref=e1158]: 검수 완료
+          - generic [ref=e1159]:
+            - generic [ref=e1160]:
+              - heading "카드" [level=2] [ref=e1161]
+              - paragraph [ref=e1162]: 카드는 실제 산출물과 다음 행동을 압축하는 단위이며, 모든 정보를 같은 카드 모양에 넣지 않습니다.
+            - generic [ref=e1163]:
+              - generic [ref=e1164]:
+                - generic [ref=e1165]:
+                  - generic [ref=e1166]: 세션 기록
+                  - generic [ref=e1167]: 세션, 문서, 공지처럼 읽기 우선인 정보 카드입니다.
+                - generic [ref=e1169]:
+                  - generic [ref=e1170]:
+                    - generic [ref=e1171]: 일정
+                    - generic [ref=e1172]: 2026. 3. 14.
+                  - generic [ref=e1173]:
+                    - generic [ref=e1174]: 상태
+                    - generic [ref=e1175]: 공개됨
+                  - generic [ref=e1176]:
+                    - generic [ref=e1177]: 자료
+                    - generic [ref=e1178]: slides + repo
+                - link "세션 자료 열기" [ref=e1180] [cursor=pointer]:
+                  - /url: /archive
+              - generic [ref=e1183]:
+                - generic [ref=e1184]:
+                  - generic [ref=e1185]: 프로젝트 산출물
+                  - generic [ref=e1186]: 프로젝트 목록에서 비교와 선택을 돕는 카드입니다.
+                - generic [ref=e1188]:
+                  - generic [ref=e1189]:
+                    - paragraph [ref=e1190]: Campus Map Builder
+                    - paragraph [ref=e1191]: 13기 프론트엔드 · 지도 기반 편의시설 탐색
+                  - generic [ref=e1192]:
+                    - generic [ref=e1193]: React
+                    - generic [ref=e1194]: Map API
+                    - generic [ref=e1195]: 검수 중
+                - link "데모 확인" [ref=e1197] [cursor=pointer]:
+                  - /url: /projects
+              - generic [ref=e1200]:
+                - generic [ref=e1201]:
+                  - generic [ref=e1202]: 자료 묶음
+                  - generic [ref=e1203]: 추상 이미지를 채우는 대신 실제 파일과 공개 상태를 보여줍니다.
+                - generic [ref=e1205]:
+                  - generic [ref=e1210]:
+                    - paragraph [ref=e1211]: 데모데이 발표자료.pdf
+                    - paragraph [ref=e1212]: 12.4 MB · 공개
+                  - generic [ref=e1219]:
+                    - paragraph [ref=e1220]: 프로젝트 회고.md
+                    - paragraph [ref=e1221]: 최종 수정 2026.03.14
+                  - generic [ref=e1228]:
+                    - paragraph [ref=e1229]: GitHub 저장소
+                    - paragraph [ref=e1230]: main · 검수 완료
+          - generic [ref=e1233]:
+            - generic [ref=e1234]:
+              - heading "내비게이션" [level=2] [ref=e1235]
+              - paragraph [ref=e1236]: 현재 위치와 다음 이동을 먼저 보여주고, 좁은 화면에서는 항목을 잘라 숨기지 않습니다.
+            - generic [ref=e1237]:
+              - generic [ref=e1238]:
+                - generic [ref=e1239]:
+                  - generic [ref=e1240]:
+                    - heading "Route Header" [level=3] [ref=e1241]
+                    - paragraph [ref=e1242]: 목록형 페이지의 상단은 정체성보다 탐색 범위, 필터, 결과 상태를 먼저 보여줍니다.
+                  - generic "관련 토큰" [ref=e1243]:
+                    - code [ref=e1244]: breadcrumb
+                    - code [ref=e1245]: search
+                    - code [ref=e1246]: result state
+                - generic [ref=e1248]:
+                  - generic [ref=e1249]:
+                    - link "홈" [ref=e1250] [cursor=pointer]:
+                      - /url: /
+                    - generic [ref=e1253]: /
+                    - generic [ref=e1254]: 프로젝트
+                    - generic [ref=e1255]: 공개 18
+                  - generic [ref=e1256]:
+                    - generic [ref=e1257]:
+                      - heading "프로젝트 산출물" [level=3] [ref=e1258]
+                      - paragraph [ref=e1259]: 기수, 트랙, 검수 상태로 결과를 좁히고 실제 배포 링크와 저장소를 확인합니다.
+                    - group [ref=e1260]:
+                      - generic [ref=e1261]: 프로젝트 검색
+                      - group [ref=e1262]:
+                        - group [ref=e1263]
+                        - searchbox "프로젝트 검색" [ref=e1267]
+                  - generic [ref=e1268]:
+                    - group "프로젝트 범위 필터" [ref=e1269]:
+                      - radio "전체" [checked] [ref=e1270]
+                      - radio "13기" [ref=e1271]
+                      - radio "프론트엔드" [ref=e1272]
+                      - radio "검수 중" [ref=e1273]
+                    - generic [ref=e1274]: 8개 결과
+              - generic [ref=e1279]:
+                - generic [ref=e1280]:
+                  - generic [ref=e1282]:
+                    - heading "Primitive Inventory" [level=3] [ref=e1283]
+                    - paragraph [ref=e1284]: Core에 남기는 기본 컴포넌트만 나열합니다. 후보/실험 패턴은 Lab에서 따로 검수합니다.
+                  - generic "Primitive" [ref=e1286]:
+                    - link [ref=e1287] [cursor=pointer]:
+                      - /url: "#buttons"
+                      - heading "Button" [level=3] [ref=e1290]
+                      - code [ref=e1294]: "@/components/ui/button"
+                      - paragraph [ref=e1295]: 기능형 버튼과 링크형 CTA를 구분하고 busy 상태에는 aria-busy와 진행 문구를 함께 제공
+                      - paragraph [ref=e1296]: default · secondary · outline · ghost · destructive · disabled · busy · icon
+                    - link [ref=e1297] [cursor=pointer]:
+                      - /url: "#inputs"
+                      - heading "Field" [level=3] [ref=e1300]
+                      - code [ref=e1304]: "@/components/ui/field"
+                      - paragraph [ref=e1305]: label, description, error의 id 계약을 입력 컨트롤과 함께 유지
+                      - paragraph [ref=e1306]: label · description · disabled · invalid · error
+                    - link [ref=e1307] [cursor=pointer]:
+                      - /url: "#inputs"
+                      - heading "InputGroup" [level=3] [ref=e1310]
+                      - code [ref=e1314]: "@/components/ui/input-group"
+                      - paragraph [ref=e1315]: 검색 아이콘과 단축키가 있는 복합 입력의 기준 조합
+                      - paragraph [ref=e1316]: search · addon · focus-within · invalid
+                    - link [ref=e1317] [cursor=pointer]:
+                      - /url: "#inputs"
+                      - heading "Select" [level=3] [ref=e1320]
+                      - code [ref=e1324]: "@/components/ui/select"
+                      - paragraph [ref=e1325]: 짧은 단일 선택에 사용하고 label은 Field로 연결
+                      - paragraph [ref=e1326]: placeholder · selected · disabled · invalid
+                    - link [ref=e1327] [cursor=pointer]:
+                      - /url: "#tabs"
+                      - heading "Tabs" [level=3] [ref=e1330]
+                      - code [ref=e1334]: "@/components/ui/tabs"
+                      - paragraph [ref=e1335]: 같은 화면 안의 콘텐츠 보기 전환에만 사용
+                      - paragraph [ref=e1336]: selected · focus · content
+                    - link [ref=e1337] [cursor=pointer]:
+                      - /url: "#tabs"
+                      - heading "ToggleGroup" [level=3] [ref=e1340]
+                      - code [ref=e1344]: "@/components/ui/toggle-group"
+                      - paragraph [ref=e1345]: 필터와 선택 칩은 Button 배열이 아니라 선택 의미가 있는 ToggleGroup으로 구성
+                      - paragraph [ref=e1346]: single · multiple · selected · focus
+                    - link [ref=e1347] [cursor=pointer]:
+                      - /url: "#badges"
+                      - heading "Badge" [level=3] [ref=e1350]
+                      - code [ref=e1354]: "@/components/ui/badge"
+                      - paragraph [ref=e1355]: 기수, 트랙, 상태 표시에 쓰이는 작은 정보 단위
+                      - paragraph [ref=e1356]: default · secondary · outline · track · status
+                    - link [ref=e1357] [cursor=pointer]:
+                      - /url: "#cards"
+                      - heading "Card" [level=3] [ref=e1360]
+                      - code [ref=e1364]: "@/components/ui/card"
+                      - paragraph [ref=e1365]: 프로젝트명, 일정, 상태, 외부 링크가 장식보다 먼저 읽혀야 함
+                      - paragraph [ref=e1366]: record · artifact · media · selected · empty-ready
+                    - link [ref=e1367] [cursor=pointer]:
+                      - /url: "#states"
+                      - heading "Table" [level=3] [ref=e1370]
+                      - code [ref=e1374]: "@/components/ui/table"
+                      - paragraph [ref=e1375]: 운영 목록은 열 제목과 상태를 유지하고 대체 상태도 같은 결과 영역을 사용
+                      - paragraph [ref=e1376]: default · loading · empty · error
+                    - link [ref=e1377] [cursor=pointer]:
+                      - /url: "#states"
+                      - heading "Alert" [level=3] [ref=e1380]
+                      - code [ref=e1384]: "@/components/ui/alert"
+                      - paragraph [ref=e1385]: 비동기 결과는 문제만 알리지 않고 복구 방법 또는 다음 확인 위치를 제공
+                      - paragraph [ref=e1386]: success · error · next action · aria-live
+                    - link [ref=e1387] [cursor=pointer]:
+                      - /url: "#states"
+                      - heading "Skeleton & Spinner" [level=3] [ref=e1390]
+                      - code [ref=e1394]: "@/components/ui/skeleton, @/components/ui/spinner"
+                      - paragraph [ref=e1395]: 시각적 진행 표시와 보조기기용 상태 문구를 함께 제공
+                      - paragraph [ref=e1396]: loading · busy · screen-reader label
+                    - link [ref=e1397] [cursor=pointer]:
+                      - /url: "#states"
+                      - heading "AlertDialog" [level=3] [ref=e1400]
+                      - code [ref=e1404]: "@/components/ui/alert-dialog"
+                      - paragraph [ref=e1405]: 되돌리기 어려운 행동은 대상과 결과를 다시 말한 뒤 확인
+                      - paragraph [ref=e1406]: trigger · confirm · cancel · focus return
+                    - link [ref=e1407] [cursor=pointer]:
+                      - /url: "#avatar"
+                      - heading "Avatar" [level=3] [ref=e1410]
+                      - code [ref=e1414]: "@/components/ui/avatar"
+                      - paragraph [ref=e1415]: 운영진/팀원 카드에서 반복되는 식별자
+                      - paragraph [ref=e1416]: fallback · track dot · stack
+                    - link [ref=e1417] [cursor=pointer]:
+                      - /url: "#empty"
+                      - heading "Empty" [level=3] [ref=e1420]
+                      - code [ref=e1424]: "@/components/ui/empty"
+                      - paragraph [ref=e1425]: 프로젝트, 상세, 관리자 화면의 빈 상태를 공통화
+                      - paragraph [ref=e1426]: neutral · actionable · data-empty
+                    - link [ref=e1427] [cursor=pointer]:
+                      - /url: "#links"
+                      - heading "Link" [level=3] [ref=e1430]
+                      - code [ref=e1434]: native anchor / Button render
+                      - paragraph [ref=e1435]: 탐색에는 링크를 사용하고 외부 이동과 새 탭 여부를 명시
+                      - paragraph [ref=e1436]: internal · external · visited · focus
+                - generic [ref=e1437]:
+                  - generic [ref=e1438]:
+                    - generic [ref=e1439]:
+                      - heading "Docs Navigation Rule" [level=3] [ref=e1440]
+                      - paragraph [ref=e1441]: 문서형 화면은 카드 쇼케이스가 아니라 찾기, 읽기, 복사, 검증 흐름이 먼저 보여야 합니다.
+                    - generic "관련 토큰" [ref=e1442]:
+                      - code [ref=e1443]: docs
+                      - code [ref=e1444]: toc
+                      - code [ref=e1445]: copy
+                  - generic [ref=e1447]:
+                    - generic [ref=e1448]:
+                      - generic [ref=e1449]: Search
+                      - generic [ref=e1453]: 문서명, 세션명, 코드 예제를 바로 찾는다.
+                    - generic [ref=e1454]:
+                      - generic [ref=e1455]: Index
+                      - generic [ref=e1459]: 좌측 또는 상단 목차가 현재 위치를 유지한다.
+                    - generic [ref=e1460]:
+                      - generic [ref=e1461]: State
+                      - generic [ref=e1465]: 권한 없음, 복사 완료, 저장 중 상태가 화면에 남는다.
+          - generic [ref=e1466]:
+            - generic [ref=e1467]:
+              - heading "프로필 이미지" [level=2] [ref=e1468]
+              - paragraph [ref=e1469]: 사진이 없어도 이름과 역할을 잃지 않는 식별 체계를 사용합니다.
+            - generic [ref=e1470]:
+              - generic [ref=e1472]:
+                - heading "아바타 스택" [level=3] [ref=e1473]
+                - paragraph [ref=e1474]: fallback 이니셜, 트랙 점, 테두리 링, 겹침 표현을 하나의 작은 identity 체계로 맞춥니다.
+              - generic [ref=e1476]:
+                - list "트랙별 아바타 예시" [ref=e1478]:
+                  - listitem [ref=e1479]:
+                    - generic "브랜드 아바타" [ref=e1481] [cursor=pointer]: LT
+                    - generic [ref=e1484]: 브랜드
+                  - listitem [ref=e1485]:
+                    - generic "프론트엔드 아바타" [ref=e1487] [cursor=pointer]: FE
+                    - generic [ref=e1490]: 프론트엔드
+                  - listitem [ref=e1491]:
+                    - generic "백엔드 아바타" [ref=e1493] [cursor=pointer]: BE
+                    - generic [ref=e1496]: 백엔드
+                - generic [ref=e1498]:
+                  - img "기획, 디자인, 프론트엔드, 백엔드 팀원 4명" [ref=e1499]:
+                    - generic [ref=e1500]: P
+                    - generic [ref=e1502]: D
+                    - generic [ref=e1504]: F
+                    - generic [ref=e1506]: B
+                  - generic [ref=e1508]:
+                    - generic [ref=e1509]: S
+                    - generic [ref=e1511]: M
+                    - generic [ref=e1513]: L
+          - generic [ref=e1515]:
+            - generic [ref=e1516]:
+              - heading "빈 상태" [level=2] [ref=e1517]
+              - paragraph [ref=e1518]: 빈 화면은 이유와 다음 행동을 함께 설명해야 합니다.
+            - generic [ref=e1519]:
+              - generic [ref=e1520]:
+                - generic [ref=e1521]:
+                  - generic [ref=e1522]:
+                    - heading "기본 빈 상태" [level=3] [ref=e1523]
+                    - paragraph [ref=e1524]: 빈 상태는 아이콘 하나, 이유 하나, 충분한 표면 대비만으로 차분하게 보여줍니다.
+                  - generic "관련 토큰" [ref=e1525]:
+                    - code [ref=e1526]: Empty
+                    - code [ref=e1527]: EmptyMedia
+                - generic [ref=e1530]:
+                  - generic [ref=e1532]: 프로젝트가 없습니다
+                  - generic [ref=e1533]: 해당 범위에 아직 표시할 항목이 없습니다.
+              - generic [ref=e1534]:
+                - generic [ref=e1535]:
+                  - generic [ref=e1536]:
+                    - heading "행동이 있는 빈 상태" [level=3] [ref=e1537]
+                    - paragraph [ref=e1538]: 사용자가 복구할 수 있는 상태라면 대표 행동 하나와 조용한 보조 행동 하나만 노출합니다.
+                  - generic "관련 토큰" [ref=e1539]:
+                    - code [ref=e1540]: EmptyContent
+                    - code [ref=e1541]: Button
+                - generic [ref=e1543]:
+                  - generic [ref=e1544]:
+                    - generic [ref=e1546]: 검색 결과가 없습니다
+                    - generic [ref=e1547]: 키워드를 줄이거나 선택한 필터를 초기화하세요.
+                  - generic [ref=e1548]:
+                    - button "필터 초기화" [ref=e1549] [cursor=pointer]
+                    - button "전체 보기" [ref=e1550] [cursor=pointer]
+          - generic [ref=e1551]:
+            - generic [ref=e1552]:
+              - heading "링크" [level=2] [ref=e1553]
+              - paragraph [ref=e1554]: 이동에는 링크를, 화면 안의 상태 변화에는 버튼을 사용합니다.
+            - generic [ref=e1555]:
+              - generic [ref=e1557]:
+                - heading "Link Treatments" [level=3] [ref=e1558]
+                - paragraph [ref=e1559]: 본문 링크, 내부 탐색, 외부 링크를 구분하고 hover·focus·visited 상태를 유지합니다.
+              - generic [ref=e1561]:
+                - link "제품 패턴 보기" [ref=e1562] [cursor=pointer]:
+                  - /url: "#product-patterns"
+                - link "프로젝트 아카이브" [ref=e1563] [cursor=pointer]:
+                  - /url: /projects
+                - link "API reference 새 탭에서 열림" [ref=e1566] [cursor=pointer]:
+                  - /url: https://nextjs.org/docs
+                  - text: API reference
+                  - generic [ref=e1574]: 새 탭에서 열림
+          - generic [ref=e1575]:
+            - generic [ref=e1576]:
+              - heading "피드백과 데이터 상태" [level=2] [ref=e1577]
+              - paragraph [ref=e1578]: 로딩, 빈 결과, 오류, 성공과 위험 행동을 실제 데이터 영역 안에서 검수합니다.
+            - generic [ref=e1579]:
+              - generic [ref=e1580]:
+                - generic [ref=e1581]:
+                  - generic [ref=e1582]:
+                    - heading "비동기 피드백" [level=3] [ref=e1583]
+                    - paragraph [ref=e1584]: 진행 중에는 busy 상태를, 완료·실패 후에는 다음 행동이 포함된 메시지를 같은 자리에서 제공합니다.
+                  - generic "관련 토큰" [ref=e1585]:
+                    - code [ref=e1586]: aria-busy
+                    - code [ref=e1587]: aria-live
+                    - code [ref=e1588]: Alert
+                    - code [ref=e1589]: Spinner
+                - generic [ref=e1591]:
+                  - generic [ref=e1592]:
+                    - button "저장 중 저장 중…" [disabled]:
+                      - status "저장 중"
+                      - text: 저장 중…
+                    - paragraph [ref=e1593]: 요청이 시작된 뒤에만 버튼을 비활성화합니다.
+                  - status [ref=e1594]:
+                    - generic [ref=e1598]: 프로젝트가 저장되었습니다
+                    - generic [ref=e1599]: 공개 전 검수 목록에서 링크와 README 상태를 확인하세요.
+                  - alert [ref=e1600]:
+                    - generic [ref=e1603]: 자료를 불러오지 못했습니다
+                    - generic [ref=e1604]: 네트워크 연결을 확인한 뒤 다시 시도하세요.
+              - generic [ref=e1605]:
+                - generic [ref=e1606]:
+                  - generic [ref=e1607]:
+                    - heading "파괴적 행동 확인" [level=3] [ref=e1608]
+                    - paragraph [ref=e1609]: 삭제처럼 되돌리기 어려운 행동은 대상과 결과를 다시 말하고 명시적인 확인을 받습니다.
+                  - generic "관련 토큰" [ref=e1610]:
+                    - code [ref=e1611]: AlertDialog
+                    - code [ref=e1612]: focus return
+                    - code [ref=e1613]: destructive
+                - generic [ref=e1615]:
+                  - generic [ref=e1616]:
+                    - paragraph [ref=e1617]: 데모데이 발표자료
+                    - paragraph [ref=e1618]: 공개 링크 1개와 연결된 아카이브 기록이 있습니다.
+                  - button "발표자료 삭제" [ref=e1619] [cursor=pointer]
+              - generic [ref=e1620]:
+                - generic [ref=e1621]:
+                  - generic [ref=e1622]:
+                    - heading "데이터 테이블" [level=3] [ref=e1623]
+                    - paragraph [ref=e1624]: 열 제목, 상태, 날짜, 다음 행동이 비교 가능한 밀도로 유지되어야 합니다.
+                  - generic "관련 토큰" [ref=e1625]:
+                    - code [ref=e1626]: Table
+                    - code [ref=e1627]: tabular-nums
+                    - code [ref=e1628]: status
+                - table "프로젝트 검수 상태" [ref=e1632]:
+                  - rowgroup [ref=e1633]:
+                    - row [ref=e1634]:
+                      - columnheader "프로젝트" [ref=e1635]
+                      - columnheader "상태" [ref=e1636]
+                      - columnheader "수정일" [ref=e1637]
+                  - rowgroup [ref=e1638]:
+                    - row [ref=e1639]:
+                      - cell "Campus Map Builder" [ref=e1640]
+                      - cell "검수 중" [ref=e1641]
+                      - cell "2026.07.18" [ref=e1643]
+                    - row [ref=e1644]:
+                      - cell "Session Archive" [ref=e1645]
+                      - cell "공개" [ref=e1646]
+                      - cell "2026.07.16" [ref=e1648]
+              - generic [ref=e1649]:
+                - generic [ref=e1650]:
+                  - generic [ref=e1651]:
+                    - heading "테이블 대체 상태" [level=3] [ref=e1652]
+                    - paragraph [ref=e1653]: loading·empty·error는 테이블 바깥의 임시 장식이 아니라 동일한 결과 영역을 대체합니다.
+                  - generic "관련 토큰" [ref=e1654]:
+                    - code [ref=e1655]: Skeleton
+                    - code [ref=e1656]: empty
+                    - code [ref=e1657]: error
+                - generic [ref=e1659]:
+                  - status "프로젝트 목록 불러오는 중" [ref=e1660]:
+                    - generic [ref=e1661]: 프로젝트 목록을 불러오는 중…
+                  - generic [ref=e1670]:
+                    - paragraph [ref=e1671]: 표시할 프로젝트가 없습니다
+                    - paragraph [ref=e1672]: 필터를 초기화하거나 첫 프로젝트를 등록하세요.
+                  - generic [ref=e1673]:
+                    - generic [ref=e1674]:
+                      - paragraph [ref=e1675]: 목록 동기화 실패
+                      - paragraph [ref=e1676]: 연결을 확인한 뒤 다시 불러오세요.
+                    - button "다시 불러오기" [ref=e1677] [cursor=pointer]
+          - generic [ref=e1678]:
+            - generic [ref=e1679]:
+              - heading "페이지 문법" [level=2] [ref=e1680]
+              - paragraph [ref=e1681]: 각 페이지는 고유한 목적을 갖되 같은 입력–상태–결과 문법으로 연결됩니다.
+            - generic [ref=e1682]:
+              - generic [ref=e1683]:
+                - generic [ref=e1684]:
+                  - generic [ref=e1685]:
+                    - heading "공통 제품 문법" [level=3] [ref=e1686]
+                    - paragraph [ref=e1687]: LIKELION TUK는 랜딩 페이지가 아니라 프로젝트, 세션, 멤버, 문서가 쌓이는 작은 캠퍼스 운영 제품입니다.
+                  - generic "관련 토큰" [ref=e1688]:
+                    - code [ref=e1689]: input
+                    - code [ref=e1690]: state
+                    - code [ref=e1691]: output
+                - generic [ref=e1693]:
+                  - generic [ref=e1694]:
+                    - paragraph [ref=e1695]: Input
+                    - paragraph [ref=e1696]: 검색어, 기수/트랙 필터, 문서 탐색, 위키 편집 인증
+                  - generic [ref=e1697]:
+                    - paragraph [ref=e1698]: State
+                    - paragraph [ref=e1699]: 선택됨, 결과 없음, 권한 필요, 저장 중, 검수 중, 공개됨
+                  - generic [ref=e1700]:
+                    - paragraph [ref=e1701]: Output
+                    - paragraph [ref=e1702]: 프로젝트 산출물, GitHub/demo 링크, 세션 자료, 멤버 프로필, 편집된 문서
+              - generic [ref=e1703]:
+                - generic [ref=e1704]:
+                  - generic [ref=e1705]:
+                    - heading "페이지 유형의 실제 구조" [level=3] [ref=e1706]
+                    - paragraph [ref=e1707]: 각 화면은 같은 카드를 반복하지 않고, 사용자가 해야 할 일에 맞는 서로 다른 정보 구조를 가집니다.
+                  - generic "관련 토큰" [ref=e1708]:
+                    - code [ref=e1709]: home
+                    - code [ref=e1710]: explorer
+                    - code [ref=e1711]: docs
+                    - code [ref=e1712]: admin
+                - generic [ref=e1714]:
+                  - article [ref=e1715]:
+                    - generic [ref=e1716]:
+                      - text: 소개 / 홈
+                      - heading "만드는 사람들이 보이는 첫 화면" [level=3] [ref=e1717]
+                      - paragraph [ref=e1718]: 한 개의 대표 장면 다음에 모집, 세션, 프로젝트와 데모데이의 실제 근거를 연결합니다.
+                    - generic "홈 화면에 필요한 활동 근거" [ref=e1719]:
+                      - generic [ref=e1720]:
+                        - strong [ref=e1721]: 14기 모집
+                        - generic [ref=e1722]: 지원 일정과 대상
+                      - generic [ref=e1723]:
+                        - strong [ref=e1724]: 정규 세션
+                        - generic [ref=e1725]: 최근 자료와 다음 일정
+                      - generic [ref=e1726]:
+                        - strong [ref=e1727]: 팀 프로젝트
+                        - generic [ref=e1728]: 데모와 저장소
+                  - article [ref=e1729]:
+                    - generic [ref=e1730]:
+                      - generic [ref=e1731]:
+                        - text: 프로젝트 탐색
+                        - strong [ref=e1732]: 8개 결과
+                      - generic "적용된 필터" [ref=e1733]:
+                        - generic [ref=e1734]: 13기
+                        - generic [ref=e1735]: 전체 트랙
+                        - generic [ref=e1736]: 공개 포함
+                    - generic [ref=e1737]:
+                      - generic [ref=e1738]:
+                        - strong [ref=e1739]: Campus Map Builder
+                        - generic [ref=e1740]: 13기 · Frontend
+                        - generic [ref=e1741]: 검수 중
+                      - generic [ref=e1745]:
+                        - strong [ref=e1746]: 분실물 알림봇
+                        - generic [ref=e1747]: 13기 · Backend
+                        - generic [ref=e1748]: 공개
+                      - generic [ref=e1752]:
+                        - strong [ref=e1753]: 세션 자료실
+                        - generic [ref=e1754]: 운영진 · Docs
+                        - generic [ref=e1755]: 편집됨
+                  - generic [ref=e1759]:
+                    - article [ref=e1760]:
+                      - generic [ref=e1761]:
+                        - text: 문서 / 위키
+                        - heading "읽기 흐름과 편집 상태" [level=3] [ref=e1762]
+                      - generic [ref=e1763]:
+                        - navigation "문서 예시 목차" [ref=e1764]:
+                          - strong [ref=e1765]: 운영 문서
+                          - generic [ref=e1766]: 온보딩
+                          - generic [ref=e1767]: 세션 출석 규칙
+                          - generic [ref=e1768]: 프로젝트 검수
+                        - generic [ref=e1769]:
+                          - strong [ref=e1770]: 세션 출석 규칙
+                          - paragraph [ref=e1771]: 마지막 수정 2026.03.14 · 운영진만 편집
+                          - generic [ref=e1772]: 저장됨
+                    - article [ref=e1773]:
+                      - generic [ref=e1774]:
+                        - text: 운영 화면
+                        - heading "예외부터 확인하는 검토 목록" [level=3] [ref=e1775]
+                      - generic [ref=e1776]:
+                        - generic [ref=e1777]:
+                          - term [ref=e1778]: 지원서 검토
+                          - definition [ref=e1779]: 14건 대기
+                        - generic [ref=e1780]:
+                          - term [ref=e1781]: 프로젝트 공개
+                          - definition [ref=e1782]: 3건 확인
+                        - generic [ref=e1783]:
+                          - term [ref=e1784]: 문서 오류
+                          - definition [ref=e1785]: 1건 수정 필요
+              - generic [ref=e1786]:
+                - generic [ref=e1787]:
+                  - generic [ref=e1788]:
+                    - heading "패턴 구성표" [level=3] [ref=e1789]
+                    - paragraph [ref=e1790]: 작은 프로젝트에서는 새 컴포넌트보다 이 기준표가 더 중요합니다. 기준을 통과한 뒤에만 재사용 컴포넌트로 분리합니다.
+                  - generic "관련 토큰" [ref=e1791]:
+                    - code [ref=e1792]: Core
+                    - code [ref=e1793]: Candidate
+                    - code [ref=e1794]: Lab
+                - generic [ref=e1796]:
+                  - generic [ref=e1797]:
+                    - generic [ref=e1805]:
+                      - heading "소개 / 홈" [level=3] [ref=e1806]
+                      - paragraph [ref=e1807]: /
+                    - generic [ref=e1808]:
+                      - paragraph [ref=e1809]: 구조대표 문장 + 활동 근거 + 프로젝트 진입
+                      - paragraph [ref=e1810]: 입력모집 확인, 프로젝트 탐색, 활동 기록 이동
+                      - paragraph [ref=e1811]: 상태모집 중, 모집 종료, 다음 세션, 공개 산출물
+                    - generic [ref=e1812]:
+                      - paragraph [ref=e1813]: 결과동아리 소개, 활동 근거, 참여 또는 탐색 경로
+                      - paragraph [ref=e1814]: 제외 조건대표 장면 뒤에 실제 활동과 산출물이 이어지지 않는 경우
+                  - generic [ref=e1815]:
+                    - generic [ref=e1823]:
+                      - heading "탐색 목록" [level=3] [ref=e1824]
+                      - paragraph [ref=e1825]: /projects, /archive
+                    - generic [ref=e1826]:
+                      - paragraph [ref=e1827]: 구조검색·필터 + 결과 수 + 비교 목록
+                      - paragraph [ref=e1828]: 입력검색어, 기수, 트랙, 공개 상태
+                      - paragraph [ref=e1829]: 상태선택된 필터, 결과 수, 빈 결과
+                    - generic [ref=e1830]:
+                      - paragraph [ref=e1831]: 결과프로젝트 산출물, 세션 기록, 상세 링크
+                      - paragraph [ref=e1832]: 제외 조건필터만 있고 결과 상태가 없거나 이미지 wall처럼 보이는 경우
+                  - generic [ref=e1833]:
+                    - generic [ref=e1839]:
+                      - heading "산출물 카드" [level=3] [ref=e1840]
+                      - paragraph [ref=e1841]: projects, sessions
+                    - generic [ref=e1842]:
+                      - paragraph [ref=e1843]: 구조비교 가능한 반복 카드
+                      - paragraph [ref=e1844]: 입력상세 열기, 외부 산출물 확인
+                      - paragraph [ref=e1845]: 상태검수 중, 공개, 보관됨
+                    - generic [ref=e1846]:
+                      - paragraph [ref=e1847]: 결과데모, 저장소, 발표자료, 팀 정보
+                      - paragraph [ref=e1848]: 제외 조건mesh fallback, heavy glow, abstract thumbnail이 기본값인 경우
+                  - generic [ref=e1849]:
+                    - generic [ref=e1856]:
+                      - heading "상세 + 정보 허브" [level=3] [ref=e1857]
+                      - paragraph [ref=e1858]: /projects/[id], /archive/[id]
+                    - generic [ref=e1859]:
+                      - paragraph [ref=e1860]: 구조읽기 본문 + 고정 메타데이터·행동 허브
+                      - paragraph [ref=e1861]: 입력목록으로, 외부 산출물, 링크 복사
+                      - paragraph [ref=e1862]: 상태공개, 검수 중, 권한 필요
+                    - generic [ref=e1863]:
+                      - paragraph [ref=e1864]: 결과문제, 과정, 결과, 팀, 출처 링크
+                      - paragraph [ref=e1865]: 제외 조건상단 hero 장식이 본문과 metadata보다 먼저 읽히는 경우
+                  - generic [ref=e1866]:
+                    - generic [ref=e1873]:
+                      - heading "문서 / 위키" [level=3] [ref=e1874]
+                      - paragraph [ref=e1875]: /docs, /wiki
+                    - generic [ref=e1876]:
+                      - paragraph [ref=e1877]: 구조검색 가능한 지식 문서
+                      - paragraph [ref=e1878]: 입력검색, 복사, 편집, 인증
+                      - paragraph [ref=e1879]: 상태권한, 저장 중, 복사됨, 오류
+                    - generic [ref=e1880]:
+                      - paragraph [ref=e1881]: 결과본문, 코드, 담당자, 변경 문서
+                      - paragraph [ref=e1882]: 제외 조건문서형 페이지가 카드 쇼케이스처럼 구성되는 경우
+                  - generic [ref=e1883]:
+                    - generic [ref=e1890]:
+                      - heading "운영 상태" [level=3] [ref=e1891]
+                      - paragraph [ref=e1892]: /admin
+                    - generic [ref=e1893]:
+                      - paragraph [ref=e1894]: 구조기간 + 판단 기준 + 예외 + 다음 행동
+                      - paragraph [ref=e1895]: 입력승인, 검토, 기간 필터
+                      - paragraph [ref=e1896]: 상태주의, 대기, 완료, 실패
+                    - generic [ref=e1897]:
+                      - paragraph [ref=e1898]: 결과처리 항목, 변화, 감사 기록
+                      - paragraph [ref=e1899]: 제외 조건큰 KPI 숫자만 있고 판단 기준과 다음 행동이 없는 경우
+              - generic [ref=e1900]:
+                - generic [ref=e1901]:
+                  - generic [ref=e1902]:
+                    - heading "페이지 전용 시각 패턴" [level=3] [ref=e1903]
+                    - paragraph [ref=e1904]: 한 페이지의 인상을 만드는 연출은 필요하지만, 디자인 시스템 기준처럼 반복하지 않습니다.
+                  - generic "관련 토큰" [ref=e1905]:
+                    - code [ref=e1906]: Lab
+                    - code [ref=e1907]: Local
+                - list [ref=e1909]:
+                  - listitem [ref=e1910]:
+                    - generic [ref=e1911]: 제한
+                    - generic [ref=e1912]: Hero typing, coverflow, one-off track artwork는 Lab 또는 해당 page local component로 둔다.
+                  - listitem [ref=e1913]:
+                    - generic [ref=e1914]: 제한
+                    - generic [ref=e1915]: About/Roadmap처럼 한 화면의 인상을 위한 interaction은 Core primitive로 승격하지 않는다.
+                  - listitem [ref=e1916]:
+                    - generic [ref=e1917]: 제한
+                    - generic [ref=e1918]: Mesh/gradient text는 product evidence가 없는 placeholder를 가리는 용도로 반복하지 않는다.
+          - generic [ref=e1919]:
+            - generic [ref=e1920]:
+              - heading "패턴 승격 기준" [level=2] [ref=e1921]
+              - paragraph [ref=e1922]: 반복 근거와 상태 검증이 없는 조합은 Core로 승격하지 않습니다.
+            - generic [ref=e1923]:
+              - generic [ref=e1924]:
+                - generic [ref=e1925]:
+                  - generic [ref=e1926]:
+                    - heading "패턴 생명주기" [level=3] [ref=e1927]
+                    - paragraph [ref=e1928]: 좋은 UI를 모두 기준으로 올리지 않습니다. 상태를 나눠서 production 기준과 실험을 분리합니다.
+                  - generic "관련 토큰" [ref=e1929]:
+                    - code [ref=e1930]: Core
+                    - code [ref=e1931]: Candidate
+                    - code [ref=e1932]: Lab
+                    - code [ref=e1933]: Reject
+                - table [ref=e1937]:
+                  - rowgroup [ref=e1938]:
+                    - row [ref=e1939]:
+                      - columnheader "Status" [ref=e1940]
+                      - columnheader "Meaning" [ref=e1941]
+                      - columnheader "Examples" [ref=e1942]
+                  - rowgroup [ref=e1943]:
+                    - row [ref=e1944]:
+                      - cell [ref=e1945]
+                      - cell "홈페이지와 주요 라우트에서 바로 써도 되는 production 기준" [ref=e1947]
+                      - cell "Button, Input, Badge, Card surface, Link, Empty state" [ref=e1948]
+                    - row [ref=e1949]:
+                      - cell [ref=e1950]
+                      - cell "실제 화면에서 검증 중인 제품 패턴. 구조와 금지 조건을 함께 문서화" [ref=e1952]
+                      - cell "Project card, Member card, Docs shell, Wiki row" [ref=e1953]
+                    - row [ref=e1954]:
+                      - cell [ref=e1955]
+                      - cell "살릴 수는 있지만 기준으로 쓰면 톤을 흔드는 실험" [ref=e1957]
+                      - cell "Brand surface, Coverflow, Hero typing, Carousel modal" [ref=e1958]
+                    - row [ref=e1959]:
+                      - cell [ref=e1960]
+                      - cell "제품 표면 없이 장식만 있거나, 한 화면의 연출을 기준처럼 반복하려는 패턴" [ref=e1962]
+                      - cell "Legacy glow card, duplicated filter pill, one-off mock screen" [ref=e1963]
+              - generic [ref=e1964]:
+                - generic [ref=e1965]:
+                  - generic [ref=e1966]:
+                    - generic [ref=e1967]:
+                      - heading "승격 체크" [level=3] [ref=e1968]
+                      - paragraph [ref=e1969]: 이 항목을 통과하지 못하면 Core가 아니라 Candidate 또는 Lab에 남깁니다.
+                    - generic "관련 토큰" [ref=e1970]:
+                      - code [ref=e1971]: gate
+                  - list [ref=e1973]:
+                    - listitem [ref=e1974]:
+                      - generic [ref=e1975]: "1"
+                      - generic [ref=e1976]: 두 개 이상의 실제 화면에서 반복되거나, 한 화면이라도 제품 핵심 행동을 담당한다.
+                    - listitem [ref=e1977]:
+                      - generic [ref=e1978]: "2"
+                      - generic [ref=e1979]: 입력, 상태, 결과 중 최소 두 가지를 명확히 보여준다.
+                    - listitem [ref=e1980]:
+                      - generic [ref=e1981]: "3"
+                      - generic [ref=e1982]: 기존 primitive 조합으로 해결되지 않는 화면 문법이 있다.
+                    - listitem [ref=e1983]:
+                      - generic [ref=e1984]: "4"
+                      - generic [ref=e1985]: 사용 상태, 금지 조건, local-only 여부를 한 문장으로 설명할 수 있다.
+                    - listitem [ref=e1986]:
+                      - generic [ref=e1987]: "5"
+                      - generic [ref=e1988]: 모바일, 키보드 focus, loading/empty/error 상태가 검수됐다.
+                - generic [ref=e1989]:
+                  - generic [ref=e1990]:
+                    - generic [ref=e1991]:
+                      - heading "현재 패턴 결정" [level=3] [ref=e1992]
+                      - paragraph [ref=e1993]: 기존 specimen 중 살릴 것과 격리할 것을 먼저 분류합니다.
+                    - generic "관련 토큰" [ref=e1994]:
+                      - code [ref=e1995]: decision log
+                  - generic [ref=e1997]:
+                    - generic [ref=e1998]:
+                      - generic [ref=e1999]:
+                        - paragraph [ref=e2000]: Home motion
+                        - generic [ref=e2001]: Lab
+                      - generic [ref=e2002]:
+                        - paragraph [ref=e2003]: 브랜드 인상을 만드는 히어로/전환 아이디어
+                        - paragraph [ref=e2004]: 홈페이지에서는 한 화면에 하나의 대표 모션만 허용한다.
+                    - generic [ref=e2005]:
+                      - generic [ref=e2006]:
+                        - paragraph [ref=e2007]: Brand surfaces
+                        - generic [ref=e2008]: Lab
+                      - generic [ref=e2009]:
+                        - paragraph [ref=e2010]: 대표 CTA와 산출물 fallback에 쓸 수 있는 시그니처 표면
+                        - paragraph [ref=e2011]: Core primitive의 기본 배경으로 쓰지 않는다.
+                    - generic [ref=e2012]:
+                      - generic [ref=e2013]:
+                        - paragraph [ref=e2014]: Project card
+                        - generic [ref=e2015]: Candidate
+                      - generic [ref=e2016]:
+                        - paragraph [ref=e2017]: 프로젝트 맥락, 산출물, 기술 스택이 한 번에 읽히는 구조
+                        - paragraph [ref=e2018]: 브라우저 mockup과 과한 glow는 Lab에 둔다.
+                    - generic [ref=e2019]:
+                      - generic [ref=e2020]:
+                        - paragraph [ref=e2021]: Member card
+                        - generic [ref=e2022]: Candidate
+                      - generic [ref=e2023]:
+                        - paragraph [ref=e2024]: 사람, 역할, 파트, 링크를 압축해서 보여주는 반복 카드
+                        - paragraph [ref=e2025]: 프로필 장식보다 정보 계층을 먼저 고정한다.
+                    - generic [ref=e2026]:
+                      - generic [ref=e2027]:
+                        - paragraph [ref=e2028]: Dashboard cards
+                        - generic [ref=e2029]: Candidate
+                      - generic [ref=e2030]:
+                        - paragraph [ref=e2031]: 운영 수치, 기간, 추세, 상태를 같은 밀도로 보여주는 관리 표면
+                        - paragraph [ref=e2032]: KPI 숫자만 있는 장식 카드로 승격하지 않는다.
+                    - generic [ref=e2033]:
+                      - generic [ref=e2034]:
+                        - paragraph [ref=e2035]: Archive patterns
+                        - generic [ref=e2036]: Lab
+                      - generic [ref=e2037]:
+                        - paragraph [ref=e2038]: 세션 기록, 산출물 탐색, 필터 조합에서 필요한 화면 구조
+                        - paragraph [ref=e2039]: 실제 썸네일과 데이터 계약이 없으면 Core 기준으로 올리지 않는다.
+                    - generic [ref=e2040]:
+                      - generic [ref=e2041]:
+                        - paragraph [ref=e2042]: Detail layout
+                        - generic [ref=e2043]: Candidate
+                      - generic [ref=e2044]:
+                        - paragraph [ref=e2045]: 프로젝트/세션 상세의 본문, 메타, 사이드 액션 배치
+                        - paragraph [ref=e2046]: 상단 hero 장식보다 읽기 흐름과 액션 위치를 먼저 고정한다.
+                    - generic [ref=e2047]:
+                      - generic [ref=e2048]:
+                        - paragraph [ref=e2049]: Docs shell
+                        - generic [ref=e2050]: Candidate
+                      - generic [ref=e2051]:
+                        - paragraph [ref=e2052]: 사이드바, 본문, 목차, 이전/다음 이동의 문서 읽기 구조
+                        - paragraph [ref=e2053]: 실제 데이터 계약이 없는 큰 화면 mock은 기준으로 승격하지 않는다.
+                    - generic [ref=e2054]:
+                      - generic [ref=e2055]:
+                        - paragraph [ref=e2056]: Wiki shell
+                        - generic [ref=e2057]: Candidate
+                      - generic [ref=e2058]:
+                        - paragraph [ref=e2059]: 권한, 검색, 편집 상태가 드러나는 내부 지식베이스 구조
+                        - paragraph [ref=e2060]: 카드 쇼케이스가 아니라 데이터베이스 흐름으로 검증한다.
+                    - generic [ref=e2061]:
+                      - generic [ref=e2062]:
+                        - paragraph [ref=e2063]: Composite patterns
+                        - generic [ref=e2064]: Lab
+                      - generic [ref=e2065]:
+                        - paragraph [ref=e2066]: 여러 후보 패턴을 한 화면에서 조합해보는 검토용 구성
+                        - paragraph [ref=e2067]: 조합 자체를 production 템플릿으로 복사하지 않는다.
+          - generic [ref=e2068]:
+            - generic [ref=e2069]:
+              - heading "적용 원칙" [level=2] [ref=e2070]
+              - paragraph [ref=e2071]: Core를 실제 화면에 적용할 때 지켜야 할 최소 기준입니다.
+            - generic [ref=e2072]:
+              - generic [ref=e2073]:
+                - heading "적용" [level=3] [ref=e2076]
+                - list [ref=e2078]:
+                  - listitem [ref=e2079]:
+                    - generic [ref=e2083]: Core에 올릴 UI는 두 개 이상의 실제 화면에서 반복될 때만 승인한다.
+                  - listitem [ref=e2084]:
+                    - generic [ref=e2088]: Product Pattern은 입력, 상태, 결과 중 최소 두 가지를 보여줄 때만 후보로 둔다.
+                  - listitem [ref=e2089]:
+                    - generic [ref=e2093]: 새 스타일은 색, 간격, radius, shadow, motion token으로 설명할 수 있어야 한다.
+                  - listitem [ref=e2094]:
+                    - generic [ref=e2098]: 프로젝트, 문서, 위키, 관리자 화면은 실제 데이터와 다음 행동을 먼저 보여준다.
+              - generic [ref=e2099]:
+                - heading "제외" [level=3] [ref=e2102]
+                - list [ref=e2104]:
+                  - listitem [ref=e2105]:
+                    - generic [ref=e2110]: Lab의 모션, mock browser, glow, mesh를 홈페이지에 직접 복사하지 않는다.
+                  - listitem [ref=e2111]:
+                    - generic [ref=e2116]: 한 화면에서만 쓰는 장식 패턴을 디자인 시스템 기준처럼 노출하지 않는다.
+                  - listitem [ref=e2117]:
+                    - generic [ref=e2122]: 컴포넌트 이름만 만들고 loading, empty, error, focus 상태를 생략하지 않는다.
+                  - listitem [ref=e2123]:
+                    - generic [ref=e2128]: 프로젝트/세션 반복 카드에서 mesh fallback을 실제 산출물처럼 반복하지 않는다.
+                  - listitem [ref=e2129]:
+                    - generic [ref=e2134]: 디자인 시스템 페이지가 실제 홈페이지보다 더 화려해지게 두지 않는다.
+          - generic [ref=e2135]:
+            - generic [ref=e2136]:
+              - heading "반응형 기준" [level=2] [ref=e2137]
+              - paragraph [ref=e2138]: 320px부터 넓은 화면까지 정보 우선순위는 유지하고 배치만 바뀝니다.
+            - table [ref=e2141]:
+              - rowgroup [ref=e2142]:
+                - row [ref=e2143]:
+                  - columnheader "Range" [ref=e2144]
+                  - columnheader "Width" [ref=e2145]
+                  - columnheader "Behavior" [ref=e2146]
+              - rowgroup [ref=e2147]:
+                - row [ref=e2148]:
+                  - cell [ref=e2149]:
+                    - button "mobile 토큰 복사" [ref=e2150]: mobile
+                  - cell "< 640px" [ref=e2155]
+                  - cell "1열 레이아웃, 네비게이션 햄버거, 히어로 text-3xl" [ref=e2156]
+                - row [ref=e2157]:
+                  - cell [ref=e2158]:
+                    - button "tablet 토큰 복사" [ref=e2159]: tablet
+                  - cell "640-1023px" [ref=e2164]
+                  - cell "2열 그리드, 네비 수평 유지, 카드 2-up" [ref=e2165]
+                - row [ref=e2166]:
+                  - cell [ref=e2167]:
+                    - button "desktop 토큰 복사" [ref=e2168]: desktop
+                  - cell "1024-1279px" [ref=e2173]
+                  - cell "3열 그리드, 풀 네비, max-w-5xl 컨테이너" [ref=e2174]
+                - row [ref=e2175]:
+                  - cell [ref=e2176]:
+                    - button "wide 토큰 복사" [ref=e2177]: wide
+                  - cell ">= 1280px" [ref=e2182]
+                  - cell "컨텐츠 max-width 고정, 외곽 여백 확장" [ref=e2183]
+  - contentinfo [ref=e2184]:
+    - generic [ref=e2186]:
+      - generic [ref=e2187]:
+        - generic [ref=e2188]:
+          - link "멋쟁이사자처럼 로고 멋쟁이사자처럼 한국공학대학교" [ref=e2189] [cursor=pointer]:
+            - /url: /
+            - img "멋쟁이사자처럼 로고" [ref=e2190]
+            - generic [ref=e2191]: 멋쟁이사자처럼 한국공학대학교
+          - paragraph [ref=e2192]: 함께 성장하고, 함께 도전하는 IT 창업 동아리
+          - paragraph [ref=e2193]: Copyright © 2026 LIKELION TUK. All rights reserved.
+        - generic [ref=e2194]:
+          - link "카카오톡 채널" [ref=e2195] [cursor=pointer]:
+            - /url: https://pf.kakao.com/_example
+          - link "인스타그램" [ref=e2198] [cursor=pointer]:
+            - /url: https://instagram.com/likelion_tuk
+      - generic [ref=e2202]:
+        - link "프로젝트" [ref=e2203] [cursor=pointer]:
+          - /url: /projects
+        - link "아카이브" [ref=e2204] [cursor=pointer]:
+          - /url: /archive
+        - link "문서" [ref=e2205] [cursor=pointer]:
+          - /url: /docs
+  - button "Open Next.js Dev Tools" [ref=e2211] [cursor=pointer]
+  - alert [ref=e2215]

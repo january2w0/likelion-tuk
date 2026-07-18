@@ -23,86 +23,71 @@ const productGrammar = [
 
 const productPatterns = [
   {
-    name: "Page Shell",
+    name: "소개 / 홈",
     icon: LayoutPanelTop,
-    route: "all main routes",
-    surface: "page title + scope copy + primary route action",
-    input: "navigation or primary CTA",
-    state: "current route, auth/scope, loading boundary",
-    output: "next section preview or route result",
-    reject: "페이지마다 별도 glow, orb, hero 장식을 추가하는 경우",
+    route: "/",
+    surface: "대표 문장 + 활동 근거 + 프로젝트 진입",
+    input: "모집 확인, 프로젝트 탐색, 활동 기록 이동",
+    state: "모집 중, 모집 종료, 다음 세션, 공개 산출물",
+    output: "동아리 소개, 활동 근거, 참여 또는 탐색 경로",
+    reject: "대표 장면 뒤에 실제 활동과 산출물이 이어지지 않는 경우",
   },
   {
-    name: "Explorer",
+    name: "탐색 목록",
     icon: FolderSearch,
     route: "/projects, /archive",
-    surface: "search/filter + result list",
-    input: "keyword, cohort, track, status",
-    state: "selected filter, result count, empty",
-    output: "artifact cards, session records, detail links",
+    surface: "검색·필터 + 결과 수 + 비교 목록",
+    input: "검색어, 기수, 트랙, 공개 상태",
+    state: "선택된 필터, 결과 수, 빈 결과",
+    output: "프로젝트 산출물, 세션 기록, 상세 링크",
     reject: "필터만 있고 결과 상태가 없거나 이미지 wall처럼 보이는 경우",
   },
   {
-    name: "Artifact Card",
+    name: "산출물 카드",
     icon: PanelsTopLeft,
     route: "projects, sessions",
-    surface: "repeatable card for comparison",
-    input: "open detail, external link",
-    state: "review, published, archived",
-    output: "demo, repository, slides, team metadata",
+    surface: "비교 가능한 반복 카드",
+    input: "상세 열기, 외부 산출물 확인",
+    state: "검수 중, 공개, 보관됨",
+    output: "데모, 저장소, 발표자료, 팀 정보",
     reject: "mesh fallback, heavy glow, abstract thumbnail이 기본값인 경우",
   },
   {
-    name: "Detail + Info Hub",
+    name: "상세 + 정보 허브",
     icon: ArrowUpRight,
     route: "/projects/[id], /archive/[id]",
-    surface: "article body + sticky metadata/action hub",
-    input: "back, external action, copy link",
-    state: "published, pending, permission",
-    output: "problem, process, result, team, source links",
+    surface: "읽기 본문 + 고정 메타데이터·행동 허브",
+    input: "목록으로, 외부 산출물, 링크 복사",
+    state: "공개, 검수 중, 권한 필요",
+    output: "문제, 과정, 결과, 팀, 출처 링크",
     reject: "상단 hero 장식이 본문과 metadata보다 먼저 읽히는 경우",
   },
   {
-    name: "Docs/Wiki Surface",
+    name: "문서 / 위키",
     icon: FileText,
     route: "/docs, /wiki",
-    surface: "searchable knowledge base",
-    input: "search, copy, edit, auth",
-    state: "permission, saving, copied, error",
-    output: "article, code, profile rows, changed document",
+    surface: "검색 가능한 지식 문서",
+    input: "검색, 복사, 편집, 인증",
+    state: "권한, 저장 중, 복사됨, 오류",
+    output: "본문, 코드, 담당자, 변경 문서",
     reject: "문서형 페이지가 카드 쇼케이스처럼 구성되는 경우",
   },
   {
-    name: "Admin Status",
+    name: "운영 상태",
     icon: ShieldCheck,
     route: "/admin",
-    surface: "period + trend + exceptions + next action",
-    input: "approve, review, filter period",
-    state: "warning, pending, success, failed",
-    output: "handled item, metric, audit row",
+    surface: "기간 + 판단 기준 + 예외 + 다음 행동",
+    input: "승인, 검토, 기간 필터",
+    state: "주의, 대기, 완료, 실패",
+    output: "처리 항목, 변화, 감사 기록",
     reject: "큰 KPI 숫자만 있고 판단 기준과 다음 행동이 없는 경우",
   },
 ] as const;
 
-const surfaceExamples = [
-  {
-    title: "Project Explorer",
-    meta: "13기 · 프론트엔드 · 검수 중",
-    rows: ["Campus Map Builder", "분실물 알림봇", "세션 자료실"],
-    result: "8개 결과",
-  },
-  {
-    title: "Wiki Directory",
-    meta: "권한 필요 · 최근 수정 2건",
-    rows: ["운영진 온보딩", "세션 출석 규칙", "프로젝트 검수 체크"],
-    result: "편집 대기",
-  },
-  {
-    title: "Admin Review",
-    meta: "2026 Spring · pending",
-    rows: ["지원서 14건", "프로젝트 공개 3건", "문서 오류 1건"],
-    result: "다음 행동 4",
-  },
+const projectRows = [
+  ["Campus Map Builder", "13기 · Frontend", "검수 중"],
+  ["분실물 알림봇", "13기 · Backend", "공개"],
+  ["세션 자료실", "운영진 · Docs", "편집됨"],
 ] as const;
 
 const localOnlyPatterns = [
@@ -117,12 +102,12 @@ export function ProductPatternsSpecimen() {
       <SectionHeader
         title="Product Patterns"
         id="product-patterns"
-        index="16"
+        index="17"
         eyebrow="operating model"
       />
       <div className="grid gap-6">
         <SpecimenFrame
-          title="Design thesis"
+          title="공통 제품 문법"
           description="LIKELION TUK는 랜딩 페이지가 아니라 프로젝트, 세션, 멤버, 문서가 쌓이는 작은 캠퍼스 운영 제품입니다."
           tokens={["input", "state", "output"]}
         >
@@ -141,52 +126,85 @@ export function ProductPatternsSpecimen() {
         </SpecimenFrame>
 
         <SpecimenFrame
-          title="Route-backed surfaces"
-          description="아래 정도의 실제 정보 밀도가 있어야 제품 패턴 후보로 봅니다. 장식은 이 뒤에 붙습니다."
-          tokens={["evidence first", "no placeholder mesh"]}
+          title="페이지 유형의 실제 구조"
+          description="각 화면은 같은 카드를 반복하지 않고, 사용자가 해야 할 일에 맞는 서로 다른 정보 구조를 가집니다."
+          tokens={["home", "explorer", "docs", "admin"]}
         >
-          <div className="grid gap-3 lg:grid-cols-3">
-            {surfaceExamples.map((surface) => (
-              <article
-                key={surface.title}
-                className="ds-surface rounded-lg p-4 elevation-1"
-              >
-                <div className="flex items-start justify-between gap-3">
-                  <div>
-                    <h3 className="text-sm font-semibold text-foreground">
-                      {surface.title}
-                    </h3>
-                    <p className="mt-1 text-xs text-muted-foreground">
-                      {surface.meta}
-                    </p>
-                  </div>
-                  <Badge
-                    variant="outline"
-                    className="rounded-md border-primary/20 bg-primary/10 text-[10px] text-primary"
-                  >
-                    {surface.result}
-                  </Badge>
+          <div className="ds-page-patterns">
+            <article className="ds-page-pattern ds-page-pattern-home">
+              <div className="ds-pattern-copy">
+                <span>소개 / 홈</span>
+                <h3>
+                  <span>만드는 사람들이 보이는</span>
+                  <span>첫 화면</span>
+                </h3>
+                <p>한 개의 대표 장면 다음에 모집, 세션, 프로젝트와 데모데이의 실제 근거를 연결합니다.</p>
+              </div>
+              <div className="ds-home-evidence" aria-label="홈 화면에 필요한 활동 근거">
+                <div><strong>14기 모집</strong><span>지원 일정과 대상</span></div>
+                <div><strong>정규 세션</strong><span>최근 자료와 다음 일정</span></div>
+                <div><strong>팀 프로젝트</strong><span>데모와 저장소</span></div>
+              </div>
+            </article>
+
+            <article className="ds-page-pattern ds-page-pattern-explorer">
+              <div className="ds-explorer-toolbar">
+                <div>
+                  <span>프로젝트 탐색</span>
+                  <strong>8개 결과</strong>
                 </div>
-                <div className="mt-4 grid gap-2">
-                  {surface.rows.map((row) => (
-                    <div
-                      key={row}
-                      className="flex items-center justify-between gap-3 rounded-md border border-border bg-muted/60 px-3 py-2"
-                    >
-                      <span className="truncate text-xs text-muted-foreground">
-                        {row}
-                      </span>
-                      <span className="size-1.5 rounded-full bg-primary" />
-                    </div>
-                  ))}
+                <div className="ds-filter-summary" aria-label="적용된 필터">
+                  <span>13기</span><span>전체 트랙</span><span>공개 포함</span>
+                </div>
+              </div>
+              <div className="ds-explorer-results">
+                {projectRows.map(([name, meta, status]) => (
+                  <div key={name}>
+                    <strong>{name}</strong>
+                    <span>{meta}</span>
+                    <Badge variant="outline">{status}</Badge>
+                    <ArrowUpRight aria-hidden="true" />
+                  </div>
+                ))}
+              </div>
+            </article>
+
+            <div className="ds-page-pattern-pair">
+              <article className="ds-page-pattern ds-page-pattern-docs">
+                <div className="ds-pattern-copy">
+                  <span>문서 / 위키</span>
+                  <h3>읽기 흐름과 편집 상태</h3>
+                </div>
+                <div className="ds-docs-layout">
+                  <nav aria-label="문서 예시 목차">
+                    <strong>운영 문서</strong>
+                    <span>온보딩</span><span>세션 출석 규칙</span><span>프로젝트 검수</span>
+                  </nav>
+                  <div>
+                    <strong>세션 출석 규칙</strong>
+                    <p>마지막 수정 2026.03.14 · 운영진만 편집</p>
+                    <span>저장됨</span>
+                  </div>
                 </div>
               </article>
-            ))}
+
+              <article className="ds-page-pattern ds-page-pattern-admin">
+                <div className="ds-pattern-copy">
+                  <span>운영 화면</span>
+                  <h3>예외부터 확인하는 검토 목록</h3>
+                </div>
+                <dl>
+                  <div><dt>지원서 검토</dt><dd>14건 대기</dd></div>
+                  <div><dt>프로젝트 공개</dt><dd>3건 확인</dd></div>
+                  <div><dt>문서 오류</dt><dd>1건 수정 필요</dd></div>
+                </dl>
+              </article>
+            </div>
           </div>
         </SpecimenFrame>
 
         <SpecimenFrame
-          title="Promotion map"
+          title="패턴 구성표"
           description="작은 프로젝트에서는 새 컴포넌트보다 이 기준표가 더 중요합니다. 기준을 통과한 뒤에만 재사용 컴포넌트로 분리합니다."
           tokens={["Core", "Candidate", "Lab"]}
         >
@@ -217,21 +235,21 @@ export function ProductPatternsSpecimen() {
                   <div className="grid gap-2 text-sm leading-6 text-muted-foreground sm:grid-cols-3 xl:grid-cols-1">
                     <p>
                       <span className="font-mono text-[10px] uppercase text-primary">
-                        Surface
+                        구조
                       </span>
                       <br />
                       {pattern.surface}
                     </p>
                     <p>
                       <span className="font-mono text-[10px] uppercase text-primary">
-                        Input
+                        입력
                       </span>
                       <br />
                       {pattern.input}
                     </p>
                     <p>
                       <span className="font-mono text-[10px] uppercase text-primary">
-                        State
+                        상태
                       </span>
                       <br />
                       {pattern.state}
@@ -240,14 +258,14 @@ export function ProductPatternsSpecimen() {
                   <div className="grid gap-2 text-sm leading-6">
                     <p className="text-muted-foreground">
                       <span className="font-mono text-[10px] uppercase text-secondary">
-                        Output
+                        결과
                       </span>
                       <br />
                       {pattern.output}
                     </p>
                     <p className="text-muted-foreground/70">
                       <span className="font-mono text-[10px] uppercase text-muted-foreground">
-                        Reject when
+                        제외 조건
                       </span>
                       <br />
                       {pattern.reject}
@@ -260,7 +278,7 @@ export function ProductPatternsSpecimen() {
         </SpecimenFrame>
 
         <SpecimenFrame
-          title="Local-only visual patterns"
+          title="페이지 전용 시각 패턴"
           description="한 페이지의 인상을 만드는 연출은 필요하지만, 디자인 시스템 기준처럼 반복하지 않습니다."
           tokens={["Lab", "Local"]}
         >
@@ -274,7 +292,7 @@ export function ProductPatternsSpecimen() {
                   variant="outline"
                   className="mt-0.5 h-5 rounded-md border-secondary/30 bg-secondary/70 px-2 text-[10px] text-secondary-foreground dark:border-secondary/25 dark:bg-secondary/10 dark:text-secondary"
                 >
-                  limit
+                  제한
                 </Badge>
                 <span>{item}</span>
               </li>

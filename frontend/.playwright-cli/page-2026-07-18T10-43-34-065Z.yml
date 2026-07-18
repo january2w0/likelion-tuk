@@ -1,0 +1,1761 @@
+- generic:
+  - banner:
+    - navigation:
+      - link:
+        - /url: /
+        - generic: LIKELION TUK
+      - button
+  - main:
+    - generic:
+      - link:
+        - /url: "#design-system-content"
+        - text: 디자인 시스템 본문으로 건너뛰기
+      - generic:
+        - generic:
+          - generic:
+            - generic:
+              - paragraph: LIKELION TUK DESIGN SYSTEM
+              - heading [level=1]: 작게 유지되는 제품 기준.
+              - paragraph: 이 페이지는 프로젝트, 세션, 멤버, 문서가 쌓이는 작은 캠퍼스 운영 제품을 위한 기준만 남깁니다. 반복 primitive와 실제 제품 표면은 Core에 두고, 강한 연출과 일회성 장면은 Lab으로 분리합니다.
+              - generic:
+                - link:
+                  - /url: "#colors"
+                  - text: Core 기준 보기
+                - link:
+                  - /url: /design-system/lab
+                  - text: Lab 보기
+            - generic:
+              - generic:
+                - generic:
+                  - paragraph: Core surface
+                  - paragraph: 입력, 상태, 결과를 먼저 확인
+              - group:
+                - generic: 디자인 시스템 검색
+                - group:
+                  - group
+                  - searchbox
+              - generic:
+                - generic:
+                  - generic: Project
+                  - generic: Campus Map Builder
+                  - generic: 검수 중
+                - generic:
+                  - generic: Docs
+                  - generic: 세션 출석 규칙
+                  - generic: 편집됨
+                - generic:
+                  - generic: Archive
+                  - generic: 데모데이 발표자료
+                  - generic: 공개
+              - generic:
+                - generic:
+                  - generic: Input
+                  - generic: 검색, 필터, 편집, 복사처럼 사용자가 조작하는 표면을 먼저 둔다.
+                - generic:
+                  - generic: State
+                  - generic: 선택됨, 검수 중, 권한 필요, 저장됨처럼 현재 상태를 남긴다.
+                - generic:
+                  - generic: Output
+                  - generic: 산출물, 문서, 링크, 기록처럼 결과와 증거가 화면에 보여야 한다.
+                - generic:
+                  - generic: Limit
+                  - generic: 강한 visual은 한 화면에 하나만 쓰고 반복 카드에는 적용하지 않는다.
+        - generic:
+          - generic:
+            - generic: Core
+            - paragraph: 토큰과 primitive는 실제 route에서 반복될 때만 남깁니다.
+          - generic:
+            - generic: Product
+            - paragraph: 탐색, 산출물, 문서, 상세, 관리자 상태만 후보로 봅니다.
+          - generic:
+            - generic: Lab
+            - paragraph: 강한 모션, mockup, glow, mesh 실험은 별도 페이지로 격리합니다.
+          - generic:
+            - generic: Local
+            - paragraph: 한 화면의 인상용 연출은 해당 route 안에 둡니다.
+        - navigation:
+          - generic:
+            - link:
+              - /url: "#colors"
+              - text: 색상
+            - link:
+              - /url: "#typography"
+              - text: 타입
+            - link:
+              - /url: "#spacing"
+              - text: 간격
+            - link:
+              - /url: "#elevation"
+              - text: 깊이
+            - link:
+              - /url: "#shapes"
+              - text: 형태
+            - link:
+              - /url: "#motion"
+              - text: 모션
+            - link:
+              - /url: "#buttons"
+              - text: 버튼
+            - link:
+              - /url: "#inputs"
+              - text: 입력
+            - link:
+              - /url: "#tabs"
+              - text: 탭
+            - link:
+              - /url: "#badges"
+              - text: 배지
+            - link:
+              - /url: "#cards"
+              - text: 카드
+            - link:
+              - /url: "#navigation"
+              - text: 내비게이션
+            - link:
+              - /url: "#avatar"
+              - text: Avatar
+            - link:
+              - /url: "#empty"
+              - text: Empty
+            - link:
+              - /url: "#links"
+              - text: 링크
+            - link:
+              - /url: "#states"
+              - text: 상태
+            - link:
+              - /url: "#product-patterns"
+              - text: 제품 패턴
+            - link:
+              - /url: "#pattern-standards"
+              - text: 승격 기준
+            - link:
+              - /url: "#guidelines"
+              - text: 운영 원칙
+            - link:
+              - /url: "#responsive"
+              - text: 반응형
+        - main:
+          - generic:
+            - generic:
+              - generic:
+                - generic: "01"
+                - generic: foundation
+              - generic:
+                - heading [level=2]: Colors
+            - generic:
+              - paragraph: 토큰 기준 원천
+              - generic:
+                - code: "@/app/(main)/design-system/_data/tokens.ts"
+                - paragraph: 코드와 specimen은 이 파일을 기준으로 삼고 Markdown은 설명과 결정 기록만 유지합니다.
+            - generic:
+              - generic:
+                - generic:
+                  - heading [level=3]: Signal Ice
+                - generic:
+                  - paragraph: 빈 상태, 안내 표면, 얕은 강조
+                  - generic:
+                    - button "--secondary 토큰 복사": "--secondary"
+                    - generic: light oklch(0.94 0.045 205)
+                    - generic: dark oklch(0.82 0.08 205)
+              - generic:
+                - generic:
+                  - heading [level=3]: Action Sky
+                - generic:
+                  - paragraph: CTA, active, focus, corner mark
+                  - generic:
+                    - button "--primary 토큰 복사": "--primary"
+                    - generic: light oklch(0.63 0.18 235)
+                    - generic: dark oklch(0.72 0.16 232)
+              - generic:
+                - generic:
+                  - heading [level=3]: Process Cyan
+                - generic:
+                  - paragraph: 진행, 자료 수, 보조 active
+                  - generic:
+                    - button "--chart-3 토큰 복사": "--chart-3"
+                    - generic: light oklch(0.76 0.115 205)
+                    - generic: dark oklch(0.70 0.12 205)
+              - generic:
+                - generic:
+                  - heading [level=3]: Deep Sky
+                - generic:
+                  - paragraph: 차트, 링크 hover, 강한 정보 신호
+                  - generic:
+                    - button "--chart-4 토큰 복사": "--chart-4"
+                    - generic: light oklch(0.42 0.13 238)
+                    - generic: dark oklch(0.58 0.13 235)
+              - generic:
+                - generic:
+                  - heading [level=3]: Command Navy
+                - generic:
+                  - paragraph: 헤드라인, 코드 표면, 높은 대비 기준색
+                  - generic:
+                    - button "--chart-5 토큰 복사": "--chart-5"
+                    - generic: light oklch(0.27 0.07 230)
+                    - generic: dark oklch(0.34 0.08 232)
+            - generic:
+              - generic:
+                - generic:
+                  - table:
+                    - rowgroup:
+                      - row:
+                        - columnheader: Token
+                        - columnheader: Light
+                        - columnheader: Dark
+                        - columnheader: Usage
+                    - rowgroup:
+                      - row "--background 토큰 복사":
+                        - cell "--background 토큰 복사":
+                          - generic:
+                            - button "--background 토큰 복사": "--background"
+                        - cell: oklch(0.985 0.012 214)
+                        - cell: oklch(0.115 0.02 232)
+                        - cell: 페이지 바닥. 기본 런타임은 dark, light는 문서/본문형 화면용
+                      - row "--card 토큰 복사":
+                        - cell "--card 토큰 복사":
+                          - generic:
+                            - button "--card 토큰 복사": "--card"
+                        - cell: oklch(0.998 0.004 214)
+                        - cell: oklch(0.155 0.024 232)
+                        - cell: 반복 카드와 정보 패널
+                      - row "--muted 토큰 복사":
+                        - cell "--muted 토큰 복사":
+                          - generic:
+                            - button "--muted 토큰 복사": "--muted"
+                        - cell: oklch(0.965 0.01 215)
+                        - cell: oklch(0.20 0.026 232)
+                        - cell: 카드 내부 보조 행, skeleton, disabled
+                      - row "--accent 토큰 복사":
+                        - cell "--accent 토큰 복사":
+                          - generic:
+                            - button "--accent 토큰 복사": "--accent"
+                        - cell: oklch(0.94 0.045 205)
+                        - cell: oklch(0.235 0.048 228)
+                        - cell: 선택된 탭, hover 행, 현재 필터
+                      - row "--border 토큰 복사":
+                        - cell "--border 토큰 복사":
+                          - generic:
+                            - button "--border 토큰 복사": "--border"
+                        - cell: oklch(0.88 0.018 220)
+                        - cell: oklch(0.30 0.036 230)
+                        - cell: 구획선과 낮은 대비 border
+                      - row "--input 토큰 복사":
+                        - cell "--input 토큰 복사":
+                          - generic:
+                            - button "--input 토큰 복사": "--input"
+                        - cell: oklch(0.965 0.01 215)
+                        - cell: oklch(0.18 0.026 232)
+                        - cell: 검색, 폼, 편집 입력 표면
+              - generic:
+                - generic:
+                  - table:
+                    - rowgroup:
+                      - row:
+                        - columnheader: Token
+                        - columnheader: Light
+                        - columnheader: Dark
+                        - columnheader: Usage
+                    - rowgroup:
+                      - row "--foreground 토큰 복사":
+                        - cell "--foreground 토큰 복사":
+                          - generic:
+                            - button "--foreground 토큰 복사": "--foreground"
+                        - cell: oklch(0.20 0.035 232)
+                        - cell: oklch(0.96 0.008 220)
+                        - cell: 기본 텍스트 · 헤드라인, 본문
+                      - row "--muted-foreground 토큰 복사":
+                        - cell "--muted-foreground 토큰 복사":
+                          - generic:
+                            - button "--muted-foreground 토큰 복사": "--muted-foreground"
+                        - cell: oklch(0.48 0.035 225)
+                        - cell: oklch(0.74 0.035 220)
+                        - cell: 보조 텍스트 · 캡션, 메타데이터
+                      - row "--primary 토큰 복사":
+                        - cell "--primary 토큰 복사":
+                          - generic:
+                            - button "--primary 토큰 복사": "--primary"
+                        - cell: oklch(0.63 0.18 235)
+                        - cell: oklch(0.72 0.16 232)
+                        - cell: 주요 행동과 focus 신호
+                      - row "--secondary 토큰 복사":
+                        - cell "--secondary 토큰 복사":
+                          - generic:
+                            - button "--secondary 토큰 복사": "--secondary"
+                        - cell: oklch(0.94 0.045 205)
+                        - cell: oklch(0.82 0.08 205)
+                        - cell: 안내, 선택 배경, 부드러운 상태 신호
+                      - row "--ds-status-success 토큰 복사":
+                        - cell "--ds-status-success 토큰 복사":
+                          - generic:
+                            - button "--ds-status-success 토큰 복사": "--ds-status-success"
+                        - cell: oklch(0.48 0.14 155)
+                        - cell: oklch(0.76 0.14 155)
+                        - cell: 완료 · 공개 · 정상 동기화
+                      - row "--ds-status-warning 토큰 복사":
+                        - cell "--ds-status-warning 토큰 복사":
+                          - generic:
+                            - button "--ds-status-warning 토큰 복사": "--ds-status-warning"
+                        - cell: oklch(0.63 0.15 75)
+                        - cell: oklch(0.8 0.15 80)
+                        - cell: 주의 · 보완 필요 · 지연
+                      - row "--destructive 토큰 복사":
+                        - cell "--destructive 토큰 복사":
+                          - generic:
+                            - button "--destructive 토큰 복사": "--destructive"
+                        - cell: oklch(0.577 0.245 27.3)
+                        - cell: oklch(0.68 0.20 25)
+                        - cell: 에러 · 삭제 · 위험 동작
+                      - row "--ring 토큰 복사":
+                        - cell "--ring 토큰 복사":
+                          - generic:
+                            - button "--ring 토큰 복사": "--ring"
+                        - cell: oklch(0.63 0.18 235)
+                        - cell: oklch(0.72 0.16 232)
+                        - cell: 포커스 링 · 접근성 표시
+          - generic:
+            - generic:
+              - generic:
+                - generic: "02"
+                - generic: foundation
+              - generic:
+                - heading [level=2]: Typography
+            - generic:
+              - generic:
+                - table:
+                  - rowgroup:
+                    - row:
+                      - columnheader: Token
+                      - columnheader: Size
+                      - columnheader: Weight
+                      - columnheader: Line
+                      - columnheader: Usage
+                  - rowgroup:
+                    - row "hero-display 토큰 복사":
+                      - cell "hero-display 토큰 복사":
+                        - button "hero-display 토큰 복사": hero-display
+                      - cell: 36px mobile / 56px desktop
+                      - cell: "700"
+                      - cell: "1.08"
+                      - cell: 홈 hero처럼 첫 화면의 정체성을 말할 때만
+                    - row "section-title 토큰 복사":
+                      - cell "section-title 토큰 복사":
+                        - button "section-title 토큰 복사": section-title
+                      - cell: 24px mobile / 28px desktop
+                      - cell: "700"
+                      - cell: "1.15"
+                      - cell: 페이지 섹션 제목
+                    - row "title-lg 토큰 복사":
+                      - cell "title-lg 토큰 복사":
+                        - button "title-lg 토큰 복사": title-lg
+                      - cell: 20px (text-xl)
+                      - cell: 600-700
+                      - cell: "1.3"
+                      - cell: 카드 제목, 서브섹션, 상세 블록
+                    - row "title-md 토큰 복사":
+                      - cell "title-md 토큰 복사":
+                        - button "title-md 토큰 복사": title-md
+                      - cell: 18px (text-lg)
+                      - cell: "600"
+                      - cell: "1.4"
+                      - cell: 팀원 이름, 라벨
+                    - row "body-md 토큰 복사":
+                      - cell "body-md 토큰 복사":
+                        - button "body-md 토큰 복사": body-md
+                      - cell: 14px (text-sm)
+                      - cell: "400"
+                      - cell: "1.67"
+                      - cell: 본문, 설명, 기본 텍스트
+                    - row "caption 토큰 복사":
+                      - cell "caption 토큰 복사":
+                        - button "caption 토큰 복사": caption
+                      - cell: 12px (text-xs)
+                      - cell: "500"
+                      - cell: "1.33"
+                      - cell: 캡션, 메타데이터, 기수
+                    - row "mono 토큰 복사":
+                      - cell "mono 토큰 복사":
+                        - button "mono 토큰 복사": mono
+                      - cell: 14px (text-sm)
+                      - cell: "400"
+                      - cell: "1.5"
+                      - cell: 코드, 토큰명, 기술 라벨
+            - generic:
+              - generic:
+                - generic:
+                  - generic:
+                    - paragraph: type scale
+                    - heading [level=3]: 홈 첫 문장
+                  - generic:
+                    - generic: text-5xl
+                    - generic: font-semibold
+                    - generic: text-balance
+                - generic:
+                  - paragraph: 프로젝트 경험을 시스템으로 남깁니다.
+              - generic:
+                - generic:
+                  - generic:
+                    - paragraph: type scale
+                    - heading [level=3]: 섹션 제목
+                  - generic:
+                    - generic: text-2xl
+                    - generic: letter-spacing-0
+                - generic:
+                  - paragraph: 활동과 산출물을 같은 기준으로 정리합니다
+              - generic:
+                - generic:
+                  - generic:
+                    - paragraph: type scale
+                    - heading [level=3]: Body & Caption
+                  - generic:
+                    - generic: text-sm
+                    - generic: text-xs
+                    - generic: font-mono
+                - generic:
+                  - generic:
+                    - paragraph: 본문은 충분한 line-height와 muted foreground로 장시간 읽어도 부담이 없게 유지합니다.
+                    - paragraph: caption / metadata / token
+          - generic:
+            - generic:
+              - generic:
+                - generic: "03"
+                - generic: foundation
+              - generic:
+                - heading [level=2]: Spacing System
+            - generic:
+              - generic:
+                - table:
+                  - rowgroup:
+                    - row:
+                      - columnheader: Token
+                      - columnheader: Value
+                      - columnheader: Preview
+                      - columnheader: Usage
+                  - rowgroup:
+                    - row "xxs 토큰 복사":
+                      - cell "xxs 토큰 복사":
+                        - button "xxs 토큰 복사": xxs
+                      - cell: 2px
+                      - cell
+                      - cell: 인라인 micro-gap, 아이콘 오프셋
+                    - row "xs 토큰 복사":
+                      - cell "xs 토큰 복사":
+                        - button "xs 토큰 복사": xs
+                      - cell: 4px
+                      - cell
+                      - cell: 스워치 내부 패딩, 토글 인셋
+                    - row "sm 토큰 복사":
+                      - cell "sm 토큰 복사":
+                        - button "sm 토큰 복사": sm
+                      - cell: 8px
+                      - cell
+                      - cell: 뱃지 패딩, 인라인 gap, 카드 내부 micro
+                    - row "md 토큰 복사":
+                      - cell "md 토큰 복사":
+                        - button "md 토큰 복사": md
+                      - cell: 12px
+                      - cell
+                      - cell: 입력 필드 패딩, 버튼 내부 gap
+                    - row "lg 토큰 복사":
+                      - cell "lg 토큰 복사":
+                        - button "lg 토큰 복사": lg
+                      - cell: 16px
+                      - cell
+                      - cell: 카드 패딩 compact, 네비 아이템 gap
+                    - row "xl 토큰 복사":
+                      - cell "xl 토큰 복사":
+                        - button "xl 토큰 복사": xl
+                      - cell: 24px
+                      - cell
+                      - cell: 카드 패딩 default, 그리드 거터
+                    - row "xxl 토큰 복사":
+                      - cell "xxl 토큰 복사":
+                        - button "xxl 토큰 복사": xxl
+                      - cell: 32px
+                      - cell
+                      - cell: 카드 패딩 spacious, 섹션 내부 gap
+                    - row "section 토큰 복사":
+                      - cell "section 토큰 복사":
+                        - button "section 토큰 복사": section
+                      - cell: 64px
+                      - cell
+                      - cell: Core 문서 섹션 간 수직 리듬
+          - generic:
+            - generic:
+              - generic:
+                - generic: "04"
+                - generic: foundation
+              - generic:
+                - heading [level=2]: Elevation & Depth
+            - generic:
+              - generic:
+                - generic: elevation-0
+                - heading [level=3]: Flat
+                - paragraph: 문서 본문, 구획선만 있는 표면
+                - paragraph: shadow 없음
+              - generic:
+                - generic: elevation-1
+                - heading [level=3]: Panel
+                - paragraph: 기본 카드, 테이블, 폼 표면
+                - paragraph: inset hairline + 2px shadow
+              - generic:
+                - generic: elevation-2
+                - heading [level=3]: Raised
+                - paragraph: 선택된 카드, 중요한 artifact
+                - paragraph: 낮은 drop shadow
+              - generic:
+                - generic: elevation-3
+                - heading [level=3]: Overlay
+                - paragraph: popover, dropdown, sticky info hub
+                - paragraph: 중간 overlay shadow
+              - generic:
+                - generic: elevation-4
+                - heading [level=3]: Modal
+                - paragraph: dialog, modal, command surface
+                - paragraph: 가장 높은 overlay shadow
+          - generic:
+            - generic:
+              - generic:
+                - generic: "05"
+                - generic: foundation
+              - generic:
+                - heading [level=2]: Shapes
+            - generic:
+              - generic:
+                - generic:
+                  - generic:
+                    - heading [level=3]: radius-sm
+                    - paragraph: 배지, 테이블 행, 작은 상태 칩
+                  - generic: calc(0.375rem - 4px)
+              - generic:
+                - generic:
+                  - generic:
+                    - heading [level=3]: radius-md
+                    - paragraph: 입력 필드, segmented control
+                  - generic: calc(0.375rem - 2px)
+              - generic:
+                - generic:
+                  - generic:
+                    - heading [level=3]: radius-lg
+                    - paragraph: 버튼, 카드 내부 미디어
+                  - generic: 0.375rem
+              - generic:
+                - generic:
+                  - generic:
+                    - heading [level=3]: radius-xl
+                    - paragraph: 큰 제품 표면과 specimen frame
+                  - generic: calc(0.375rem + 4px)
+              - generic:
+                - generic:
+                  - generic:
+                    - heading [level=3]: pill
+                    - paragraph: 기존 클래스명은 유지하지만 시각적으로 pill을 만들지 않는다.
+                  - generic: deprecated
+              - generic:
+                - generic:
+                  - generic:
+                    - heading [level=3]: full
+                    - paragraph: 아바타, 원형 아이콘 버튼
+                  - generic: 9999px
+          - generic:
+            - generic:
+              - generic:
+                - generic: "06"
+                - generic: foundation
+              - generic:
+                - heading [level=2]: Motion
+            - generic:
+              - generic:
+                - generic:
+                  - table:
+                    - rowgroup:
+                      - row:
+                        - columnheader: Token
+                        - columnheader: Value
+                        - columnheader: Usage
+                    - rowgroup:
+                      - row "--duration-fast 토큰 복사":
+                        - cell "--duration-fast 토큰 복사":
+                          - button "--duration-fast 토큰 복사": "--duration-fast"
+                        - cell: 160ms
+                        - cell: hover, color, compact feedback
+                      - row "--duration-normal 토큰 복사":
+                        - cell "--duration-normal 토큰 복사":
+                          - button "--duration-normal 토큰 복사": "--duration-normal"
+                        - cell: 260ms
+                        - cell: card shadow, state transitions
+                      - row "--duration-enter 토큰 복사":
+                        - cell "--duration-enter 토큰 복사":
+                          - button "--duration-enter 토큰 복사": "--duration-enter"
+                        - cell: 520ms
+                        - cell: section reveal, first paint rhythm
+                      - row "--ease-default 토큰 복사":
+                        - cell "--ease-default 토큰 복사":
+                          - button "--ease-default 토큰 복사": "--ease-default"
+                        - cell: cubic-bezier(0.25, 0.1, 0.25, 1)
+                        - cell: general UI
+                      - row "--ease-spring 토큰 복사":
+                        - cell "--ease-spring 토큰 복사":
+                          - button "--ease-spring 토큰 복사": "--ease-spring"
+                        - cell: cubic-bezier(0.22, 1, 0.36, 1)
+                        - cell: lift, entrance, emphasis
+                      - row "--scale-press 토큰 복사":
+                        - cell "--scale-press 토큰 복사":
+                          - button "--scale-press 토큰 복사": "--scale-press"
+                        - cell: "0.97"
+                        - cell: button active feedback
+              - generic:
+                - generic:
+                  - generic:
+                    - heading [level=3]: Motion Contract
+                    - paragraph: 모션은 장식보다 저장, 복사, 선택처럼 상태가 바뀌는 순간에 먼저 배정합니다.
+                  - generic:
+                    - generic: feedback
+                    - generic: affordance
+                - generic:
+                  - generic:
+                    - button: 변경사항 저장
+                    - generic:
+                      - paragraph: 상태 피드백
+                      - paragraph: hover는 border와 색만 조정하고, 성공/오류 전환에 motion budget을 우선 사용합니다.
+          - generic:
+            - generic:
+              - generic:
+                - generic: "07"
+                - generic: primitive
+              - generic:
+                - heading [level=2]: Buttons
+            - generic:
+              - generic:
+                - generic:
+                  - generic:
+                    - heading [level=3]: 기본 버튼
+                    - paragraph: 버튼 변형, 아이콘 정렬, 비활성 상태, 포커스 처리를 하나의 간결한 리듬으로 맞춥니다.
+                  - generic:
+                    - generic: variant
+                    - generic: size
+                    - generic: focus-visible
+                - generic:
+                  - generic:
+                    - generic:
+                      - generic: 기본 변형
+                      - generic: 36 / 32 / 40
+                    - generic:
+                      - button: 기본
+                      - button: 보조
+                      - button: 외곽선
+                      - button: 고스트
+                      - button: 삭제
+                      - button
+                      - button [disabled]: 비활성
+                    - generic:
+                      - button: 작게
+                      - button: 큰 동작
+                      - paragraph: 채워진 버튼은 대표 행동에만 쓰고, 보조 행동은 어두운 캔버스 위에서 조용하게 유지합니다.
+              - generic:
+                - generic:
+                  - generic:
+                    - heading [level=3]: 경로 액션
+                    - paragraph: 경로 단위 CTA도 기본 버튼과 시각 리듬을 맞추되, 모든 행동이 강한 glow처럼 보이지 않게 제한합니다.
+                  - generic:
+                    - generic: variant=path
+                    - generic: variant=path-secondary
+                    - generic: size=path
+                    - generic: size=path-sm
+                - generic:
+                  - generic:
+                    - generic:
+                      - generic:
+                        - button: 지원하기
+                        - button: 가이드 내려받기
+                        - button: 작은 보조
+                    - generic:
+                      - button: 선택됨
+                      - button: 기본
+                      - button: 압축형
+                      - button [disabled]:
+                        - status
+                        - text: 저장 중…
+          - generic:
+            - generic:
+              - generic:
+                - generic: "08"
+                - generic: primitive
+              - generic:
+                - heading [level=2]: Inputs & Forms
+            - generic:
+              - generic:
+                - generic:
+                  - generic:
+                    - heading [level=3]: 검색 입력
+                    - paragraph: 아이콘, 단축키, 보조 설명, 포커스 링을 더하되 불필요한 장식 재료는 늘리지 않습니다.
+                  - generic:
+                    - generic: Input
+                    - generic: search
+                    - generic: focus
+                - generic:
+                  - generic:
+                    - group:
+                      - generic: 디자인 시스템 검색
+                      - group:
+                        - group
+                        - searchbox
+                        - group:
+                          - generic: ⌘ K
+                    - generic:
+                      - generic: 검색 입력은 한 줄 높이를 고정해 주변 레이아웃을 흔들지 않습니다.
+                      - generic: 준비됨
+              - generic:
+                - generic:
+                  - generic:
+                    - heading [level=3]: 입력 상태
+                    - paragraph: 기본, 비활성, 오류 상태는 같은 기준선을 유지하고 원인만 또렷하게 바꿉니다.
+                  - generic:
+                    - generic: default
+                    - generic: disabled
+                    - generic: invalid
+                - generic:
+                  - generic:
+                    - group:
+                      - generic: 기본 입력
+                      - textbox:
+                        - /placeholder: "예: 캠퍼스 맵 빌더…"
+                      - paragraph: 프로젝트 목록과 상세 화면에서 같은 이름을 사용합니다.
+                    - group:
+                      - generic: 비활성 입력
+                      - textbox [disabled]:
+                        - /placeholder: 승인 후 입력할 수 있습니다…
+                    - group:
+                      - generic: 오류 입력
+                      - textbox [invalid]:
+                        - /placeholder: "예: TUK-000…"
+                      - alert: TUK-000 형식으로 다시 입력하세요.
+                    - group:
+                      - generic: 트랙 선택
+                      - combobox:
+                        - generic: 프론트엔드
+          - generic:
+            - generic:
+              - generic:
+                - generic: "09"
+                - generic: primitive
+              - generic:
+                - heading [level=2]: Tabs & Chips
+            - generic:
+              - generic:
+                - generic:
+                  - generic:
+                    - heading [level=3]: 분할 탭
+                    - paragraph: 탭은 조용한 segmented control로 두고, 선택 상태만 명확하게 보이도록 합니다.
+                  - generic:
+                    - generic: Tabs
+                    - generic: selected
+                    - generic: content
+                - generic:
+                  - generic:
+                    - tablist:
+                      - tab [selected]: 요약
+                      - tab: 멤버
+                      - tab: 설정
+                    - tabpanel:
+                      - generic:
+                        - generic: 선택 상태가 콘텐츠 범위를 바꿉니다
+                        - generic: 선택됨
+              - generic:
+                - generic:
+                  - generic:
+                    - heading [level=3]: 필터 칩
+                    - paragraph: 칩은 작은 컨트롤이므로 선택 fill, 글자 대비, 숫자 간격, 테두리 무게가 모두 읽혀야 합니다.
+                  - generic:
+                    - generic: filter
+                    - generic: count
+                    - generic: selected
+                - generic:
+                  - generic:
+                    - generic: 필터 세트
+                    - group:
+                      - button [pressed]:
+                        - text: 전체
+                        - generic: "18"
+                      - button:
+                        - text: Frontend
+                        - generic: "8"
+                      - button:
+                        - text: Backend
+                        - generic: "6"
+                      - button:
+                        - text: React
+                        - generic: "5"
+                      - button:
+                        - text: 검수 완료
+                        - generic: "12"
+          - generic:
+            - generic:
+              - generic:
+                - generic: "10"
+                - generic: primitive
+              - generic:
+                - heading [level=2]: Badges
+            - generic:
+              - generic:
+                - generic:
+                  - heading [level=3]: 배지 용어
+                  - paragraph: 기수, 트랙, 기술 스택, 상태를 같은 크기와 밀도로 보여줍니다. 의미 없는 장식 badge는 만들지 않습니다.
+              - generic:
+                - generic:
+                  - generic: 13기
+                  - generic: 세션
+                  - generic: 자료 공개
+                  - generic: Frontend
+                  - generic: Backend
+                  - generic: React
+                  - generic: 검수 완료
+          - generic:
+            - generic:
+              - generic:
+                - generic: "11"
+                - generic: primitive
+              - generic:
+                - heading [level=2]: Cards
+            - generic:
+              - generic:
+                - generic:
+                  - generic: Session Record
+                  - generic: 세션, 문서, 공지처럼 읽기 우선인 정보 카드입니다.
+                - generic:
+                  - generic:
+                    - generic:
+                      - generic: 일정
+                      - generic: 2026. 3. 14.
+                    - generic:
+                      - generic: 상태
+                      - generic: 공개됨
+                    - generic:
+                      - generic: 자료
+                      - generic: slides + repo
+                - generic:
+                  - link:
+                    - /url: /archive
+                    - text: 세션 자료 열기
+              - generic:
+                - generic:
+                  - generic: Project Artifact
+                  - generic: 프로젝트 목록에서 비교와 선택을 돕는 카드입니다.
+                - generic:
+                  - generic:
+                    - generic:
+                      - paragraph: Campus Map Builder
+                      - paragraph: 13기 프론트엔드 · 지도 기반 편의시설 탐색
+                    - generic:
+                      - generic: React
+                      - generic: Map API
+                      - generic: 검수 중
+                - generic:
+                  - link:
+                    - /url: /projects
+                    - text: 데모 확인
+              - generic:
+                - generic:
+                  - generic: Artifact Preview
+                  - generic: mesh fallback보다 실제 결과물 구조가 먼저 보이는 미디어 프레임입니다.
+                - generic:
+                  - generic:
+                    - generic:
+                      - generic:
+                        - generic: preview.app
+                        - generic: live
+          - generic:
+            - generic:
+              - generic:
+                - generic: "12"
+                - generic: primitive
+              - generic:
+                - heading [level=2]: Navigation
+            - generic:
+              - generic:
+                - generic:
+                  - generic:
+                    - heading [level=3]: Route Header
+                    - paragraph: 목록형 페이지의 상단은 정체성보다 탐색 범위, 필터, 결과 상태를 먼저 보여줍니다.
+                  - generic:
+                    - generic: breadcrumb
+                    - generic: search
+                    - generic: result state
+                - generic:
+                  - generic:
+                    - generic:
+                      - link:
+                        - /url: /
+                        - text: 홈
+                      - generic: /
+                      - generic: 프로젝트
+                      - generic: 공개 18
+                    - generic:
+                      - generic:
+                        - heading [level=3]: 프로젝트 산출물
+                        - paragraph: 기수, 트랙, 검수 상태로 결과를 좁히고 실제 배포 링크와 저장소를 확인합니다.
+                      - group:
+                        - generic: 프로젝트 검색
+                        - group:
+                          - group
+                          - searchbox
+                    - generic:
+                      - group:
+                        - radio [checked]: 전체
+                        - radio: 13기
+                        - radio: 프론트엔드
+                        - radio: 검수 중
+                      - generic: 8개 결과
+              - generic:
+                - generic:
+                  - generic:
+                    - generic:
+                      - heading [level=3]: Primitive Inventory
+                      - paragraph: Core에 남기는 기본 컴포넌트만 나열합니다. 후보/실험 패턴은 Lab에서 따로 검수합니다.
+                  - generic:
+                    - generic:
+                      - link:
+                        - /url: "#buttons"
+                        - generic:
+                          - generic:
+                            - paragraph: Primitive
+                            - heading [level=3]: Button
+                        - paragraph: "@/components/ui/button"
+                        - paragraph: 기능형 버튼과 링크형 CTA를 구분하고 busy 상태에는 aria-busy와 진행 문구를 함께 제공
+                        - generic:
+                          - generic: default
+                          - generic: secondary
+                          - generic: outline
+                          - generic: ghost
+                          - generic: destructive
+                          - generic: disabled
+                          - generic: busy
+                          - generic: icon
+                      - link:
+                        - /url: "#inputs"
+                        - generic:
+                          - generic:
+                            - paragraph: Primitive
+                            - heading [level=3]: Field
+                        - paragraph: "@/components/ui/field"
+                        - paragraph: label, description, error의 id 계약을 입력 컨트롤과 함께 유지
+                        - generic:
+                          - generic: label
+                          - generic: description
+                          - generic: disabled
+                          - generic: invalid
+                          - generic: error
+                      - link:
+                        - /url: "#inputs"
+                        - generic:
+                          - generic:
+                            - paragraph: Primitive
+                            - heading [level=3]: InputGroup
+                        - paragraph: "@/components/ui/input-group"
+                        - paragraph: 검색 아이콘과 단축키가 있는 복합 입력의 기준 조합
+                        - generic:
+                          - generic: search
+                          - generic: addon
+                          - generic: focus-within
+                          - generic: invalid
+                      - link:
+                        - /url: "#inputs"
+                        - generic:
+                          - generic:
+                            - paragraph: Primitive
+                            - heading [level=3]: Select
+                        - paragraph: "@/components/ui/select"
+                        - paragraph: 짧은 단일 선택에 사용하고 label은 Field로 연결
+                        - generic:
+                          - generic: placeholder
+                          - generic: selected
+                          - generic: disabled
+                          - generic: invalid
+                      - link:
+                        - /url: "#tabs"
+                        - generic:
+                          - generic:
+                            - paragraph: Primitive
+                            - heading [level=3]: Tabs
+                        - paragraph: "@/components/ui/tabs"
+                        - paragraph: 같은 화면 안의 콘텐츠 보기 전환에만 사용
+                        - generic:
+                          - generic: selected
+                          - generic: focus
+                          - generic: content
+                      - link:
+                        - /url: "#tabs"
+                        - generic:
+                          - generic:
+                            - paragraph: Primitive
+                            - heading [level=3]: ToggleGroup
+                        - paragraph: "@/components/ui/toggle-group"
+                        - paragraph: 필터와 선택 칩은 Button 배열이 아니라 선택 의미가 있는 ToggleGroup으로 구성
+                        - generic:
+                          - generic: single
+                          - generic: multiple
+                          - generic: selected
+                          - generic: focus
+                      - link:
+                        - /url: "#badges"
+                        - generic:
+                          - generic:
+                            - paragraph: Primitive
+                            - heading [level=3]: Badge
+                        - paragraph: "@/components/ui/badge"
+                        - paragraph: 기수, 트랙, 상태 표시에 쓰이는 작은 정보 단위
+                        - generic:
+                          - generic: default
+                          - generic: secondary
+                          - generic: outline
+                          - generic: track
+                          - generic: status
+                      - link:
+                        - /url: "#cards"
+                        - generic:
+                          - generic:
+                            - paragraph: Primitive
+                            - heading [level=3]: Card
+                        - paragraph: "@/components/ui/card"
+                        - paragraph: 프로젝트명, 일정, 상태, 외부 링크가 장식보다 먼저 읽혀야 함
+                        - generic:
+                          - generic: record
+                          - generic: artifact
+                          - generic: media
+                          - generic: selected
+                          - generic: empty-ready
+                      - link:
+                        - /url: "#states"
+                        - generic:
+                          - generic:
+                            - paragraph: Primitive
+                            - heading [level=3]: Table
+                        - paragraph: "@/components/ui/table"
+                        - paragraph: 운영 목록은 열 제목과 상태를 유지하고 대체 상태도 같은 결과 영역을 사용
+                        - generic:
+                          - generic: default
+                          - generic: loading
+                          - generic: empty
+                          - generic: error
+                      - link:
+                        - /url: "#states"
+                        - generic:
+                          - generic:
+                            - paragraph: Primitive
+                            - heading [level=3]: Alert
+                        - paragraph: "@/components/ui/alert"
+                        - paragraph: 비동기 결과는 문제만 알리지 않고 복구 방법 또는 다음 확인 위치를 제공
+                        - generic:
+                          - generic: success
+                          - generic: error
+                          - generic: next action
+                          - generic: aria-live
+                      - link:
+                        - /url: "#states"
+                        - generic:
+                          - generic:
+                            - paragraph: Primitive
+                            - heading [level=3]: Skeleton & Spinner
+                        - paragraph: "@/components/ui/skeleton, @/components/ui/spinner"
+                        - paragraph: 시각적 진행 표시와 보조기기용 상태 문구를 함께 제공
+                        - generic:
+                          - generic: loading
+                          - generic: busy
+                          - generic: screen-reader label
+                      - link:
+                        - /url: "#states"
+                        - generic:
+                          - generic:
+                            - paragraph: Primitive
+                            - heading [level=3]: AlertDialog
+                        - paragraph: "@/components/ui/alert-dialog"
+                        - paragraph: 되돌리기 어려운 행동은 대상과 결과를 다시 말한 뒤 확인
+                        - generic:
+                          - generic: trigger
+                          - generic: confirm
+                          - generic: cancel
+                          - generic: focus return
+                      - link:
+                        - /url: "#avatar"
+                        - generic:
+                          - generic:
+                            - paragraph: Primitive
+                            - heading [level=3]: Avatar
+                        - paragraph: "@/components/ui/avatar"
+                        - paragraph: 운영진/팀원 카드에서 반복되는 식별자
+                        - generic:
+                          - generic: fallback
+                          - generic: track dot
+                          - generic: stack
+                      - link:
+                        - /url: "#empty"
+                        - generic:
+                          - generic:
+                            - paragraph: Primitive
+                            - heading [level=3]: Empty
+                        - paragraph: "@/components/ui/empty"
+                        - paragraph: 프로젝트, 상세, 관리자 화면의 빈 상태를 공통화
+                        - generic:
+                          - generic: neutral
+                          - generic: actionable
+                          - generic: data-empty
+                      - link:
+                        - /url: "#links"
+                        - generic:
+                          - generic:
+                            - paragraph: Primitive
+                            - heading [level=3]: Link
+                        - paragraph: native anchor / Button render
+                        - paragraph: 탐색에는 링크를 사용하고 외부 이동과 새 탭 여부를 명시
+                        - generic:
+                          - generic: internal
+                          - generic: external
+                          - generic: visited
+                          - generic: focus
+                - generic:
+                  - generic:
+                    - generic:
+                      - heading [level=3]: Docs Navigation Rule
+                      - paragraph: 문서형 화면은 카드 쇼케이스가 아니라 찾기, 읽기, 복사, 검증 흐름이 먼저 보여야 합니다.
+                    - generic:
+                      - generic: docs
+                      - generic: toc
+                      - generic: copy
+                  - generic:
+                    - generic:
+                      - generic:
+                        - generic: Search
+                        - generic: 문서명, 세션명, 코드 예제를 바로 찾는다.
+                      - generic:
+                        - generic: Index
+                        - generic: 좌측 또는 상단 목차가 현재 위치를 유지한다.
+                      - generic:
+                        - generic: State
+                        - generic: 권한 없음, 복사 완료, 저장 중 상태가 화면에 남는다.
+          - generic:
+            - generic:
+              - generic:
+                - generic: "13"
+                - generic: primitive
+              - generic:
+                - heading [level=2]: Avatar
+            - generic:
+              - generic:
+                - generic:
+                  - heading [level=3]: 아바타 스택
+                  - paragraph: fallback 이니셜, 트랙 점, 테두리 링, 겹침 표현을 하나의 작은 identity 체계로 맞춥니다.
+              - generic:
+                - generic:
+                  - generic:
+                    - list:
+                      - listitem:
+                        - generic: LT
+                        - generic: 브랜드
+                      - listitem:
+                        - generic: FE
+                        - generic: 프론트엔드
+                      - listitem:
+                        - generic: BE
+                        - generic: 백엔드
+                  - generic:
+                    - generic:
+                      - img:
+                        - generic: P
+                        - generic: D
+                        - generic: F
+                        - generic: B
+                      - generic:
+                        - generic: S
+                        - generic: M
+                        - generic: L
+          - generic:
+            - generic:
+              - generic:
+                - generic: "14"
+                - generic: primitive
+              - generic:
+                - heading [level=2]: Empty State
+            - generic:
+              - generic:
+                - generic:
+                  - generic:
+                    - heading [level=3]: 기본 빈 상태
+                    - paragraph: 빈 상태는 아이콘 하나, 이유 하나, 충분한 표면 대비만으로 차분하게 보여줍니다.
+                  - generic:
+                    - generic: Empty
+                    - generic: EmptyMedia
+                - generic:
+                  - generic:
+                    - generic:
+                      - generic: 프로젝트가 없습니다
+                      - generic: 해당 범위에 아직 표시할 항목이 없습니다.
+              - generic:
+                - generic:
+                  - generic:
+                    - heading [level=3]: 행동이 있는 빈 상태
+                    - paragraph: 사용자가 복구할 수 있는 상태라면 대표 행동 하나와 조용한 보조 행동 하나만 노출합니다.
+                  - generic:
+                    - generic: EmptyContent
+                    - generic: Button
+                - generic:
+                  - generic:
+                    - generic:
+                      - generic: 검색 결과가 없습니다
+                      - generic: 키워드를 줄이거나 선택한 필터를 초기화하세요.
+                    - generic:
+                      - button: 필터 초기화
+                      - button: 전체 보기
+          - generic:
+            - generic:
+              - generic:
+                - generic: "15"
+                - generic: primitive
+              - generic:
+                - heading [level=2]: Inline Links
+            - generic:
+              - generic:
+                - generic:
+                  - heading [level=3]: Link Treatments
+                  - paragraph: 본문 링크, 내부 탐색, 외부 링크를 구분하고 hover·focus·visited 상태를 유지합니다.
+              - generic:
+                - generic:
+                  - link:
+                    - /url: "#product-patterns"
+                    - text: 제품 패턴 보기
+                  - link:
+                    - /url: /projects
+                    - text: 프로젝트 아카이브
+                  - link:
+                    - /url: https://nextjs.org/docs
+                    - text: API reference
+                    - generic: 새 탭에서 열림
+          - generic:
+            - generic:
+              - generic:
+                - generic: "16"
+                - generic: primitive
+              - generic:
+                - heading [level=2]: Feedback & Data States
+            - generic:
+              - generic:
+                - generic:
+                  - generic:
+                    - heading [level=3]: 비동기 피드백
+                    - paragraph: 진행 중에는 busy 상태를, 완료·실패 후에는 다음 행동이 포함된 메시지를 같은 자리에서 제공합니다.
+                  - generic:
+                    - generic: aria-busy
+                    - generic: aria-live
+                    - generic: Alert
+                    - generic: Spinner
+                - generic:
+                  - generic:
+                    - generic:
+                      - button [disabled]:
+                        - status
+                        - text: 저장 중…
+                      - paragraph: 요청이 시작된 뒤에만 버튼을 비활성화합니다.
+                    - status:
+                      - generic: 프로젝트가 저장되었습니다
+                      - generic: 공개 전 검수 목록에서 링크와 README 상태를 확인하세요.
+                    - alert:
+                      - generic: 자료를 불러오지 못했습니다
+                      - generic: 네트워크 연결을 확인한 뒤 다시 시도하세요.
+              - generic:
+                - generic:
+                  - generic:
+                    - heading [level=3]: 파괴적 행동 확인
+                    - paragraph: 삭제처럼 되돌리기 어려운 행동은 대상과 결과를 다시 말하고 명시적인 확인을 받습니다.
+                  - generic:
+                    - generic: AlertDialog
+                    - generic: focus return
+                    - generic: destructive
+                - generic:
+                  - generic:
+                    - generic:
+                      - paragraph: 데모데이 발표자료
+                      - paragraph: 공개 링크 1개와 연결된 아카이브 기록이 있습니다.
+                    - button [expanded]: 발표자료 삭제
+              - generic:
+                - generic:
+                  - generic:
+                    - heading [level=3]: 데이터 테이블
+                    - paragraph: 열 제목, 상태, 날짜, 다음 행동이 비교 가능한 밀도로 유지되어야 합니다.
+                  - generic:
+                    - generic: Table
+                    - generic: tabular-nums
+                    - generic: status
+                - generic:
+                  - generic:
+                    - generic:
+                      - table:
+                        - rowgroup:
+                          - row:
+                            - columnheader: 프로젝트
+                            - columnheader: 상태
+                            - columnheader: 수정일
+                        - rowgroup:
+                          - row:
+                            - cell: Campus Map Builder
+                            - cell:
+                              - generic: 검수 중
+                            - cell: 2026.07.18
+                          - row:
+                            - cell: Session Archive
+                            - cell:
+                              - generic: 공개
+                            - cell: 2026.07.16
+              - generic:
+                - generic:
+                  - generic:
+                    - heading [level=3]: 테이블 대체 상태
+                    - paragraph: loading·empty·error는 테이블 바깥의 임시 장식이 아니라 동일한 결과 영역을 대체합니다.
+                  - generic:
+                    - generic: Skeleton
+                    - generic: empty
+                    - generic: error
+                - generic:
+                  - generic:
+                    - status:
+                      - generic: 프로젝트 목록을 불러오는 중…
+                    - generic:
+                      - generic:
+                        - paragraph: 표시할 프로젝트가 없습니다
+                        - paragraph: 필터를 초기화하거나 첫 프로젝트를 등록하세요.
+                    - generic:
+                      - generic:
+                        - paragraph: 목록 동기화 실패
+                        - paragraph: 연결을 확인한 뒤 다시 불러오세요.
+                      - button: 다시 불러오기
+          - generic:
+            - generic:
+              - generic:
+                - generic: "17"
+                - generic: operating model
+              - generic:
+                - heading [level=2]: Product Patterns
+            - generic:
+              - generic:
+                - generic:
+                  - generic:
+                    - heading [level=3]: Design thesis
+                    - paragraph: LIKELION TUK는 랜딩 페이지가 아니라 프로젝트, 세션, 멤버, 문서가 쌓이는 작은 캠퍼스 운영 제품입니다.
+                  - generic:
+                    - generic: input
+                    - generic: state
+                    - generic: output
+                - generic:
+                  - generic:
+                    - generic:
+                      - paragraph: Input
+                      - paragraph: 검색어, 기수/트랙 필터, 문서 탐색, 위키 편집 인증
+                    - generic:
+                      - paragraph: State
+                      - paragraph: 선택됨, 결과 없음, 권한 필요, 저장 중, 검수 중, 공개됨
+                    - generic:
+                      - paragraph: Output
+                      - paragraph: 프로젝트 산출물, GitHub/demo 링크, 세션 자료, 멤버 프로필, 편집된 문서
+              - generic:
+                - generic:
+                  - generic:
+                    - heading [level=3]: Route-backed surfaces
+                    - paragraph: 아래 정도의 실제 정보 밀도가 있어야 제품 패턴 후보로 봅니다. 장식은 이 뒤에 붙습니다.
+                  - generic:
+                    - generic: evidence first
+                    - generic: no placeholder mesh
+                - generic:
+                  - generic:
+                    - article:
+                      - generic:
+                        - generic:
+                          - heading [level=3]: Project Explorer
+                          - paragraph: 13기 · 프론트엔드 · 검수 중
+                        - generic: 8개 결과
+                      - generic:
+                        - generic: Campus Map Builder
+                        - generic: 분실물 알림봇
+                        - generic: 세션 자료실
+                    - article:
+                      - generic:
+                        - generic:
+                          - heading [level=3]: Wiki Directory
+                          - paragraph: 권한 필요 · 최근 수정 2건
+                        - generic: 편집 대기
+                      - generic:
+                        - generic: 운영진 온보딩
+                        - generic: 세션 출석 규칙
+                        - generic: 프로젝트 검수 체크
+                    - article:
+                      - generic:
+                        - generic:
+                          - heading [level=3]: Admin Review
+                          - paragraph: 2026 Spring · pending
+                        - generic: 다음 행동 4
+                      - generic:
+                        - generic: 지원서 14건
+                        - generic: 프로젝트 공개 3건
+                        - generic: 문서 오류 1건
+              - generic:
+                - generic:
+                  - generic:
+                    - heading [level=3]: Promotion map
+                    - paragraph: 작은 프로젝트에서는 새 컴포넌트보다 이 기준표가 더 중요합니다. 기준을 통과한 뒤에만 재사용 컴포넌트로 분리합니다.
+                  - generic:
+                    - generic: Core
+                    - generic: Candidate
+                    - generic: Lab
+                - generic:
+                  - generic:
+                    - generic:
+                      - generic:
+                        - generic:
+                          - generic:
+                            - heading [level=3]: Page Shell
+                            - paragraph: all main routes
+                      - generic:
+                        - paragraph: Surface page title + scope copy + primary route action
+                        - paragraph: Input navigation or primary CTA
+                        - paragraph: State current route, auth/scope, loading boundary
+                      - generic:
+                        - paragraph: Output next section preview or route result
+                        - paragraph: Reject when 페이지마다 별도 glow, orb, hero 장식을 추가하는 경우
+                    - generic:
+                      - generic:
+                        - generic:
+                          - generic:
+                            - heading [level=3]: Explorer
+                            - paragraph: /projects, /archive
+                      - generic:
+                        - paragraph: Surface search/filter + result list
+                        - paragraph: Input keyword, cohort, track, status
+                        - paragraph: State selected filter, result count, empty
+                      - generic:
+                        - paragraph: Output artifact cards, session records, detail links
+                        - paragraph: Reject when 필터만 있고 결과 상태가 없거나 이미지 wall처럼 보이는 경우
+                    - generic:
+                      - generic:
+                        - generic:
+                          - generic:
+                            - heading [level=3]: Artifact Card
+                            - paragraph: projects, sessions
+                      - generic:
+                        - paragraph: Surface repeatable card for comparison
+                        - paragraph: Input open detail, external link
+                        - paragraph: State review, published, archived
+                      - generic:
+                        - paragraph: Output demo, repository, slides, team metadata
+                        - paragraph: Reject when mesh fallback, heavy glow, abstract thumbnail이 기본값인 경우
+                    - generic:
+                      - generic:
+                        - generic:
+                          - generic:
+                            - heading [level=3]: Detail + Info Hub
+                            - paragraph: /projects/[id], /archive/[id]
+                      - generic:
+                        - paragraph: Surface article body + sticky metadata/action hub
+                        - paragraph: Input back, external action, copy link
+                        - paragraph: State published, pending, permission
+                      - generic:
+                        - paragraph: Output problem, process, result, team, source links
+                        - paragraph: Reject when 상단 hero 장식이 본문과 metadata보다 먼저 읽히는 경우
+                    - generic:
+                      - generic:
+                        - generic:
+                          - generic:
+                            - heading [level=3]: Docs/Wiki Surface
+                            - paragraph: /docs, /wiki
+                      - generic:
+                        - paragraph: Surface searchable knowledge base
+                        - paragraph: Input search, copy, edit, auth
+                        - paragraph: State permission, saving, copied, error
+                      - generic:
+                        - paragraph: Output article, code, profile rows, changed document
+                        - paragraph: Reject when 문서형 페이지가 카드 쇼케이스처럼 구성되는 경우
+                    - generic:
+                      - generic:
+                        - generic:
+                          - generic:
+                            - heading [level=3]: Admin Status
+                            - paragraph: /admin
+                      - generic:
+                        - paragraph: Surface period + trend + exceptions + next action
+                        - paragraph: Input approve, review, filter period
+                        - paragraph: State warning, pending, success, failed
+                      - generic:
+                        - paragraph: Output handled item, metric, audit row
+                        - paragraph: Reject when 큰 KPI 숫자만 있고 판단 기준과 다음 행동이 없는 경우
+              - generic:
+                - generic:
+                  - generic:
+                    - heading [level=3]: Local-only visual patterns
+                    - paragraph: 한 페이지의 인상을 만드는 연출은 필요하지만, 디자인 시스템 기준처럼 반복하지 않습니다.
+                  - generic:
+                    - generic: Lab
+                    - generic: Local
+                - generic:
+                  - list:
+                    - listitem:
+                      - generic: limit
+                      - generic: Hero typing, coverflow, one-off track artwork는 Lab 또는 해당 page local component로 둔다.
+                    - listitem:
+                      - generic: limit
+                      - generic: About/Roadmap처럼 한 화면의 인상을 위한 interaction은 Core primitive로 승격하지 않는다.
+                    - listitem:
+                      - generic: limit
+                      - generic: Mesh/gradient text는 product evidence가 없는 placeholder를 가리는 용도로 반복하지 않는다.
+          - generic:
+            - generic:
+              - generic:
+                - generic: "18"
+                - generic: governance
+              - generic:
+                - heading [level=2]: Pattern Promotion Model
+            - generic:
+              - generic:
+                - generic:
+                  - generic:
+                    - heading [level=3]: Lifecycle
+                    - paragraph: 좋은 UI를 모두 기준으로 올리지 않습니다. 상태를 나눠서 production 기준과 실험을 분리합니다.
+                  - generic:
+                    - generic: Core
+                    - generic: Candidate
+                    - generic: Lab
+                    - generic: Reject
+                - generic:
+                  - generic:
+                    - generic:
+                      - table:
+                        - rowgroup:
+                          - row:
+                            - columnheader: Status
+                            - columnheader: Meaning
+                            - columnheader: Examples
+                        - rowgroup:
+                          - row:
+                            - cell:
+                              - generic: Core
+                            - cell: 홈페이지와 주요 라우트에서 바로 써도 되는 production 기준
+                            - cell: Button, Input, Badge, Card surface, Link, Empty state
+                          - row:
+                            - cell:
+                              - generic: Candidate
+                            - cell: 실제 화면에서 검증 중인 제품 패턴. 구조와 금지 조건을 함께 문서화
+                            - cell: Project card, Member card, Docs shell, Wiki row
+                          - row:
+                            - cell:
+                              - generic: Lab
+                            - cell: 살릴 수는 있지만 기준으로 쓰면 톤을 흔드는 실험
+                            - cell: Brand surface, Coverflow, Hero typing, Carousel modal
+                          - row:
+                            - cell:
+                              - generic: Reject
+                            - cell: 제품 표면 없이 장식만 있거나, 한 화면의 연출을 기준처럼 반복하려는 패턴
+                            - cell: Legacy glow card, duplicated filter pill, one-off mock screen
+              - generic:
+                - generic:
+                  - generic:
+                    - generic:
+                      - heading [level=3]: Promotion checklist
+                      - paragraph: 이 항목을 통과하지 못하면 Core가 아니라 Candidate 또는 Lab에 남깁니다.
+                    - generic: gate
+                  - generic:
+                    - list:
+                      - listitem:
+                        - generic: "1"
+                        - generic: 두 개 이상의 실제 화면에서 반복되거나, 한 화면이라도 제품 핵심 행동을 담당한다.
+                      - listitem:
+                        - generic: "2"
+                        - generic: 입력, 상태, 결과 중 최소 두 가지를 명확히 보여준다.
+                      - listitem:
+                        - generic: "3"
+                        - generic: 기존 primitive 조합으로 해결되지 않는 화면 문법이 있다.
+                      - listitem:
+                        - generic: "4"
+                        - generic: 사용 상태, 금지 조건, local-only 여부를 한 문장으로 설명할 수 있다.
+                      - listitem:
+                        - generic: "5"
+                        - generic: 모바일, 키보드 focus, loading/empty/error 상태가 검수됐다.
+                - generic:
+                  - generic:
+                    - generic:
+                      - heading [level=3]: Current pattern decisions
+                      - paragraph: 기존 specimen 중 살릴 것과 격리할 것을 먼저 분류합니다.
+                    - generic: decision log
+                  - generic:
+                    - generic:
+                      - generic:
+                        - generic:
+                          - paragraph: Home motion
+                          - generic: Lab
+                        - generic:
+                          - paragraph: 브랜드 인상을 만드는 히어로/전환 아이디어
+                          - paragraph: 홈페이지에서는 한 화면에 하나의 대표 모션만 허용한다.
+                      - generic:
+                        - generic:
+                          - paragraph: Brand surfaces
+                          - generic: Lab
+                        - generic:
+                          - paragraph: 대표 CTA와 산출물 fallback에 쓸 수 있는 시그니처 표면
+                          - paragraph: Core primitive의 기본 배경으로 쓰지 않는다.
+                      - generic:
+                        - generic:
+                          - paragraph: Project card
+                          - generic: Candidate
+                        - generic:
+                          - paragraph: 프로젝트 맥락, 산출물, 기술 스택이 한 번에 읽히는 구조
+                          - paragraph: 브라우저 mockup과 과한 glow는 Lab에 둔다.
+                      - generic:
+                        - generic:
+                          - paragraph: Member card
+                          - generic: Candidate
+                        - generic:
+                          - paragraph: 사람, 역할, 파트, 링크를 압축해서 보여주는 반복 카드
+                          - paragraph: 프로필 장식보다 정보 계층을 먼저 고정한다.
+                      - generic:
+                        - generic:
+                          - paragraph: Dashboard cards
+                          - generic: Candidate
+                        - generic:
+                          - paragraph: 운영 수치, 기간, 추세, 상태를 같은 밀도로 보여주는 관리 표면
+                          - paragraph: KPI 숫자만 있는 장식 카드로 승격하지 않는다.
+                      - generic:
+                        - generic:
+                          - paragraph: Archive patterns
+                          - generic: Lab
+                        - generic:
+                          - paragraph: 세션 기록, 산출물 탐색, 필터 조합에서 필요한 화면 구조
+                          - paragraph: 실제 썸네일과 데이터 계약이 없으면 Core 기준으로 올리지 않는다.
+                      - generic:
+                        - generic:
+                          - paragraph: Detail layout
+                          - generic: Candidate
+                        - generic:
+                          - paragraph: 프로젝트/세션 상세의 본문, 메타, 사이드 액션 배치
+                          - paragraph: 상단 hero 장식보다 읽기 흐름과 액션 위치를 먼저 고정한다.
+                      - generic:
+                        - generic:
+                          - paragraph: Docs shell
+                          - generic: Candidate
+                        - generic:
+                          - paragraph: 사이드바, 본문, 목차, 이전/다음 이동의 문서 읽기 구조
+                          - paragraph: 실제 데이터 계약이 없는 큰 화면 mock은 기준으로 승격하지 않는다.
+                      - generic:
+                        - generic:
+                          - paragraph: Wiki shell
+                          - generic: Candidate
+                        - generic:
+                          - paragraph: 권한, 검색, 편집 상태가 드러나는 내부 지식베이스 구조
+                          - paragraph: 카드 쇼케이스가 아니라 데이터베이스 흐름으로 검증한다.
+                      - generic:
+                        - generic:
+                          - paragraph: Composite patterns
+                          - generic: Lab
+                        - generic:
+                          - paragraph: 여러 후보 패턴을 한 화면에서 조합해보는 검토용 구성
+                          - paragraph: 조합 자체를 production 템플릿으로 복사하지 않는다.
+          - generic:
+            - generic:
+              - generic:
+                - generic: "19"
+                - generic: governance
+              - generic:
+                - heading [level=2]: Do's and Don'ts
+            - generic:
+              - generic:
+                - generic:
+                  - generic:
+                    - heading [level=3]: Do
+                - generic:
+                  - list:
+                    - listitem:
+                      - generic: Core에 올릴 UI는 두 개 이상의 실제 화면에서 반복될 때만 승인한다.
+                    - listitem:
+                      - generic: Product Pattern은 입력, 상태, 결과 중 최소 두 가지를 보여줄 때만 후보로 둔다.
+                    - listitem:
+                      - generic: 새 스타일은 색, 간격, radius, shadow, motion token으로 설명할 수 있어야 한다.
+                    - listitem:
+                      - generic: 프로젝트, 문서, 위키, 관리자 화면은 실제 데이터와 다음 행동을 먼저 보여준다.
+              - generic:
+                - generic:
+                  - generic:
+                    - heading [level=3]: Don't
+                - generic:
+                  - list:
+                    - listitem:
+                      - generic: Lab의 모션, mock browser, glow, mesh를 홈페이지에 직접 복사하지 않는다.
+                    - listitem:
+                      - generic: 한 화면에서만 쓰는 장식 패턴을 디자인 시스템 기준처럼 노출하지 않는다.
+                    - listitem:
+                      - generic: 컴포넌트 이름만 만들고 loading, empty, error, focus 상태를 생략하지 않는다.
+                    - listitem:
+                      - generic: 프로젝트/세션 반복 카드에서 mesh fallback을 실제 산출물처럼 반복하지 않는다.
+                    - listitem:
+                      - generic: 디자인 시스템 페이지가 실제 홈페이지보다 더 화려해지게 두지 않는다.
+          - generic:
+            - generic:
+              - generic:
+                - generic: "20"
+                - generic: governance
+              - generic:
+                - heading [level=2]: Responsive Behavior
+            - generic:
+              - generic:
+                - table:
+                  - rowgroup:
+                    - row:
+                      - columnheader: Range
+                      - columnheader: Width
+                      - columnheader: Behavior
+                  - rowgroup:
+                    - row "mobile 토큰 복사":
+                      - cell "mobile 토큰 복사":
+                        - button "mobile 토큰 복사": mobile
+                      - cell: < 640px
+                      - cell: 1열 레이아웃, 네비게이션 햄버거, 히어로 text-3xl
+                    - row "tablet 토큰 복사":
+                      - cell "tablet 토큰 복사":
+                        - button "tablet 토큰 복사": tablet
+                      - cell: 640-1023px
+                      - cell: 2열 그리드, 네비 수평 유지, 카드 2-up
+                    - row "desktop 토큰 복사":
+                      - cell "desktop 토큰 복사":
+                        - button "desktop 토큰 복사": desktop
+                      - cell: 1024-1279px
+                      - cell: 3열 그리드, 풀 네비, max-w-5xl 컨테이너
+                    - row "wide 토큰 복사":
+                      - cell "wide 토큰 복사":
+                        - button "wide 토큰 복사": wide
+                      - cell: ">= 1280px"
+                      - cell: 컨텐츠 max-width 고정, 외곽 여백 확장
+  - contentinfo:
+    - generic:
+      - generic:
+        - generic:
+          - link:
+            - /url: /
+            - generic: 멋쟁이사자처럼 한국공학대학교
+          - paragraph: 함께 성장하고, 함께 도전하는 IT 창업 동아리
+          - paragraph: Copyright © 2026 LIKELION TUK. All rights reserved.
+        - generic:
+          - link:
+            - /url: https://pf.kakao.com/_example
+          - link:
+            - /url: https://instagram.com/likelion_tuk
+      - generic:
+        - link:
+          - /url: /projects
+          - text: 프로젝트
+        - link:
+          - /url: /archive
+          - text: 아카이브
+        - link:
+          - /url: /docs
+          - text: 문서
+  - button "Open Next.js Dev Tools" [ref=e2160] [cursor=pointer]
+  - alert
+  - alertdialog [ref=e2177]:
+    - generic [ref=e2178]:
+      - heading "발표자료를 삭제할까요?" [level=2] [ref=e2179]
+      - paragraph [ref=e2180]: “데모데이 발표자료”와 공개 링크가 목록에서 제거됩니다. 이 작업은 되돌릴 수 없습니다.
+    - generic [ref=e2181]:
+      - button "취소" [active] [ref=e2182] [cursor=pointer]
+      - button "발표자료 삭제" [ref=e2183] [cursor=pointer]

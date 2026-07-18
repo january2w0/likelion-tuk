@@ -3,17 +3,31 @@ import {
   CheckCircle2,
   FileText,
   Filter,
-  Search,
   ShieldCheck,
   Users,
 } from "lucide-react";
 
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
+import {
+  Field,
+  FieldDescription,
+  FieldError,
+  FieldGroup,
+  FieldLabel,
+} from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 
+import { CoreSearchField } from "../_components/core-search-field";
 import { SectionHeader } from "../_components/section-header";
+import { SemanticBadge } from "../_components/semantic-badge";
 import { SpecimenFrame } from "../_components/specimen-frame";
 
 const filterChips = [
@@ -41,17 +55,12 @@ export function ControlSpecimen() {
             tokens={["Input", "search", "focus"]}
           >
             <div className="rounded-lg border-0 bg-background/35 p-3 elevation-1">
-              <label className="input-focus-glow flex h-12 items-center gap-3 rounded-md border border-input bg-muted/25 px-3 text-sm text-muted-foreground">
-                <Search className="size-4 text-secondary" />
-                <span className="sr-only">검색</span>
-                <Input
-                  className="h-10 border-0 bg-transparent px-0 shadow-none focus-visible:ring-0"
-                  placeholder="컴포넌트, 페이지, 토큰 검색"
-                />
-                <kbd className="hidden rounded-sm border border-border bg-background/70 px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground sm:inline-flex">
-                  ⌘K
-                </kbd>
-              </label>
+              <CoreSearchField
+                id="component-search"
+                label="디자인 시스템 검색"
+                placeholder="예: 버튼, 프로젝트 카드, 성공 상태…"
+                shortcut="⌘ K"
+              />
               <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-border/70 pt-3 text-xs text-muted-foreground">
                 <span>
                   검색 입력은 한 줄 높이를 고정해 주변 레이아웃을 흔들지
@@ -69,31 +78,66 @@ export function ControlSpecimen() {
             description="기본, 비활성, 오류 상태는 같은 기준선을 유지하고 원인만 또렷하게 바꿉니다."
             tokens={["default", "disabled", "invalid"]}
           >
-            <div className="grid gap-3 rounded-lg border-0 bg-background/35 p-3 elevation-1">
-              <label className="grid gap-1.5">
-                <span className="text-xs font-medium text-muted-foreground">
+            <FieldGroup className="gap-4 rounded-lg border-0 bg-background/35 p-3 elevation-1">
+              <Field className="gap-1.5">
+                <FieldLabel htmlFor="project-name" className="text-xs text-muted-foreground">
                   기본 입력
-                </span>
-                <Input placeholder="값을 입력하세요" />
-              </label>
-              <label className="grid gap-1.5">
-                <span className="text-xs font-medium text-muted-foreground">
+                </FieldLabel>
+                <Input
+                  id="project-name"
+                  name="project-name"
+                  autoComplete="off"
+                  placeholder="예: 캠퍼스 맵 빌더…"
+                />
+                <FieldDescription className="text-xs">
+                  프로젝트 목록과 상세 화면에서 같은 이름을 사용합니다.
+                </FieldDescription>
+              </Field>
+              <Field data-disabled="true" className="gap-1.5">
+                <FieldLabel htmlFor="approved-name" className="text-xs text-muted-foreground">
                   비활성 입력
-                </span>
-                <Input placeholder="승인 후 입력할 수 있습니다" disabled />
-              </label>
-              <label className="grid gap-1.5">
-                <span className="flex items-center gap-1.5 text-xs font-medium text-destructive">
+                </FieldLabel>
+                <Input
+                  id="approved-name"
+                  name="approved-name"
+                  autoComplete="off"
+                  placeholder="승인 후 입력할 수 있습니다…"
+                  disabled
+                />
+              </Field>
+              <Field data-invalid="true" className="gap-1.5">
+                <FieldLabel htmlFor="student-id" className="flex items-center gap-1.5 text-xs text-destructive">
                   <AlertCircle className="size-3.5" />
                   오류 입력
-                </span>
-                <Input placeholder="예: TUK-000" aria-invalid />
-                <span className="text-xs leading-5 text-muted-foreground">
-                  상태 설명은 입력 바로 아래에 붙여 원인과 다음 행동을 놓치지
-                  않게 합니다.
-                </span>
-              </label>
-            </div>
+                </FieldLabel>
+                <Input
+                  id="student-id"
+                  name="student-id"
+                  autoComplete="off"
+                  placeholder="예: TUK-000…"
+                  aria-invalid="true"
+                  aria-describedby="student-id-error"
+                />
+                <FieldError id="student-id-error">
+                  TUK-000 형식으로 다시 입력하세요.
+                </FieldError>
+              </Field>
+              <Field className="gap-1.5">
+                <FieldLabel htmlFor="track-select" className="text-xs text-muted-foreground">
+                  트랙 선택
+                </FieldLabel>
+                <Select defaultValue="frontend" name="track">
+                  <SelectTrigger id="track-select" className="w-full">
+                    <SelectValue placeholder="트랙 선택…" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="design">기획·디자인</SelectItem>
+                    <SelectItem value="frontend">프론트엔드</SelectItem>
+                    <SelectItem value="backend">백엔드</SelectItem>
+                  </SelectContent>
+                </Select>
+              </Field>
+            </FieldGroup>
           </SpecimenFrame>
         </div>
       </section>
@@ -156,21 +200,27 @@ export function ControlSpecimen() {
                 <Filter className="size-3.5 text-secondary" />
                 필터 세트
               </div>
-              <div className="flex flex-wrap gap-2">
+              <ToggleGroup
+                type="multiple"
+                defaultValue={filterChips.filter((chip) => chip.active).map((chip) => chip.label)}
+                variant="outline"
+                aria-label="프로젝트 필터"
+                className="flex w-full flex-wrap justify-start gap-2 shadow-none"
+              >
                 {filterChips.map((chip) => (
-                  <Button
+                  <ToggleGroupItem
                     key={chip.label}
-                    type="button"
-                    variant={chip.active ? "path" : "path-secondary"}
-                    size="path-sm"
+                    value={chip.label}
+                    aria-label={`${chip.label} 필터`}
+                    className="h-8 flex-none rounded-md border border-border px-3 text-xs data-[state=on]:border-primary data-[state=on]:bg-primary data-[state=on]:text-primary-foreground"
                   >
                     {chip.label}
-                    <span className="font-mono text-[10px] opacity-70">
+                    <span className="font-mono text-[10px] tabular-nums opacity-70">
                       {chip.count}
                     </span>
-                  </Button>
+                  </ToggleGroupItem>
                 ))}
-              </div>
+              </ToggleGroup>
             </div>
           </SpecimenFrame>
         </div>
@@ -188,45 +238,30 @@ export function ControlSpecimen() {
           description="기수, 트랙, 기술 스택, 상태를 같은 크기와 밀도로 보여줍니다. 의미 없는 장식 badge는 만들지 않습니다."
         >
           <div className="flex flex-wrap gap-2">
-            <Badge className="rounded-md border border-primary/20 bg-primary/10 text-primary">
+            <SemanticBadge tone="cohort">
               13기
-            </Badge>
-            <Badge
-              variant="outline"
-              className="rounded-md border-border bg-muted/70 text-muted-foreground"
-            >
-              <FileText className="size-3" />
+            </SemanticBadge>
+            <SemanticBadge tone="neutral">
+              <FileText className="size-3" aria-hidden="true" />
               세션
-            </Badge>
-            <Badge
-              variant="outline"
-              className="rounded-md border-secondary/30 bg-secondary/10 text-secondary"
-            >
-              <CheckCircle2 className="size-3" />
+            </SemanticBadge>
+            <SemanticBadge tone="success">
+              <CheckCircle2 className="size-3" aria-hidden="true" />
               자료 공개
-            </Badge>
-            <Badge
-              variant="outline"
-              className="rounded-md border-primary/20 bg-primary/5 text-primary"
-            >
+            </SemanticBadge>
+            <SemanticBadge tone="frontend">
               Frontend
-            </Badge>
-            <Badge
-              variant="outline"
-              className="rounded-md border-secondary/25 bg-secondary/10 text-secondary"
-            >
+            </SemanticBadge>
+            <SemanticBadge tone="backend">
               Backend
-            </Badge>
-            <Badge
-              variant="outline"
-              className="rounded-md border-border bg-muted/70 font-mono text-[10px] text-muted-foreground"
-            >
+            </SemanticBadge>
+            <SemanticBadge tone="technology" translate="no">
               React
-            </Badge>
-            <Badge className="rounded-md border border-secondary/25 bg-secondary/10 text-[10px] text-secondary">
-              <Users className="size-3" />
+            </SemanticBadge>
+            <SemanticBadge tone="success">
+              <Users className="size-3" aria-hidden="true" />
               검수 완료
-            </Badge>
+            </SemanticBadge>
           </div>
         </SpecimenFrame>
       </section>

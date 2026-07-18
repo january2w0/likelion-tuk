@@ -13,9 +13,11 @@ import {
   spacingTokens,
   surfaceColors,
   textColors,
+  tokenAuthority,
   typographySpecs,
 } from "../_data/tokens";
 import { motionTokens } from "../_data/foundations";
+import { LayoutSystemSpecimen } from "./system-foundations-specimen";
 
 export function FoundationSpecimen() {
   return (
@@ -27,42 +29,43 @@ export function FoundationSpecimen() {
           index="01"
           eyebrow="foundation"
         />
-        <div className="mb-8 grid gap-3 md:grid-cols-5">
-          {brandColors.map((color) => (
-            <div
-              key={color.token}
-              className="overflow-hidden rounded-lg bg-card elevation-1"
+        <div className="mb-5 flex flex-col gap-1 rounded-md border border-primary/20 bg-primary/5 px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
+          <p className="text-sm font-semibold text-foreground">
+            토큰 기준 원천
+          </p>
+          <div className="min-w-0 text-right">
+            <code
+              className="font-mono text-xs text-primary"
+              title={tokenAuthority.source}
+              translate="no"
             >
-              <div className="flex items-center gap-3 border-b border-border p-3">
-                <span
-                  className="size-8 rounded border border-border"
-                  style={{
-                    background: `linear-gradient(90deg, ${color.hex} 0 50%, ${color.darkHex} 50% 100%)`,
-                  }}
-                />
-                <h3 className="min-w-0 text-sm font-semibold text-foreground">
-                  {color.name}
-                </h3>
+              tokens.ts
+            </code>
+            <p className="mt-1 text-xs text-muted-foreground">
+              {tokenAuthority.rule}
+            </p>
+          </div>
+        </div>
+        <div className="ds-color-ribbon mb-8">
+          {brandColors.map((color) => (
+            <article key={color.token}>
+              <div
+                className="ds-color-pair"
+                aria-label={`${color.name} 라이트와 다크 색상`}
+              >
+                <span style={{ backgroundColor: color.hex }} />
+                <span style={{ backgroundColor: color.darkHex }} />
               </div>
-              <div className="p-3">
-                <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
-                  {color.role}
-                </p>
-                <div className="mt-3 flex flex-col gap-1.5">
-                  <TokenCode>{color.token}</TokenCode>
-                  <span className="font-mono text-[11px] text-muted-foreground">
-                    light {color.oklch}
-                  </span>
-                  <span className="font-mono text-[11px] text-muted-foreground">
-                    dark {color.darkOklch}
-                  </span>
-                </div>
+              <div className="ds-color-copy">
+                <h3>{color.name}</h3>
+                <p>{color.role}</p>
+                <TokenCode>{color.token}</TokenCode>
               </div>
-            </div>
+            </article>
           ))}
         </div>
 
-        <div className="grid gap-6 lg:grid-cols-2">
+        <div className="grid gap-6">
           <TokenTable
             rows={surfaceColors}
             getRowKey={(row) => row.token}
@@ -237,6 +240,8 @@ export function FoundationSpecimen() {
         </div>
       </section>
 
+      <LayoutSystemSpecimen />
+
       <section>
         <SectionHeader
           title="Spacing System"
@@ -392,4 +397,3 @@ export function FoundationSpecimen() {
     </>
   );
 }
-

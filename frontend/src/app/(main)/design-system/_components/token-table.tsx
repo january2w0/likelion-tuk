@@ -27,7 +27,7 @@ export function TokenTable<T>({
       )}
     >
       <div className="overflow-x-auto">
-        <table className="spec-table w-full min-w-[680px] border-collapse text-left text-sm">
+        <table className="spec-table w-full border-collapse text-left text-sm">
           <thead>
             <tr className="border-b border-border font-mono text-[10px] uppercase text-muted-foreground">
               {columns.map((column) => (
@@ -46,6 +46,7 @@ export function TokenTable<T>({
                 {columns.map((column) => (
                   <td
                     key={column.header}
+                    data-label={column.header}
                     className={cn("px-4 py-3 align-middle", column.className)}
                   >
                     {column.render(row)}

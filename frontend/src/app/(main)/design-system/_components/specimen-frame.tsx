@@ -20,36 +20,33 @@ export function SpecimenFrame({
   return (
     <section
       className={cn(
-        "ds-surface min-w-0 overflow-hidden rounded-lg elevation-1",
+        "ds-specimen min-w-0",
         className,
       )}
     >
-      <div className="grid gap-4 border-b border-border px-4 py-4 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-start sm:px-5">
+      <div className="ds-specimen-head">
         <div className="min-w-0">
-          {eyebrow && <p className="eyebrow mb-2">{eyebrow}</p>}
-          <h3 className="text-base font-semibold leading-snug text-foreground">
+          {eyebrow && <p className="ds-specimen-label">{eyebrow}</p>}
+          <h3>
             {title}
           </h3>
           {description && (
-            <p className="mt-1 max-w-2xl text-sm leading-6 text-muted-foreground text-pretty">
+            <p className="ds-specimen-description">
               {description}
             </p>
           )}
         </div>
         {tokens.length > 0 && (
-          <div className="flex flex-wrap gap-1.5 sm:max-w-[280px] sm:justify-end">
+          <div className="ds-specimen-tokens" aria-label="관련 토큰">
             {tokens.map((token) => (
-              <span
-                key={token}
-                className="ds-token-badge inline-flex rounded-sm px-2 py-1 font-mono text-[10px] leading-none"
-              >
+              <code key={token}>
                 {token}
-              </span>
+              </code>
             ))}
           </div>
         )}
       </div>
-      <div className="min-w-0 p-4 sm:p-5">{children}</div>
+      <div className="ds-specimen-body">{children}</div>
     </section>
   );
 }

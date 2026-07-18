@@ -1,6 +1,7 @@
 import { ArrowRight, Download, Plus, Search, Trash2 } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
+import { Spinner } from "@/components/ui/spinner"
 
 import { SectionHeader } from "../_components/section-header"
 import { SpecimenFrame } from "../_components/specimen-frame"
@@ -24,18 +25,18 @@ export function ButtonSpecimen() {
             </div>
             <div className="flex flex-wrap items-center gap-2.5">
               <Button>
-                <Plus data-icon="inline-start" />
+                <Plus data-icon="inline-start" aria-hidden="true" />
                 기본
               </Button>
               <Button variant="secondary">보조</Button>
               <Button variant="outline">외곽선</Button>
               <Button variant="ghost">고스트</Button>
               <Button variant="destructive">
-                <Trash2 data-icon="inline-start" />
+                <Trash2 data-icon="inline-start" aria-hidden="true" />
                 삭제
               </Button>
               <Button size="icon-sm" aria-label="검색">
-                <Search />
+                <Search aria-hidden="true" />
               </Button>
               <Button disabled>비활성</Button>
             </div>
@@ -45,7 +46,7 @@ export function ButtonSpecimen() {
               </Button>
               <Button size="lg">
                 큰 동작
-                <ArrowRight data-icon="inline-end" />
+                <ArrowRight data-icon="inline-end" aria-hidden="true" />
               </Button>
               <p className="text-xs leading-5 text-muted-foreground">
                 채워진 버튼은 대표 행동에만 쓰고, 보조 행동은 어두운 캔버스 위에서 조용하게 유지합니다.
@@ -64,11 +65,11 @@ export function ButtonSpecimen() {
               <div className="flex flex-wrap items-center gap-2.5">
                 <Button type="button" variant="path" size="path">
                   지원하기
-                  <ArrowRight data-icon="inline-end" />
+                  <ArrowRight data-icon="inline-end" aria-hidden="true" />
                 </Button>
                 <Button type="button" variant="path-secondary" size="path">
                   가이드 내려받기
-                  <Download data-icon="inline-start" />
+                  <Download data-icon="inline-start" aria-hidden="true" />
                 </Button>
                 <Button type="button" variant="path-secondary" size="path-sm">
                   작은 보조
@@ -84,6 +85,10 @@ export function ButtonSpecimen() {
               </Button>
               <Button type="button" variant="path-secondary" size="path-sm">
                 압축형
+              </Button>
+              <Button type="button" disabled aria-busy="true">
+                <Spinner aria-label="저장 중" />
+                저장 중…
               </Button>
             </div>
           </div>

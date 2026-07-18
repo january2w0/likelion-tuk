@@ -111,10 +111,10 @@ const promotionChecks = [
 export function PatternStandardsSpecimen() {
   return (
     <section>
-      <SectionHeader title="Pattern Promotion Model" id="pattern-standards" index="17" eyebrow="governance" />
+      <SectionHeader title="Pattern Promotion Model" id="pattern-standards" index="18" eyebrow="governance" />
       <div className="grid gap-6">
         <SpecimenFrame
-          title="Lifecycle"
+          title="패턴 생명주기"
           description="좋은 UI를 모두 기준으로 올리지 않습니다. 상태를 나눠서 production 기준과 실험을 분리합니다."
           tokens={["Core", "Candidate", "Lab", "Reject"]}
         >
@@ -143,7 +143,7 @@ export function PatternStandardsSpecimen() {
 
         <div className="grid gap-6 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)]">
           <SpecimenFrame
-            title="Promotion checklist"
+            title="승격 체크"
             description="이 항목을 통과하지 못하면 Core가 아니라 Candidate 또는 Lab에 남깁니다."
             tokens={["gate"]}
           >
@@ -160,7 +160,7 @@ export function PatternStandardsSpecimen() {
           </SpecimenFrame>
 
           <SpecimenFrame
-            title="Current pattern decisions"
+            title="현재 패턴 결정"
             description="기존 specimen 중 살릴 것과 격리할 것을 먼저 분류합니다."
             tokens={["decision log"]}
           >

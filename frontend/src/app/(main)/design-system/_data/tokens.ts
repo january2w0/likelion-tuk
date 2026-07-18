@@ -1,3 +1,8 @@
+export const tokenAuthority = {
+  source: "@/app/(main)/design-system/_data/tokens.ts",
+  rule: "코드와 specimen은 이 파일을 기준으로 삼고 Markdown은 설명과 결정 기록만 유지합니다.",
+} as const
+
 export const brandColors = [
   {
     name: "Signal Ice",
@@ -92,6 +97,22 @@ export const textColors = [
 
 export const semanticColors = [
   {
+    name: "Success",
+    token: "--ds-status-success",
+    oklch: "oklch(0.48 0.14 155)",
+    darkOklch: "oklch(0.76 0.14 155)",
+    desc: "완료 · 공개 · 정상 동기화",
+    className: "text-[var(--ds-status-success)]",
+  },
+  {
+    name: "Warning",
+    token: "--ds-status-warning",
+    oklch: "oklch(0.63 0.15 75)",
+    darkOklch: "oklch(0.8 0.15 80)",
+    desc: "주의 · 보완 필요 · 지연",
+    className: "text-[var(--ds-status-warning)]",
+  },
+  {
     name: "Destructive",
     token: "--destructive",
     oklch: "oklch(0.577 0.245 27.3)",
@@ -130,17 +151,17 @@ export const trackColors = [
 export const typographySpecs = [
   {
     token: "hero-display",
-    size: "64-72px",
-    weight: "600-700",
-    lineHeight: "1.02",
+    size: "36px mobile / 56px desktop",
+    weight: "700",
+    lineHeight: "1.08",
     letterSpacing: "0",
     use: "홈 hero처럼 첫 화면의 정체성을 말할 때만",
   },
   {
     token: "section-title",
-    size: "30-36px",
-    weight: "600-700",
-    lineHeight: "1.12",
+    size: "24px mobile / 28px desktop",
+    weight: "700",
+    lineHeight: "1.15",
     letterSpacing: "0",
     use: "페이지 섹션 제목",
   },

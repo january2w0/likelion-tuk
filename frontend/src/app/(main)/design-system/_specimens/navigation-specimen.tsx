@@ -1,10 +1,12 @@
-import { FileText, FolderOpen, Search, ShieldCheck } from "lucide-react"
+import { FileText, FolderOpen, ShieldCheck } from "lucide-react"
+import Link from "next/link"
 
-import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 
 import { ComponentGrid } from "../_components/component-grid"
+import { CoreSearchField } from "../_components/core-search-field"
 import { SectionHeader } from "../_components/section-header"
+import { SemanticBadge } from "../_components/semantic-badge"
 import { SpecimenFrame } from "../_components/specimen-frame"
 import { componentCatalog } from "../_data/component-catalog"
 
@@ -16,15 +18,15 @@ export function NavigationSpecimen() {
         <SpecimenFrame title="Route Header" description="목록형 페이지의 상단은 정체성보다 탐색 범위, 필터, 결과 상태를 먼저 보여줍니다." tokens={["breadcrumb", "search", "result state"]}>
           <div className="rounded-lg bg-card p-5 elevation-1">
             <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
-              <a href="#" className="inline-flex items-center gap-1 rounded transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/50">
-                <FolderOpen className="size-3.5" />
+              <Link href="/" className="inline-flex items-center gap-1 rounded transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/50">
+                <FolderOpen className="size-3.5" aria-hidden="true" />
                 홈
-              </a>
-              <span>/</span>
-              <span className="text-foreground">프로젝트</span>
-              <Badge variant="outline" className="ml-auto rounded-md border-secondary/30 bg-secondary/70 text-[10px] text-secondary-foreground dark:border-secondary/25 dark:bg-secondary/10 dark:text-secondary">
+              </Link>
+              <span aria-hidden="true">/</span>
+              <span aria-current="page" className="text-foreground">프로젝트</span>
+              <SemanticBadge tone="success" className="ml-auto tabular-nums">
                 공개 18
-              </Badge>
+              </SemanticBadge>
             </div>
 
             <div className="mt-5 grid gap-5 lg:grid-cols-[1fr_320px] lg:items-end">
@@ -34,27 +36,34 @@ export function NavigationSpecimen() {
                   기수, 트랙, 검수 상태로 결과를 좁히고 실제 배포 링크와 저장소를 확인합니다.
                 </p>
               </div>
-              <label className="flex h-10 items-center gap-2 rounded-md border border-border bg-input/80 px-3 text-sm text-muted-foreground focus-within:border-primary/45">
-                <Search className="size-4" />
-                <span className="sr-only">프로젝트 검색</span>
-                <input className="min-w-0 flex-1 bg-transparent outline-none placeholder:text-muted-foreground/70" placeholder="프로젝트명, 팀, 기술 검색" />
-              </label>
+              <CoreSearchField
+                id="project-route-search"
+                label="프로젝트 검색"
+                placeholder="예: 프로젝트명, 팀, 기술…"
+              />
             </div>
 
             <div className="mt-5 flex flex-wrap items-center gap-2">
-              {["전체", "13기", "프론트엔드", "검수 중"].map((item, index) => (
-                <Button
+              <ToggleGroup
+                type="single"
+                defaultValue="전체"
+                variant="outline"
+                aria-label="프로젝트 범위 필터"
+                className="flex flex-wrap gap-2 shadow-none"
+              >
+              {["전체", "13기", "프론트엔드", "검수 중"].map((item) => (
+                <ToggleGroupItem
                   key={item}
-                  type="button"
-                  variant={index === 0 ? "path" : "path-secondary"}
-                  size="path-sm"
+                  value={item}
+                  className="h-8 flex-none rounded-md border border-border px-3 text-xs data-[state=on]:border-primary data-[state=on]:bg-primary data-[state=on]:text-primary-foreground"
                 >
                   {item}
-                </Button>
+                </ToggleGroupItem>
               ))}
+              </ToggleGroup>
               <span className="ml-auto flex items-center gap-1.5 text-xs text-muted-foreground">
-                <ShieldCheck className="size-3.5 text-secondary" />
-                8개 결과
+                <ShieldCheck className="size-3.5 text-secondary" aria-hidden="true" />
+                <span className="tabular-nums">8개 결과</span>
               </span>
             </div>
           </div>
@@ -73,7 +82,7 @@ export function NavigationSpecimen() {
               ].map(([label, detail]) => (
                 <div key={label} className="grid grid-cols-[84px_1fr] gap-3 border-b border-border pb-3 last:border-b-0 last:pb-0">
                   <span className="flex items-center gap-1.5 font-mono text-[10px] uppercase text-primary">
-                    <FileText className="size-3" />
+                    <FileText className="size-3" aria-hidden="true" />
                     {label}
                   </span>
                   <span className="text-muted-foreground">{detail}</span>
