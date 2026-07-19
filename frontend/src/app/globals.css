@@ -1,3 +1,4 @@
+@import '../../tokens.css';
 @import 'tailwindcss';
 @import 'tw-animate-css';
 @import '@fontsource/pretendard/400.css';
@@ -1069,5 +1070,11 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* Home redesign: prevent decorative scene widths from creating page-level scroll. */
+html,
+body {
+  overflow-x: clip;
 }
 

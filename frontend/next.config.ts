@@ -1,7 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  // Keep the development server available while CI or local checks build elsewhere.
+  distDir: process.env.NEXT_BUILD_DIR ?? ".next",
 };
 
 export default nextConfig;

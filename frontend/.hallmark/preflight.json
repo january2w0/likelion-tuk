@@ -1,0 +1,19 @@
+{
+  "generatedAt": "2026-07-19",
+  "framework": "Next.js 16.2.6 / React 19.2.4",
+  "styling": "Tailwind CSS 4 with an existing global stylesheet",
+  "motion": "Framer Motion is installed; the home page uses restrained CSS motion and IntersectionObserver",
+  "existingTokens": "Midnight Ice OKLCH palette in src/app/globals.css",
+  "preserved": [
+    "global navigation and footer",
+    "existing routes and image assets",
+    "section order: 소개, 일정, 프로젝트, 학습 트랙, 운영진"
+  ],
+  "introduced": [
+    "home-specific locked design tokens",
+    "Marquee Hero macrostructure",
+    "scroll-linked four-chapter annual journey",
+    "sticky case-study project index",
+    "responsive editorial team explorer"
+  ]
+}
