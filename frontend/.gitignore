@@ -15,7 +15,11 @@
 
 # next.js
 /.next/
+/.next-codex-calendar/
 /out/
+
+# local browser automation artifacts
+/.playwright-cli/
 
 # production
 /build

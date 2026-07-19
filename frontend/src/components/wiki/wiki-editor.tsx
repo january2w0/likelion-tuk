@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { useAuthStore } from "@/store/auth-store";
 import { AuthDialog } from "./auth-dialog";
+import styles from "./wiki.module.css";
 
 type Props = {
   pageId: string;
@@ -56,22 +57,22 @@ export function WikiEditor({ pageId, initialMarkdown }: Props) {
     <>
       <AuthDialog open={authOpen} onOpenChange={setAuthOpen} />
 
-      <div className="flex items-center justify-between mb-4">
+      <div className={styles.editorToolbar}>
         <div>
           {isAuthenticated && member && (
-            <span className="text-xs text-muted-foreground">
-              <span className="text-primary font-medium">{member.name}</span> 님으로 편집 중
+            <span className={styles.editorIdentity}>
+              <strong>{member.name}</strong> 님으로 편집 중
             </span>
           )}
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className={styles.editorActions}>
           {!isAuthenticated ? (
             <Button
               variant="outline"
               size="sm"
               onClick={() => setAuthOpen(true)}
-              className="text-xs gap-1.5"
+              className={styles.editorButton}
             >
               <Pencil className="size-3" />
               편집하려면 로그인
@@ -83,7 +84,7 @@ export function WikiEditor({ pageId, initialMarkdown }: Props) {
                 size="sm"
                 onClick={handleCancel}
                 disabled={saving}
-                className="text-xs gap-1.5"
+                className={styles.editorButton}
               >
                 <X className="size-3" />
                 취소
@@ -92,7 +93,7 @@ export function WikiEditor({ pageId, initialMarkdown }: Props) {
                 size="sm"
                 onClick={handleSave}
                 disabled={saving}
-                className="text-xs gap-1.5"
+                className={`${styles.editorButton} ${styles.editorButtonPrimary}`}
               >
                 <Save className="size-3" />
                 {saving ? "저장 중..." : "저장"}
@@ -103,7 +104,7 @@ export function WikiEditor({ pageId, initialMarkdown }: Props) {
               variant="outline"
               size="sm"
               onClick={() => setEditing(true)}
-              className="text-xs gap-1.5 border-primary/50 text-primary hover:bg-primary/10"
+              className={styles.editorButton}
             >
               <Pencil className="size-3" />
               편집
@@ -113,24 +114,24 @@ export function WikiEditor({ pageId, initialMarkdown }: Props) {
       </div>
 
       {error && (
-        <div className="flex items-center gap-2 text-xs text-destructive mb-3 p-2 bg-destructive/10 rounded-md">
+        <div className={styles.editorError} role="alert">
           <AlertCircle className="size-3.5 shrink-0" />
           {error}
         </div>
       )}
 
       {editing ? (
-        <div className="space-y-2">
-          <p className="text-xs text-muted-foreground">
+        <div className={styles.editorForm}>
+          <p>
             마크다운 사용 가능:{" "}
-            <code className="bg-muted px-1 rounded"># 제목</code>{" "}
-            <code className="bg-muted px-1 rounded">## 소제목</code>{" "}
-            <code className="bg-muted px-1 rounded">- 목록</code>
+            <code># 제목</code>{" "}
+            <code>## 소제목</code>{" "}
+            <code>- 목록</code>
           </p>
           <Textarea
             value={content}
             onChange={(e) => setContent(e.target.value)}
-            className="min-h-[400px] font-mono text-sm bg-muted/30 border-border resize-y"
+            className={styles.editorTextarea}
             placeholder="위키 내용을 작성하세요..."
           />
         </div>
@@ -144,50 +145,56 @@ export function WikiEditor({ pageId, initialMarkdown }: Props) {
 function WikiContent({ text }: { text: string }) {
   if (!text.trim()) {
     return (
-      <p className="text-muted-foreground text-sm italic">
-        아직 작성된 내용이 없습니다. 편집 버튼을 눌러 위키를 작성해보세요.
-      </p>
+      <div className={styles.contentEmpty}>
+        <span>EMPTY RECORD</span>
+        <p>아직 작성된 내용이 없습니다. 편집 버튼을 눌러 첫 기록을 남겨보세요.</p>
+      </div>
     );
   }
 
   const lines = text.split("\n");
+  const blocks: React.ReactNode[] = [];
 
-  return (
-    <div className="space-y-1.5">
-      {lines.map((line, i) => {
-        if (line.startsWith("# ")) {
-          return (
-            <h2
-              key={i}
-              className="text-xl font-bold text-foreground border-b border-border pb-1 mt-6 first:mt-0"
-            >
-              {line.replace(/^# /, "")}
-            </h2>
-          );
-        }
-        if (line.startsWith("## ")) {
-          return (
-            <h3 key={i} className="text-base font-semibold text-foreground mt-4">
-              {line.replace(/^## /, "")}
-            </h3>
-          );
-        }
-        if (line.startsWith("- ") || line.startsWith("• ")) {
-          return (
-            <li key={i} className="text-sm text-muted-foreground ml-4 list-disc">
-              {line.replace(/^[-•] /, "")}
-            </li>
-          );
-        }
-        if (line.trim() === "") {
-          return <div key={i} className="h-2" />;
-        }
-        return (
-          <p key={i} className="text-sm text-muted-foreground leading-relaxed">
-            {line}
-          </p>
-        );
-      })}
-    </div>
-  );
+  for (let index = 0; index < lines.length; index += 1) {
+    const line = lines[index];
+
+    if (line.startsWith("- ") || line.startsWith("• ")) {
+      const items: string[] = [];
+      let cursor = index;
+      while (
+        cursor < lines.length &&
+        (lines[cursor].startsWith("- ") || lines[cursor].startsWith("• "))
+      ) {
+        items.push(lines[cursor].replace(/^[-•] /, ""));
+        cursor += 1;
+      }
+      blocks.push(
+        <ul key={`list-${index}`}>
+          {items.map((item, itemIndex) => (
+            <li key={`${item}-${itemIndex}`}>{item}</li>
+          ))}
+        </ul>,
+      );
+      index = cursor - 1;
+      continue;
+    }
+
+    if (line.startsWith("# ")) {
+      blocks.push(<h2 key={`h2-${index}`}>{line.replace(/^# /, "")}</h2>);
+      continue;
+    }
+
+    if (line.startsWith("## ")) {
+      blocks.push(<h3 key={`h3-${index}`}>{line.replace(/^## /, "")}</h3>);
+      continue;
+    }
+
+    if (line.trim() === "") {
+      continue;
+    }
+
+    blocks.push(<p key={`p-${index}`}>{line}</p>);
+  }
+
+  return <div className={styles.wikiContent}>{blocks}</div>;
 }

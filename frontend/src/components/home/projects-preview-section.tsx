@@ -59,12 +59,6 @@ const projects = [
 
 const filters = ["ALL", ...Array.from(new Set(projects.map((project) => project.cohort)))];
 
-const cardVariants = [
-  "projectCardWide",
-  "projectCardTall",
-  "projectCardStandard",
-] as const;
-
 export function ProjectsPreviewSection() {
   const [activeFilter, setActiveFilter] = useState("ALL");
   const [activeIndex, setActiveIndex] = useState(0);
@@ -161,14 +155,14 @@ export function ProjectsPreviewSection() {
       <div className={styles.sectionFrame}>
         <header className={styles.projectHeader}>
           <h2 id="projects-title">
-            팀마다 다른 문제,
+            한 팀의 문제부터,
             <br />
-            <span>옆으로 이어지는 해결 방식.</span>
+            <span>작동하는 결과까지.</span>
           </h2>
           <div className={styles.projectHeaderAside}>
             <p>
-              프로젝트가 추가될수록 한 줄의 아카이브가 자연스럽게 확장됩니다. 화면, 문제 정의,
-              구현 기술을 한 장면씩 넘기며 확인하세요.
+              각 프로젝트는 해결하려는 문제, 구현한 서비스, 사용한 기술을 하나의 장면에
+              담습니다. 옆으로 넘기며 팀마다 다른 선택을 읽어보세요.
             </p>
             <Link className={styles.textLink} href="/projects">
               모든 프로젝트 보기 <ArrowUpRight aria-hidden="true" />
@@ -199,7 +193,7 @@ export function ProjectsPreviewSection() {
           </div>
 
           <div className={styles.projectGalleryStatus} aria-live="polite">
-            <span>WHEEL · SWIPE · ARROW KEYS</span>
+            <span>SWIPE · SCROLL · ARROW KEYS</span>
             <strong>
               {String(activeIndex + 1).padStart(2, "0")} / {String(visibleProjects.length).padStart(2, "0")}
             </strong>
@@ -226,7 +220,6 @@ export function ProjectsPreviewSection() {
         >
           {visibleProjects.map((project, index) => {
             const projectIndex = projects.findIndex((item) => item.title === project.title);
-            const variantClass = styles[cardVariants[index % cardVariants.length]];
 
             return (
               <article
@@ -234,16 +227,16 @@ export function ProjectsPreviewSection() {
                 ref={(node) => {
                   cardRefs.current[index] = node;
                 }}
-                className={`${styles.projectRailCard} ${variantClass}`}
+                className={styles.projectStory}
                 data-project-index={index}
                 aria-current={activeIndex === index ? "true" : undefined}
               >
-                <figure className={styles.projectRailMedia}>
+                <figure className={styles.projectStoryMedia}>
                   <Image
                     src={project.image}
                     alt={`${project.title} 프로젝트 화면`}
                     fill
-                    sizes="(max-width: 640px) 84vw, (max-width: 960px) 62vw, 48vw"
+                    sizes="(max-width: 767px) 86vw, (max-width: 1199px) 60vw, 50rem"
                     className={styles.coverImage}
                   />
                   <figcaption>
@@ -252,28 +245,33 @@ export function ProjectsPreviewSection() {
                   </figcaption>
                 </figure>
 
-                <div className={styles.projectRailCopy}>
-                  <div className={styles.projectRailHeading}>
-                    <div>
-                      <span>{project.category}</span>
-                      <h3>{project.title}</h3>
-                    </div>
-                    <span>{String(index + 1).padStart(2, "0")}</span>
+                <div className={styles.projectStoryCopy}>
+                  <div className={styles.projectCaseMeta}>
+                    <span>{project.category}</span>
+                    <strong>
+                      {String(index + 1).padStart(2, "0")} / {String(visibleProjects.length).padStart(2, "0")}
+                    </strong>
                   </div>
-                  <p>{project.description}</p>
-                  <ul aria-label={`${project.title} 기술 스택`}>
-                    {project.tech.map((tech) => (
-                      <li key={tech}>{tech}</li>
-                    ))}
-                  </ul>
+                  <div className={styles.projectStoryNarrative}>
+                    <h3>{project.title}</h3>
+                    <p>{project.description}</p>
+                  </div>
+                  <div className={styles.projectStoryStack}>
+                    <span>BUILT WITH</span>
+                    <ul aria-label={`${project.title} 기술 스택`}>
+                      {project.tech.map((tech) => (
+                        <li key={tech}>{tech}</li>
+                      ))}
+                    </ul>
+                  </div>
                 </div>
               </article>
             );
           })}
 
           <Link className={styles.projectArchiveEnd} href="/projects">
-            <span>ARCHIVE CONTINUES</span>
-            <strong>다음 프로젝트가 이 흐름에 이어집니다.</strong>
+            <span>OPEN ARCHIVE</span>
+            <strong>새 프로젝트도 같은 흐름에 계속 이어집니다.</strong>
             <span>
               전체 아카이브 열기 <ArrowUpRight aria-hidden="true" />
             </span>

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
@@ -18,10 +18,121 @@ const navLinks = [
 export function Navbar() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const pathname = usePathname();
+  const headerRef = useRef<HTMLElement>(null);
+  const [isLightSurface, setIsLightSurface] = useState(
+    () =>
+      pathname.startsWith("/wiki") ||
+      pathname.startsWith("/docs") ||
+      pathname.startsWith("/design-system"),
+  );
+
+  useEffect(() => {
+    const header = headerRef.current;
+    if (!header) return;
+
+    const canvas = document.createElement("canvas");
+    canvas.width = 1;
+    canvas.height = 1;
+    const context = canvas.getContext("2d", { willReadFrequently: true });
+    if (!context) return;
+
+    let animationFrame = 0;
+
+    const readLuminance = (color: string) => {
+      context.clearRect(0, 0, 1, 1);
+      context.fillStyle = "rgba(0, 0, 0, 0)";
+      context.fillStyle = color;
+      context.fillRect(0, 0, 1, 1);
+
+      const [red, green, blue, alpha] = context.getImageData(0, 0, 1, 1).data;
+      if (alpha < 16) return null;
+
+      const toLinear = (channel: number) => {
+        const value = channel / 255;
+        return value <= 0.04045
+          ? value / 12.92
+          : ((value + 0.055) / 1.055) ** 2.4;
+      };
+
+      return (
+        0.2126 * toLinear(red) +
+        0.7152 * toLinear(green) +
+        0.0722 * toLinear(blue)
+      );
+    };
+
+    const sampleBackground = () => {
+      animationFrame = 0;
+      const headerRect = header.getBoundingClientRect();
+      const sampleY = Math.min(
+        Math.max(headerRect.height / 2, 1),
+        window.innerHeight - 1,
+      );
+      const sampleXs = [0.16, 0.5, 0.84].map((ratio) =>
+        Math.min(Math.max(window.innerWidth * ratio, 1), window.innerWidth - 1),
+      );
+      const luminances: number[] = [];
+
+      for (const sampleX of sampleXs) {
+        const elements = document.elementsFromPoint(sampleX, sampleY);
+
+        for (const element of elements) {
+          if (header.contains(element)) continue;
+
+          const luminance = readLuminance(
+            window.getComputedStyle(element).backgroundColor,
+          );
+
+          if (luminance !== null) {
+            luminances.push(luminance);
+            break;
+          }
+        }
+      }
+
+      if (luminances.length === 0) return;
+      const average =
+        luminances.reduce((sum, luminance) => sum + luminance, 0) /
+        luminances.length;
+
+      setIsLightSurface((current) =>
+        current ? average > 0.42 : average > 0.55,
+      );
+    };
+
+    const scheduleSample = () => {
+      if (animationFrame) return;
+      animationFrame = window.requestAnimationFrame(sampleBackground);
+    };
+
+    scheduleSample();
+    window.addEventListener("scroll", scheduleSample, { passive: true });
+    window.addEventListener("resize", scheduleSample);
+
+    return () => {
+      window.removeEventListener("scroll", scheduleSample);
+      window.removeEventListener("resize", scheduleSample);
+      if (animationFrame) window.cancelAnimationFrame(animationFrame);
+    };
+  }, [pathname]);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-border/70 bg-background">
-      <nav className="container mx-auto grid h-16 grid-cols-[minmax(0,1fr)_auto] items-center px-4 md:grid-cols-[minmax(12rem,1fr)_auto_minmax(12rem,1fr)]">
+    <header
+      ref={headerRef}
+      data-tone={isLightSurface ? "dark-text" : "light-text"}
+      className={cn(
+        "fixed inset-x-0 top-0 z-50 border-b backdrop-blur-xl backdrop-saturate-150",
+        isLightSurface
+          ? "border-slate-900/10 bg-transparent"
+          : "border-white/20 bg-transparent",
+      )}
+    >
+      <nav
+        className={cn(
+          "container mx-auto grid h-16 grid-cols-[minmax(0,1fr)_auto] items-center px-4 md:grid-cols-[minmax(12rem,1fr)_auto_minmax(12rem,1fr)]",
+          isLightSurface ? "text-slate-950" : "text-white",
+        )}
+      >
         <Link
           href="/"
           className="group flex items-center gap-3 justify-self-start whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
@@ -36,10 +147,7 @@ export function Navbar() {
           />
           <span className="font-semibold text-lg tracking-tight">
             LIKELION{" "}
-            <span className="text-muted-foreground font-normal">TUK</span>
-          </span>
-          <span className="hidden border-l border-border pl-3 font-mono text-[10px] font-medium text-muted-foreground xl:inline">
-            한국공학대학교
+            <span className={cn("font-normal", isLightSurface ? "text-slate-600" : "text-white/65")}>TUK</span>
           </span>
         </Link>
 
@@ -49,10 +157,14 @@ export function Navbar() {
               key={link.href}
               href={link.href}
               className={cn(
-                "inline-flex h-16 items-center border-b px-4 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-primary active:text-foreground",
+                "inline-flex h-16 items-center border-b px-4 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-[-4px]",
                 pathname === link.href
-                  ? "border-primary text-foreground"
-                  : "border-transparent text-muted-foreground hover:text-foreground",
+                  ? isLightSurface
+                    ? "border-primary text-slate-950 focus-visible:outline-primary"
+                    : "border-white text-white focus-visible:outline-white"
+                  : isLightSurface
+                    ? "border-transparent text-slate-600 hover:text-slate-950 focus-visible:outline-primary active:text-slate-950"
+                    : "border-transparent text-white/60 hover:text-white focus-visible:outline-white active:text-white",
               )}
             >
               {link.label}
@@ -62,7 +174,12 @@ export function Navbar() {
 
         <Link
           href="/login"
-          className="hidden h-9 items-center justify-self-end border-l border-border pl-6 text-sm font-semibold text-foreground transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary active:text-secondary md:inline-flex"
+          className={cn(
+            "hidden h-9 items-center justify-self-end border-l pl-6 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 md:inline-flex",
+            isLightSurface
+              ? "border-slate-900/15 text-slate-950 hover:text-primary focus-visible:outline-primary active:text-slate-600"
+              : "border-white/30 text-white hover:text-white/70 focus-visible:outline-white active:text-white/60",
+          )}
         >
           계정 / 로그인
         </Link>
@@ -70,7 +187,12 @@ export function Navbar() {
         <Button
           variant="ghost"
           size="icon"
-          className="justify-self-end md:hidden"
+          className={cn(
+            "justify-self-end md:hidden",
+            isLightSurface
+              ? "text-slate-950 hover:bg-slate-950/5 hover:text-slate-950"
+              : "text-white hover:bg-white/10 hover:text-white",
+          )}
           onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
           aria-label={isMobileMenuOpen ? "메뉴 닫기" : "메뉴 열기"}
           aria-expanded={isMobileMenuOpen}
@@ -83,22 +205,31 @@ export function Navbar() {
       {isMobileMenuOpen && (
         <div
           id="mobile-navigation"
-          className="border-t border-border bg-background px-4 pb-4 md:hidden"
+          className={cn(
+            "border-t px-4 pb-4 backdrop-blur-xl md:hidden",
+            isLightSurface
+              ? "border-slate-900/10 bg-transparent"
+              : "border-white/20 bg-transparent",
+          )}
         >
-          <div className="flex flex-col">
+          <div className={cn("flex flex-col", isLightSurface ? "text-slate-950" : "text-white")}>
             {navLinks.map((link, index) => (
               <Link
                 key={link.href}
                 href={link.href}
                 onClick={() => setIsMobileMenuOpen(false)}
                 className={cn(
-                  "grid min-h-12 grid-cols-[2rem_minmax(0,1fr)_auto] items-center border-b border-border text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-primary active:text-secondary",
+                  "grid min-h-12 grid-cols-[2rem_minmax(0,1fr)_auto] items-center border-b text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-[-4px]",
                   pathname === link.href
-                    ? "text-primary"
-                    : "text-muted-foreground hover:text-foreground",
+                    ? isLightSurface
+                      ? "border-slate-900/15 text-slate-950 focus-visible:outline-primary"
+                      : "border-white/30 text-white focus-visible:outline-white"
+                    : isLightSurface
+                      ? "border-slate-900/15 text-slate-600 hover:text-slate-950 focus-visible:outline-primary active:text-slate-600"
+                      : "border-white/30 text-white/60 hover:text-white focus-visible:outline-white active:text-white/60",
                 )}
               >
-                <span className="font-mono text-[10px] text-muted-foreground">
+                <span className={cn("font-mono text-[10px]", isLightSurface ? "text-slate-500" : "text-white/55")}>
                   {String(index + 1).padStart(2, "0")}
                 </span>
                 <span>{link.label}</span>
@@ -107,7 +238,12 @@ export function Navbar() {
             ))}
             <Link
               href="/login"
-              className="mt-4 inline-flex min-h-11 items-center justify-center border border-border px-4 text-sm font-semibold text-foreground transition-colors hover:border-primary hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary active:bg-muted"
+              className={cn(
+                "mt-4 inline-flex min-h-11 items-center justify-center border px-4 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2",
+                isLightSurface
+                  ? "border-slate-900/20 text-slate-950 hover:border-slate-900/45 hover:text-primary focus-visible:outline-primary active:bg-slate-950/5"
+                  : "border-white/35 text-white hover:border-white hover:text-white/70 focus-visible:outline-white active:bg-white/10",
+              )}
               onClick={() => setIsMobileMenuOpen(false)}
             >
               계정 / 로그인

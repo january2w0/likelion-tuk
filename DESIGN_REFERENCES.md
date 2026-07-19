@@ -31,7 +31,29 @@ LIKELION TUK 웹사이트의 디자인 시스템, 메인 페이지, 프로젝트
 | [Composio](https://composio.dev/) | AI 에이전트 인프라 | 다크 테마, 연결 구조 시각화, 기술 콘텐츠 구성 | AI 트랙, 프로젝트, 문서 |
 | [Google Antigravity](https://antigravity.google/) | AI 개발 플랫폼 | 대담한 인터랙션, 실험적 그래픽, 높은 완성도의 모션 | 히어로, 핵심 브랜드 모먼트 |
 
-## 3. 문화 · 콘텐츠 · 아카이브 플랫폼
+## 3. 문서 · 개발자 교육 경험
+
+| 레퍼런스 | 성격 | 주요 참고 요소 | 적용 대상 |
+| --- | --- | --- | --- |
+| [Base UI Docs](https://base-ui.com/react/overview/quick-start) | 헤드리스 UI 컴포넌트 문서 | 정제된 타이포그래피, 명료한 컴포넌트 탐색, 라이브 예제와 코드의 균형 | 문서 홈, 컴포넌트 가이드, 예제 화면 |
+| [Motion Docs](https://motion.dev/docs/quick-start) | 웹 애니메이션 라이브러리 문서 | 인터랙티브 모션 예제, 프레임워크별 탐색, 브랜드와 학습 경험의 결합 | 모션 가이드, 실습 콘텐츠, 코드 데모 |
+| [Liveblocks Docs](https://liveblocks.io/docs) | 실시간 협업 개발 문서 | 기능별 진입 경로, 시각적인 예제, 사용 목적 중심의 정보 구조 | 학습 트랙, 기능 가이드, 예제 프로젝트 |
+| [Resend Docs](https://resend.com/docs/introduction) | 개발자용 이메일 API 문서 | 브랜드 일관성이 높은 다크 UI, 간결한 내비게이션, 코드 중심 설명 | 문서 홈, API 가이드, 코드 예제 |
+| [shadcn/ui Docs](https://ui.shadcn.com/docs) | UI 컴포넌트·패턴 문서 | 미리보기와 코드 전환, 단계별 설치 안내, 컴포넌트와 블록의 체계적 분류 | 세션 자료, 실습 문서, 컴포넌트 예제 |
+| [Vercel Docs](https://vercel.com/docs) | 프런트엔드 클라우드 문서 | 대규모 문서 탐색 구조, 정밀한 정보 위계, 검색과 AI 보조 탐색 | 문서 전체 구조, 검색, 레퍼런스 화면 |
+| [Trigger.dev Docs](https://trigger.dev/docs/introduction) | 백그라운드 작업 플랫폼 문서 | 작업 흐름 중심 설명, 단계별 시작 가이드, 코드와 개념의 유기적 연결 | 백엔드 트랙, 워크플로 가이드, 튜토리얼 |
+| [OpenAI Developer Docs](https://platform.openai.com/docs/quickstart) | AI 플랫폼 개발자 문서 | 빠른 시작 흐름, 언어별 코드 예제, 가이드와 API 레퍼런스의 연결 | AI 트랙, 온보딩, API 실습 문서 |
+
+## 4. 대시보드 · 운영 인터페이스
+
+| 레퍼런스 | 성격 | 주요 참고 요소 | 적용 대상 |
+| --- | --- | --- | --- |
+| [Vercel Dashboard](https://vercel.com/dashboard) | 프런트엔드 클라우드 운영 대시보드 | 팀·프로젝트 전환, 일관된 사이드바, 배포 상태와 로그·분석의 연결 | 관리자 홈, 프로젝트 관리, 배포·활동 현황 |
+| [OpenAI Platform](https://platform.openai.com/) | AI 개발·사용량 관리 플랫폼 | 프로젝트 단위 정보 구조, 절제된 화면 밀도, Playground와 사용량·API 설정의 연결 | AI 기능 관리, 사용량 통계, 설정 화면 |
+| [Linear](https://linear.app/) | 제품 개발·이슈 관리 워크스페이스 | 빠른 탐색, 정교한 리스트 밀도, 키보드 중심 조작, 상세 패널과 오버레이 | 운영 업무, 일정·이슈 관리, 검색과 명령 메뉴 |
+| [Neon Console](https://console.neon.tech/) | 서버리스 데이터베이스 관리 콘솔 | 프로젝트·브랜치 계층, 간결한 상태 표현, 사용량 시각화와 연결 정보 구성 | 프로젝트 환경 관리, 리소스 현황, 설정 화면 |
+
+## 5. 문화 · 콘텐츠 · 아카이브 플랫폼
 
 | 레퍼런스 | 성격 | 주요 참고 요소 | 적용 대상 |
 | --- | --- | --- | --- |
@@ -39,7 +61,7 @@ LIKELION TUK 웹사이트의 디자인 시스템, 메인 페이지, 프로젝트
 | [Boiler Room](https://boilerroom.tv/) | 공연·문화 미디어 | 강한 이미지 중심 구성, 이벤트와 영상의 분류 체계 | 활동 기록, 행사, 미디어 아카이브 |
 | [Cosmos](https://www.cosmos.so/) | 시각 자료 큐레이션 | 이미지 밀도, 탐색 흐름, 절제된 인터페이스 | 프로젝트 갤러리, 레퍼런스 아카이브 |
 
-## 4. 브랜딩 · 디지털 디자인 스튜디오
+## 6. 브랜딩 · 디지털 디자인 스튜디오
 
 | 레퍼런스 | 성격 | 주요 참고 요소 | 적용 대상 |
 | --- | --- | --- | --- |

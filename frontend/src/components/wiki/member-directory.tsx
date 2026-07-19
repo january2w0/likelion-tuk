@@ -1,0 +1,214 @@
+"use client";
+
+import { useDeferredValue, useMemo, useState } from "react";
+import Link from "next/link";
+import { ArrowUpRight, ChevronDown, Search, X } from "lucide-react";
+import styles from "./member-directory.module.css";
+
+type DirectoryMember = {
+  id: string;
+  slug: string;
+  name: string;
+  studentId: string;
+  department: string;
+  part: string;
+  cohort: number;
+  isExecutive: boolean;
+  isActive: boolean;
+};
+
+type Props = {
+  members: DirectoryMember[];
+};
+
+const PART_ORDER = ["기획", "프론트엔드", "백엔드", "파이썬팀"];
+
+const koreanCollator = new Intl.Collator("ko");
+
+export function MemberDirectory({ members }: Props) {
+  const [query, setQuery] = useState("");
+  const [selectedCohort, setSelectedCohort] = useState<number | "all">("all");
+  const [selectedPart, setSelectedPart] = useState("all");
+  const deferredQuery = useDeferredValue(query.trim().toLocaleLowerCase("ko"));
+
+  const cohorts = useMemo(
+    () => [...new Set(members.map((member) => member.cohort))].sort((a, b) => b - a),
+    [members],
+  );
+
+  const parts = useMemo(() => {
+    const available = new Set(members.map((member) => member.part));
+    return [
+      ...PART_ORDER.filter((part) => available.has(part)),
+      ...[...available].filter((part) => !PART_ORDER.includes(part)).sort(koreanCollator.compare),
+    ];
+  }, [members]);
+
+  const cohortCounts = useMemo(
+    () =>
+      members.reduce<Record<number, number>>((counts, member) => {
+        counts[member.cohort] = (counts[member.cohort] ?? 0) + 1;
+        return counts;
+      }, {}),
+    [members],
+  );
+
+  const partCounts = useMemo(
+    () =>
+      members.reduce<Record<string, number>>((counts, member) => {
+        counts[member.part] = (counts[member.part] ?? 0) + 1;
+        return counts;
+      }, {}),
+    [members],
+  );
+
+  const filteredMembers = useMemo(() => {
+    return members
+      .filter((member) => selectedCohort === "all" || member.cohort === selectedCohort)
+      .filter((member) => selectedPart === "all" || member.part === selectedPart)
+      .filter((member) => {
+        if (!deferredQuery) return true;
+        return [member.name, member.department, member.studentId, member.part]
+          .join(" ")
+          .toLocaleLowerCase("ko")
+          .includes(deferredQuery);
+      })
+      .toSorted(
+        (a, b) => b.cohort - a.cohort || koreanCollator.compare(a.name, b.name),
+      );
+  }, [deferredQuery, members, selectedCohort, selectedPart]);
+
+  const hasActiveFilter =
+    query.length > 0 || selectedCohort !== "all" || selectedPart !== "all";
+  const cohortTotal = cohorts.length;
+
+  function resetFilters() {
+    setQuery("");
+    setSelectedCohort("all");
+    setSelectedPart("all");
+  }
+
+  return (
+    <main className={styles.directoryLayout}>
+      <aside className={styles.directorySidebar} aria-label="구성원 탐색">
+        <div className={styles.sidebarInner}>
+          <div className={styles.sidebarHeading}>
+            <p>LIKELION TUK · PEOPLE</p>
+            <h1>사람 위키</h1>
+            <span>함께 배우고 만든 사람들의 기록.</span>
+          </div>
+
+          <p className={styles.sidebarMeta}>
+            <strong>{members.length}</strong>명 · {cohortTotal}개 기수
+          </p>
+
+          <div className={styles.toolbar}>
+          <label className={styles.searchField}>
+            <span className={styles.visuallyHidden}>구성원 검색</span>
+            <Search aria-hidden="true" />
+            <input
+              type="search"
+              value={query}
+              onChange={(event) => setQuery(event.target.value)}
+              placeholder="이름, 학과, 학번 검색"
+              autoComplete="off"
+            />
+            {query ? (
+              <button type="button" onClick={() => setQuery("")} aria-label="검색어 지우기">
+                <X aria-hidden="true" />
+              </button>
+            ) : null}
+          </label>
+
+          <div className={styles.filterControls}>
+            <label className={styles.filterSelect}>
+              <span className={styles.visuallyHidden}>기수 선택</span>
+              <select
+                value={selectedCohort}
+                onChange={(event) =>
+                  setSelectedCohort(
+                    event.target.value === "all" ? "all" : Number(event.target.value),
+                  )
+                }
+              >
+                <option value="all">전체 기수</option>
+                {cohorts.map((cohort) => (
+                  <option key={cohort} value={cohort}>
+                    {cohort}기 · {cohortCounts[cohort]}명
+                  </option>
+                ))}
+              </select>
+              <ChevronDown aria-hidden="true" />
+            </label>
+
+            <label className={styles.filterSelect}>
+              <span className={styles.visuallyHidden}>파트 선택</span>
+              <select
+                value={selectedPart}
+                onChange={(event) => setSelectedPart(event.target.value)}
+              >
+                <option value="all">전체 파트</option>
+                {parts.map((part) => (
+                  <option key={part} value={part}>
+                    {part} · {partCounts[part]}명
+                  </option>
+                ))}
+              </select>
+              <ChevronDown aria-hidden="true" />
+            </label>
+
+            {hasActiveFilter ? (
+              <button type="button" className={styles.resetButton} onClick={resetFilters}>
+                초기화
+              </button>
+            ) : null}
+          </div>
+          </div>
+
+          <p className={styles.resultCount} aria-live="polite">
+            {hasActiveFilter ? "검색 결과" : "전체 구성원"}
+            <strong>{filteredMembers.length}</strong>
+          </p>
+        </div>
+      </aside>
+
+      <section className={styles.profileGallery} aria-labelledby="directory-title">
+        <h2 id="directory-title" className={styles.visuallyHidden}>구성원 프로필</h2>
+        {filteredMembers.length > 0 ? (
+          <div className={styles.memberGrid}>
+            {filteredMembers.map((member, index) => (
+              <Link
+                key={member.id}
+                href={`/wiki/${member.slug}`}
+                className={styles.memberCard}
+                data-part={member.part}
+                data-variant={index % 4}
+              >
+                <div className={styles.profilePortrait} aria-hidden="true">
+                  <span className={styles.profileNumber}>{String(index + 1).padStart(2, "0")}</span>
+                  <span className={styles.profileGlyph}>{member.name.slice(0, 1)}</span>
+                  {member.isExecutive ? <span className={styles.executiveMark}>운영진</span> : null}
+                </div>
+
+                <div className={styles.profileCaption}>
+                  <div>
+                    <h3>{member.name}</h3>
+                    <p>{member.part} · {member.cohort}기</p>
+                  </div>
+                  <ArrowUpRight className={styles.cardArrow} aria-hidden="true" />
+                </div>
+              </Link>
+            ))}
+          </div>
+        ) : (
+          <div className={styles.noResults}>
+            <span>NO MATCHES</span>
+            <h3>조건에 맞는 구성원이 없습니다.</h3>
+            <p>검색어를 바꾸거나 필터를 초기화해보세요.</p>
+            <button type="button" onClick={resetFilters}>필터 초기화</button>
+          </div>
+        )}
+      </section>
+    </main>
+  );
+}
