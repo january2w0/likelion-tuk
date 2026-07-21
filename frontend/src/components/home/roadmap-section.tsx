@@ -177,6 +177,8 @@ const calendarYear = [
   ["dec", "회고와 다음", "학습과 연합 프로젝트를 정리하고 다음 해로 이어갑니다.", ["07", "10"], null, "connect"],
 ].map(([key, title, summary, eventNumbers, image, tone], index) => ({
   key: key as string,
+  sceneKey: index < 6 ? (key as string) : index < 8 ? "jul-aug" : "sep-dec",
+  layout: ["split", "reverse", "feature", "split", "poster", "reverse"][index] ?? "split",
   number: String(index + 1).padStart(2, "0"),
   month: calendarMonths[index],
   koreanMonth: `${index + 1}월`,
@@ -187,6 +189,31 @@ const calendarYear = [
   tone: tone as string,
 }));
 
+const sharedCalendarScenes = {
+  "jul-aug": {
+    layout: "poster",
+    number: "07—08",
+    month: "JUL—AUG",
+    koreanMonth: "7–8월",
+    title: "중앙 해커톤",
+    summary: "7월부터 8월까지, 팀의 아이디어를 빠르게 구현하고 하나의 서비스로 완성합니다.",
+    eventNumbers: ["09"],
+    image: "/images/project.png",
+    tone: "build",
+  },
+  "sep-dec": {
+    layout: "reverse",
+    number: "09—12",
+    month: "SEP—DEC",
+    koreanMonth: "9–12월",
+    title: "2학기 학습과 연합",
+    summary: "2학기 스터디를 이어가며 권역별 연합·기업 연계 해커톤으로 협업의 범위를 넓힙니다.",
+    eventNumbers: ["07", "10"],
+    image: "/images/conference.png",
+    tone: "connect",
+  },
+};
+
 export function RoadmapSection() {
   const [activeActivityIndex, setActiveActivityIndex] = useState(0);
   const [activeMonthIndex, setActiveMonthIndex] = useState(0);
@@ -195,24 +222,44 @@ export function RoadmapSection() {
   useEffect(() => {
     const stages = monthRefs.current.filter((stage): stage is HTMLElement => Boolean(stage));
     if (!stages.length) return;
+    const journey = stages[0].closest<HTMLElement>(`.${styles.yearJourney}`);
+    if (!journey) return;
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visibleStage = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+    let animationFrame = 0;
+    const updateActiveMonth = () => {
+      animationFrame = 0;
+      const isInternalScroll = journey.scrollHeight > journey.clientHeight;
+      const monthStep = (journey.scrollHeight - journey.clientHeight) / (stages.length - 1);
+      const nextIndex = isInternalScroll
+        ? Math.min(
+            stages.length - 1,
+            Math.round(journey.scrollTop / Math.max(monthStep, 1)),
+          )
+        : stages.reduce((closestIndex, stage, index) => {
+            const anchor = window.innerHeight * 0.32;
+            const closestDistance = Math.abs(stages[closestIndex].getBoundingClientRect().top - anchor);
+            const stageDistance = Math.abs(stage.getBoundingClientRect().top - anchor);
+            return stageDistance < closestDistance ? index : closestIndex;
+          }, 0);
 
-        if (!visibleStage) return;
-        const nextIndex = Number((visibleStage.target as HTMLElement).dataset.monthIndex);
-        if (Number.isFinite(nextIndex)) setActiveMonthIndex(nextIndex);
-      },
-      { rootMargin: "-18% 0px -42%", threshold: [0.18, 0.36, 0.58] },
-    );
+      setActiveMonthIndex((currentIndex) => currentIndex === nextIndex ? currentIndex : nextIndex);
+    };
 
-    stages.forEach((stage) => observer.observe(stage));
+    const scheduleUpdate = () => {
+      if (animationFrame) return;
+      animationFrame = window.requestAnimationFrame(updateActiveMonth);
+    };
+
+    updateActiveMonth();
+    journey.addEventListener("scroll", scheduleUpdate, { passive: true });
+    window.addEventListener("scroll", scheduleUpdate, { passive: true });
+    window.addEventListener("resize", scheduleUpdate);
 
     return () => {
-      observer.disconnect();
+      if (animationFrame) window.cancelAnimationFrame(animationFrame);
+      journey.removeEventListener("scroll", scheduleUpdate);
+      window.removeEventListener("scroll", scheduleUpdate);
+      window.removeEventListener("resize", scheduleUpdate);
     };
   }, []);
 
@@ -222,9 +269,12 @@ export function RoadmapSection() {
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const journey = stage.closest<HTMLElement>(`.${styles.yearJourney}`);
     if (!journey) return;
+    setActiveMonthIndex(index);
 
     if (journey.scrollHeight > journey.clientHeight) {
-      journey.scrollTop = index * stage.offsetHeight;
+      const monthStep = (journey.scrollHeight - journey.clientHeight) / (calendarYear.length - 1);
+      const top = index * monthStep;
+      journey.scrollTo({ top, behavior: reducedMotion ? "auto" : "smooth" });
       return;
     }
 
@@ -298,18 +348,14 @@ export function RoadmapSection() {
             2026년 연간 일정
           </h3>
 
-          <header className={styles.yearFlowTopline}>
-            <div>
-              <span>2026 PROGRAMME</span>
-              <strong>모집에서 연합까지, 한 해의 흐름.</strong>
-            </div>
-            <span>JAN—DEC · 12 MONTHS</span>
-          </header>
-
           <div className={styles.yearJourney}>
             <aside className={styles.yearCompass} aria-label="월별 일정 탐색">
               <div className={styles.yearCompassSticky}>
-                <strong className={styles.yearCompassNumber} aria-hidden="true">
+                <div className={styles.yearCompassIntro}>
+                  <span>2026 PROGRAMME</span>
+                  <strong>모집에서 연합까지, 한 해의 흐름.</strong>
+                </div>
+                <strong key={activeMonthIndex} className={styles.yearCompassNumber} aria-hidden="true">
                   {String(activeMonthIndex + 1).padStart(2, "0")}
                   <small>/ 12</small>
                 </strong>
@@ -344,52 +390,74 @@ export function RoadmapSection() {
             </aside>
 
             <ol className={styles.monthScenes} aria-label="2026년 연간 주요 일정">
-              {calendarYear.map((month, index) => (
-                <li
-                  id={`year-month-${month.key}`}
-                  key={month.key}
-                  ref={(element) => {
-                    monthRefs.current[index] = element;
-                  }}
-                  className={styles.monthScene}
-                  data-tone={month.tone}
-                  data-month-index={index}
-                  data-active={index === activeMonthIndex ? "true" : undefined}
-                >
-                  <header className={styles.monthSceneHeader}>
-                    <div className={styles.monthSceneMeta}>
-                      <span>{month.number}</span>
-                      <span>{month.month} · {month.koreanMonth}</span>
+              {calendarYear.map((month, index) => {
+                const isSceneStart = index === 0 || calendarYear[index - 1].sceneKey !== month.sceneKey;
+                const sharedScene =
+                  sharedCalendarScenes[month.sceneKey as keyof typeof sharedCalendarScenes];
+                const scene = sharedScene ?? month;
+
+                if (!isSceneStart) {
+                  return (
+                    <li
+                      id={`year-month-${month.key}`}
+                      key={month.key}
+                      ref={(element) => {
+                        monthRefs.current[index] = element;
+                      }}
+                      className={styles.monthSceneStep}
+                      data-month-index={index}
+                      aria-label={`${month.koreanMonth}, ${scene.title} 일정 계속`}
+                    />
+                  );
+                }
+
+                const isActiveScene = calendarYear[activeMonthIndex].sceneKey === month.sceneKey;
+
+                return (
+                  <li
+                    id={`year-month-${month.key}`}
+                    key={month.key}
+                    ref={(element) => {
+                      monthRefs.current[index] = element;
+                    }}
+                    className={styles.monthScene}
+                    data-month={month.key}
+                    data-tone={scene.tone}
+                    data-layout={scene.layout}
+                    data-month-index={index}
+                    data-active={isActiveScene ? "true" : undefined}
+                    style={{ "--month-stack": index } as CSSProperties}
+                  >
+                    <header className={styles.monthSceneHeader}>
+                      <h4>{scene.title}</h4>
+                      <p>{scene.summary}</p>
+                    </header>
+
+                    <div className={styles.monthVisual}>
+                      {scene.image ? <Image src={scene.image} alt="" fill sizes="(max-width: 768px) 100vw, 62vw" /> : null}
+                      <span className={styles.monthVisualNumber} aria-hidden="true">{scene.number}</span>
+                      <span className={styles.monthVisualCaption}>{scene.month} / 2026</span>
                     </div>
-                    <h4>{month.title}</h4>
-                    <p>{month.summary}</p>
-                  </header>
 
-                  <div className={styles.monthVisual}>
-                    {month.image ? <Image src={month.image} alt="" fill sizes="(max-width: 768px) 100vw, 62vw" /> : null}
-                    <span className={styles.monthVisualNumber} aria-hidden="true">{month.number}</span>
-                    <span className={styles.monthVisualCaption}>{month.month} / 2026</span>
-                  </div>
+                    <ul className={styles.monthEvents}>
+                      {scene.eventNumbers.map((eventNumber) => {
+                        const event = calendarEvents.find(
+                          (calendarEvent) => calendarEvent.number === eventNumber,
+                        );
+                        if (!event) return null;
 
-                  <ul className={styles.monthEvents}>
-                          {month.eventNumbers.map((eventNumber) => {
-                            const event = calendarEvents.find(
-                              (calendarEvent) => calendarEvent.number === eventNumber,
-                            );
-                            if (!event) return null;
-
-                            return (
-                              <li key={event.number}>
-                                <span>{event.number}</span>
-                                <small>{event.kind}</small>
-                                <strong>{event.title}</strong>
-                              </li>
-                            );
-                          })}
-                  </ul>
-
-                </li>
-              ))}
+                        return (
+                          <li key={event.number}>
+                            <span>{event.number}</span>
+                            <small>{event.kind}</small>
+                            <strong>{event.title}</strong>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  </li>
+                );
+              })}
             </ol>
           </div>
         </section>

@@ -64,6 +64,7 @@ export function AboutSection() {
                 aria-selected={activeIndex === index}
                 aria-controls="about-story-panel"
                 className={styles.storyTab}
+                onMouseEnter={() => setActiveIndex(index)}
                 onClick={() => setActiveIndex(index)}
               >
                 <span>{String(index + 1).padStart(2, "0")}</span>
@@ -74,14 +75,20 @@ export function AboutSection() {
           </div>
 
           <div id="about-story-panel" role="tabpanel" className={styles.storyPanel}>
-            <div className={styles.storyImage} key={activeStory.image}>
-              <Image
-                src={activeStory.image}
-                alt={activeStory.title}
-                fill
-                sizes="(max-width: 768px) 100vw, 64vw"
-                className={styles.coverImage}
-              />
+            <div className={styles.storyImage}>
+              {stories.map((story, index) => (
+                <Image
+                  key={story.image}
+                  src={story.image}
+                  alt={activeIndex === index ? story.title : ""}
+                  aria-hidden={activeIndex !== index}
+                  fill
+                  loading="eager"
+                  sizes="(max-width: 768px) 100vw, 64vw"
+                  className={`${styles.coverImage} ${styles.storyImageLayer}`}
+                  data-active={activeIndex === index}
+                />
+              ))}
               <span className={styles.imageCounter}>
                 0{activeIndex + 1} / 03
               </span>

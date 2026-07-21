@@ -1,8 +1,7 @@
-/* Hallmark · macrostructure: Marquee Hero · theme: studied-DNA (source: raggededge.com + neon.com + unseen.co) · tone: bold technical editorial
- * genre: editorial-modern · anchor hue: signal blue · enrichment: none · nav: N9 · footer: Ft2
+/* Hallmark · macrostructure: Type Specimen · theme: studied-DNA (source: raggededge.com + studiodumbar.com + modal.com + antigravity.google) · tone: bold technical editorial
+ * genre: editorial-modern · anchor hue: signal blue · enrichment: none, typography only · nav: unchanged · footer: unchanged
  * audience: 한국공학대학교 예비·현재 부원 · use: 이해 → 탐색 → 지원
  */
-/* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V5 */
 
 :root {
   --color-paper: oklch(0.135 0.023 236);
@@ -27,6 +26,7 @@
 
   --font-display: "Geist", "Pretendard", sans-serif;
   --font-body: "Pretendard", sans-serif;
+  --font-wordmark: var(--font-bricolage), var(--font-display);
 
   --space-3xs: 0.125rem;
   --space-2xs: 0.25rem;

@@ -19,13 +19,14 @@ type DirectoryMember = {
 
 type Props = {
   members: DirectoryMember[];
+  isUnavailable?: boolean;
 };
 
 const PART_ORDER = ["기획", "프론트엔드", "백엔드", "파이썬팀"];
 
 const koreanCollator = new Intl.Collator("ko");
 
-export function MemberDirectory({ members }: Props) {
+export function MemberDirectory({ members, isUnavailable = false }: Props) {
   const [query, setQuery] = useState("");
   const [selectedCohort, setSelectedCohort] = useState<number | "all">("all");
   const [selectedPart, setSelectedPart] = useState("all");
@@ -99,10 +100,17 @@ export function MemberDirectory({ members }: Props) {
           </div>
 
           <p className={styles.sidebarMeta}>
-            <strong>{members.length}</strong>명 · {cohortTotal}개 기수
+            {isUnavailable ? (
+              "데이터 연결 대기 중"
+            ) : (
+              <>
+                <strong>{members.length}</strong>명 · {cohortTotal}개 기수
+              </>
+            )}
           </p>
 
-          <div className={styles.toolbar}>
+          {!isUnavailable ? (
+            <div className={styles.toolbar}>
           <label className={styles.searchField}>
             <span className={styles.visuallyHidden}>구성원 검색</span>
             <Search aria-hidden="true" />
@@ -163,18 +171,36 @@ export function MemberDirectory({ members }: Props) {
               </button>
             ) : null}
           </div>
-          </div>
+            </div>
+          ) : null}
 
           <p className={styles.resultCount} aria-live="polite">
-            {hasActiveFilter ? "검색 결과" : "전체 구성원"}
-            <strong>{filteredMembers.length}</strong>
+            {isUnavailable ? (
+              <>
+                연결 상태 <strong>—</strong>
+              </>
+            ) : (
+              <>
+                {hasActiveFilter ? "검색 결과" : "전체 구성원"}
+                <strong>{filteredMembers.length}</strong>
+              </>
+            )}
           </p>
         </div>
       </aside>
 
       <section className={styles.profileGallery} aria-labelledby="directory-title">
         <h2 id="directory-title" className={styles.visuallyHidden}>구성원 프로필</h2>
-        {filteredMembers.length > 0 ? (
+        {isUnavailable ? (
+          <div className={styles.noResults} role="status">
+            <span>DATA CONNECTION</span>
+            <h3>구성원 정보를 불러오지 못했습니다.</h3>
+            <p>데이터 연결을 확인하고 잠시 후 다시 시도해주세요.</p>
+            <button type="button" onClick={() => window.location.reload()}>
+              다시 시도
+            </button>
+          </div>
+        ) : filteredMembers.length > 0 ? (
           <div className={styles.memberGrid}>
             {filteredMembers.map((member, index) => (
               <Link

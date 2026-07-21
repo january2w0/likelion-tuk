@@ -1,11 +1,17 @@
 import Image from "next/image";
+import { HeroEffect } from "./hero-effect";
 import styles from "./home.module.css";
 
 const heroLines = ["상상을", "코드로 바꾸는", "사람들."];
 
 export function HeroSection() {
   return (
-    <section id="home-hero" className={styles.hero} aria-labelledby="hero-title">
+    <section
+      id="home-hero"
+      className={styles.hero}
+      aria-labelledby="hero-title"
+    >
+      <HeroEffect />
       <div className={styles.heroGrid} aria-hidden="true" />
 
       <div className={styles.heroTopline}>
@@ -18,6 +24,7 @@ export function HeroSection() {
           <span
             key={line}
             className={index === 1 ? styles.heroTitleAccent : undefined}
+            data-hero-accent={index === 1 ? "" : undefined}
             style={{ "--line-index": index } as React.CSSProperties}
           >
             {line}

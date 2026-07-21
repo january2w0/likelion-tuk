@@ -674,6 +674,40 @@
   text-wrap: pretty;
 }
 
+.contentUnavailable {
+  display: grid;
+  min-height: 24rem;
+  align-content: center;
+  padding-block: var(--space-2xl);
+  border-bottom: var(--rule-hair) solid var(--wiki-sheet-rule);
+}
+
+.contentUnavailable span {
+  color: var(--wiki-accent-strong);
+  font-family: var(--font-display);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.contentUnavailable h3 {
+  max-width: 16ch;
+  margin: var(--space-sm) 0 0;
+  color: var(--wiki-sheet-ink);
+  font-family: var(--font-display);
+  font-size: clamp(var(--text-xl), 4vw, var(--text-3xl));
+  font-style: normal;
+  font-weight: 560;
+  letter-spacing: -0.05em;
+  line-height: 1;
+}
+
+.contentUnavailable p {
+  margin: var(--space-md) 0 0;
+  color: var(--wiki-sheet-subtle);
+  font-size: var(--text-sm);
+}
+
 .profileAside {
   align-self: start;
   position: sticky;

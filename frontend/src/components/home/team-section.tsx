@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowLeft, ArrowRight } from "lucide-react";
 import styles from "./home.module.css";
 
 const teamMembers = [
@@ -209,21 +208,40 @@ const teamMembers = [
 ]
 
 const years = ["2026", "2025", "2024"];
-const departmentGroups = [
-  { key: "PRODUCT", name: "제품", english: "Product", description: "문제를 정의하고 경험을 설계" },
-  { key: "DEVELOPMENT", name: "개발", english: "Development", description: "제품을 안정적인 코드로 구현" },
-  { key: "EDUCATION", name: "교육", english: "Education", description: "배움의 리듬과 완주를 지원" },
-  { key: "COMMUNITY", name: "커뮤니티", english: "Community", description: "활동의 가치와 연결을 확장" },
+const organizationGroups = [
+  {
+    key: "DIRECTORS",
+    name: "대표단",
+    english: "Leaders",
+    description: "방향을 세우고 운영의 기준을 만듭니다",
+  },
+  {
+    key: "PLANNING_DESIGN",
+    name: "기획 / 디자인",
+    english: "Planning & Design",
+    description: "문제를 정의하고 경험과 메시지를 설계",
+  },
+  {
+    key: "FRONTEND",
+    name: "프론트엔드",
+    english: "Frontend",
+    description: "사용자와 맞닿는 화면과 상호작용을 구현",
+  },
+  {
+    key: "BACKEND",
+    name: "백엔드",
+    english: "Backend",
+    description: "서비스의 데이터와 안정적인 구조를 구축",
+  },
 ] as const;
 
-type DepartmentKey = "DIRECTORS" | (typeof departmentGroups)[number]["key"];
+type DepartmentKey = (typeof organizationGroups)[number]["key"];
 
 function getDepartment(role: string): DepartmentKey {
   if (role.includes("Director")) return "DIRECTORS";
-  if (role.includes("Product")) return "PRODUCT";
-  if (role.includes("Frontend Lead") || role.includes("Backend Lead")) return "DEVELOPMENT";
-  if (role.includes("Mentor")) return "EDUCATION";
-  return "COMMUNITY";
+  if (role.includes("Frontend")) return "FRONTEND";
+  if (role.includes("Backend")) return "BACKEND";
+  return "PLANNING_DESIGN";
 }
 
 function getKoreanRole(role: string) {
@@ -232,27 +250,23 @@ function getKoreanRole(role: string) {
 
 export function TeamSection() {
   const [activeYear, setActiveYear] = useState("2026");
-  const [activeMemberName, setActiveMemberName] = useState(teamMembers[0].name);
+  const [activeGroupKey, setActiveGroupKey] = useState<DepartmentKey>("DIRECTORS");
 
   const yearMembers = teamMembers.filter((member) => member.year === activeYear);
-  const activeMember =
-    yearMembers.find((member) => member.name === activeMemberName) ?? yearMembers[0];
-  const activeMemberIndex = yearMembers.findIndex(
-    (member) => member.name === activeMember.name,
-  );
-  const directorMembers = yearMembers.filter(
-    (member) => getDepartment(member.role) === "DIRECTORS",
+  const activeGroup = organizationGroups.find(
+    (group) => group.key === activeGroupKey,
+  ) ?? organizationGroups[0];
+  const activeGroupMembers = yearMembers.filter(
+    (member) => getDepartment(member.role) === activeGroup.key,
   );
 
   const selectYear = (year: string) => {
-    const nextMembers = teamMembers.filter((member) => member.year === year);
     setActiveYear(year);
-    setActiveMemberName(nextMembers[0].name);
+    setActiveGroupKey("DIRECTORS");
   };
 
-  const moveMember = (direction: number) => {
-    const nextIndex = (activeMemberIndex + direction + yearMembers.length) % yearMembers.length;
-    setActiveMemberName(yearMembers[nextIndex].name);
+  const selectGroup = (group: DepartmentKey) => {
+    setActiveGroupKey(group);
   };
 
   return (
@@ -281,111 +295,71 @@ export function TeamSection() {
         </header>
 
         <div id="team-members-panel" role="tabpanel" className={styles.teamOrgSystem}>
-          <div className={styles.orgChart} aria-label={`${activeYear}년 운영진 조직도`}>
+          <div
+            className={styles.orgChart}
+            data-year={activeYear}
+            aria-label={`${activeYear}년 운영진 조직도`}
+          >
             <div className={styles.orgChartTopline}>
-              <span>{activeYear} ORGANIZATION MAP</span>
-              <span>{String(yearMembers.length).padStart(2, "0")} PEOPLE · 05 UNITS</span>
+              <span>{activeYear} TEAM INDEX</span>
+              <span>SELECT A PART</span>
             </div>
 
-            <section className={styles.orgDirectors} aria-labelledby="directors-title">
-              <header>
-                <span>00</span>
-                <div>
-                  <h3 id="directors-title">대표단</h3>
-                  <p>Direction &amp; Operations</p>
-                </div>
-              </header>
-              <div className={styles.orgDirectorNodes}>
-                {directorMembers.map((member) => (
-                  <button
-                    key={member.name}
-                    type="button"
-                    aria-pressed={activeMember.name === member.name}
-                    onClick={() => setActiveMemberName(member.name)}
-                    className={styles.orgPersonNode}
-                  >
-                    <span aria-hidden="true">{member.avatar}</span>
-                    <span>
-                      <strong>{member.name}</strong>
-                      <small>{getKoreanRole(member.role)}</small>
-                    </span>
-                  </button>
-                ))}
-              </div>
-            </section>
-
-            <div className={styles.orgTrunk} aria-hidden="true">
-              <span />
-            </div>
-
-            <div className={styles.orgDepartments}>
-              {departmentGroups.map((group, groupIndex) => {
-                const members = yearMembers.filter(
+            <div className={styles.orgGroupTabs} role="tablist" aria-label="운영진 파트 선택">
+              {organizationGroups.map((group) => {
+                const hasMembers = yearMembers.some(
                   (member) => getDepartment(member.role) === group.key,
                 );
                 return (
-                  <section
+                  <button
                     key={group.key}
-                    className={styles.orgDepartment}
-                    data-empty={members.length === 0 ? "true" : undefined}
-                    aria-labelledby={`department-${group.key}`}
+                    type="button"
+                    role="tab"
+                    aria-selected={activeGroup.key === group.key}
+                    aria-controls="active-group-panel"
+                    disabled={!hasMembers}
+                    onClick={() => selectGroup(group.key)}
                   >
-                    <header>
-                      <span>{String(groupIndex + 1).padStart(2, "0")}</span>
-                      <span>{String(members.length).padStart(2, "0")}</span>
-                    </header>
-                    <div className={styles.orgDepartmentTitle}>
-                      <h3 id={`department-${group.key}`}>{group.name}</h3>
-                      <p>{group.english}</p>
-                    </div>
-                    <p className={styles.orgDepartmentDescription}>{group.description}</p>
-                    <div className={styles.orgDepartmentNodes}>
-                      {members.length > 0 ? members.map((member) => (
-                        <button
-                          key={member.name}
-                          type="button"
-                          aria-pressed={activeMember.name === member.name}
-                          onClick={() => setActiveMemberName(member.name)}
-                          className={styles.orgPersonNode}
-                        >
-                          <span aria-hidden="true">{member.avatar}</span>
-                          <span>
-                            <strong>{member.name}</strong>
-                            <small>{getKoreanRole(member.role)}</small>
-                          </span>
-                        </button>
-                      )) : (
-                        <p className={styles.orgEmpty}>기록 준비 중</p>
-                      )}
-                    </div>
-                  </section>
+                    <span>{group.english}</span>
+                    <strong>{group.name}</strong>
+                    <small>{group.description}</small>
+                  </button>
                 );
               })}
             </div>
-          </div>
 
-          <article key={activeMember.name} className={styles.orgProfile} aria-live="polite">
-            <div className={styles.orgProfileTopline}>
-              <span>{getDepartment(activeMember.role)}</span>
-              <span>{activeYear} · {String(activeMemberIndex + 1).padStart(2, "0")}</span>
-            </div>
-            <div className={styles.orgProfileAvatar} aria-hidden="true">{activeMember.avatar}</div>
-            <div className={styles.orgProfileCopy}>
-              <p>{activeMember.cohort} · {getKoreanRole(activeMember.role)}</p>
-              <h3>{activeMember.name}</h3>
-              <strong>{activeMember.role}</strong>
-              <blockquote>“{activeMember.message}”</blockquote>
-            </div>
-            <div className={styles.orgProfileControls} aria-label="운영진 이동">
-              <button type="button" onClick={() => moveMember(-1)} aria-label="이전 운영진">
-                <ArrowLeft aria-hidden="true" /> PREV
-              </button>
-              <span>{String(activeMemberIndex + 1).padStart(2, "0")} / {String(yearMembers.length).padStart(2, "0")}</span>
-              <button type="button" onClick={() => moveMember(1)} aria-label="다음 운영진">
-                NEXT <ArrowRight aria-hidden="true" />
-              </button>
-            </div>
-          </article>
+            <section
+              key={activeGroup.key}
+              id="active-group-panel"
+              role="tabpanel"
+              className={styles.orgGroupStage}
+              aria-label={`${activeGroup.name} 멤버`}
+            >
+              <div className={styles.orgPeopleGrid} data-count={activeGroupMembers.length}>
+                {activeGroupMembers.map((member) => (
+                  <article key={member.name} className={styles.orgPersonCard}>
+                    <div
+                      className={styles.orgPersonPortrait}
+                      data-initials={member.avatar}
+                      aria-hidden="true"
+                    >
+                      <span>{member.cohort}</span>
+                      <strong>{member.avatar}</strong>
+                    </div>
+
+                    <div className={styles.orgPersonCopy}>
+                      <div>
+                        <p>{getKoreanRole(member.role)}</p>
+                        <small>{member.role.split(" / ")[1]}</small>
+                      </div>
+                      <h3>{member.name}</h3>
+                      <blockquote>“{member.message}”</blockquote>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </section>
+          </div>
         </div>
       </div>
     </section>

@@ -21,13 +21,26 @@ type Props = {
 export const revalidate = 3600;
 
 export async function generateStaticParams() {
-  const members = await getAllMembers();
-  return members.map((member) => ({ slug: member.slug }));
+  try {
+    const members = await getAllMembers();
+    return members.map((member) => ({ slug: member.slug }));
+  } catch {
+    return [];
+  }
 }
 
 export async function generateMetadata({ params }: Props) {
   const { slug } = await params;
-  const member = await getMemberBySlug(slug);
+  let member: Awaited<ReturnType<typeof getMemberBySlug>>;
+
+  try {
+    member = await getMemberBySlug(slug);
+  } catch {
+    return {
+      title: "구성원 기록 | 멋사 TUK 위키",
+    };
+  }
+
   if (!member) return {};
   return {
     title: `${member.name} | 멋사 TUK 위키`,
@@ -37,10 +50,24 @@ export async function generateMetadata({ params }: Props) {
 
 export default async function WikiMemberPage({ params }: Props) {
   const { slug } = await params;
-  const member = await getMemberBySlug(slug);
+  let member: Awaited<ReturnType<typeof getMemberBySlug>>;
+
+  try {
+    member = await getMemberBySlug(slug);
+  } catch {
+    return <WikiConnectionFallback slug={slug} />;
+  }
+
   if (!member) notFound();
 
-  const markdown = await getPageMarkdown(member.notionPageId);
+  let markdown: string | null = null;
+
+  try {
+    markdown = await getPageMarkdown(member.notionPageId);
+  } catch {
+    markdown = null;
+  }
+
   const infoRows = [
     { icon: Hash, label: "학번", value: member.studentId },
     { icon: GraduationCap, label: "학과", value: member.department },
@@ -96,7 +123,15 @@ export default async function WikiMemberPage({ params }: Props) {
               </p>
             </div>
 
-            <WikiEditor pageId={member.notionPageId} initialMarkdown={markdown} />
+            {markdown === null ? (
+              <div className={styles.contentUnavailable} role="status">
+                <span>CONTENT CONNECTION</span>
+                <h3>활동 기록을 불러오지 못했습니다.</h3>
+                <p>데이터 연결을 확인한 뒤 다시 시도해주세요.</p>
+              </div>
+            ) : (
+              <WikiEditor pageId={member.notionPageId} initialMarkdown={markdown} />
+            )}
           </article>
 
           <aside className={styles.profileAside} aria-label={`${member.name} 기본 정보`}>
@@ -126,6 +161,38 @@ export default async function WikiMemberPage({ params }: Props) {
           </aside>
         </div>
       </main>
+    </div>
+  );
+}
+
+function WikiConnectionFallback({ slug }: { slug: string }) {
+  return (
+    <div className={styles.wikiRoot}>
+      <header className={styles.profileHero}>
+        <div className={styles.shell}>
+          <div className={styles.profileNav}>
+            <Link href="/wiki">
+              <ArrowLeft aria-hidden="true" /> 전체 구성원
+            </Link>
+            <span>PEOPLE / CONNECTION</span>
+          </div>
+
+          <div className={styles.profileHeroGrid}>
+            <div className={styles.profileTitle}>
+              <div className={styles.profileFlags}>
+                <span>DATA CONNECTION</span>
+              </div>
+              <h1>연결 대기</h1>
+              <p>구성원 기록을 불러오지 못했습니다. 잠시 후 다시 시도해주세요.</p>
+            </div>
+
+            <div className={styles.profileMonogram} aria-hidden="true">
+              <span>!</span>
+              <i>{slug}</i>
+            </div>
+          </div>
+        </div>
+      </header>
     </div>
   );
 }

@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 };
 
 export default async function WikiPage() {
-  const members = await getAllMembers();
+  const { members, isUnavailable } = await loadMembers();
   const directoryMembers = members.map((member) => ({
     id: member.id,
     slug: member.slug,
@@ -25,7 +25,24 @@ export default async function WikiPage() {
   }));
   return (
     <div className={styles.directoryPage}>
-      <MemberDirectory members={directoryMembers} />
+      <MemberDirectory
+        members={directoryMembers}
+        isUnavailable={isUnavailable}
+      />
     </div>
   );
+}
+
+async function loadMembers() {
+  try {
+    return {
+      members: await getAllMembers(),
+      isUnavailable: false,
+    };
+  } catch {
+    return {
+      members: [],
+      isUnavailable: true,
+    };
+  }
 }
