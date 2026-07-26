@@ -626,6 +626,7 @@
 }
 
 .profileSheet {
+  padding-top: 4rem;
   background: var(--wiki-sheet);
   color: var(--wiki-sheet-ink);
 }
@@ -715,29 +716,64 @@
   border-top: var(--rule-strong) solid var(--wiki-sheet-ink);
 }
 
-.recordNumber {
-  display: flex;
-  align-items: end;
-  justify-content: space-between;
+.profileIdentity {
+  display: grid;
+  grid-template-columns: 5.5rem minmax(0, 1fr);
   gap: var(--space-md);
+  align-items: center;
   padding-block: var(--space-lg);
   border-bottom: var(--rule-hair) solid var(--wiki-sheet-rule);
 }
 
-.recordNumber span {
-  color: var(--wiki-sheet-subtle);
-  font-family: var(--font-display);
-  font-size: var(--text-xs);
-  letter-spacing: 0.06em;
-}
-
-.recordNumber strong {
-  color: var(--wiki-accent-strong);
+.profileIdentityMonogram {
+  position: relative;
+  display: grid;
+  aspect-ratio: 1;
+  place-items: center;
+  border: var(--rule-hair) solid var(--part-tone, var(--wiki-accent-strong));
+  border-radius: var(--radius-pill);
+  color: var(--part-tone, var(--wiki-accent-strong));
   font-family: var(--font-display);
   font-size: var(--text-3xl);
-  font-weight: 520;
-  letter-spacing: -0.06em;
-  line-height: 0.8;
+  font-weight: 650;
+  line-height: 1;
+}
+
+.profileIdentityBadge {
+  --executive-tone: color-mix(in oklab, var(--wiki-signal) 72%, #ff7a1a);
+  position: absolute;
+  right: -0.25rem;
+  bottom: -0.1rem;
+  display: inline-flex;
+  width: 1.5rem;
+  height: 1.5rem;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: var(--rule-hair) solid var(--executive-tone);
+  border-radius: var(--radius-pill);
+  background: var(--wiki-sheet);
+  color: var(--wiki-sheet-subtle);
+}
+
+.profileIdentityBadge svg {
+  width: 0.62rem;
+  height: 0.62rem;
+  color: var(--executive-tone);
+}
+.profileIdentityCopy {
+  min-width: 0;
+}
+
+.profileIdentityCopy h2 {
+  margin: 0;
+  overflow-wrap: anywhere;
+  color: var(--wiki-sheet-ink);
+  font-family: var(--font-display);
+  font-size: clamp(var(--text-xl), 3vw, var(--text-2xl));
+  font-weight: 600;
+  letter-spacing: -0.05em;
+  line-height: 1;
 }
 
 .infoList {

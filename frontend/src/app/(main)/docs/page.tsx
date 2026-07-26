@@ -346,7 +346,7 @@ function SidebarSection({ section, expanded, activeItem, onToggle, onSelect }: {
       >
         <span className={styles.sectionTitle}><Icon size={14} /><span>{section.title}</span></span>
         <span className="flex items-center gap-2">
-          <span className={styles.sectionCount}>{String(section.items.length).padStart(2, "0")}</span>
+
           <ChevronDown size={12} className={cn("transition-transform", expanded && "rotate-180")} />
         </span>
       </button>
@@ -619,7 +619,7 @@ export default function DocsPage() {
               transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
             >
               <div className={styles.breadcrumb}>
-                <span>DOCS</span><ChevronRight size={11} /><span>{selectedMeta.sectionTitle.toUpperCase()}</span><ChevronRight size={11} /><span className="text-[#a8bbc1]">{selectedMeta.title}</span>
+                <span>문서</span><ChevronRight size={11} /><span>{selectedMeta.sectionTitle.toUpperCase()}</span><ChevronRight size={11} /><span className="text-[#a8bbc1]">{selectedMeta.title}</span>
               </div>
               <header className={styles.articleHeader}>
                 <h1>{entry.title}</h1>

@@ -9,7 +9,6 @@ import {
   GraduationCap,
   Hash,
   Layers3,
-  Users,
 } from "lucide-react";
 import { WikiEditor } from "@/components/wiki/wiki-editor";
 import styles from "@/components/wiki/wiki.module.css";
@@ -72,44 +71,13 @@ export default async function WikiMemberPage({ params }: Props) {
     { icon: Hash, label: "학번", value: member.studentId },
     { icon: GraduationCap, label: "학과", value: member.department },
     { icon: Layers3, label: "파트", value: member.part },
-    { icon: Users, label: "파트장", value: member.leader },
     { icon: BookOpen, label: "기수", value: `${member.cohort}기` },
   ];
 
   return (
     <div className={styles.wikiRoot}>
-      <header className={styles.profileHero} data-part={member.part}>
-        <div className={styles.shell}>
-          <div className={styles.profileNav}>
-            <Link href="/wiki">
-              <ArrowLeft aria-hidden="true" /> 전체 구성원
-            </Link>
-            <span>PEOPLE / {String(member.cohort).padStart(2, "0")}</span>
-          </div>
-
-          <div className={styles.profileHeroGrid}>
-            <div className={styles.profileTitle}>
-              <div className={styles.profileFlags}>
-                <span>{member.part}</span>
-                {member.isExecutive ? (
-                  <span><Crown aria-hidden="true" /> 운영진</span>
-                ) : null}
-              </div>
-              <h1>{member.name}</h1>
-              <p>
-                {member.cohort}기 · {member.department}
-              </p>
-            </div>
-
-            <div className={styles.profileMonogram} aria-hidden="true">
-              <span>{member.name.charAt(0)}</span>
-              <i>{member.part}</i>
-            </div>
-          </div>
-        </div>
-      </header>
-
       <main className={styles.profileSheet}>
+        <h1 className="sr-only">{member.name} 구성원 기록</h1>
         <div className={`${styles.shell} ${styles.profileLayout}`}>
           <article className={styles.profileArticle}>
             <div className={styles.articleHeading}>
@@ -135,9 +103,18 @@ export default async function WikiMemberPage({ params }: Props) {
           </article>
 
           <aside className={styles.profileAside} aria-label={`${member.name} 기본 정보`}>
-            <div className={styles.recordNumber}>
-              <span>MEMBER RECORD</span>
-              <strong>{String(member.cohort).padStart(2, "0")}</strong>
+            <div className={styles.profileIdentity} data-part={member.part}>
+              <div className={styles.profileIdentityMonogram}>
+                <span aria-hidden="true">{member.name.charAt(0)}</span>
+                {member.isExecutive ? (
+                  <span className={styles.profileIdentityBadge} aria-label="운영진">
+                    <Crown aria-hidden="true" />
+                  </span>
+                ) : null}
+              </div>
+              <div className={styles.profileIdentityCopy}>
+                <h2>{member.name}</h2>
+              </div>
             </div>
 
             <dl className={styles.infoList}>

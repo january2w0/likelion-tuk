@@ -25,6 +25,7 @@ export function Navbar() {
       pathname.startsWith("/docs") ||
       pathname.startsWith("/design-system"),
   );
+  const usesLightSurface = pathname.startsWith("/wiki") || isLightSurface;
 
   useEffect(() => {
     const header = headerRef.current;
@@ -119,10 +120,10 @@ export function Navbar() {
   return (
     <header
       ref={headerRef}
-      data-tone={isLightSurface ? "dark-text" : "light-text"}
+      data-tone={usesLightSurface ? "dark-text" : "light-text"}
       className={cn(
         "fixed inset-x-0 top-0 z-50 border-b backdrop-blur-xl backdrop-saturate-150",
-        isLightSurface
+        usesLightSurface
           ? "border-slate-900/10 bg-transparent"
           : "border-white/20 bg-transparent",
       )}
@@ -130,7 +131,7 @@ export function Navbar() {
       <nav
         className={cn(
           "container mx-auto grid h-16 grid-cols-[minmax(0,1fr)_auto] items-center px-4 md:grid-cols-[minmax(12rem,1fr)_auto_minmax(12rem,1fr)]",
-          isLightSurface ? "text-slate-950" : "text-white",
+          usesLightSurface ? "text-slate-950" : "text-white",
         )}
       >
         <Link
@@ -147,7 +148,7 @@ export function Navbar() {
           />
           <span className="font-semibold text-lg tracking-tight">
             LIKELION{" "}
-            <span className={cn("font-normal", isLightSurface ? "text-slate-600" : "text-white/65")}>TUK</span>
+            <span className={cn("font-normal", usesLightSurface ? "text-slate-600" : "text-white/65")}>TUK</span>
           </span>
         </Link>
 
@@ -159,10 +160,10 @@ export function Navbar() {
               className={cn(
                 "inline-flex h-16 items-center border-b px-4 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-[-4px]",
                 pathname === link.href
-                  ? isLightSurface
+                  ? usesLightSurface
                     ? "border-primary text-slate-950 focus-visible:outline-primary"
                     : "border-white text-white focus-visible:outline-white"
-                  : isLightSurface
+                  : usesLightSurface
                     ? "border-transparent text-slate-600 hover:text-slate-950 focus-visible:outline-primary active:text-slate-950"
                     : "border-transparent text-white/60 hover:text-white focus-visible:outline-white active:text-white",
               )}
@@ -175,10 +176,10 @@ export function Navbar() {
         <Link
           href="/login"
           className={cn(
-            "hidden h-9 items-center justify-self-end border-l pl-6 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 md:inline-flex",
-            isLightSurface
-              ? "border-slate-900/15 text-slate-950 hover:text-primary focus-visible:outline-primary active:text-slate-600"
-              : "border-white/30 text-white hover:text-white/70 focus-visible:outline-white active:text-white/60",
+            "hidden h-9 items-center justify-self-end pl-6 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 md:inline-flex",
+            usesLightSurface
+              ? "text-slate-950 hover:text-primary focus-visible:outline-primary active:text-slate-600"
+              : "text-white hover:text-white/70 focus-visible:outline-white active:text-white/60",
           )}
         >
           계정 / 로그인
@@ -189,7 +190,7 @@ export function Navbar() {
           size="icon"
           className={cn(
             "justify-self-end md:hidden",
-            isLightSurface
+            usesLightSurface
               ? "text-slate-950 hover:bg-slate-950/5 hover:text-slate-950"
               : "text-white hover:bg-white/10 hover:text-white",
           )}
@@ -207,12 +208,12 @@ export function Navbar() {
           id="mobile-navigation"
           className={cn(
             "border-t px-4 pb-4 backdrop-blur-xl md:hidden",
-            isLightSurface
+            usesLightSurface
               ? "border-slate-900/10 bg-transparent"
               : "border-white/20 bg-transparent",
           )}
         >
-          <div className={cn("flex flex-col", isLightSurface ? "text-slate-950" : "text-white")}>
+          <div className={cn("flex flex-col", usesLightSurface ? "text-slate-950" : "text-white")}>
             {navLinks.map((link, index) => (
               <Link
                 key={link.href}
@@ -221,15 +222,15 @@ export function Navbar() {
                 className={cn(
                   "grid min-h-12 grid-cols-[2rem_minmax(0,1fr)_auto] items-center border-b text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-[-4px]",
                   pathname === link.href
-                    ? isLightSurface
+                    ? usesLightSurface
                       ? "border-slate-900/15 text-slate-950 focus-visible:outline-primary"
                       : "border-white/30 text-white focus-visible:outline-white"
-                    : isLightSurface
+                    : usesLightSurface
                       ? "border-slate-900/15 text-slate-600 hover:text-slate-950 focus-visible:outline-primary active:text-slate-600"
                       : "border-white/30 text-white/60 hover:text-white focus-visible:outline-white active:text-white/60",
                 )}
               >
-                <span className={cn("font-mono text-[10px]", isLightSurface ? "text-slate-500" : "text-white/55")}>
+                <span className={cn("font-mono text-[10px]", usesLightSurface ? "text-slate-500" : "text-white/55")}>
                   {String(index + 1).padStart(2, "0")}
                 </span>
                 <span>{link.label}</span>
@@ -240,7 +241,7 @@ export function Navbar() {
               href="/login"
               className={cn(
                 "mt-4 inline-flex min-h-11 items-center justify-center border px-4 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2",
-                isLightSurface
+                usesLightSurface
                   ? "border-slate-900/20 text-slate-950 hover:border-slate-900/45 hover:text-primary focus-visible:outline-primary active:bg-slate-950/5"
                   : "border-white/35 text-white hover:border-white hover:text-white/70 focus-visible:outline-white active:bg-white/10",
               )}

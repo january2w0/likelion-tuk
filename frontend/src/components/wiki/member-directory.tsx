@@ -2,7 +2,7 @@
 
 import { useDeferredValue, useMemo, useState } from "react";
 import Link from "next/link";
-import { ArrowUpRight, ChevronDown, Search, X } from "lucide-react";
+import { ArrowUpRight, ChevronDown, Crown, Search, X } from "lucide-react";
 import styles from "./member-directory.module.css";
 
 type DirectoryMember = {
@@ -81,7 +81,6 @@ export function MemberDirectory({ members, isUnavailable = false }: Props) {
 
   const hasActiveFilter =
     query.length > 0 || selectedCohort !== "all" || selectedPart !== "all";
-  const cohortTotal = cohorts.length;
 
   function resetFilters() {
     setQuery("");
@@ -94,20 +93,10 @@ export function MemberDirectory({ members, isUnavailable = false }: Props) {
       <aside className={styles.directorySidebar} aria-label="구성원 탐색">
         <div className={styles.sidebarInner}>
           <div className={styles.sidebarHeading}>
-            <p>LIKELION TUK · PEOPLE</p>
             <h1>사람 위키</h1>
             <span>함께 배우고 만든 사람들의 기록.</span>
           </div>
 
-          <p className={styles.sidebarMeta}>
-            {isUnavailable ? (
-              "데이터 연결 대기 중"
-            ) : (
-              <>
-                <strong>{members.length}</strong>명 · {cohortTotal}개 기수
-              </>
-            )}
-          </p>
 
           {!isUnavailable ? (
             <div className={styles.toolbar}>
@@ -211,14 +200,19 @@ export function MemberDirectory({ members, isUnavailable = false }: Props) {
                 data-variant={index % 4}
               >
                 <div className={styles.profilePortrait} aria-hidden="true">
-                  <span className={styles.profileNumber}>{String(index + 1).padStart(2, "0")}</span>
                   <span className={styles.profileGlyph}>{member.name.slice(0, 1)}</span>
-                  {member.isExecutive ? <span className={styles.executiveMark}>운영진</span> : null}
                 </div>
 
                 <div className={styles.profileCaption}>
                   <div>
-                    <h3>{member.name}</h3>
+                    <h3>
+                      {member.name}
+                      {member.isExecutive ? (
+                        <span className={styles.executiveCrown} aria-label="운영진">
+                          <Crown aria-hidden="true" />
+                        </span>
+                      ) : null}
+                    </h3>
                     <p>{member.part} · {member.cohort}기</p>
                   </div>
                   <ArrowUpRight className={styles.cardArrow} aria-hidden="true" />

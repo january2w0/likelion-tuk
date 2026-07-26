@@ -1,9 +1,28 @@
+"use client";
+
 import Link from "next/link";
 import Image from "next/image";
+import { usePathname } from "next/navigation";
+import type { CSSProperties } from "react";
+
+const lightFooterTheme = {
+  "--background": "oklch(0.985 0.012 214)",
+  "--foreground": "oklch(0.20 0.035 232)",
+  "--muted-foreground": "oklch(0.48 0.035 225)",
+  "--border": "oklch(0.88 0.018 220)",
+  "--primary": "oklch(0.63 0.18 235)",
+  "--secondary": "oklch(0.94 0.045 205)",
+} as CSSProperties;
 
 export function Footer() {
+  const pathname = usePathname();
+  const usesLightTheme = pathname === "/" || pathname.startsWith("/wiki");
+
   return (
-    <footer className="border-t border-border bg-background">
+    <footer
+      className="border-t border-border bg-background text-foreground"
+      style={usesLightTheme ? lightFooterTheme : undefined}
+    >
       <div className="container mx-auto px-4 py-10">
         <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
           <div>
@@ -36,13 +55,7 @@ export function Footer() {
               href="/projects"
               className="whitespace-nowrap text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary active:text-secondary"
             >
-              프로젝트
-            </Link>
-            <Link
-              href="/docs"
-              className="whitespace-nowrap text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary active:text-secondary"
-            >
-              문서
+              카카오톡
             </Link>
             <a
               href="https://instagram.com/likelion_tuk"

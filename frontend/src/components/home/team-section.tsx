@@ -213,25 +213,21 @@ const organizationGroups = [
     key: "DIRECTORS",
     name: "대표단",
     english: "Leaders",
-    description: "방향을 세우고 운영의 기준을 만듭니다",
   },
   {
     key: "PLANNING_DESIGN",
-    name: "기획 / 디자인",
+    name: "기획 · 디자인",
     english: "Planning & Design",
-    description: "문제를 정의하고 경험과 메시지를 설계",
   },
   {
     key: "FRONTEND",
     name: "프론트엔드",
     english: "Frontend",
-    description: "사용자와 맞닿는 화면과 상호작용을 구현",
   },
   {
     key: "BACKEND",
     name: "백엔드",
     english: "Backend",
-    description: "서비스의 데이터와 안정적인 구조를 구축",
   },
 ] as const;
 
@@ -244,29 +240,35 @@ function getDepartment(role: string): DepartmentKey {
   return "PLANNING_DESIGN";
 }
 
-function getKoreanRole(role: string) {
-  return role.split(" / ")[0];
-}
-
 export function TeamSection() {
   const [activeYear, setActiveYear] = useState("2026");
-  const [activeGroupKey, setActiveGroupKey] = useState<DepartmentKey>("DIRECTORS");
+  const [expandedGroupKey, setExpandedGroupKey] =
+    useState<DepartmentKey | null>("DIRECTORS");
+  const [expandedMemberId, setExpandedMemberId] = useState<string | null>(null);
 
   const yearMembers = teamMembers.filter((member) => member.year === activeYear);
-  const activeGroup = organizationGroups.find(
-    (group) => group.key === activeGroupKey,
-  ) ?? organizationGroups[0];
-  const activeGroupMembers = yearMembers.filter(
-    (member) => getDepartment(member.role) === activeGroup.key,
-  );
 
   const selectYear = (year: string) => {
     setActiveYear(year);
-    setActiveGroupKey("DIRECTORS");
+    setExpandedGroupKey(null);
+    setExpandedMemberId(null);
   };
 
   const selectGroup = (group: DepartmentKey) => {
-    setActiveGroupKey(group);
+    setExpandedGroupKey((currentGroup) => (currentGroup === group ? null : group));
+    setExpandedMemberId(null);
+  };
+
+  const selectMember = (memberId: string, group: DepartmentKey) => {
+    if (expandedGroupKey === group) {
+      setExpandedGroupKey(null);
+      setExpandedMemberId(memberId);
+      return;
+    }
+
+    setExpandedMemberId((currentMemberId) =>
+      currentMemberId === memberId ? null : memberId,
+    );
   };
 
   return (
@@ -296,69 +298,90 @@ export function TeamSection() {
 
         <div id="team-members-panel" role="tabpanel" className={styles.teamOrgSystem}>
           <div
-            className={styles.orgChart}
-            data-year={activeYear}
-            aria-label={`${activeYear}년 운영진 조직도`}
+            className={styles.orgGroupTabs}
+            role="group"
+            aria-label="운영진 조직 구조"
           >
-            <div className={styles.orgChartTopline}>
-              <span>{activeYear} TEAM INDEX</span>
-              <span>SELECT A PART</span>
-            </div>
-
-            <div className={styles.orgGroupTabs} role="tablist" aria-label="운영진 파트 선택">
-              {organizationGroups.map((group) => {
-                const hasMembers = yearMembers.some(
-                  (member) => getDepartment(member.role) === group.key,
-                );
-                return (
+            <span className={styles.orgTreeConnector} aria-hidden="true" />
+            {organizationGroups.map((group) => {
+              const groupMembers = yearMembers.filter(
+                (member) => getDepartment(member.role) === group.key,
+              );
+              const isGroupExpanded = expandedGroupKey === group.key;
+              return (
+                <div
+                  key={group.key}
+                  className={styles.orgGroupNode}
+                  data-level={group.key === "DIRECTORS" ? "root" : "unit"}
+                  data-group={group.key}
+                  data-expanded={isGroupExpanded}
+                >
                   <button
-                    key={group.key}
                     type="button"
-                    role="tab"
-                    aria-selected={activeGroup.key === group.key}
-                    aria-controls="active-group-panel"
-                    disabled={!hasMembers}
+                    className={styles.orgGroupHeader}
+                    aria-expanded={isGroupExpanded}
+                    aria-controls={`org-group-${activeYear}-${group.key}`}
                     onClick={() => selectGroup(group.key)}
                   >
-                    <span>{group.english}</span>
-                    <strong>{group.name}</strong>
-                    <small>{group.description}</small>
+                    <span className={styles.orgGroupTitle}>
+                      <strong>{group.name}</strong>
+                      <span>{group.english}</span>
+                    </span>
+                    <span className={styles.orgToggleIndicator} aria-hidden="true" />
                   </button>
-                );
-              })}
-            </div>
+                  <div
+                    id={`org-group-${activeYear}-${group.key}`}
+                    className={styles.orgMemberDrawer}
+                    role="region"
+                    aria-label={`${group.name} 멤버`}
+                  >
+                    <div className={styles.orgMemberDrawerInner}>
+                      {groupMembers.map((member) => {
+                        const memberId = `${activeYear}-${group.key}-${member.avatar}`;
+                        const isMemberExpanded =
+                          isGroupExpanded || expandedMemberId === memberId;
 
-            <section
-              key={activeGroup.key}
-              id="active-group-panel"
-              role="tabpanel"
-              className={styles.orgGroupStage}
-              aria-label={`${activeGroup.name} 멤버`}
-            >
-              <div className={styles.orgPeopleGrid} data-count={activeGroupMembers.length}>
-                {activeGroupMembers.map((member) => (
-                  <article key={member.name} className={styles.orgPersonCard}>
-                    <div
-                      className={styles.orgPersonPortrait}
-                      data-initials={member.avatar}
-                      aria-hidden="true"
-                    >
-                      <span>{member.cohort}</span>
-                      <strong>{member.avatar}</strong>
+                        return (
+                          <div
+                            key={member.name}
+                            className={styles.orgEmbeddedMemberCard}
+                            data-expanded={isMemberExpanded}
+                          >
+                            <button
+                              type="button"
+                              className={styles.orgEmbeddedMemberTrigger}
+                              aria-expanded={isMemberExpanded}
+                              aria-controls={`org-member-${memberId}`}
+                              onClick={() => selectMember(memberId, group.key)}
+                            >
+                              <span className={styles.orgEmbeddedMemberHeading}>
+                                <strong>{member.name}</strong>
+                                <span
+                                  className={styles.orgEmbeddedMemberInlineMeta}
+                                  aria-hidden={!isMemberExpanded}
+                                >
+                                  <span>{member.role.split(" / ")[1]}</span>
+                                  <small>{member.cohort}</small>
+                                </span>
+                              </span>
+                            </button>
+                            <div
+                              id={`org-member-${memberId}`}
+                              className={styles.orgEmbeddedMemberDetail}
+                              role="region"
+                              aria-label={`${member.name} 상세 정보`}
+                              aria-hidden={!isMemberExpanded}
+                            >
+                              <blockquote>“{member.message}”</blockquote>
+                            </div>
+                          </div>
+                        );
+                      })}
                     </div>
-
-                    <div className={styles.orgPersonCopy}>
-                      <div>
-                        <p>{getKoreanRole(member.role)}</p>
-                        <small>{member.role.split(" / ")[1]}</small>
-                      </div>
-                      <h3>{member.name}</h3>
-                      <blockquote>“{member.message}”</blockquote>
-                    </div>
-                  </article>
-                ))}
-              </div>
-            </section>
+                  </div>
+                </div>
+              );
+            })}
           </div>
         </div>
       </div>

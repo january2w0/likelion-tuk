@@ -1,24 +1,843 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import * as THREE from "three";
+import { EffectComposer } from "three/examples/jsm/postprocessing/EffectComposer.js";
+import { OutputPass } from "three/examples/jsm/postprocessing/OutputPass.js";
+import { RenderPass } from "three/examples/jsm/postprocessing/RenderPass.js";
+import { GPUComputationRenderer, type Variable } from "three/examples/jsm/misc/GPUComputationRenderer.js";
 import styles from "./home.module.css";
 
-type Particle = {
-  homeX: number;
-  homeY: number;
-  x: number;
-  y: number;
-  vx: number;
-  vy: number;
-  seed: number;
-  order: number;
-  size: number;
-};
+/*
+ * GPGPU simulation and velocity-reactive bloom are adapted from the modern
+ * Codrops "Dreamy Particle Effect" workflow by Dominik Fojcik (2024).
+ * https://tympanus.net/codrops/2024/12/19/crafting-a-dreamy-particle-effect-with-three-js-and-gpgpu/
+ */
+
+const positionFragmentShader = /* glsl */ `
+  uniform float uDelta;
+
+  void main() {
+    vec2 uv = gl_FragCoord.xy / resolution.xy;
+    vec3 position = texture2D(texturePosition, uv).xyz;
+    vec3 velocity = texture2D(textureVelocity, uv).xyz;
+    gl_FragColor = vec4(position + velocity * uDelta, 1.0);
+  }
+`;
+
+const velocityFragmentShader = /* glsl */ `
+  uniform sampler2D uFieldPosition;
+  uniform sampler2D uTargetPosition;
+  uniform vec3 uMouse;
+  uniform float uPointerStrength;
+  uniform float uMorph;
+  uniform float uReturnStrength;
+  uniform float uTime;
+  uniform float uDelta;
+
+  float hash21(vec2 point) {
+    point = fract(point * vec2(123.34, 456.21));
+    point += dot(point, point + 45.32);
+    return fract(point.x * point.y);
+  }
+
+  float valueNoise(vec2 point) {
+    vec2 cell = floor(point);
+    vec2 local = fract(point);
+    local = local * local * (3.0 - 2.0 * local);
+    float a = hash21(cell);
+    float b = hash21(cell + vec2(1.0, 0.0));
+    float c = hash21(cell + vec2(0.0, 1.0));
+    float d = hash21(cell + vec2(1.0, 1.0));
+    return mix(mix(a, b, local.x), mix(c, d, local.x), local.y);
+  }
+
+  float movingLocalField(vec2 point, float time) {
+    vec2 scaledPoint = point * 0.0031;
+    float activity = 0.0;
+    for (int index = 0; index < 3; index++) {
+      float fieldIndex = float(index);
+      float angle = fieldIndex * 2.0943951
+        + sin(time * 0.12 + fieldIndex * 1.91) * 0.38;
+      vec2 center = vec2(
+        cos(angle) * 1.25,
+        sin(angle) * 0.95
+      );
+      center += vec2(
+        sin(time * 0.09 + fieldIndex * 2.17),
+        cos(time * 0.075 + fieldIndex * 1.63)
+      ) * 0.32;
+      vec2 delta = (scaledPoint - center) * vec2(0.92, 1.08);
+      activity = max(activity, exp(-dot(delta, delta) * 2.2));
+    }
+    return smoothstep(0.16, 0.82, activity);
+  }
+
+  vec3 flowingSurface(vec3 base, float seed, float time) {
+    float x = base.x;
+    float y = base.y;
+    float flowTime = time * 1.2;
+    float localField = sin(x * 0.0013 + y * 0.0011) * 0.5 + 0.5;
+    float breatheA = sin(flowTime * 0.84 + localField * 2.4 + seed * 0.35);
+    float breatheB = cos(flowTime * 0.68 + localField * 1.7 - seed * 0.28);
+    float structuralA = sin(
+      x * 0.0042 + flowTime * 0.22 + breatheA * 0.9
+    ) * cos(
+      y * 0.0048 - flowTime * 0.18 + breatheB * 0.8
+    );
+    float structuralB = cos(
+      (x + y) * 0.0034 - flowTime * 0.16 + breatheB * 0.72
+    ) * sin(
+      (x - y) * 0.003 + flowTime * 0.14 + breatheA * 0.68
+    );
+    float structuralC = sin(
+      y * 0.0062 + flowTime * 0.2 + localField * 2.1 + breatheA * 0.55
+    );
+    float structuralD = cos(
+      x * 0.0057 - flowTime * 0.17 - localField * 1.8 + breatheB * 0.52
+    );
+    float localActivity = mix(
+      0.38,
+      1.4,
+      movingLocalField(base.xy, time)
+    );
+    vec2 noiseCoordinate = base.xy * 0.0045
+      + vec2(flowTime * 0.035, -flowTime * 0.027);
+    float noiseA = valueNoise(noiseCoordinate);
+    float noiseB = valueNoise(
+      noiseCoordinate * 1.37 + vec2(13.7, 5.1)
+    );
+    float noiseGain = mix(0.86, 1.14, noiseA);
+    vec2 noiseDrift = (vec2(noiseA, noiseB) - 0.5) * 10.2;
+    float driftX = structuralC * 10.8
+      + structuralA * 20.2
+      + structuralB * 10.8;
+    float driftY = structuralD * 9.4
+      - structuralA * 13.4
+      + structuralB * 17.5;
+    float depthDrift = sin(
+      x * 0.0012 + y * 0.0011 + breatheA * 0.85
+    ) * 30.0 + structuralB * 13.0 + breatheB * 7.0;
+
+    return base + vec3(
+      driftX * localActivity * noiseGain + noiseDrift.x,
+      driftY * localActivity * noiseGain + noiseDrift.y,
+      depthDrift * mix(0.72, 1.16, localActivity)
+        + (noiseA - noiseB) * 8.0
+    );
+  }
+
+  void main() {
+    vec2 uv = gl_FragCoord.xy / resolution.xy;
+    vec3 position = texture2D(texturePosition, uv).xyz;
+    vec3 velocity = texture2D(textureVelocity, uv).xyz;
+    vec3 fieldPosition = texture2D(uFieldPosition, uv).xyz;
+    vec4 targetSample = texture2D(uTargetPosition, uv);
+    vec3 targetPosition = targetSample.xyz;
+
+    float captureRank = texture2D(uFieldPosition, uv).w;
+    float flowPhase = dot(uv, vec2(0.63, 0.37));
+    float gatherMask = 1.0 - step(0.7, captureRank);
+    float captureStart = captureRank * 0.55;
+    float localMorph = smoothstep(
+      captureStart,
+      min(0.84, captureStart + 0.14),
+      uMorph
+    ) * gatherMask;
+    vec3 animatedField = flowingSurface(fieldPosition, flowPhase, uTime);
+    float individualSeed = fract(
+      sin(dot(uv, vec2(41.7, 289.1))) * 43758.5453
+    );
+    float individualPhase = uTime * (0.52 + individualSeed * 0.32)
+      + individualSeed * 6.2831853;
+    vec2 individualDirection = vec2(
+      cos(individualSeed * 6.2831853),
+      sin(individualSeed * 6.2831853)
+    );
+    vec2 individualTangent = vec2(
+      -individualDirection.y,
+      individualDirection.x
+    );
+    float individualStrength = mix(2.7, 6.1, individualSeed)
+      * (1.0 - localMorph * 0.68);
+    animatedField.xy += (
+      individualDirection * sin(individualPhase)
+      + individualTangent * cos(individualPhase * 0.73) * 0.42
+    ) * individualStrength;
+    animatedField.z += cos(individualPhase * 0.61)
+      * individualStrength
+      * 0.72;
+    vec3 ambientOffset = animatedField - fieldPosition;
+    vec3 animatedTarget = targetPosition
+      + ambientOffset * mix(0.14, 0.18, localMorph);
+    float bridgeMorph = 0.0;
+    vec3 connectedField = mix(animatedField, animatedTarget, bridgeMorph);
+    vec3 destination = mix(connectedField, animatedTarget, localMorph);
+    vec3 toDestination = destination - position;
+
+    float gatheringBoost = localMorph
+      * (1.0 - smoothstep(0.84, 1.0, uMorph));
+    float spring = mix(0.031, 0.105, localMorph)
+      + gatheringBoost * 0.052;
+    float returnControl = uReturnStrength * (1.0 - localMorph);
+    spring += returnControl * 0.06;
+    velocity += toDestination * spring * uDelta;
+    vec2 ambientAdvection = vec2(
+      sin(position.y * 0.0032 + uTime * 0.31 + flowPhase * 4.2),
+      cos(position.x * 0.0028 - uTime * 0.27 + flowPhase * 3.7)
+    );
+    velocity.xy += ambientAdvection
+      * 0.018
+      * (1.0 - localMorph)
+      * uDelta;
+    vec3 arrivalVelocity = toDestination * 0.18;
+    velocity = mix(
+      velocity,
+      arrivalVelocity,
+      localMorph * 0.46 + returnControl * 0.4
+    );
+    float ambientFollow = (1.0 - localMorph) * (1.0 - returnControl);
+    float ambientRelaxation = (
+      1.0 - pow(0.86, uDelta)
+    ) * ambientFollow;
+    vec3 ambientArrivalVelocity = toDestination * 0.11;
+    velocity = mix(
+      velocity,
+      ambientArrivalVelocity,
+      ambientRelaxation
+    );
+
+    vec3 mouseDelta = position - uMouse;
+    float mouseDistance = length(mouseDelta.xy);
+    float mouseInfluence = (
+      1.0 - smoothstep(28.0, 185.0, mouseDistance)
+    ) * uPointerStrength;
+    float backgroundPointerInfluence = mouseInfluence * (1.0 - localMorph);
+    vec2 tangent = normalize(vec2(-mouseDelta.y, mouseDelta.x) + vec2(0.0001));
+    velocity.xy += (
+      normalize(mouseDelta.xy + vec2(0.0001)) * 1.42
+      + tangent * sin(uTime * 1.15 + flowPhase * 6.2831) * 0.42
+    ) * backgroundPointerInfluence * uDelta;
+    velocity.z += backgroundPointerInfluence
+      * (0.34 + flowPhase * 0.32)
+      * uDelta;
+
+    float damping = mix(0.885, 0.72, localMorph);
+    damping = mix(damping, 0.79, gatheringBoost);
+    damping = mix(damping, 0.76, returnControl);
+    damping = mix(
+      damping,
+      0.86,
+      clamp(backgroundPointerInfluence, 0.0, 1.0)
+    );
+    velocity *= pow(damping, uDelta);
+    float speed = length(velocity);
+    float maximumSpeed = mix(3.8, 4.4, localMorph)
+      + gatheringBoost * 2.1;
+    maximumSpeed = mix(
+      maximumSpeed,
+      4.2,
+      clamp(backgroundPointerInfluence, 0.0, 1.0)
+    );
+
+    if (speed > maximumSpeed) velocity = velocity / speed * maximumSpeed;
+    float settlingMask = max(localMorph, returnControl);
+    float destinationDistance = length(toDestination);
+    float projectedTravel = length(velocity) * uDelta;
+    if (
+      settlingMask > 0.45
+      && dot(velocity, toDestination) > 0.0
+      && projectedTravel > destinationDistance
+    ) {
+      velocity = toDestination / max(0.001, uDelta);
+    }
+    gl_FragColor = vec4(velocity, 1.0);
+  }
+`;
+
+const particleVertexShader = /* glsl */ `
+  uniform sampler2D uPositionTexture;
+  uniform sampler2D uVelocityTexture;
+  uniform sampler2D uFieldPositionTexture;
+  uniform sampler2D uTargetPositionTexture;
+  uniform float uPointSize;
+  uniform float uPixelRatio;
+  uniform float uCameraZ;
+  uniform float uMorph;
+  uniform float uIntro;
+  uniform float uTime;
+  uniform float uExchangeAge;
+  uniform float uExchangeRadius;
+  uniform vec3 uMouse;
+  uniform float uPointerStrength;
+
+  attribute vec2 particleUv;
+
+  varying float vAlpha;
+  varying float vPointerGlow;
+  varying float vPointerShape;
+  varying float vShapeSeed;
+  varying float vOrientation;
+  varying float vWave;
+  varying float vWaveCross;
+  varying float vLocalPhase;
+  varying float vLocalActivity;
+
+  float hash21(vec2 point) {
+    point = fract(point * vec2(123.34, 456.21));
+    point += dot(point, point + 45.32);
+    return fract(point.x * point.y);
+  }
+
+  float valueNoise(vec2 point) {
+    vec2 cell = floor(point);
+    vec2 local = fract(point);
+    local = local * local * (3.0 - 2.0 * local);
+    float a = hash21(cell);
+    float b = hash21(cell + vec2(1.0, 0.0));
+    float c = hash21(cell + vec2(0.0, 1.0));
+    float d = hash21(cell + vec2(1.0, 1.0));
+    return mix(mix(a, b, local.x), mix(c, d, local.x), local.y);
+  }
+
+  float movingLocalField(vec2 point, float time) {
+    vec2 scaledPoint = point * 0.0031;
+    float activity = 0.0;
+    for (int index = 0; index < 3; index++) {
+      float fieldIndex = float(index);
+      float angle = fieldIndex * 2.0943951
+        + sin(time * 0.12 + fieldIndex * 1.91) * 0.38;
+      vec2 center = vec2(
+        cos(angle) * 1.25,
+        sin(angle) * 0.95
+      );
+      center += vec2(
+        sin(time * 0.09 + fieldIndex * 2.17),
+        cos(time * 0.075 + fieldIndex * 1.63)
+      ) * 0.32;
+      vec2 delta = (scaledPoint - center) * vec2(0.92, 1.08);
+      activity = max(activity, exp(-dot(delta, delta) * 2.2));
+    }
+    return smoothstep(0.16, 0.82, activity);
+  }
+
+  void main() {
+    vec3 particlePosition = texture2D(uPositionTexture, particleUv).xyz;
+    vec3 velocity = texture2D(uVelocityTexture, particleUv).xyz;
+    vec4 fieldSample = texture2D(uFieldPositionTexture, particleUv);
+    vec4 targetSample = texture2D(
+      uTargetPositionTexture,
+      particleUv
+    );
+    vec3 targetPosition = targetSample.xyz;
+    float seed = fieldSample.w;
+    float randomShapeSeed = fract(
+      sin(dot(particleUv, vec2(127.1, 311.7))) * 43758.5453
+    );
+    float localShapeSeed = 0.5 + 0.5 * sin(
+      fieldSample.x * 0.0021 + fieldSample.y * 0.0017
+    );
+    float shapeSeed = mix(localShapeSeed, randomShapeSeed, 0.38);
+    float gatherMask = 1.0 - step(0.7, seed);
+    float captureStart = seed * 0.55;
+    float particleMorph = smoothstep(
+      captureStart,
+      min(0.84, captureStart + 0.14),
+      uMorph
+    ) * gatherMask;
+    float contourLock = smoothstep(0.76, 0.96, uMorph) * gatherMask;
+    particlePosition = mix(
+      particlePosition,
+      targetPosition,
+      contourLock * 0.74
+    );
+    float phaseA = fieldSample.x * 0.0048
+      + fieldSample.y * 0.0024
+      + sin(uTime * 1.08 + fieldSample.y * 0.0008) * 1.15;
+    float phaseB = -fieldSample.x * 0.0025
+      + fieldSample.y * 0.0045
+      + cos(uTime * 0.888 + fieldSample.x * 0.0007) * 1.05
+      + 1.7;
+    float phaseC = fieldSample.x * 0.0032
+      - fieldSample.y * 0.0036
+      + sin(uTime * 0.696 + 1.3) * 0.92
+      + 3.1;
+    float waveA = sin(phaseA);
+    float waveB = sin(phaseB);
+    float waveC = sin(phaseC);
+    float wave = waveA * 0.4 + waveB * 0.34 + waveC * 0.26;
+    float waveScale = smoothstep(-0.7, 0.7, wave);
+    float evolvingNoise = valueNoise(
+      fieldSample.xy * 0.0045
+        + vec2(uTime * 0.035, -uTime * 0.027)
+    );
+    float localActivity = movingLocalField(fieldSample.xy, uTime);
+    float localNoise = (evolvingNoise - 0.5)
+      * 0.18
+      * smoothstep(0.18, 0.62, localActivity);
+    localActivity = clamp(localActivity + localNoise, 0.0, 1.0);
+    float introFlowOrder = clamp(
+      0.48
+        + wave * 0.22
+        + (evolvingNoise - 0.5) * 0.24
+        + (localActivity - 0.5) * 0.08
+        + (shapeSeed - 0.5) * 0.06,
+      0.0,
+      1.0
+    );
+    float introPhase = uIntro - introFlowOrder * 0.56;
+    float introReveal = smoothstep(-0.025, 0.32, introPhase);
+    float introFront = smoothstep(-0.045, 0.08, introPhase)
+      * (1.0 - smoothstep(0.17, 0.35, introPhase));
+    float introFlowResponse = smoothstep(
+      -0.82,
+      0.68,
+      wave
+        + (evolvingNoise - 0.5) * 0.55
+        + (localActivity - 0.5) * 0.18
+    );
+    float introSettled = smoothstep(0.72, 0.98, uIntro);
+    float introAlpha = introReveal * mix(
+      mix(0.58, 1.08, introFlowResponse),
+      1.0,
+      introSettled
+    );
+    float exchangeSeed = fract(
+      sin(dot(particleUv, vec2(91.7, 173.3))) * 43758.5453
+    );
+    float exchangeSelector = fract(
+      sin(dot(particleUv, vec2(187.3, 71.9))) * 43758.5453
+    );
+    float settled = step(0.86, uMorph);
+    float nearbyProbability = pow(targetSample.w, 2.4) * 0.98;
+    float incomingMask = step(exchangeSelector, nearbyProbability)
+      * (1.0 - gatherMask)
+      * settled;
+    float liveDistanceFromTarget = length(
+      particlePosition.xy - targetPosition.xy
+    );
+    float liveRangeMask = 1.0 - step(
+      uExchangeRadius,
+      liveDistanceFromTarget
+    );
+    incomingMask *= liveRangeMask;
+    float exchangePhaseSeed = fract(
+      sin(dot(particleUv, vec2(53.1, 241.9))) * 43758.5453
+    );
+    float exchangeRate = mix(
+      0.105,
+      0.17,
+      fract(exchangeSeed * 5.37)
+    );
+    float exchangeOffset = fract(
+      exchangeSeed * 0.7548777
+        + exchangePhaseSeed * 0.5698403
+    );
+    float exchangeCycleDuration = 1.0 / exchangeRate;
+    float exchangeOnsetDelay = exchangeOffset * exchangeCycleDuration;
+    float exchangeOnset = smoothstep(
+      exchangeOnsetDelay,
+      exchangeOnsetDelay + 0.16,
+      uExchangeAge
+    );
+    float exchangeActiveAge = max(
+      0.0,
+      uExchangeAge - exchangeOnsetDelay
+    );
+    float phaseVariation = sin(
+      exchangeActiveAge
+        * mix(0.11, 0.19, exchangePhaseSeed)
+        + exchangeSeed * 12.0
+    ) * 0.055 * smoothstep(0.0, 0.45, exchangeActiveAge);
+    float exchangePhase = fract(
+      exchangeActiveAge * exchangeRate
+        + phaseVariation
+    );
+    float incomingProgress = smoothstep(0.08, 0.36, exchangePhase)
+      * incomingMask
+      * exchangeOnset;
+    float incomingEase = 1.0 - pow(1.0 - incomingProgress, 3.0);
+    particlePosition = mix(
+      particlePosition,
+      targetPosition,
+      incomingEase
+    );
+    float textBlend = max(particleMorph, incomingEase);
+    vec2 renderedPointerDelta = particlePosition.xy - uMouse.xy;
+    float renderedPointerDistance = length(renderedPointerDelta);
+    float renderedPointerInfluence = (
+      1.0 - smoothstep(28.0, 185.0, renderedPointerDistance)
+    ) * uPointerStrength;
+    float backgroundPointerInfluence = renderedPointerInfluence
+      * (1.0 - textBlend);
+    vec2 renderedPointerDirection = normalize(
+      renderedPointerDelta + vec2(0.0001)
+    );
+    vec2 renderedPointerTangent = vec2(
+      -renderedPointerDirection.y,
+      renderedPointerDirection.x
+    );
+    particlePosition.xy += (
+      renderedPointerDirection * 12.0
+      + renderedPointerTangent
+        * sin(uTime * 1.1 + shapeSeed * 9.0)
+        * 3.2
+    ) * backgroundPointerInfluence;
+
+    vec4 mvPosition = modelViewMatrix * vec4(particlePosition, 1.0);
+    gl_Position = projectionMatrix * mvPosition;
+    float perspective = uCameraZ / max(1.0, -mvPosition.z);
+    float depthScale = mix(
+      0.68,
+      1.3,
+      smoothstep(-210.0, 210.0, particlePosition.z)
+    );
+    float motionScale = 1.0;
+    float pointWaveAmplitude = mix(0.34, 1.34, localActivity);
+    float pointWaveScale = 1.0
+      + (mix(0.5, 1.5, waveScale) - 1.0) * pointWaveAmplitude;
+    gl_PointSize = uPointSize
+      * uPixelRatio
+      * perspective
+      * mix(0.9, 1.18, shapeSeed)
+      * motionScale
+      * depthScale
+      * pointWaveScale;
+    gl_PointSize *= mix(
+      0.76 + waveScale * 0.16,
+      1.0,
+      introReveal
+    ) * (
+      1.0 + introFront * mix(0.1, 0.24, waveScale)
+    );
+
+    vShapeSeed = shapeSeed;
+    vec2 waveGradient = vec2(
+      cos(phaseA) * 0.0048 * 0.4
+        - cos(phaseB) * 0.0025 * 0.34
+        + cos(phaseC) * 0.0032 * 0.26,
+      cos(phaseA) * 0.0024 * 0.4
+        + cos(phaseB) * 0.0045 * 0.34
+        - cos(phaseC) * 0.0036 * 0.26
+    );
+    vec2 waveTangent = normalize(
+      vec2(-waveGradient.y, waveGradient.x) + vec2(0.0001)
+    );
+    vec2 travelDirection = normalize(velocity.xy + vec2(0.0001));
+    float travelWeight = smoothstep(0.08, 0.8, length(velocity.xy));
+    vec2 structuralDirection = normalize(
+      mix(waveTangent, travelDirection, travelWeight * 0.28)
+    );
+    vOrientation = atan(structuralDirection.y, structuralDirection.x)
+      + (shapeSeed - 0.5) * 0.055
+      + (localActivity - 0.5) * 0.16
+      + (evolvingNoise - 0.5) * 0.08;
+    float pointerDistance = length(particlePosition.xy - uMouse.xy);
+    vPointerGlow = max(
+      (1.0 - smoothstep(28.0, 185.0, pointerDistance))
+        * uPointerStrength,
+      renderedPointerInfluence
+    );
+    vPointerShape = vPointerGlow * (1.0 - textBlend);
+    vWave = wave;
+    vWaveCross = waveB - waveC;
+    vLocalPhase = fieldSample.x * 0.0042 + fieldSample.y * 0.0026;
+    vLocalActivity = localActivity;
+    gl_PointSize *= 1.0 + vPointerShape * 0.78;
+    gl_PointSize = max(gl_PointSize, 1.68 * uPixelRatio);
+    float incomingFadeIn = smoothstep(0.005, 0.035, exchangePhase);
+    float incomingFadeOut = 1.0 - smoothstep(0.76, 0.86, exchangePhase);
+    float incomingPresence = incomingFadeIn * incomingFadeOut;
+    float departureSelector = fract(
+      sin(dot(particleUv, vec2(233.7, 119.3))) * 43758.5453
+    );
+    float departureMask = step(departureSelector, 0.12)
+      * particleMorph
+      * settled
+      * exchangeOnset;
+    float departureFadeOut = smoothstep(0.3, 0.4, exchangePhase);
+    float departureFadeIn = smoothstep(0.9, 0.98, exchangePhase);
+    float departurePresence = max(
+      1.0 - departureFadeOut,
+      departureFadeIn
+    );
+    float activeIncomingMask = incomingMask * exchangeOnset;
+    float presence = mix(1.0, incomingPresence, activeIncomingMask)
+      * mix(1.0, departurePresence, departureMask);
+    float lifeSeed = fract(
+      sin(dot(particleUv, vec2(151.7, 67.3))) * 43758.5453
+    );
+    float lifeRate = mix(0.0625, 0.0769, fract(lifeSeed * 7.13));
+    float lifePhase = fract(uTime * lifeRate + lifeSeed);
+    float lifeFadeIn = smoothstep(0.0, 0.06, lifePhase);
+    float lifeFadeOut = 1.0 - smoothstep(0.64, 0.7, lifePhase);
+    float lifePresence = lifeFadeIn * lifeFadeOut;
+    presence *= mix(
+      lifePresence,
+      1.0,
+      max(textBlend, activeIncomingMask)
+    );
+    float fieldAlpha = mix(
+      0.46,
+      1.08,
+      smoothstep(0.06, 0.94, waveScale)
+    );
+    float alphaResponse = mix(
+      fieldAlpha
+        * mix(0.48, 1.26, localActivity)
+        * (1.0 + vPointerGlow * 0.2),
+      1.0,
+      textBlend
+    );
+    vAlpha = 0.82 * introAlpha * presence * alphaResponse;
+  }
+`;
+
+const particleFragmentShader = /* glsl */ `
+  uniform float uTime;
+
+  varying float vAlpha;
+  varying float vPointerGlow;
+  varying float vPointerShape;
+  varying float vShapeSeed;
+  varying float vOrientation;
+  varying float vWave;
+  varying float vWaveCross;
+  varying float vLocalPhase;
+  varying float vLocalActivity;
+
+  void main() {
+    vec2 point = gl_PointCoord - 0.5;
+    float idlePulse = sin(
+      uTime * (3.65 + vShapeSeed * 0.3)
+        + vLocalPhase
+        + vShapeSeed * 0.7
+    );
+    float response = vPointerShape;
+    float rotation = vOrientation
+      + vWaveCross * 0.1
+      + idlePulse * (0.02 + response * 0.18);
+    mat2 shapeRotation = mat2(
+      cos(rotation), -sin(rotation),
+      sin(rotation), cos(rotation)
+    );
+    vec2 shapedPoint = shapeRotation * point;
+    float lengthPulse = sin(
+      uTime * (3.75 + vShapeSeed * 0.35)
+        + vLocalPhase * 1.08
+        + vShapeSeed * 0.85
+    );
+    float thicknessPulse = cos(
+      uTime * (4.0 + vShapeSeed * 0.32)
+        + vLocalPhase * 0.86
+        + vShapeSeed
+    );
+    float halfLength = pow(fract(vShapeSeed * 7.31), 1.65) * 0.23
+      + vWave * 0.055
+      + lengthPulse * (
+        mix(0.004, 0.019, vLocalActivity) + response * 0.04
+      );
+    float radius = mix(0.14, 0.27, fract(vShapeSeed * 13.73))
+      + vWaveCross * 0.022
+      + thicknessPulse * (
+        mix(0.003, 0.017, 1.0 - vLocalActivity)
+          + response * 0.045
+      );
+    halfLength *= mix(0.82, 1.18, vLocalActivity);
+    radius *= mix(1.12, 0.88, vLocalActivity);
+    radius = clamp(radius, 0.1, 0.3);
+    halfLength = clamp(halfLength, 0.0, 0.47 - radius);
+    float nearestX = clamp(shapedPoint.x, -halfLength, halfLength);
+    float capsuleDistance = length(
+      shapedPoint - vec2(nearestX, 0.0)
+    ) - radius;
+    float edgeWidth = max(fwidth(capsuleDistance) * 0.72, 0.008);
+    float crispEdge = 1.0 - smoothstep(
+      -edgeWidth,
+      edgeWidth,
+      capsuleDistance
+    );
+    float glowEdge = 1.0 - smoothstep(
+      edgeWidth * 0.5,
+      0.12,
+      capsuleDistance
+    );
+    float hoverGlow = vPointerGlow;
+    float particleAlpha = max(
+      crispEdge,
+      glowEdge * hoverGlow * 0.5
+    );
+    if (particleAlpha <= 0.01) discard;
+
+    vec3 color = mix(
+      vec3(0.32, 0.75, 0.94),
+      vec3(0.12, 0.72, 1.0),
+      hoverGlow * 0.74
+    );
+    gl_FragColor = vec4(
+      color,
+      particleAlpha * vAlpha * (1.0 + hoverGlow * 0.18)
+    );
+  }
+`;
+
+const outlineParticleVertexShader = /* glsl */ `
+  uniform float uMorph;
+  uniform float uTime;
+  uniform float uExchangeAge;
+  uniform float uPixelRatio;
+  uniform vec3 uMouse;
+  uniform float uPointerStrength;
+
+  attribute float aSeed;
+
+  varying float vAlpha;
+  varying float vGlow;
+  varying float vPointerGlow;
+
+  void main() {
+    float reveal = smoothstep(0.32, 0.88, uMorph);
+    vec3 pointPosition = position;
+    float phaseA = position.x * 0.0048
+      + position.y * 0.0024
+      + sin(uTime * 1.08 + position.y * 0.0008) * 1.15;
+    float phaseB = -position.x * 0.0025
+      + position.y * 0.0045
+      + cos(uTime * 0.888 + position.x * 0.0007) * 1.05
+      + 1.7;
+    float phaseC = position.x * 0.0032
+      - position.y * 0.0036
+      + sin(uTime * 0.696 + 1.3) * 0.92
+      + 3.1;
+    float waveA = sin(phaseA);
+    float waveB = sin(phaseB);
+    float waveC = sin(phaseC);
+    float wave = waveA * 0.4 + waveB * 0.34 + waveC * 0.26;
+    float localActivity = smoothstep(
+      -0.72,
+      0.72,
+      sin(position.x * 0.0031 - position.y * 0.0027 + uTime * 0.74)
+    );
+    vec2 waveGradient = vec2(
+      cos(phaseA) * 0.0048 * 0.4
+        - cos(phaseB) * 0.0025 * 0.34
+        + cos(phaseC) * 0.0032 * 0.26,
+      cos(phaseA) * 0.0024 * 0.4
+        + cos(phaseB) * 0.0045 * 0.34
+        - cos(phaseC) * 0.0036 * 0.26
+    );
+    vec2 waveTangent = normalize(
+      vec2(-waveGradient.y, waveGradient.x) + vec2(0.0001)
+    );
+    pointPosition.xy += waveTangent
+      * sin(uTime * 0.82 + aSeed * 13.0)
+      * mix(0.65, 1.25, localActivity)
+      * reveal;
+    vec2 pointerDelta = pointPosition.xy - uMouse.xy;
+    float pointerDistance = length(pointerDelta);
+    float pointerInfluence = (
+      1.0 - smoothstep(28.0, 185.0, pointerDistance)
+    ) * uPointerStrength * reveal;
+    vPointerGlow = pointerInfluence;
+
+    float glowCycle = 0.5 + 0.5 * sin(
+      uTime * mix(0.72, 1.08, aSeed)
+        + aSeed * 31.0
+        + wave * 0.32
+    );
+    float idleGlow = pow(smoothstep(0.58, 1.0, glowCycle), 2.2);
+    vGlow = max(
+      idleGlow,
+      pointerInfluence * 0.86
+    ) * reveal;
+    float exchangeRate = mix(
+      0.105,
+      0.17,
+      fract(aSeed * 5.37)
+    );
+    float exchangePhaseSeed = fract(sin(aSeed * 89.7) * 43758.5453);
+    float exchangeOffset = fract(
+      aSeed * 0.7548777
+        + exchangePhaseSeed * 0.5698403
+    );
+    float exchangePhase = fract(
+      uExchangeAge * exchangeRate
+        + exchangeOffset
+        + sin(
+          uExchangeAge
+            * mix(0.11, 0.19, exchangePhaseSeed)
+            + aSeed * 12.0
+        ) * 0.055
+    );
+    float departureMask = step(
+      0.88,
+      fract(sin(aSeed * 237.1) * 43758.5453)
+    );
+    float departureFadeOut = smoothstep(0.3, 0.4, exchangePhase);
+    float departureFadeIn = smoothstep(0.9, 0.98, exchangePhase);
+    float departurePresence = max(
+      1.0 - departureFadeOut,
+      departureFadeIn
+    );
+    vec4 mvPosition = modelViewMatrix * vec4(pointPosition, 1.0);
+    gl_Position = projectionMatrix * mvPosition;
+    gl_PointSize = mix(1.05, 1.6, aSeed)
+      * uPixelRatio
+      * reveal
+      * (1.0 + idleGlow * reveal * 1.35);
+    vAlpha = reveal
+      * mix(0.55, 0.78, aSeed)
+      * (1.0 + vGlow * 0.24)
+      * mix(1.0, departurePresence, departureMask);
+  }
+`;
+
+const outlineParticleFragmentShader = /* glsl */ `
+  varying float vAlpha;
+  varying float vGlow;
+  varying float vPointerGlow;
+
+  void main() {
+    float distanceToCenter = length(gl_PointCoord - 0.5);
+    float core = 1.0 - smoothstep(0.3, 0.48, distanceToCenter);
+    float halo = 1.0 - smoothstep(0.08, 0.5, distanceToCenter);
+    float particleAlpha = core + halo * (
+      vGlow * 0.42 + vPointerGlow * 0.46
+    );
+    if (particleAlpha <= 0.01) discard;
+    vec3 color = mix(
+      vec3(0.32, 0.75, 0.94),
+      vec3(0.72, 0.92, 1.0),
+      clamp(vGlow * 0.62, 0.0, 1.0)
+    );
+    color = mix(
+      color,
+      vec3(0.1, 0.7, 1.0),
+      clamp(vPointerGlow * 0.5, 0.0, 1.0)
+    );
+    gl_FragColor = vec4(
+      color,
+      particleAlpha * vAlpha * (1.0 + vPointerGlow * 0.15)
+    );
+  }
+`;
 
 function seededRandom(seed: number) {
   const value = Math.sin(seed * 12.9898) * 43758.5453;
   return value - Math.floor(value);
 }
+
+type Simulation = {
+  gpu: GPUComputationRenderer;
+  positionVariable: Variable;
+  velocityVariable: Variable;
+  fieldTexture: THREE.DataTexture;
+  targetTexture: THREE.DataTexture;
+  material: THREE.ShaderMaterial;
+  points: THREE.Points;
+  outlineMaterial: THREE.ShaderMaterial;
+  outlinePoints: THREE.Points;
+};
 
 export function HeroEffect() {
   const rootRef = useRef<HTMLDivElement>(null);
@@ -28,223 +847,837 @@ export function HeroEffect() {
     const root = rootRef.current;
     const canvas = canvasRef.current;
     const section = root?.closest<HTMLElement>("section");
+    const stage = section?.parentElement;
+    const title = section?.querySelector<HTMLElement>("#hero-title");
     const accentLine = section?.querySelector<HTMLElement>("[data-hero-accent]");
-    if (!root || !canvas || !section || !accentLine) return;
+    const firstLine = title?.children.item(0) as HTMLElement | null;
+    const thirdLine = title?.children.item(2) as HTMLElement | null;
+    if (
+      !root
+      || !canvas
+      || !section
+      || !stage
+      || !title
+      || !accentLine
+      || !firstLine
+      || !thirdLine
+    ) return;
 
-    const context = canvas.getContext("2d");
-    const sampler = document.createElement("canvas");
-    const sampleContext = sampler.getContext("2d", { willReadFrequently: true });
-    if (!context || !sampleContext) return;
+    let renderer: THREE.WebGLRenderer;
+    try {
+      renderer = new THREE.WebGLRenderer({
+        canvas,
+        alpha: true,
+        antialias: false,
+        powerPreference: "high-performance",
+      });
+    } catch {
+      return;
+    }
 
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const pointer = { x: 0, y: 0, targetX: 0, targetY: 0, active: 0, targetActive: 0 };
-    const startedAt = performance.now();
-    let width = 0;
-    let height = 0;
-    let dpr = 1;
-    let scrollProgress = 0;
-    let particles: Particle[] = [];
+    const scene = new THREE.Scene();
+    const cameraZ = 900;
+    const camera = new THREE.PerspectiveCamera(45, 1, 1, 2200);
+    camera.position.z = cameraZ;
+    renderer.setClearColor(0x000000, 0);
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+    const composer = new EffectComposer(renderer);
+    composer.addPass(new RenderPass(scene, camera));
+    composer.addPass(new OutputPass());
+
+    let simulation: Simulation | null = null;
+    let width = 1;
+    let height = 1;
+    let titleSpreadDistance = 0;
+    let titleSpreadDepth = 0;
+    let firstGatherOffset = 0;
+    let thirdGatherOffset = 0;
+    let currentMorph = reducedMotion ? 1 : 0;
+    let morphTarget = reducedMotion ? 1 : 0;
+    let pointerTargetStrength = 0;
+    let pointerStrength = 0;
     let frame = 0;
+    let resizeFrame = 0;
     let visible = true;
     let disposed = false;
-    let previousTime = startedAt;
+    let lastFrameAt = performance.now();
+    let lastScrollY = window.scrollY;
+    let stageStartY = 0;
+    let morphTriggerDistance = 120;
+    let exchangeStartedAt: number | null = null;
+    const startedAt = performance.now();
+    const pointerWorld = new THREE.Vector3(10000, 10000, 0);
 
-    const rebuildParticles = () => {
+    const disposeSimulation = () => {
+      if (!simulation) return;
+      scene.remove(simulation.points);
+      scene.remove(simulation.outlinePoints);
+      simulation.points.geometry.dispose();
+      simulation.outlinePoints.geometry.dispose();
+      simulation.material.dispose();
+      simulation.outlineMaterial.dispose();
+      simulation.fieldTexture.dispose();
+      simulation.targetTexture.dispose();
+      simulation.gpu.dispose();
+      simulation = null;
+    };
+
+    const buildTargetSamples = () => {
       const sectionBounds = section.getBoundingClientRect();
       const lineBounds = accentLine.getBoundingClientRect();
       const computed = getComputedStyle(accentLine);
-      const localLeft = lineBounds.left - sectionBounds.left;
-      const localTop = lineBounds.top - sectionBounds.top;
+      const sampleWidth = Math.min(900, Math.max(420, Math.round(lineBounds.width * 1.15)));
+      const nominalSampleHeight = Math.max(
+        80,
+        Math.round(sampleWidth * lineBounds.height / Math.max(1, lineBounds.width)),
+      );
+      const sampleCanvas = document.createElement("canvas");
+      sampleCanvas.width = sampleWidth;
+      sampleCanvas.height = nominalSampleHeight;
+      let context = sampleCanvas.getContext("2d", { willReadFrequently: true });
+      if (!context) return null;
 
-      sampler.width = Math.max(1, Math.round(width));
-      sampler.height = Math.max(1, Math.round(height));
-      sampleContext.clearRect(0, 0, width, height);
-      sampleContext.fillStyle = "#fff";
-      sampleContext.font = `${computed.fontWeight} ${computed.fontSize} ${computed.fontFamily}`;
-      sampleContext.textAlign = "left";
-      sampleContext.textBaseline = "middle";
-      if ("letterSpacing" in sampleContext) sampleContext.letterSpacing = computed.letterSpacing;
-      sampleContext.fillText(accentLine.textContent ?? "", localLeft, localTop + lineBounds.height * 0.49);
+      const scale = sampleWidth / Math.max(1, lineBounds.width);
+      const localLeft = lineBounds.left
+        - sectionBounds.left
+        + lineBounds.width / 2
+        - sampleWidth / (2 * scale);
+      const glyphCenterY = lineBounds.top
+        - sectionBounds.top
+        + getGlyphCenterOffsetY(accentLine);
+      const scaledFontSize = Number.parseFloat(computed.fontSize) * scale;
+      const font = `${computed.fontWeight} ${scaledFontSize}px ${computed.fontFamily}`;
+      context.font = font;
+      context.textAlign = "left";
+      context.textBaseline = "alphabetic";
+      if ("letterSpacing" in context) {
+        const spacing = Number.parseFloat(computed.letterSpacing);
+        context.letterSpacing = `${Number.isFinite(spacing) ? spacing * scale : 0}px`;
+      }
+      const text = accentLine.dataset.heroText ?? accentLine.textContent ?? "";
+      const metrics = context.measureText(text);
+      const glyphHeight = metrics.actualBoundingBoxAscent + metrics.actualBoundingBoxDescent;
+      const strokeWidth = Math.max(1.5, scale * 1.35);
+      const verticalPadding = Math.max(4, Math.ceil(scaledFontSize * 0.05));
+      const sampleHeight = Math.max(
+        nominalSampleHeight,
+        Math.ceil(glyphHeight + strokeWidth + verticalPadding * 2),
+      );
+      const localTop = glyphCenterY - sampleHeight / (2 * scale);
 
-      const pixels = sampleContext.getImageData(0, 0, sampler.width, sampler.height).data;
-      const step = 4;
-      const points: Array<{ x: number; y: number }> = [];
-      for (let y = Math.max(0, Math.floor(localTop)); y < Math.min(height, Math.ceil(localTop + lineBounds.height)); y += step) {
-        for (let x = Math.max(0, Math.floor(localLeft)); x < Math.min(width, Math.ceil(localLeft + lineBounds.width)); x += step) {
-          if (pixels[(Math.floor(y) * sampler.width + Math.floor(x)) * 4 + 3] > 80) points.push({ x, y });
+      if (sampleCanvas.height !== sampleHeight) {
+        sampleCanvas.height = sampleHeight;
+        context = sampleCanvas.getContext("2d", { willReadFrequently: true });
+        if (!context) return null;
+        context.font = font;
+        context.textAlign = "left";
+        context.textBaseline = "alphabetic";
+        if ("letterSpacing" in context) {
+          const spacing = Number.parseFloat(computed.letterSpacing);
+          context.letterSpacing = `${Number.isFinite(spacing) ? spacing * scale : 0}px`;
         }
       }
 
-      const limit = width < 720 ? 1100 : 2400;
-      const stride = Math.max(1, Math.ceil(points.length / limit));
-      const selected = points.filter((_, index) => index % stride === 0);
-      const centerX = localLeft + lineBounds.width / 2;
-      const centerY = localTop + lineBounds.height / 2;
+      context.fillStyle = "#000";
+      context.fillRect(0, 0, sampleWidth, sampleHeight);
+      const baseline = (sampleHeight - glyphHeight) / 2 + metrics.actualBoundingBoxAscent;
+      context.strokeStyle = "#fff";
+      context.lineWidth = strokeWidth;
+      context.lineJoin = "round";
+      context.strokeText(text, (sampleWidth - metrics.width) / 2, baseline);
 
-      particles = selected.map((point, index) => {
-        const seed = seededRandom(index + 17);
-        const angle = seed * Math.PI * 2;
-        const radius = Math.max(width, height) * (0.28 + seededRandom(index + 91) * 0.4);
-        return {
-          homeX: point.x,
-          homeY: point.y,
-          x: centerX + Math.cos(angle) * radius,
-          y: centerY + Math.sin(angle) * radius * 0.55,
-          vx: 0,
-          vy: 0,
-          seed,
-          order: (point.x - localLeft) / Math.max(1, lineBounds.width),
-          size: 1.35 + seededRandom(index + 203) * 1.45,
-        };
+      const outlinePixels = context.getImageData(
+        0,
+        0,
+        sampleWidth,
+        sampleHeight,
+      ).data;
+      const rawOutlineSamples: Array<{ x: number; y: number }> = [];
+      for (let y = 0; y < sampleHeight; y += 1) {
+        for (let x = 0; x < sampleWidth; x += 1) {
+          if (outlinePixels[(y * sampleWidth + x) * 4] > 40) {
+            rawOutlineSamples.push({ x, y });
+          }
+        }
+      }
+
+      context.fillStyle = "#000";
+      context.fillRect(0, 0, sampleWidth, sampleHeight);
+      context.fillStyle = "#fff";
+      context.fillText(text, (sampleWidth - metrics.width) / 2, baseline);
+      const fillPixels = context.getImageData(
+        0,
+        0,
+        sampleWidth,
+        sampleHeight,
+      ).data;
+      const interiorSamples: Array<{ x: number; y: number }> = [];
+      for (let y = 0; y < sampleHeight; y += 2) {
+        for (let x = 0; x < sampleWidth; x += 2) {
+          if (fillPixels[(y * sampleWidth + x) * 4] > 80) {
+            interiorSamples.push({ x, y });
+          }
+        }
+      }
+      if (rawOutlineSamples.length === 0 || interiorSamples.length === 0) {
+        return null;
+      }
+      const outlineCellSize = Math.max(2, Math.round(scale * 3));
+      const outlineCells = new Map<
+        string,
+        {
+          x: number;
+          y: number;
+          count: number;
+        }
+      >();
+      rawOutlineSamples.forEach(({ x, y }) => {
+        const key = `${Math.floor(x / outlineCellSize)}:${Math.floor(y / outlineCellSize)}`;
+        const cell = outlineCells.get(key);
+        if (cell) {
+          cell.x += x;
+          cell.y += y;
+          cell.count += 1;
+        } else {
+          outlineCells.set(key, {
+            x,
+            y,
+            count: 1,
+          });
+        }
+      });
+      const outlineSamples = Array.from(outlineCells.values(), (cell) => ({
+        x: cell.x / cell.count,
+        y: cell.y / cell.count,
+      }));
+      outlineSamples.sort((a, b) => a.x - b.x || a.y - b.y);
+      interiorSamples.sort((a, b) => a.x - b.x || a.y - b.y);
+
+
+      return {
+        outlineSamples,
+        interiorSamples,
+        scale,
+        localLeft,
+        localTop,
+        localWidth: lineBounds.width,
+        localHeight: lineBounds.height,
+      };
+    };
+
+    const setupSimulation = () => {
+      disposeSimulation();
+      const targetData = buildTargetSamples();
+      if (!targetData) return;
+
+      const capableDevice = (navigator.hardwareConcurrency || 4) >= 8;
+      const textureSize = width < 720 ? 34 : capableDevice ? 54 : 49;
+      const particleCount = textureSize * textureSize;
+      const gpu = new GPUComputationRenderer(textureSize, textureSize, renderer);
+      const initialPositionTexture = gpu.createTexture();
+      const initialVelocityTexture = gpu.createTexture();
+      const fieldTexture = gpu.createTexture();
+      const targetTexture = gpu.createTexture();
+      const initialPositions = initialPositionTexture.image.data as Float32Array;
+      const initialVelocities = initialVelocityTexture.image.data as Float32Array;
+      const fieldPositions = fieldTexture.image.data as Float32Array;
+      const targetPositions = targetTexture.image.data as Float32Array;
+      const participatingParticles: Array<{
+        index: number;
+        fieldScreenX: number;
+      }> = [];
+      const falloffScale = Math.max(
+        targetData.localHeight * 1.92,
+        Math.min(width, height) * 0.1875,
+      );
+      const exchangeRadius = falloffScale * 0.95;
+      const glyphSampleX = new Float32Array(
+        targetData.outlineSamples.length,
+      );
+      const glyphSampleY = new Float32Array(
+        targetData.outlineSamples.length,
+      );
+      targetData.outlineSamples.forEach((sample, index) => {
+        glyphSampleX[index] = targetData.localLeft
+          + sample.x / targetData.scale;
+        glyphSampleY[index] = targetData.localTop
+          + sample.y / targetData.scale;
       });
 
-      root.style.setProperty("--type-field-left", `${localLeft}px`);
-      root.style.setProperty("--type-field-top", `${localTop}px`);
-      root.style.setProperty("--type-field-width", `${lineBounds.width}px`);
-      root.style.setProperty("--type-field-height", `${lineBounds.height}px`);
+      for (let index = 0; index < particleCount; index += 1) {
+        const dataIndex = index * 4;
+        const seedA = seededRandom(index + 17);
+        const seedB = seededRandom(index + 97);
+        const seedC = seededRandom(index + 211);
+        const seedD = seededRandom(index + 389);
+        const irregularClassSeed = seededRandom(index + 503);
+        const irregularYSeed = seededRandom(index + 617);
+        const gatherSeed = seededRandom(index + 733);
+        const gridX = index % textureSize;
+        const gridY = Math.floor(index / textureSize);
+        const baseU = (gridX + 0.5) / textureSize;
+        const baseV = (gridY + 0.5) / textureSize;
+        const gridU = baseU + (seedA - 0.5) * 0.24 / textureSize;
+        const gridV = baseV + (seedB - 0.5) * 0.24 / textureSize;
+        const layer = Math.min(2, Math.floor(seedC * 3));
+        const normalizedX = gridU - 0.5;
+        const normalizedY = 0.5 - gridV;
+        const streamPhase = baseV * Math.PI * 5.0;
+        const streamWarpX = (
+          Math.sin(normalizedY * Math.PI * 2.2 + streamPhase * 0.32)
+            * width * 0.014
+        );
+        const streamWarpY = (
+          Math.sin(normalizedX * Math.PI * 2.4 + streamPhase)
+            * height * 0.018
+          + Math.sin(
+            normalizedX * Math.PI * 5.2 - baseV * Math.PI * 2.0,
+          ) * height * 0.009
+        );
+        const irregularStrength = irregularClassSeed < 0.2 ? 0.48 : 0.16;
+        const irregularX = (seedD - 0.5)
+          * (width / textureSize)
+          * irregularStrength;
+        const irregularY = (irregularYSeed - 0.5)
+          * (height / textureSize)
+          * irregularStrength;
+        const fieldX = normalizedX * width * 1.16
+          + streamWarpX
+          + irregularX;
+        const fieldY = normalizedY * height * 1.08
+          + streamWarpY
+          + irregularY;
+        const fieldZ = (layer - 1) * 22 + (seedC - 0.5) * 16;
+        const fieldScreenX = fieldX + width / 2;
+        const fieldScreenY = height / 2 - fieldY;
+
+        const sample = targetData.outlineSamples[
+          Math.floor(
+            seededRandom(index + 1201) * targetData.outlineSamples.length,
+          )
+        ];
+        const targetScreenX = targetData.localLeft + sample.x / targetData.scale;
+        const targetScreenY = targetData.localTop + sample.y / targetData.scale;
+        const targetX = targetScreenX - width / 2 + (seedB - 0.5) * 1.4;
+        const targetY = height / 2 - targetScreenY + (seedC - 0.5) * 1.4;
+        const targetZ = 0;
+
+        fieldPositions[dataIndex] = fieldX;
+        fieldPositions[dataIndex + 1] = fieldY;
+        fieldPositions[dataIndex + 2] = fieldZ;
+        let closestGlyphDistanceSquared = Number.POSITIVE_INFINITY;
+        let closestGlyphSampleIndex = 0;
+        for (
+          let sampleIndex = 0;
+          sampleIndex < glyphSampleX.length;
+          sampleIndex += 1
+        ) {
+          const glyphDistanceX = fieldScreenX - glyphSampleX[sampleIndex];
+          const glyphDistanceY = fieldScreenY - glyphSampleY[sampleIndex];
+          const glyphDistanceSquared = (
+            glyphDistanceX * glyphDistanceX
+              + glyphDistanceY * glyphDistanceY
+          );
+          if (glyphDistanceSquared < closestGlyphDistanceSquared) {
+            closestGlyphDistanceSquared = glyphDistanceSquared;
+            closestGlyphSampleIndex = sampleIndex;
+          }
+        }
+        const distanceFromText = Math.sqrt(
+          closestGlyphDistanceSquared,
+        );
+        const normalizedDistance = distanceFromText / falloffScale;
+        const captureProbability = Math.exp(
+          -2.2 * normalizedDistance * normalizedDistance,
+        );
+        const exchangeReserveProbability = (
+          captureProbability * captureProbability * 0.2
+        );
+        const reservedForExchange = (
+          seededRandom(index + 1543) < exchangeReserveProbability
+        );
+        const participates = (
+          !reservedForExchange && gatherSeed < captureProbability
+        );
+        if (participates) {
+          participatingParticles.push({ index, fieldScreenX });
+        } else {
+          targetPositions[dataIndex] = (
+            glyphSampleX[closestGlyphSampleIndex] - width / 2
+          ) + (seedB - 0.5) * 0.45;
+          targetPositions[dataIndex + 1] = (
+            height / 2 - glyphSampleY[closestGlyphSampleIndex]
+          ) + (seedC - 0.5) * 0.45;
+        }
+        const captureRank = participates
+          ? Math.min(
+              0.699,
+              Math.min(1, normalizedDistance) * 0.5
+                + seededRandom(index + 997) * 0.12,
+            )
+          : 1;
+        // Measure against the actual glyph contour rather than its bounding
+        // rectangle, then thin continuously with squared-distance falloff.
+        fieldPositions[dataIndex + 3] = captureRank;
+        if (participates) {
+          targetPositions[dataIndex] = targetX;
+          targetPositions[dataIndex + 1] = targetY;
+        }
+        targetPositions[dataIndex + 2] = targetZ;
+        targetPositions[dataIndex + 3] = distanceFromText <= exchangeRadius
+          ? captureProbability
+          : 0;
+
+        const startAtTarget = reducedMotion && captureRank < 0.7;
+        initialPositions[dataIndex] = startAtTarget ? targetX : fieldX;
+        initialPositions[dataIndex + 1] = startAtTarget ? targetY : fieldY;
+        initialPositions[dataIndex + 2] = startAtTarget ? targetZ : fieldZ;
+        initialPositions[dataIndex + 3] = 1;
+        initialVelocities[dataIndex] = (seedA - 0.5) * 0.08;
+        initialVelocities[dataIndex + 1] = (seedB - 0.5) * 0.08;
+        initialVelocities[dataIndex + 2] = (seedC - 0.5) * 0.08;
+        initialVelocities[dataIndex + 3] = 1;
+      }
+
+      // Keep the same distance-based participant set, but distribute those
+      // particles deterministically across the complete glyph contour. Sorting
+      // both sides by x preserves locality and prevents random outline gaps.
+      participatingParticles.sort(
+        (a, b) => a.fieldScreenX - b.fieldScreenX,
+      );
+      const interiorParticles = participatingParticles.filter(
+        ({ index }) => seededRandom(index + 1801) < 0.1,
+      );
+      const outlineParticles = participatingParticles.filter(
+        ({ index }) => seededRandom(index + 1801) >= 0.1,
+      );
+      const assignTargets = (
+        particles: typeof participatingParticles,
+        samples: Array<{ x: number; y: number }>,
+        jitter: number,
+      ) => {
+        particles.forEach(({ index }, rank) => {
+          const dataIndex = index * 4;
+          const seedB = seededRandom(index + 97);
+          const seedC = seededRandom(index + 211);
+          const sampleProgress = (
+            rank + seededRandom(index + 1409) * 0.28
+          ) / Math.max(1, particles.length);
+          const sample = samples[
+            Math.min(
+              samples.length - 1,
+              Math.floor(sampleProgress * samples.length),
+            )
+          ];
+          const targetScreenX = targetData.localLeft + sample.x / targetData.scale;
+          const targetScreenY = targetData.localTop + sample.y / targetData.scale;
+          const targetX = targetScreenX - width / 2 + (seedB - 0.5) * jitter;
+          const targetY = height / 2 - targetScreenY + (seedC - 0.5) * jitter;
+          const targetZ = 0;
+
+          targetPositions[dataIndex] = targetX;
+          targetPositions[dataIndex + 1] = targetY;
+          targetPositions[dataIndex + 2] = targetZ;
+
+          if (reducedMotion && fieldPositions[dataIndex + 3] < 0.7) {
+            initialPositions[dataIndex] = targetX;
+            initialPositions[dataIndex + 1] = targetY;
+            initialPositions[dataIndex + 2] = targetZ;
+          }
+        });
+      };
+      assignTargets(outlineParticles, targetData.outlineSamples, 0.6);
+      assignTargets(interiorParticles, targetData.interiorSamples, 1.2);
+
+      const positionVariable = gpu.addVariable("texturePosition", positionFragmentShader, initialPositionTexture);
+      const velocityVariable = gpu.addVariable("textureVelocity", velocityFragmentShader, initialVelocityTexture);
+      gpu.setVariableDependencies(positionVariable, [positionVariable, velocityVariable]);
+      gpu.setVariableDependencies(velocityVariable, [positionVariable, velocityVariable]);
+      positionVariable.material.uniforms.uDelta = { value: 1 };
+      velocityVariable.material.uniforms.uFieldPosition = { value: fieldTexture };
+      velocityVariable.material.uniforms.uTargetPosition = { value: targetTexture };
+      velocityVariable.material.uniforms.uMouse = { value: pointerWorld };
+      velocityVariable.material.uniforms.uPointerStrength = { value: 0 };
+      velocityVariable.material.uniforms.uMorph = { value: currentMorph };
+      velocityVariable.material.uniforms.uReturnStrength = { value: 0 };
+      velocityVariable.material.uniforms.uTime = { value: 0 };
+      velocityVariable.material.uniforms.uDelta = { value: 1 };
+      const error = gpu.init();
+      if (error) {
+        fieldTexture.dispose();
+        targetTexture.dispose();
+        gpu.dispose();
+        return;
+      }
+
+      const geometry = new THREE.BufferGeometry();
+      const positions = new Float32Array(particleCount * 3);
+      const particleUvs = new Float32Array(particleCount * 2);
+      for (let y = 0; y < textureSize; y += 1) {
+        for (let x = 0; x < textureSize; x += 1) {
+          const index = y * textureSize + x;
+          particleUvs[index * 2] = (x + 0.5) / textureSize;
+          particleUvs[index * 2 + 1] = (y + 0.5) / textureSize;
+        }
+      }
+      geometry.setAttribute("position", new THREE.BufferAttribute(positions, 3));
+      geometry.setAttribute("particleUv", new THREE.BufferAttribute(particleUvs, 2));
+
+      const material = new THREE.ShaderMaterial({
+        uniforms: {
+          uPositionTexture: { value: gpu.getCurrentRenderTarget(positionVariable).texture },
+          uVelocityTexture: { value: gpu.getCurrentRenderTarget(velocityVariable).texture },
+          uFieldPositionTexture: { value: fieldTexture },
+          uTargetPositionTexture: { value: targetTexture },
+          uPointSize: { value: width < 720 ? 2.31 : 2.17 },
+          uPixelRatio: { value: Math.min(window.devicePixelRatio || 1, 1.5) },
+          uCameraZ: { value: cameraZ },
+          uMorph: { value: currentMorph },
+          uIntro: { value: reducedMotion ? 1 : 0 },
+          uTime: { value: 0 },
+          uExchangeAge: { value: 0 },
+          uExchangeRadius: { value: exchangeRadius },
+          uMouse: { value: pointerWorld },
+          uPointerStrength: { value: 0 },
+        },
+        vertexShader: particleVertexShader,
+        fragmentShader: particleFragmentShader,
+        transparent: true,
+        depthWrite: false,
+        depthTest: false,
+        blending: THREE.NormalBlending,
+      });
+      const points = new THREE.Points(geometry, material);
+      points.frustumCulled = false;
+      scene.add(points);
+
+      const maximumOutlineParticles = width < 720 ? 420 : 720;
+      const outlineParticleCount = Math.min(
+        maximumOutlineParticles,
+        targetData.outlineSamples.length,
+      );
+      const outlinePositions = new Float32Array(outlineParticleCount * 3);
+      const outlineSeeds = new Float32Array(outlineParticleCount);
+      for (let index = 0; index < outlineParticleCount; index += 1) {
+        const sample = targetData.outlineSamples[
+          Math.min(
+            targetData.outlineSamples.length - 1,
+            Math.floor(
+              (index / Math.max(1, outlineParticleCount))
+                * targetData.outlineSamples.length,
+            ),
+          )
+        ];
+        const positionIndex = index * 3;
+        const outlineSeed = seededRandom(index + 2203);
+        const secondarySeed = seededRandom(index + 2381);
+        const organicOffsetX = (
+          Math.sin(sample.y * 0.12 + sample.x * 0.025) * 1.05
+        ) + (outlineSeed - 0.5) * 1.4;
+        const organicOffsetY = (
+          Math.sin(sample.x * 0.047 + sample.y * 0.018) * 1.2
+        ) + (secondarySeed - 0.5) * 1.4;
+        outlinePositions[positionIndex] = (
+          targetData.localLeft + sample.x / targetData.scale
+        ) - width / 2 + organicOffsetX;
+        outlinePositions[positionIndex + 1] = height / 2 - (
+          targetData.localTop + sample.y / targetData.scale
+        ) + organicOffsetY;
+        outlinePositions[positionIndex + 2] = 0;
+        outlineSeeds[index] = outlineSeed;
+      }
+      const outlineGeometry = new THREE.BufferGeometry();
+      outlineGeometry.setAttribute(
+        "position",
+        new THREE.BufferAttribute(outlinePositions, 3),
+      );
+      outlineGeometry.setAttribute(
+        "aSeed",
+        new THREE.BufferAttribute(outlineSeeds, 1),
+      );
+      const outlineMaterial = new THREE.ShaderMaterial({
+        uniforms: {
+          uMorph: { value: currentMorph },
+          uTime: { value: 0 },
+          uExchangeAge: { value: 0 },
+          uPixelRatio: {
+            value: Math.min(window.devicePixelRatio || 1, 1.5),
+          },
+          uMouse: { value: pointerWorld },
+          uPointerStrength: { value: 0 },
+        },
+        vertexShader: outlineParticleVertexShader,
+        fragmentShader: outlineParticleFragmentShader,
+        transparent: true,
+        depthWrite: false,
+        depthTest: false,
+        blending: THREE.NormalBlending,
+      });
+      const outlinePoints = new THREE.Points(
+        outlineGeometry,
+        outlineMaterial,
+      );
+      outlinePoints.frustumCulled = false;
+      scene.add(outlinePoints);
+
+      simulation = {
+        gpu,
+        positionVariable,
+        velocityVariable,
+        fieldTexture,
+        targetTexture,
+        material,
+        points,
+        outlineMaterial,
+        outlinePoints,
+      };
+    };
+
+    const glyphMetricsContext = document.createElement("canvas").getContext("2d");
+
+    const getLayoutTopY = (element: HTMLElement) => {
+      const bounds = element.getBoundingClientRect();
+      const computed = getComputedStyle(element);
+      const translateParts = computed.translate.split(/\s+/);
+      const translateY = Number.parseFloat(translateParts[1] ?? "0");
+      const transformY = computed.transform === "none"
+        ? 0
+        : new DOMMatrixReadOnly(computed.transform).m42;
+      return bounds.top
+        - (Number.isFinite(translateY) ? translateY : 0)
+        - transformY;
+    };
+
+    const getGlyphCenterOffsetY = (element: HTMLElement) => {
+      const bounds = element.getBoundingClientRect();
+      if (!glyphMetricsContext) return bounds.height / 2;
+
+      const computed = getComputedStyle(element);
+      glyphMetricsContext.font = `${computed.fontWeight} ${computed.fontSize} ${computed.fontFamily}`;
+      const metrics = glyphMetricsContext.measureText(element.textContent ?? "");
+      const actualAscent = metrics.actualBoundingBoxAscent;
+      const actualDescent = metrics.actualBoundingBoxDescent;
+      const fontAscent = metrics.fontBoundingBoxAscent || actualAscent;
+      const fontDescent = metrics.fontBoundingBoxDescent || actualDescent;
+      const lineHeight = Number.parseFloat(computed.lineHeight);
+      const leading = (
+        lineHeight - fontAscent - fontDescent
+      ) / 2;
+      const baseline = leading + fontAscent;
+      return baseline + (actualDescent - actualAscent) / 2;
+    };
+
+    const applySize = () => {
+      const sectionBounds = section.getBoundingClientRect();
+      const effectBounds = root.getBoundingClientRect();
+      width = Math.max(1, sectionBounds.width);
+      height = Math.max(1, effectBounds.height);
+      const pixelRatio = Math.min(window.devicePixelRatio || 1, 1.25);
+      const pinnedDistance = Math.max(
+        1,
+        stage.offsetHeight - section.offsetHeight,
+      );
+      stageStartY = window.scrollY + stage.getBoundingClientRect().top;
+      morphTriggerDistance = Math.min(120, pinnedDistance * 0.12);
+      renderer.setPixelRatio(pixelRatio);
+      renderer.setSize(width, height, false);
+      composer.setPixelRatio(pixelRatio);
+      composer.setSize(width, height);
+      camera.aspect = width / height;
+      camera.fov = THREE.MathUtils.radToDeg(2 * Math.atan(height / (2 * cameraZ)));
+      camera.updateProjectionMatrix();
+      const viewportWidth = window.innerWidth;
+      titleSpreadDistance = reducedMotion
+        ? 0
+        : viewportWidth <= 768
+          ? Math.min(24, viewportWidth * 0.04)
+          : Math.min(56, Math.max(28, viewportWidth * 0.03));
+      titleSpreadDepth = reducedMotion ? 0 : viewportWidth <= 768 ? 8 : 10;
+      const accentCenter = getLayoutTopY(accentLine)
+        + getGlyphCenterOffsetY(accentLine);
+      firstGatherOffset = accentCenter
+        - (
+          getLayoutTopY(firstLine)
+          + getGlyphCenterOffsetY(firstLine)
+        );
+      thirdGatherOffset = accentCenter
+        - (
+          getLayoutTopY(thirdLine)
+          + getGlyphCenterOffsetY(thirdLine)
+        );
+      setupSimulation();
     };
 
     const resize = () => {
-      const bounds = section.getBoundingClientRect();
-      width = Math.max(1, bounds.width);
-      height = Math.max(1, bounds.height);
-      dpr = Math.min(window.devicePixelRatio || 1, 1.75);
-      canvas.width = Math.round(width * dpr);
-      canvas.height = Math.round(height * dpr);
-      canvas.style.width = `${width}px`;
-      canvas.style.height = `${height}px`;
-      context.setTransform(dpr, 0, 0, dpr, 0, 0);
-      rebuildParticles();
+      cancelAnimationFrame(resizeFrame);
+      resizeFrame = requestAnimationFrame(applySize);
     };
 
     const handlePointer = (event: PointerEvent) => {
       if (reducedMotion || event.pointerType !== "mouse") return;
       const bounds = section.getBoundingClientRect();
       const inside = event.clientX >= bounds.left && event.clientX <= bounds.right && event.clientY >= bounds.top && event.clientY <= bounds.bottom;
-      pointer.targetActive = inside ? 1 : 0;
+      pointerTargetStrength = inside ? 1 : 0;
       if (!inside) return;
-      pointer.targetX = event.clientX - bounds.left;
-      pointer.targetY = event.clientY - bounds.top;
+      pointerWorld.set(
+        event.clientX - bounds.left - width / 2,
+        height / 2 - (event.clientY - bounds.top),
+        0,
+      );
+    };
+
+    const handlePointerOut = (event: PointerEvent) => {
+      if (!event.relatedTarget) pointerTargetStrength = 0;
     };
 
     const handleScroll = () => {
-      const bounds = section.getBoundingClientRect();
-      scrollProgress = Math.min(1, Math.max(0, -bounds.top / Math.max(1, bounds.height * 0.78)));
-      section.style.setProperty("--hero-shift-a", reducedMotion ? "0px" : `${scrollProgress * -42}px`);
-      section.style.setProperty("--hero-shift-b", reducedMotion ? "0px" : `${scrollProgress * 18}px`);
-      section.style.setProperty("--hero-shift-c", reducedMotion ? "0px" : `${scrollProgress * 58}px`);
-      section.style.setProperty("--hero-scroll-y", reducedMotion ? "0px" : `${scrollProgress * -34}px`);
+      if (reducedMotion) return;
+      const nextScrollY = window.scrollY;
+      const scrollingDown = nextScrollY > lastScrollY + 1;
+      const scrollingUp = nextScrollY < lastScrollY - 1;
+      const distanceIntoStage = nextScrollY - stageStartY;
+
+      if (scrollingUp) {
+        morphTarget = 0;
+      } else if (scrollingDown && distanceIntoStage >= morphTriggerDistance) {
+        morphTarget = 1;
+      }
+
+      lastScrollY = nextScrollY;
     };
 
-    const draw = (now: number) => {
+    const render = (now: number) => {
       if (disposed) return;
-      const time = reducedMotion ? 3 : (now - startedAt) / 1000;
-      const delta = Math.min(2, Math.max(0.35, (now - previousTime) / 16.667));
-      previousTime = now;
-      pointer.active += (pointer.targetActive - pointer.active) * 0.08;
-      pointer.x += (pointer.targetX - pointer.x) * 0.12;
-      pointer.y += (pointer.targetY - pointer.y) * 0.12;
-      const scan = (time * 0.16) % 1;
-      const assembly = Math.min(1, time / 2.2);
-      const centerX = width * 0.54;
-      const centerY = height * 0.47;
+      const elapsed = (now - startedAt) / 1000;
+      const frameSeconds = Math.min(0.025, Math.max(0.005, (now - lastFrameAt) / 1000));
+      const delta = Math.min(1.5, Math.max(0.3, frameSeconds * 60));
+      lastFrameAt = now;
+      if (reducedMotion) {
+        currentMorph = 1;
+      } else {
+        const returningToField = morphTarget < currentMorph;
+        const morphRate = returningToField ? 3.1 : 2.25;
+        const morphEase = 1 - Math.exp(-frameSeconds * morphRate);
+        currentMorph += (morphTarget - currentMorph) * morphEase;
+        if (Math.abs(morphTarget - currentMorph) < 0.001) currentMorph = morphTarget;
+      }
+      if (morphTarget >= 1 && currentMorph >= 0.86) {
+        if (exchangeStartedAt === null) exchangeStartedAt = elapsed;
+      } else if (morphTarget < 1 || currentMorph < 0.78) {
+        exchangeStartedAt = null;
+      }
+      const exchangeAge = exchangeStartedAt === null
+        ? 0
+        : Math.max(0, elapsed - exchangeStartedAt);
+      const accentFadeProgress = THREE.MathUtils.clamp(
+        (currentMorph - 0.08) / 0.54,
+        0,
+        1,
+      );
+      const titleGatherEase = currentMorph
+        * currentMorph
+        * (3 - 2 * currentMorph);
+      const titleSpread = 1 - titleGatherEase;
+      title.style.setProperty(
+        "--hero-spread-x",
+        `${titleSpreadDistance}px`,
+      );
+      title.style.setProperty(
+        "--hero-first-y",
+        `${-titleSpreadDepth * titleSpread + firstGatherOffset * titleGatherEase}px`,
+      );
+      title.style.setProperty(
+        "--hero-third-y",
+        `${titleSpreadDepth * titleSpread + thirdGatherOffset * titleGatherEase}px`,
+      );
+      const accentFadeEase = accentFadeProgress
+        * accentFadeProgress
+        * (3 - 2 * accentFadeProgress);
+      accentLine.style.setProperty(
+        "--hero-accent-opacity",
+        `${1 - accentFadeEase}`,
+      );
+      pointerStrength += (pointerTargetStrength - pointerStrength) * 0.08;
 
-      context.clearRect(0, 0, width, height);
-      context.save();
-      context.globalCompositeOperation = "lighter";
+      if (simulation) {
+        const positionUniforms = simulation.positionVariable.material.uniforms;
+        const velocityUniforms = simulation.velocityVariable.material.uniforms;
+        positionUniforms.uDelta.value = delta;
+        velocityUniforms.uMorph.value = currentMorph;
+        velocityUniforms.uReturnStrength.value = morphTarget < currentMorph
+          ? 1
+          : 0;
+        velocityUniforms.uTime.value = elapsed;
+        velocityUniforms.uDelta.value = delta;
+        velocityUniforms.uPointerStrength.value = pointerStrength;
+        simulation.gpu.compute();
+        simulation.material.uniforms.uPositionTexture.value = simulation.gpu.getCurrentRenderTarget(simulation.positionVariable).texture;
+        simulation.material.uniforms.uVelocityTexture.value = simulation.gpu.getCurrentRenderTarget(simulation.velocityVariable).texture;
+        simulation.material.uniforms.uMorph.value = currentMorph;
+        const particleIntroProgress = THREE.MathUtils.clamp(
+          (elapsed - 0.12) / 2.88,
+          0,
+          1,
+        );
+        simulation.material.uniforms.uIntro.value = reducedMotion
+          ? 1
+          : particleIntroProgress;
+        simulation.material.uniforms.uTime.value = elapsed;
+        simulation.material.uniforms.uExchangeAge.value = exchangeAge;
+        simulation.material.uniforms.uPointerStrength.value = pointerStrength;
+        simulation.outlineMaterial.uniforms.uMorph.value = currentMorph;
+        simulation.outlineMaterial.uniforms.uTime.value = elapsed;
+        simulation.outlineMaterial.uniforms.uExchangeAge.value = exchangeAge;
+        simulation.outlineMaterial.uniforms.uPointerStrength.value =
+          pointerStrength;
+      }
 
-      particles.forEach((particle, index) => {
-        const localAssembly = reducedMotion ? 1 : Math.min(1, Math.max(0, (assembly * 1.28 - particle.order * 0.28)));
-        const easedAssembly = 1 - Math.pow(1 - localAssembly, 3);
-        const outX = particle.homeX - centerX;
-        const outY = particle.homeY - centerY;
-        const burst = scrollProgress * (0.75 + particle.seed * 1.5);
-        const targetX = particle.homeX + outX * burst + Math.cos(particle.seed * 24) * scrollProgress * 80;
-        const targetY = particle.homeY + outY * burst + Math.sin(particle.seed * 31) * scrollProgress * 80 - scrollProgress * 42;
-        const spring = (0.016 + easedAssembly * 0.038) * delta;
-
-        particle.vx += (targetX - particle.x) * spring;
-        particle.vy += (targetY - particle.y) * spring;
-
-        const dx = particle.x - pointer.x;
-        const dy = particle.y - pointer.y;
-        const distance = Math.hypot(dx, dy);
-        if (pointer.active > 0.01 && distance < 126 && distance > 0.1) {
-          const force = (1 - distance / 126) ** 2 * 3.8 * pointer.active * delta;
-          particle.vx += (dx / distance) * force;
-          particle.vy += (dy / distance) * force;
-        }
-
-        particle.vx *= Math.pow(0.86, delta);
-        particle.vy *= Math.pow(0.86, delta);
-        particle.x += particle.vx * delta;
-        particle.y += particle.vy * delta;
-
-        const scanDistance = Math.abs(particle.order - scan);
-        const pulse = Math.max(0, 1 - scanDistance / 0.085);
-        const speed = Math.min(1, Math.hypot(particle.vx, particle.vy) / 8);
-        const alpha = (0.46 + particle.seed * 0.34 + pulse * 0.34) * easedAssembly * (1 - scrollProgress * 0.92);
-        const length = particle.size * (1.3 + pulse * 3.4 + speed * 2.2);
-
-        context.globalAlpha = alpha;
-        context.fillStyle = pulse > 0.34 || index % 23 === 0 ? "#eef9ff" : "#73caff";
-        context.fillRect(particle.x - length / 2, particle.y - particle.size / 2, length, particle.size);
-
-        if (speed > 0.28) {
-          context.globalAlpha = alpha * 0.24;
-          context.strokeStyle = "#73caff";
-          context.beginPath();
-          context.moveTo(particle.x, particle.y);
-          context.lineTo(particle.x - particle.vx * 2.4, particle.y - particle.vy * 2.4);
-          context.stroke();
-        }
-      });
-
-      context.restore();
-      root.style.setProperty("--type-scan", `${scan * 100}%`);
-      root.style.setProperty("--field-opacity", `${1 - scrollProgress * 0.94}`);
-
-      if (!reducedMotion && visible) frame = requestAnimationFrame(draw);
+      composer.render();
+      if (!reducedMotion && visible) frame = requestAnimationFrame(render);
     };
 
     const observer = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
       if (visible && !reducedMotion) {
+        lastFrameAt = performance.now();
         cancelAnimationFrame(frame);
-        previousTime = performance.now();
-        frame = requestAnimationFrame(draw);
+        frame = requestAnimationFrame(render);
       }
     });
 
-    resize();
+    applySize();
     handleScroll();
     observer.observe(section);
     window.addEventListener("resize", resize, { passive: true });
     window.addEventListener("pointermove", handlePointer, { passive: true });
+    window.addEventListener("pointerout", handlePointerOut, { passive: true });
     window.addEventListener("scroll", handleScroll, { passive: true });
     void document.fonts.ready.then(() => {
-      if (!disposed) resize();
+      if (!disposed) applySize();
     });
-    draw(performance.now());
+    render(performance.now());
 
     return () => {
       disposed = true;
       cancelAnimationFrame(frame);
+      cancelAnimationFrame(resizeFrame);
       observer.disconnect();
       window.removeEventListener("resize", resize);
       window.removeEventListener("pointermove", handlePointer);
+      window.removeEventListener("pointerout", handlePointerOut);
       window.removeEventListener("scroll", handleScroll);
+      accentLine.style.removeProperty("--hero-accent-opacity");
+      disposeSimulation();
+      composer.dispose();
+      renderer.dispose();
     };
   }, []);
 
   return (
     <div ref={rootRef} className={styles.heroEffect} aria-hidden="true">
       <canvas ref={canvasRef} className={styles.heroEffectCanvas} />
-      <div className={styles.heroTypeGlow} />
-      <div className={styles.heroEffectReadout}>
-        <span>PARTICLE TYPE / 14</span>
-        <strong>IMAGINATION → CODE</strong>
-      </div>
     </div>
   );
 }

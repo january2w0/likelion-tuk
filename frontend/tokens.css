@@ -1,6 +1,6 @@
-/* Hallmark · macrostructure: Type Specimen · theme: studied-DNA (source: raggededge.com + studiodumbar.com + modal.com + antigravity.google) · tone: bold technical editorial
- * genre: editorial-modern · anchor hue: signal blue · enrichment: none, typography only · nav: unchanged · footer: unchanged
- * audience: 한국공학대학교 예비·현재 부원 · use: 이해 → 탐색 → 지원
+/* LIKELION TUK Design System v2
+ * Canonical token source for Home, Docs, Wiki, and future product surfaces.
+ * Public contracts use --sys-* aliases; legacy --color-* values remain during migration.
  */
 
 :root {
@@ -68,4 +68,46 @@
   --z-base: 1;
   --z-raised: 10;
   --z-sticky: 200;
+  /*
+   * LIKELION TUK system v2
+   * ----------------------
+   * These semantic aliases are the public contract for new surfaces.
+   * The older --color-* names remain as implementation primitives while
+   * existing Home, Docs, and Wiki screens migrate incrementally.
+   */
+  --sys-canvas: var(--color-paper);
+  --sys-canvas-raised: var(--color-paper-2);
+  --sys-canvas-strong: var(--color-paper-3);
+  --sys-sheet: var(--color-sheet);
+  --sys-sheet-muted: var(--color-sheet-2);
+
+  --sys-ink: var(--color-ink);
+  --sys-ink-muted: var(--color-ink-2);
+  --sys-ink-inverse: var(--color-ink-on-dark);
+  --sys-ink-inverse-muted: var(--color-muted-on-dark);
+
+  --sys-rule: var(--color-rule);
+  --sys-rule-inverse: var(--color-rule-dark);
+  --sys-action: var(--color-accent);
+  --sys-action-soft: var(--color-accent-soft);
+  --sys-attention: var(--color-signal);
+  --sys-focus: var(--color-focus);
+
+  --sys-container-max: 100rem;
+  --sys-reading-max: 46rem;
+  --sys-gutter: clamp(1.25rem, 4vw, 4.5rem);
+  --sys-section-space: clamp(6rem, 11vw, 10rem);
+
+  --sys-control-sm: 2.25rem;
+  --sys-control-md: 2.75rem;
+  --sys-control-lg: 3.25rem;
+  --sys-radius-control: 0.375rem;
+  --sys-radius-surface: 0.75rem;
+
+  --sys-motion-fast: 160ms;
+  --sys-motion-state: 260ms;
+  --sys-motion-layout: 420ms;
+  --sys-motion-scene: 760ms;
+  --sys-ease-enter: cubic-bezier(0.16, 1, 0.3, 1);
+  --sys-ease-exit: cubic-bezier(0.7, 0, 0.84, 0);
 }

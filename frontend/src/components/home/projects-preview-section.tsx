@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import styles from "./home.module.css";
 
 const projects = [
@@ -65,9 +65,11 @@ const prefersReducedMotion = () =>
 export function ProjectsPreviewSection() {
   const [activeFilter, setActiveFilter] = useState("ALL");
   const [activeIndex, setActiveIndex] = useState(0);
+  const sectionRef = useRef<HTMLElement>(null);
   const railRef = useRef<HTMLDivElement>(null);
   const cardRefs = useRef<Array<HTMLElement | null>>([]);
   const activeIndexRef = useRef(0);
+  const pendingIndexRef = useRef<number | null>(null);
 
   const visibleProjects = useMemo(
     () =>
@@ -78,6 +80,45 @@ export function ProjectsPreviewSection() {
   );
 
   const activeProject = visibleProjects[activeIndex] ?? visibleProjects[0];
+
+  useEffect(() => {
+    const projectsSection = sectionRef.current;
+    if (!projectsSection) return;
+
+    const page = projectsSection.closest<HTMLElement>(`.${styles.page}`);
+    if (!page) return;
+
+    let animationFrame = 0;
+    let previousTheme: "light" | "dark" | null = null;
+
+    const updateTheme = () => {
+      animationFrame = 0;
+      const nextTheme =
+        projectsSection.getBoundingClientRect().top <= window.innerHeight * 0.62
+          ? "dark"
+          : "light";
+
+      if (nextTheme === previousTheme) return;
+      previousTheme = nextTheme;
+      page.dataset.projectTheme = nextTheme;
+    };
+
+    const scheduleUpdate = () => {
+      if (animationFrame) return;
+      animationFrame = window.requestAnimationFrame(updateTheme);
+    };
+
+    updateTheme();
+    window.addEventListener("scroll", scheduleUpdate, { passive: true });
+    window.addEventListener("resize", scheduleUpdate, { passive: true });
+
+    return () => {
+      if (animationFrame) window.cancelAnimationFrame(animationFrame);
+      window.removeEventListener("scroll", scheduleUpdate);
+      window.removeEventListener("resize", scheduleUpdate);
+      delete page.dataset.projectTheme;
+    };
+  }, []);
 
   useEffect(() => {
     const rail = railRef.current;
@@ -99,10 +140,15 @@ export function ProjectsPreviewSection() {
         });
 
         const nextIndex = Number(closestCard.dataset.projectIndex);
-        if (Number.isInteger(nextIndex)) {
-          activeIndexRef.current = nextIndex;
-          setActiveIndex(nextIndex);
-        }
+        if (!Number.isInteger(nextIndex)) return;
+
+        const pendingIndex = pendingIndexRef.current;
+        if (pendingIndex !== null && nextIndex !== pendingIndex) return;
+        if (pendingIndex === nextIndex) pendingIndexRef.current = null;
+        if (activeIndexRef.current === nextIndex) return;
+
+        activeIndexRef.current = nextIndex;
+        setActiveIndex(nextIndex);
       },
       { root: rail, threshold: [0.4, 0.55, 0.7, 0.85] },
     );
@@ -151,6 +197,7 @@ export function ProjectsPreviewSection() {
       event.preventDefault();
       gestureLocked = true;
       animationFinished = false;
+      pendingIndexRef.current = nextIndex;
       activeIndexRef.current = nextIndex;
       setActiveIndex(nextIndex);
 
@@ -202,6 +249,7 @@ export function ProjectsPreviewSection() {
 
   const selectFilter = (filter: string) => {
     setActiveFilter(filter);
+    pendingIndexRef.current = 0;
     activeIndexRef.current = 0;
     setActiveIndex(0);
 
@@ -215,6 +263,7 @@ export function ProjectsPreviewSection() {
 
   const moveToProject = (nextIndex: number) => {
     const boundedIndex = Math.min(Math.max(nextIndex, 0), visibleProjects.length - 1);
+    pendingIndexRef.current = boundedIndex;
     activeIndexRef.current = boundedIndex;
     setActiveIndex(boundedIndex);
     cardRefs.current[boundedIndex]?.scrollIntoView({
@@ -225,7 +274,12 @@ export function ProjectsPreviewSection() {
   };
 
   return (
-    <section id="projects" className={styles.projects} aria-labelledby="projects-title">
+    <section
+      ref={sectionRef}
+      id="projects"
+      className={styles.projects}
+      aria-labelledby="projects-title"
+    >
       <div className={styles.sectionFrame}>
         <header className={styles.projectHeader}>
           <h2 id="projects-title">
@@ -266,13 +320,18 @@ export function ProjectsPreviewSection() {
             })}
           </div>
 
-          <div className={styles.projectGalleryStatus} aria-live="polite">
-            <span>SWIPE · SCROLL · ARROW KEYS</span>
-            <strong>
-              {String(activeIndex + 1).padStart(2, "0")} / {String(visibleProjects.length).padStart(2, "0")}
-            </strong>
-            <span className={styles.srOnly}>{activeProject?.title} 프로젝트가 중앙에 있습니다.</span>
+          <div className={styles.projectGalleryControls}>
+            <div className={styles.projectProgress} aria-hidden="true">
+              {visibleProjects.map((project, index) => (
+                <span key={project.title} data-current={index <= activeIndex} />
+              ))}
+            </div>
+
           </div>
+
+          <span className={styles.srOnly} aria-live="polite">
+            {activeProject?.title} 프로젝트가 중앙에 있습니다.
+          </span>
         </div>
 
         <div
@@ -332,32 +391,6 @@ export function ProjectsPreviewSection() {
 
         </div>
 
-        <div className={styles.projectGalleryControls}>
-          <div className={styles.projectProgress} aria-hidden="true">
-            {visibleProjects.map((project, index) => (
-              <span key={project.title} data-current={index <= activeIndex} />
-            ))}
-          </div>
-
-          <div className={styles.projectArrowControls} aria-label="프로젝트 이동">
-            <button
-              type="button"
-              onClick={() => moveToProject(activeIndex - 1)}
-              disabled={activeIndex === 0}
-              aria-label="이전 프로젝트"
-            >
-              <ArrowLeft aria-hidden="true" />
-            </button>
-            <button
-              type="button"
-              onClick={() => moveToProject(activeIndex + 1)}
-              disabled={activeIndex === visibleProjects.length - 1}
-              aria-label="다음 프로젝트"
-            >
-              <ArrowRight aria-hidden="true" />
-            </button>
-          </div>
-        </div>
       </div>
     </section>
   );
