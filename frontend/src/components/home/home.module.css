@@ -3259,11 +3259,10 @@
 /* Project archive · horizontal shelf */
 
 .projectGallery {
-  border-top: var(--rule-hair) solid var(--home-panel-rule);
-  background: var(--home-panel-surface);
+  border-block: var(--rule-hair) solid var(--home-panel-rule);
+  background: transparent;
   color: var(--home-panel-foreground);
   transition:
-    background-color var(--home-theme-fade) var(--ease-out),
     border-color var(--home-theme-fade) var(--ease-out),
     color var(--home-theme-fade) var(--ease-out);
 }
@@ -4348,10 +4347,6 @@
   align-items: stretch;
   gap: var(--space-lg);
   padding: var(--space-xl) 7% var(--space-lg);
-  background-image: linear-gradient(var(--home-panel-accent), var(--home-panel-accent));
-  background-position: center bottom;
-  background-repeat: no-repeat;
-  background-size: 86% var(--rule-hair);
   scroll-padding-inline: 7%;
   scrollbar-width: none;
   -ms-overflow-style: none;

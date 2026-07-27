@@ -22,10 +22,10 @@ const shellCopy = {
     linkLabel: "실험실 보기",
   },
   lab: {
-    eyebrow: "LIKELION TUK DESIGN LAB",
-    title: "실험은 격리해서 본다.",
+    eyebrow: "CANDIDATE & LIKELION TUK DESIGN LAB",
+    title: "후보는 정제하고, 실험은 선명하게.",
     description:
-      "살릴 가치가 있는 모션, mockup, 복합 패턴을 보관하는 페이지입니다. 여기의 요소는 승격 기준을 통과하기 전까지 production 기준이 아닙니다.",
+      "Candidate는 방향이 좋지만 세부 계약이 열려 있는 패턴이고, Lab은 강한 시각 자극과 기술 선택을 검증하는 공간입니다. 둘 다 낮은 품질을 뜻하지 않습니다.",
     linkHref: "/design-system",
     linkLabel: "Core 기준으로 돌아가기",
   },
@@ -66,7 +66,10 @@ function getGroups(
   ).map((group) => ({
     id: group.toLowerCase(),
     label: groupLabel[group] ?? group,
-    description: "Core로 승격하기 전 실제 화면에서 구조와 상태를 확인합니다.",
+    description:
+      group === "Candidate"
+        ? "참조 정합성과 미감은 유효합니다. 범용성·상태·edge case를 더 정제합니다."
+        : "한 장면의 자극과 기술적 표현을 맥락·성능·fallback과 함께 검증합니다.",
     sections: sections.filter((section) => (section.group ?? "Lab") === group),
   }));
 }
@@ -110,7 +113,7 @@ export function DesignSystemShell({
               <div className="mt-7 flex flex-wrap items-center gap-3">
                 <LinkButton
                   href={
-                    mode === "core" ? "#identity" : "/design-system#identity"
+                    mode === "core" ? "#principles" : "/design-system#principles"
                   }
                   variant="path"
                   size="path"
@@ -122,16 +125,16 @@ export function DesignSystemShell({
                     <CheckCircle2 data-icon="inline-end" aria-hidden="true" />
                   )}
                 </LinkButton>
-                <LinkButton
-                  href={copy.linkHref}
-                  variant="path-secondary"
-                  size="path"
-                >
-                  {mode === "core" && (
+                {mode === "core" && (
+                  <LinkButton
+                    href={copy.linkHref}
+                    variant="path-secondary"
+                    size="path"
+                  >
                     <FlaskConical data-icon="inline-start" aria-hidden="true" />
-                  )}
-                  {copy.linkLabel}
-                </LinkButton>
+                    {copy.linkLabel}
+                  </LinkButton>
+                )}
               </div>
             </div>
             {mode === "core" && (

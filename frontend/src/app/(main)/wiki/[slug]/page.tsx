@@ -75,7 +75,7 @@ export default async function WikiMemberPage({ params }: Props) {
   ];
 
   return (
-    <div className={styles.wikiRoot}>
+    <div className={`${styles.wikiRoot} ${styles.profileRoot}`}>
       <main className={styles.profileSheet}>
         <h1 className="sr-only">{member.name} 구성원 기록</h1>
         <div className={`${styles.shell} ${styles.profileLayout}`}>

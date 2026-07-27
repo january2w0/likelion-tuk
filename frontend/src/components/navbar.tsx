@@ -18,18 +18,20 @@ const navLinks = [
 export function Navbar() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const pathname = usePathname();
+  const isDesignSystem = pathname.startsWith("/design-system");
   const headerRef = useRef<HTMLElement>(null);
   const [isLightSurface, setIsLightSurface] = useState(
     () =>
       pathname.startsWith("/wiki") ||
-      pathname.startsWith("/docs") ||
-      pathname.startsWith("/design-system"),
+      pathname.startsWith("/docs"),
   );
-  const usesLightSurface = pathname.startsWith("/wiki") || isLightSurface;
+  const usesLightSurface =
+    !isDesignSystem && (pathname.startsWith("/wiki") || isLightSurface);
 
   useEffect(() => {
     const header = headerRef.current;
     if (!header) return;
+    if (isDesignSystem) return;
 
     const canvas = document.createElement("canvas");
     canvas.width = 1;
@@ -115,7 +117,7 @@ export function Navbar() {
       window.removeEventListener("resize", scheduleSample);
       if (animationFrame) window.cancelAnimationFrame(animationFrame);
     };
-  }, [pathname]);
+  }, [isDesignSystem, pathname]);
 
   return (
     <header
@@ -123,7 +125,9 @@ export function Navbar() {
       data-tone={usesLightSurface ? "dark-text" : "light-text"}
       className={cn(
         "fixed inset-x-0 top-0 z-50 border-b backdrop-blur-xl backdrop-saturate-150",
-        usesLightSurface
+        isDesignSystem
+          ? "border-white/20 bg-[color:var(--sys-stage)]/95"
+          : usesLightSurface
           ? "border-slate-900/10 bg-transparent"
           : "border-white/20 bg-transparent",
       )}
@@ -208,7 +212,9 @@ export function Navbar() {
           id="mobile-navigation"
           className={cn(
             "border-t px-4 pb-4 backdrop-blur-xl md:hidden",
-            usesLightSurface
+            isDesignSystem
+              ? "border-white/20 bg-[color:var(--sys-stage)]/95"
+              : usesLightSurface
               ? "border-slate-900/10 bg-transparent"
               : "border-white/20 bg-transparent",
           )}

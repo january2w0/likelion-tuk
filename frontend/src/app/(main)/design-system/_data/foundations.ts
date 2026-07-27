@@ -82,17 +82,17 @@ export const sectionGuidance: Record<string, string> = {
 }
 
 export const labDesignSystemSections = [
+  { id: "project-card", label: "프로젝트", title: "Project Surface Pattern", index: "C-01", group: "Candidate" },
+  { id: "member-card", label: "멤버", title: "Member Identity Pattern", index: "C-02", group: "Candidate" },
+  { id: "dashboard-card", label: "관리", title: "Workbench Panel Pattern", index: "C-03", group: "Candidate" },
+  { id: "detail-layout", label: "상세", title: "Editorial Detail Layout", index: "C-04", group: "Candidate" },
+  { id: "docs-patterns", label: "문서", title: "Docs Workbench Pattern", index: "C-05", group: "Candidate" },
+  { id: "wiki-patterns", label: "위키", title: "Wiki Identity Pattern", index: "C-06", group: "Candidate" },
   { id: "motion-demos", label: "Motion", title: "Motion Interaction Demos", index: "L-01", group: "Lab" },
-  { id: "home-patterns", label: "홈", title: "Home Experience Patterns", index: "L-02", group: "Lab" },
+  { id: "home-patterns", label: "홈", title: "Home Signature Scene", index: "L-02", group: "Lab" },
   { id: "brand-surfaces", label: "표면", title: "Brand Surface Experiments", index: "L-03", group: "Lab" },
-  { id: "project-card", label: "프로젝트", title: "Project Card Pattern", index: "L-04", group: "Candidate" },
-  { id: "member-card", label: "멤버", title: "Member Card Pattern", index: "L-05", group: "Candidate" },
-  { id: "dashboard-card", label: "관리", title: "Dashboard Card Pattern", index: "L-06", group: "Candidate" },
-  { id: "archive-patterns", label: "아카이브", title: "Archive Patterns", index: "L-07", group: "Lab" },
-  { id: "detail-layout", label: "상세", title: "Editorial Detail Layout", index: "L-08", group: "Candidate" },
-  { id: "docs-patterns", label: "문서", title: "Docs Patterns", index: "L-09", group: "Candidate" },
-  { id: "wiki-patterns", label: "위키", title: "Wiki Patterns", index: "L-10", group: "Candidate" },
-  { id: "composite", label: "복합", title: "Composite Patterns", index: "L-11", group: "Lab" },
+  { id: "archive-patterns", label: "아카이브", title: "Archive Motion Patterns", index: "L-04", group: "Lab" },
+  { id: "composite", label: "복합", title: "Composite Experiments", index: "L-05", group: "Lab" },
 ] as const
 
 export const coverageChecklist = [

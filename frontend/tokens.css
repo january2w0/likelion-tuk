@@ -21,6 +21,9 @@
   --color-accent-ink: oklch(0.12 0.025 236);
   --color-signal: oklch(0.86 0.17 96);
   --color-signal-ink: oklch(0.19 0.035 86);
+  --color-positive: oklch(0.48 0.14 155);
+  --color-warning: oklch(0.63 0.15 75);
+  --color-danger: oklch(0.577 0.245 27.325);
   --color-focus: oklch(0.55 0.2 230);
   --color-overlay: oklch(0.11 0.022 236 / 0.72);
 
@@ -75,9 +78,18 @@
    * The older --color-* names remain as implementation primitives while
    * existing Home, Docs, and Wiki screens migrate incrementally.
    */
-  --sys-canvas: var(--color-paper);
-  --sys-canvas-raised: var(--color-paper-2);
-  --sys-canvas-strong: var(--color-paper-3);
+  /*
+   * Surface modes describe the role of a page, not a global light/dark theme.
+   * Stage is atmospheric, Workbench is a dense dark tool surface, and Sheet
+   * is a bright reading or record surface. --sys-canvas remains as a legacy
+   * alias while existing routes migrate.
+   */
+  --sys-stage: var(--color-paper);
+  --sys-workbench: var(--color-paper-2);
+  --sys-workbench-strong: var(--color-paper-3);
+  --sys-canvas: var(--sys-stage);
+  --sys-canvas-raised: var(--sys-workbench);
+  --sys-canvas-strong: var(--sys-workbench-strong);
   --sys-sheet: var(--color-sheet);
   --sys-sheet-muted: var(--color-sheet-2);
 
@@ -88,26 +100,131 @@
 
   --sys-rule: var(--color-rule);
   --sys-rule-inverse: var(--color-rule-dark);
-  --sys-action: var(--color-accent);
-  --sys-action-soft: var(--color-accent-soft);
-  --sys-attention: var(--color-signal);
-  --sys-focus: var(--color-focus);
+  /* Theme-aware semantic colors. globals.css maps component variables here. */
+  --sys-action: oklch(0.63 0.18 235);
+  --sys-action-soft: oklch(0.94 0.045 205);
+  --sys-action-ink: oklch(0.20 0.035 232);
+  --sys-positive: var(--color-positive);
+  --sys-warning: var(--color-warning);
+  --sys-danger: var(--color-danger);
+  --sys-focus: oklch(0.63 0.18 235);
 
   --sys-container-max: 100rem;
   --sys-reading-max: 46rem;
   --sys-gutter: clamp(1.25rem, 4vw, 4.5rem);
   --sys-section-space: clamp(6rem, 11vw, 10rem);
+  --sys-grid-columns: 12;
+  --sys-navigation-height: 4rem;
 
-  --sys-control-sm: 2.25rem;
-  --sys-control-md: 2.75rem;
-  --sys-control-lg: 3.25rem;
-  --sys-radius-control: 0.375rem;
-  --sys-radius-surface: 0.75rem;
+  --sys-space-0-5: 0.125rem;
+  --sys-space-1: 0.25rem;
+  --sys-space-1-5: 0.375rem;
+  --sys-space-2: 0.5rem;
+  --sys-space-3: 0.75rem;
+  --sys-space-4: 1rem;
+  --sys-space-5: 1.25rem;
+  --sys-space-6: 1.5rem;
+  --sys-space-8: 2rem;
+  --sys-space-10: 2.5rem;
+  --sys-space-12: 3rem;
+  --sys-space-16: 4rem;
+  --sys-space-20: 5rem;
+  --sys-space-24: 6rem;
+  --sys-space-36: 9rem;
 
+  /*
+   * Composite typography roles. Each role fixes size, weight, leading, and
+   * tracking together; routes may choose a role but must not remix its parts.
+   */
+  --sys-type-display-size: clamp(4rem, 10vw, 10rem);
+  --sys-type-display-weight: 700;
+  --sys-type-display-leading: 0.82;
+  --sys-type-display-tracking: -0.08em;
+
+  --sys-type-section-size: clamp(2.7rem, 5.8vw, 5.6rem);
+  --sys-type-section-weight: 700;
+  --sys-type-section-leading: 1.03;
+  --sys-type-section-tracking: -0.06em;
+
+  --sys-type-title-size: clamp(1.75rem, 3vw, 3rem);
+  --sys-type-title-weight: 700;
+  --sys-type-title-leading: 1.1;
+  --sys-type-title-tracking: -0.04em;
+
+  --sys-type-heading-size: 1.25rem;
+  --sys-type-heading-weight: 600;
+  --sys-type-heading-leading: 1.4;
+  --sys-type-heading-tracking: -0.025em;
+
+  --sys-type-body-lg-size: 1rem;
+  --sys-type-body-lg-weight: 400;
+  --sys-type-body-lg-leading: 1.75rem;
+  --sys-type-body-lg-tracking: 0;
+
+  --sys-type-body-size: 0.875rem;
+  --sys-type-body-weight: 400;
+  --sys-type-body-leading: 1.5rem;
+  --sys-type-body-tracking: 0;
+
+  --sys-type-ui-size: 0.875rem;
+  --sys-type-ui-weight: 600;
+  --sys-type-ui-leading: 1.25rem;
+  --sys-type-ui-tracking: 0;
+
+  --sys-type-meta-size: 0.75rem;
+  --sys-type-meta-weight: 600;
+  --sys-type-meta-leading: 1rem;
+  --sys-type-meta-tracking: 0.06em;
+
+  --sys-type-code-size: 0.75rem;
+  --sys-type-code-weight: 400;
+  --sys-type-code-leading: 1.25rem;
+  --sys-type-code-tracking: 0;
+
+  --sys-control-xs: 1.5rem;
+  --sys-control-sm: 2rem;
+  --sys-control-md: 2.25rem;
+  --sys-control-lg: 2.5rem;
+  --sys-control-touch: 2.75rem;
+  /*
+   * Structural geometry is square. A compact Workbench may opt into the
+   * small local radius; it is not the default product grammar.
+   */
+  --sys-radius-control: 0;
+  --sys-radius-surface: 0;
+  --sys-radius-workbench: 0.375rem;
+  --sys-radius-round: 999rem;
+
+  --sys-icon-sm: 1rem;
+  --sys-icon-md: 1.25rem;
+  --sys-icon-lg: 1.5rem;
+
+  --sys-rule-hair: 1px;
+  --sys-rule-strong: 2px;
+  --sys-shadow-raised: 0 1px 2px oklch(0.08 0.02 232 / 0.18), 0 12px 32px -20px oklch(0.08 0.02 232 / 0.42);
+  --sys-shadow-overlay: 0 2px 8px oklch(0.08 0.02 232 / 0.22), 0 28px 72px -24px oklch(0.08 0.02 232 / 0.58);
+  --sys-z-raised: 10;
+  --sys-z-sticky: 200;
+  --sys-z-overlay: 400;
+
+  --sys-motion-instant: 100ms;
   --sys-motion-fast: 160ms;
   --sys-motion-state: 260ms;
   --sys-motion-layout: 420ms;
+  --sys-motion-enter: 520ms;
+  --sys-motion-exit: 210ms;
   --sys-motion-scene: 760ms;
+  --sys-ease-standard: cubic-bezier(0.25, 0.1, 0.25, 1);
   --sys-ease-enter: cubic-bezier(0.16, 1, 0.3, 1);
   --sys-ease-exit: cubic-bezier(0.7, 0, 0.84, 0);
+}
+
+.dark {
+  --sys-action: oklch(0.72 0.16 232);
+  --sys-action-soft: oklch(0.82 0.08 205);
+  --sys-action-ink: oklch(0.08 0.02 232);
+  --sys-positive: oklch(0.76 0.14 155);
+  --sys-warning: oklch(0.80 0.15 80);
+  --sys-danger: oklch(0.68 0.20 25);
+  --sys-focus: oklch(0.72 0.16 232);
 }

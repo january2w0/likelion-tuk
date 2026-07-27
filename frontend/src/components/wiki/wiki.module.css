@@ -27,6 +27,10 @@
   font-family: var(--font-body);
 }
 
+.profileRoot {
+  background: var(--wiki-sheet);
+}
+
 .shell {
   width: min(100%, 94rem);
   margin-inline: auto;
@@ -635,7 +639,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1.45fr) minmax(17rem, 0.55fr);
   gap: clamp(var(--space-xl), 8vw, var(--space-4xl));
-  padding-block: clamp(var(--space-3xl), 10vw, var(--space-4xl));
+  padding-block: clamp(var(--space-xl), 5vw, var(--space-2xl));
 }
 
 .profileArticle {

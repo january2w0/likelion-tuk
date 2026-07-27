@@ -22,16 +22,16 @@ export const metadata: Metadata = {
 export default function DesignSystemLabPage() {
   return (
     <DesignSystemShell mode="lab" sections={labDesignSystemSections}>
-      <MotionDemoSpecimen />
-      <HomePatternSpecimen />
-      <BrandSurfaceLabSpecimen />
       <ProjectCardSpecimen />
       <MemberCardSpecimen />
       <DashboardCardSpecimen />
-      <ArchivePatternSpecimen />
       <DetailLayoutSpecimen />
       <DocsPatternSpecimen />
       <WikiPatternSpecimen />
+      <MotionDemoSpecimen />
+      <HomePatternSpecimen />
+      <BrandSurfaceLabSpecimen />
+      <ArchivePatternSpecimen />
       <CompositePatternSpecimen />
     </DesignSystemShell>
   )

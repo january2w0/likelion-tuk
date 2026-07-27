@@ -23,22 +23,22 @@
   --popover-foreground: oklch(0.20 0.035 232);
   
   /* Primary: Action Sky - CTA, active, focus, selected route */
-  --primary: oklch(0.63 0.18 235);
-  --primary-foreground: oklch(0.20 0.035 232);
+  --primary: var(--sys-action);
+  --primary-foreground: var(--sys-action-ink);
   
   /* Secondary: Signal Ice - calm information, empty states, soft emphasis */
-  --secondary: oklch(0.94 0.045 205);
+  --secondary: var(--sys-action-soft);
   --secondary-foreground: oklch(0.20 0.035 232);
   
   --muted: oklch(0.965 0.01 215);
   --muted-foreground: oklch(0.48 0.035 225);
   --accent: oklch(0.94 0.045 205);
   --accent-foreground: oklch(0.20 0.035 232);
-  --destructive: oklch(0.577 0.245 27.325);
+  --destructive: var(--sys-danger);
   --destructive-foreground: oklch(0.95 0 0);
   --border: oklch(0.88 0.018 220);
   --input: oklch(0.965 0.01 215);
-  --ring: oklch(0.63 0.18 235);
+  --ring: var(--sys-focus);
   
   /* Ice/Sky ladder - adjacent cool hues, clear role separation */
   --chart-1: oklch(0.94 0.045 205);
@@ -47,19 +47,20 @@
   --chart-4: oklch(0.42 0.13 238);
   --chart-5: oklch(0.27 0.07 230);
   
+  /* Legacy Tailwind radius ladder. Core components use --sys-radius-* directly. */
   --radius: 0.375rem;
 
   /* ══ Motion 토큰 — 일관된 물리 모델 ══ */
   /* Duration: 의미 기반 — 크기/복잡도에 비례 */
-  --duration-instant: 100ms;
-  --duration-fast: 160ms;
-  --duration-normal: 260ms;
-  --duration-slow: 420ms;
-  --duration-enter: 520ms;    /* 등장 (entrance) */
-  --duration-exit: 210ms;     /* 퇴장 (exit) — 등장보다 빨라야 자연스러움 */
+  --duration-instant: var(--sys-motion-instant);
+  --duration-fast: var(--sys-motion-fast);
+  --duration-normal: var(--sys-motion-state);
+  --duration-slow: var(--sys-motion-layout);
+  --duration-enter: var(--sys-motion-enter);    /* 등장 (entrance) */
+  --duration-exit: var(--sys-motion-exit);     /* 퇴장 (exit) — 등장보다 빨라야 자연스러움 */
   
   /* Easing: 물리 모델 기반 — 목적별 곡선 */
-  --ease-default: cubic-bezier(0.25, 0.1, 0.25, 1);       /* 범용 */
+  --ease-default: var(--sys-ease-standard);                /* 범용 */
   --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);           /* 부드러운 감속 — 등장/강조 */
   --ease-decel: cubic-bezier(0, 0, 0.2, 1);                 /* 순수 감속 — 진입 */
   --ease-accel: cubic-bezier(0.4, 0, 1, 1);                 /* 가속 — 퇴장 */
@@ -113,21 +114,21 @@
   --popover: oklch(0.17 0.026 232);
   --popover-foreground: oklch(0.96 0.008 220);
 
-  --primary: oklch(0.72 0.16 232);
-  --primary-foreground: oklch(0.08 0.02 232);
+  --primary: var(--sys-action);
+  --primary-foreground: var(--sys-action-ink);
 
-  --secondary: oklch(0.82 0.08 205);
+  --secondary: var(--sys-action-soft);
   --secondary-foreground: oklch(0.09 0.02 232);
 
   --muted: oklch(0.20 0.026 232);
   --muted-foreground: oklch(0.74 0.035 220);
   --accent: oklch(0.235 0.048 228);
   --accent-foreground: oklch(0.92 0.035 205);
-  --destructive: oklch(0.68 0.20 25);
+  --destructive: var(--sys-danger);
   --destructive-foreground: oklch(0.98 0.01 24);
   --border: oklch(0.30 0.036 230);
   --input: oklch(0.18 0.026 232);
-  --ring: oklch(0.72 0.16 232);
+  --ring: var(--sys-focus);
 
   --chart-1: oklch(0.82 0.08 205);
   --chart-2: oklch(0.72 0.16 232);
@@ -1068,6 +1069,10 @@
 
 /* ══ 접근성: prefers-reduced-motion (web-design-guidelines) ══ */
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;

@@ -1,0 +1,122 @@
+export const colorStandards = [
+  { group: "Surface", token: "--sys-stage", light: "oklch(0.135 0.023 236)", dark: "oklch(0.135 0.023 236)", use: "브랜드 장면과 몰입형 배경" },
+  { group: "Surface", token: "--sys-workbench", light: "oklch(0.17 0.028 236)", dark: "oklch(0.17 0.028 236)", use: "문서·콘솔·운영 작업면" },
+  { group: "Surface", token: "--sys-workbench-strong", light: "oklch(0.205 0.032 236)", dark: "oklch(0.205 0.032 236)", use: "Workbench의 한 단계 높은 표면" },
+  { group: "Surface", token: "--sys-sheet", light: "oklch(0.965 0.014 218)", dark: "oklch(0.965 0.014 218)", use: "기록·목록·비교 화면" },
+  { group: "Surface", token: "--sys-sheet-muted", light: "oklch(0.925 0.022 218)", dark: "oklch(0.925 0.022 218)", use: "Sheet 내부의 보조 구획" },
+  { group: "Text", token: "--sys-ink", light: "oklch(0.17 0.025 236)", dark: "oklch(0.17 0.025 236)", use: "밝은 표면의 기본 전경" },
+  { group: "Text", token: "--sys-ink-muted", light: "oklch(0.35 0.032 232)", dark: "oklch(0.35 0.032 232)", use: "밝은 표면의 보조 전경" },
+  { group: "Text", token: "--sys-ink-inverse", light: "oklch(0.955 0.012 218)", dark: "oklch(0.955 0.012 218)", use: "어두운 표면의 기본 전경" },
+  { group: "Text", token: "--sys-ink-inverse-muted", light: "oklch(0.72 0.026 220)", dark: "oklch(0.72 0.026 220)", use: "어두운 표면의 보조 전경" },
+  { group: "Boundary", token: "--sys-rule", light: "oklch(0.79 0.025 220)", dark: "oklch(0.79 0.025 220)", use: "밝은 표면의 구조선" },
+  { group: "Boundary", token: "--sys-rule-inverse", light: "oklch(0.31 0.035 234)", dark: "oklch(0.31 0.035 234)", use: "어두운 표면의 구조선" },
+  { group: "Action", token: "--sys-action", light: "oklch(0.63 0.18 235)", dark: "oklch(0.72 0.16 232)", use: "대표 행동·선택·focus" },
+  { group: "Action", token: "--sys-action-soft", light: "oklch(0.94 0.045 205)", dark: "oklch(0.82 0.08 205)", use: "보조 행동·선택 배경·정보" },
+  { group: "Action", token: "--sys-action-ink", light: "oklch(0.20 0.035 232)", dark: "oklch(0.08 0.02 232)", use: "Action 배경 위 전경" },
+  { group: "Status", token: "--sys-positive", light: "oklch(0.48 0.14 155)", dark: "oklch(0.76 0.14 155)", use: "완료·공개·정상" },
+  { group: "Status", token: "--sys-warning", light: "oklch(0.63 0.15 75)", dark: "oklch(0.80 0.15 80)", use: "주의·보완·지연" },
+  { group: "Status", token: "--sys-danger", light: "oklch(0.577 0.245 27.325)", dark: "oklch(0.68 0.20 25)", use: "오류·삭제·위험" },
+  { group: "Focus", token: "--sys-focus", light: "oklch(0.63 0.18 235)", dark: "oklch(0.72 0.16 232)", use: "2px focus-visible 외곽선" },
+] as const
+
+export const typeStandards = [
+  { key: "display", role: "Display", token: "--sys-type-display-*", size: "clamp(4rem, 10vw, 10rem)", weight: "700", leading: "0.82", tracking: "−0.08em", use: "Home hero와 signature scene 전용", sample: "상상을\n코드로." },
+  { key: "section", role: "Section", token: "--sys-type-section-*", size: "clamp(2.7rem, 5.8vw, 5.6rem)", weight: "700", leading: "1.03", tracking: "−0.06em", use: "에디토리얼 route의 주요 section", sample: "작동하는 결과까지." },
+  { key: "title", role: "Title", token: "--sys-type-title-*", size: "clamp(1.75rem, 3vw, 3rem)", weight: "700", leading: "1.10", tracking: "−0.04em", use: "feature·route·large panel 제목", sample: "만들면서 배우는 기록" },
+  { key: "heading", role: "Heading", token: "--sys-type-heading-*", size: "1.25rem / 20px", weight: "600", leading: "1.40", tracking: "−0.025em", use: "component·dialog·panel 제목", sample: "프로젝트 공개 상태" },
+  { key: "body-lg", role: "Body L", token: "--sys-type-body-lg-*", size: "1rem / 16px", weight: "400", leading: "1.75rem / 28px", tracking: "0", use: "긴 본문과 읽기 중심 화면", sample: "설명은 읽는 속도를 방해하지 않는 폭과 행간을 유지합니다." },
+  { key: "body", role: "Body M", token: "--sys-type-body-*", size: "0.875rem / 14px", weight: "400", leading: "1.5rem / 24px", tracking: "0", use: "짧은 설명·목록·component body", sample: "현재 상태와 다음 행동을 짧고 분명하게 설명합니다." },
+  { key: "ui", role: "UI", token: "--sys-type-ui-*", size: "0.875rem / 14px", weight: "600", leading: "1.25rem / 20px", tracking: "0", use: "button·tab·field label", sample: "프로젝트 저장" },
+  { key: "meta", role: "Meta", token: "--sys-type-meta-*", size: "0.75rem / 12px", weight: "600", leading: "1rem / 16px", tracking: "+0.06em", use: "짧은 분류·상태·기술 label", sample: "CORE · UPDATED 07.27" },
+  { key: "code", role: "Code", token: "--sys-type-code-*", size: "0.75rem / 12px", weight: "400", leading: "1.25rem / 20px", tracking: "0", use: "token·경로·코드·식별자", sample: "--sys-action" },
+] as const
+
+export const spacingStandards = [
+  { token: "--sys-space-0-5", value: "2px", use: "optical correction only" },
+  { token: "--sys-space-1", value: "4px", use: "micro inset·icon correction" },
+  { token: "--sys-space-1-5", value: "6px", use: "compact control anatomy only" },
+  { token: "--sys-space-2", value: "8px", use: "icon–label·dense inline gap" },
+  { token: "--sys-space-3", value: "12px", use: "field stack·compact cell padding" },
+  { token: "--sys-space-4", value: "16px", use: "default control group·row padding" },
+  { token: "--sys-space-5", value: "20px", use: "large control padding·small gutter" },
+  { token: "--sys-space-6", value: "24px", use: "panel padding·default grid gap" },
+  { token: "--sys-space-8", value: "32px", use: "compact content block" },
+  { token: "--sys-space-10", value: "40px", use: "subsection separation" },
+  { token: "--sys-space-12", value: "48px", use: "large content group" },
+  { token: "--sys-space-16", value: "64px", use: "major content break" },
+  { token: "--sys-space-20", value: "80px", use: "large layout break" },
+  { token: "--sys-space-24", value: "96px", use: "page section minimum" },
+  { token: "--sys-space-36", value: "144px", use: "editorial section maximum" },
+] as const
+
+export const buttonSizeStandards = [
+  { size: "XS", api: "xs", height: "24px", type: "12 / 16px", weight: "600", padding: "8 / 6px", gap: "4px", icon: "12px", use: "비터치 dense utility" },
+  { size: "SM", api: "sm", height: "32px", type: "13 / 16px", weight: "600", padding: "12 / 10px", gap: "6px", icon: "14px", use: "table·toolbar" },
+  { size: "MD", api: "default", height: "36px", type: "14 / 20px", weight: "600", padding: "16 / 12px", gap: "8px", icon: "16px", use: "기본 Button" },
+  { size: "LG", api: "lg", height: "40px", type: "14 / 20px", weight: "600", padding: "24 / 16px", gap: "8px", icon: "16px", use: "강조 action" },
+  { size: "Touch", api: "touch", height: "44px", type: "15 / 20px", weight: "600", padding: "20 / 16px", gap: "8px", icon: "16px", use: "route CTA·mobile hit area" },
+] as const
+
+export const buttonVariantStandards = [
+  { variant: "Primary", api: "default", background: "--sys-action", foreground: "--sys-action-ink", border: "--sys-action", use: "action group의 대표 행동 1개" },
+  { variant: "Secondary", api: "secondary", background: "secondary 16%", foreground: "foreground", border: "secondary 42% + border", use: "대표 행동을 보조하는 안전한 행동" },
+  { variant: "Outline", api: "outline", background: "transparent", foreground: "foreground", border: "border", use: "동일 위계의 보조 행동" },
+  { variant: "Ghost", api: "ghost", background: "transparent", foreground: "muted-foreground", border: "transparent", use: "toolbar와 낮은 위계 행동" },
+  { variant: "Destructive", api: "destructive", background: "danger 14%", foreground: "--sys-danger", border: "danger 36%", use: "되돌리기 어려운 행동" },
+  { variant: "Link", api: "link", background: "transparent", foreground: "--sys-action", border: "none", use: "문장 안의 action; navigation은 Link 사용" },
+] as const
+
+export const radiusStandards = [
+  { token: "--sys-radius-control", value: "0px", use: "button·input·badge의 Core 기본값" },
+  { token: "--sys-radius-surface", value: "0px", use: "panel·dialog·empty의 구조 경계" },
+  { token: "--sys-radius-workbench", value: "6px", use: "Docs 같은 고밀도 작업면 내부에만 허용" },
+  { token: "--sys-radius-round", value: "999rem", use: "avatar·progress dot only" },
+] as const
+
+export const depthStandards = [
+  { token: "--sys-rule-hair", value: "1px", use: "section·row·panel boundary" },
+  { token: "--sys-rule-strong", value: "2px", use: "selected·focus·active indicator" },
+  { token: "--sys-shadow-raised", value: "2 layers", use: "popover·floating toolbar" },
+  { token: "--sys-shadow-overlay", value: "2 layers", use: "dialog·modal only" },
+] as const
+
+export const iconStandards = [
+  { token: "--sys-icon-sm", value: "16px", use: "button·metadata" },
+  { token: "--sys-icon-md", value: "20px", use: "navigation·field affordance" },
+  { token: "--sys-icon-lg", value: "24px", use: "empty state·feature marker" },
+] as const
+
+export const layoutStandards = [
+  { token: "--sys-container-max", value: "100rem / 1600px", use: "wide 화면의 외곽선" },
+  { token: "--sys-gutter", value: "clamp(1.25rem, 4vw, 4.5rem)", use: "20–72px responsive page inset" },
+  { token: "--sys-reading-max", value: "46rem / 736px", use: "긴 본문 최대 폭" },
+  { token: "--sys-grid-columns", value: "12", use: "desktop composition" },
+  { token: "--sys-section-space", value: "clamp(6rem, 11vw, 10rem)", use: "96–160px section rhythm" },
+  { token: "--sys-navigation-height", value: "4rem / 64px", use: "global navigation" },
+] as const
+
+export const breakpointStandards = [
+  { name: "Compact", range: "320–639px", behavior: "1열, rail→horizontal index, table horizontal scroll" },
+  { name: "Small", range: "640–767px", behavior: "2열 허용, primary action full-width 해제" },
+  { name: "Medium", range: "768–1023px", behavior: "navigation 확장, secondary rail 조건부 표시" },
+  { name: "Large", range: "1024–1279px", behavior: "12열 grid, 2–3열 composition" },
+  { name: "Wide", range: "1280px+", behavior: "100rem container, reading width 유지, 외곽 여백만 확장" },
+] as const
+
+export const motionStandards = [
+  { name: "Instant", token: "--sys-motion-instant", duration: "100ms", use: "focus ring·immediate acknowledgement", level: "Core" },
+  { name: "Fast", token: "--sys-motion-fast", duration: "160ms", use: "hover·press·compact feedback", level: "Core" },
+  { name: "State", token: "--sys-motion-state", duration: "260ms", use: "selection·filter·result change", level: "Core" },
+  { name: "Layout", token: "--sys-motion-layout", duration: "420ms", use: "panel·nearby layout transition", level: "Conditional" },
+  { name: "Enter / Exit", token: "--sys-motion-enter / --sys-motion-exit", duration: "520ms / 210ms", use: "entrance보다 exit를 짧게", level: "Core" },
+  { name: "Scene", token: "--sys-motion-scene", duration: "760ms", use: "Home hero의 한 번뿐인 장면", level: "Local" },
+] as const
+
+export const interactionStandards = [
+  { state: "Hover", visual: "fill 또는 rule의 대비를 한 단계 높임", timing: "160ms", access: "필수 정보는 hover에만 두지 않음" },
+  { state: "Focus", visual: "2px --sys-focus outline + 2px offset", timing: "즉시", access: ":focus-visible" },
+  { state: "Disabled", visual: "크기는 유지하고 대비를 낮춤", timing: "없음", access: "disabled 또는 이유가 있는 aria-disabled" },
+  { state: "Loading", visual: "label 폭과 control 위치 유지", timing: "작업 중", access: "aria-busy와 구체적인 진행 문구" },
+  { state: "Empty", visual: "기존 결과 영역을 유지", timing: "없음", access: "빈 이유와 다음 행동" },
+  { state: "Error", visual: "원인 가까이에 Danger 역할 사용", timing: "없음", access: "수정 또는 재시도 방법" },
+] as const
