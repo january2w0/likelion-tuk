@@ -17,6 +17,8 @@
 
 이번 고도화의 판단은 **실사용 횟수보다 정제도와 체계 완결성을 우선**한다. 현재 세 페이지는 신뢰도 높은 디자인 스터디이지만 확정본은 아니다. 사용 근거는 채택 여부를 돕는 보조 자료이며, 미감과 품질의 대리 지표로 쓰지 않는다.
 
+Core의 목표는 “현재 route에서 이미 쓰인다”가 아니다. 실제 Home·Docs·Wiki의 좋은 요소를 교체했을 때 품질이 유지되거나 더 좋아져야 한다. 방향만 비슷하고 정렬·색 역할·콘텐츠 예외·상태 디테일이 부족하면 사용 여부와 관계없이 Core 미달이다.
+
 ## 2. 평가 우선순위
 
 `DESIGN_REFERENCES.md`의 활용 원칙을 다음 순서로 적용한다.
@@ -98,9 +100,21 @@
 - 컴포넌트별 목적, anatomy, variant, 상태, 접근성, 금지 조건이 사라졌다.
 - 실제처럼 보이지만 동작하지 않는 mock control이 Core 예시가 됐다.
 - Surface를 `Canvas / Sheet = Dark / Light`로 단순화해 다크 Docs 작업면을 설명하지 못했다.
+- 하나의 cyan 값을 action fill·link text·border·information status에 함께 써서 색의 역할과 강조도가 뒤섞였다.
+- 전역 Light/Dark alias를 혼합 표면 안에서도 그대로 사용해 Sheet의 deep blue와 Workbench의 pale cyan이 구분되지 않았다.
 - Home·Docs·Wiki 미니 mockup이 현재 route를 확정된 페이지 문법처럼 보이게 했다.
 - Core 승격을 실제 route 사용 횟수에 지나치게 연결했다.
 - positive·warning·danger와 모집용 Signal Yellow의 의미가 분리되지 않았다.
+
+### 색과 표본을 다시 보정한 기준
+
+- Geist의 `component background → border → high-contrast background → text/icon` 단계와 Atlassian의 `property × role × emphasis × state` 구조를 적용했다.
+- immutable brand palette를 `bold / accent / on-bold / on-accent`로 분리하고, `data-surface="sheet|workbench|stage"`가 component slot에 값을 매핑한다.
+- Workbench의 대표 행동은 Docs와 같은 pale cyan, Sheet의 대표 행동은 Home·Wiki와 같은 deep blue를 사용한다.
+- neutral이 큰 surface와 대부분의 text를 담당하고, 브랜드 cyan은 대표 행동·선택·focus에만 쓴다.
+- information·positive·warning·danger는 작은 indicator·Badge·message에만 쓰고 큰 stripe나 panel fill로 확장하지 않는다.
+- Button size 시편은 neutral outline로 표시해 색이 geometry 비교를 방해하지 않게 했다.
+- 거대한 단일 Empty와 설명용 Dialog wireframe을 실제 밀도의 3가지 result state와 실제 dialog trigger 표본으로 교체했다.
 
 ### `main` 브랜치와 현재 구조 비교
 
@@ -175,6 +189,16 @@ Core 승격은 다음 순서로 판단한다.
 7. 실제 화면 검증이 판단을 보강하는가
 
 7번은 보조 근거다. “두 route에서 사용됐다”는 사실만으로 Core가 되지 않으며, “아직 사용되지 않았다”는 사실만으로 좋은 표준 컴포넌트를 Reject하지 않는다.
+
+### 대체 품질 판정
+
+| 등급 | 판단 | Core 처리 |
+| --- | --- | --- |
+| Replacement-ready | 실제 route의 좋은 요소를 교체해도 색·밀도·디테일·상태 품질이 같거나 높음 | Core |
+| Direction + detail | route 방향과 일치하고 장문·상태·반응형까지 완결되어 바로 적용 가능 | Core |
+| Direction-only | 색과 외곽만 비슷하고 실제 문맥·예외·정렬 디테일이 부족함 | Candidate 또는 재설계 |
+
+현재 사용량은 이 판정 뒤에 보는 증거다. 시각적으로 그럴듯하지만 실제 화면의 정교함을 대체하지 못하면 Core specimen으로 남기지 않는다.
 
 ## 7. 이번 반영 범위
 

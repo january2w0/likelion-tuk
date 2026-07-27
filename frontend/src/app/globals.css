@@ -14,13 +14,13 @@
 :root {
   color-scheme: light;
 
-  /* Signal Ice Light - bright technical surfaces with a single sky action color */
-  --background: oklch(0.985 0.012 214);
-  --foreground: oklch(0.20 0.035 232);
-  --card: oklch(0.998 0.004 214);
-  --card-foreground: oklch(0.20 0.035 232);
-  --popover: oklch(0.998 0.004 214);
-  --popover-foreground: oklch(0.20 0.035 232);
+  /* Sheet is the default component surface. */
+  --background: var(--sys-sheet);
+  --foreground: var(--sys-ink);
+  --card: var(--sys-sheet);
+  --card-foreground: var(--sys-ink);
+  --popover: var(--sys-sheet);
+  --popover-foreground: var(--sys-ink);
   
   /* Primary: Action Sky - CTA, active, focus, selected route */
   --primary: var(--sys-action);
@@ -28,16 +28,16 @@
   
   /* Secondary: Signal Ice - calm information, empty states, soft emphasis */
   --secondary: var(--sys-action-soft);
-  --secondary-foreground: oklch(0.20 0.035 232);
+  --secondary-foreground: var(--sys-brand-on-accent);
   
-  --muted: oklch(0.965 0.01 215);
-  --muted-foreground: oklch(0.48 0.035 225);
-  --accent: oklch(0.94 0.045 205);
-  --accent-foreground: oklch(0.20 0.035 232);
+  --muted: var(--sys-sheet-muted);
+  --muted-foreground: var(--sys-ink-muted);
+  --accent: var(--sys-action-subtle);
+  --accent-foreground: var(--sys-ink);
   --destructive: var(--sys-danger);
   --destructive-foreground: oklch(0.95 0 0);
-  --border: oklch(0.88 0.018 220);
-  --input: oklch(0.965 0.01 215);
+  --border: var(--sys-rule);
+  --input: var(--sys-sheet-muted);
   --ring: var(--sys-focus);
   
   /* Ice/Sky ladder - adjacent cool hues, clear role separation */
@@ -106,28 +106,28 @@
 .dark {
   color-scheme: dark;
 
-  /* Midnight Ice Dark - default product mode */
-  --background: oklch(0.115 0.02 232);
-  --foreground: oklch(0.96 0.008 220);
-  --card: oklch(0.155 0.024 232);
-  --card-foreground: oklch(0.96 0.008 220);
-  --popover: oklch(0.17 0.026 232);
-  --popover-foreground: oklch(0.96 0.008 220);
+  /* Workbench is the default dark component surface. */
+  --background: var(--sys-workbench);
+  --foreground: var(--sys-ink-inverse);
+  --card: var(--sys-workbench-strong);
+  --card-foreground: var(--sys-ink-inverse);
+  --popover: var(--sys-workbench-strong);
+  --popover-foreground: var(--sys-ink-inverse);
 
   --primary: var(--sys-action);
   --primary-foreground: var(--sys-action-ink);
 
   --secondary: var(--sys-action-soft);
-  --secondary-foreground: oklch(0.09 0.02 232);
+  --secondary-foreground: var(--sys-action-ink);
 
-  --muted: oklch(0.20 0.026 232);
-  --muted-foreground: oklch(0.74 0.035 220);
-  --accent: oklch(0.235 0.048 228);
-  --accent-foreground: oklch(0.92 0.035 205);
+  --muted: var(--sys-workbench-strong);
+  --muted-foreground: var(--sys-ink-inverse-muted);
+  --accent: var(--sys-action-subtle);
+  --accent-foreground: var(--sys-ink-inverse);
   --destructive: var(--sys-danger);
   --destructive-foreground: oklch(0.98 0.01 24);
-  --border: oklch(0.30 0.036 230);
-  --input: oklch(0.18 0.026 232);
+  --border: var(--sys-rule-inverse);
+  --input: var(--sys-workbench-strong);
   --ring: var(--sys-focus);
 
   --chart-1: oklch(0.82 0.08 205);

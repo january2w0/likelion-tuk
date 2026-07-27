@@ -11,7 +11,8 @@ import {
 import { CorePrimitiveStandards } from "./_client-specimens/core-primitive-standards"
 import {
   breakpointStandards,
-  colorStandards,
+  statusColorStandards,
+  surfaceColorStandards,
   depthStandards,
   iconStandards,
   interactionStandards,
@@ -38,54 +39,32 @@ const behaviorRequirements = [
   ["Motion", "reduced motion에서 이동을 제거하고 같은 정보 구조를 유지합니다."],
 ] as const
 
-const colorGroupOrder = ["Surface", "Text", "Boundary", "Action", "Status", "Focus"] as const
+type ColorContractValue =
+  | (typeof surfaceColorStandards)[number]["sheet" | "workbench"]
+  | (typeof statusColorStandards)[number]["sheet" | "workbench"]
 
-const colorGroupDescriptions = {
-  Surface: "페이지 재질과 정보 밀도를 결정합니다.",
-  Text: "배경과 함께 선택하는 전경색입니다.",
-  Boundary: "shadow보다 먼저 쓰는 구조선입니다.",
-  Action: "선택과 주요 행동에만 쓰는 cyan 계열입니다.",
-  Status: "상태 의미를 서로 바꿔 쓰지 않습니다.",
-  Focus: "키보드 위치를 즉시 확인하는 외곽선입니다.",
-} as const
-
-type ColorStandard = (typeof colorStandards)[number]
-type ColorMode = "light" | "dark"
-
-function getColorPreviewKind(color: ColorStandard) {
-  if (color.token === "--sys-action-ink") return "action-ink"
-  if (color.group === "Text") {
-    return color.token.includes("inverse") ? "text-dark" : "text-light"
-  }
-  if (color.group === "Boundary") {
-    return color.token.includes("inverse") ? "rule-dark" : "rule-light"
-  }
-  if (color.group === "Focus") return "focus"
-  return "fill"
-}
-
-function ColorValuePreview({ color, mode }: { color: ColorStandard; mode: ColorMode }) {
-  const value = color[mode]
-  const action = colorStandards.find((item) => item.token === "--sys-action")?.[mode] ?? value
-  const previewKind = getColorPreviewKind(color)
+function ColorContractCell({ mode, item }: { mode: "SHEET" | "WORKBENCH"; item: ColorContractValue }) {
   const previewStyle = {
-    "--color-value": value,
-    "--color-action": action,
+    "--contract-color": item.preview,
+    "--contract-surface": item.surface,
+    "--contract-foreground": item.foreground,
   } as CSSProperties
 
   return (
-    <div className={styles.colorThemeSample}>
-      <div className={styles.colorThemeMeta}>
-        <span>{mode === "light" ? "LIGHT" : "DARK"}</span>
-        <code>{value}</code>
+    <div className={styles.colorContractCell} style={previewStyle}>
+      <div className={styles.colorContractMeta}>
+        <span>{mode}</span>
+        <code>{item.token}</code>
       </div>
-      <div className={styles.colorValuePreview} data-preview={previewKind} style={previewStyle}>
-        {previewKind.startsWith("text") || previewKind === "action-ink" ? (
-          <strong>Ag <span>한글</span></strong>
-        ) : null}
-        {previewKind.startsWith("rule") ? <span aria-hidden="true" /> : null}
-        {previewKind === "focus" ? <span>FOCUS</span> : null}
+      <div className={styles.colorContractPreview} data-kind={item.kind}>
+        {item.kind === "text" ? <strong>Ag <span>한글</span></strong> : null}
+        {item.kind === "border" ? <i aria-hidden="true" /> : null}
+        {item.kind === "action" ? <strong>대표 행동</strong> : null}
+        {item.kind === "subtle" ? <span>Selected</span> : null}
+        {item.kind === "focus" ? <span>Focus</span> : null}
+        {item.kind === "status" ? <span><i aria-hidden="true" /> Status</span> : null}
       </div>
+      <code className={styles.colorContractValue}>{item.value}</code>
     </div>
   )
 }
@@ -134,7 +113,7 @@ function DefinitionIndex({
 
 export default function DesignSystemPage() {
   return (
-    <div className={styles.page}>
+    <div className={styles.page} data-surface="stage">
       <a href="#system-content" className={styles.skipLink}>
         디자인 시스템 본문으로 이동
       </a>
@@ -252,34 +231,37 @@ export default function DesignSystemPage() {
             <div id="color-standard" className={styles.foundationBlock}>
               <div className={styles.blockHeading}>
                 <h3>COLOR / SEMANTIC VALUES</h3>
-                <p>색상은 보이는 이름이 아니라 적용 역할로 선택합니다. Light와 Dark 값이 다르면 둘 다 명시합니다.</p>
+                <p>같은 역할을 Sheet와 Workbench에서 한 행으로 비교합니다. 색상은 속성·역할·강조도에 맞는 token으로 선택합니다.</p>
               </div>
-              <div className={styles.colorAtlas}>
-                {colorGroupOrder.map((group, groupIndex) => (
-                  <section key={group} className={styles.colorGroup} aria-labelledby={`color-group-${group.toLowerCase()}`}>
-                    <header className={styles.colorGroupHeader}>
-                      <span>{String(groupIndex + 1).padStart(2, "0")}</span>
-                      <div>
-                        <h4 id={`color-group-${group.toLowerCase()}`}>{group}</h4>
-                        <p>{colorGroupDescriptions[group]}</p>
-                      </div>
-                    </header>
-                    <div className={styles.colorTokenGrid}>
-                      {colorStandards.filter((color) => color.group === group).map((color) => (
-                        <article key={color.token} className={styles.colorTokenCard}>
-                          <div className={styles.colorTokenHeading}>
-                            <code>{color.token}</code>
-                            <p>{color.use}</p>
-                          </div>
-                          <div className={styles.colorSamplePair}>
-                            <ColorValuePreview color={color} mode="light" />
-                            <ColorValuePreview color={color} mode="dark" />
-                          </div>
-                        </article>
-                      ))}
-                    </div>
-                  </section>
+              <div className={styles.colorContractTable}>
+                <div className={styles.colorContractHeader} aria-hidden="true">
+                  <span>ROLE / USE</span><span>SHEET</span><span>WORKBENCH</span>
+                </div>
+                {surfaceColorStandards.map((row) => (
+                  <article key={row.role} className={styles.colorContractRow}>
+                    <header><strong>{row.role}</strong><p>{row.use}</p></header>
+                    <ColorContractCell mode="SHEET" item={row.sheet} />
+                    <ColorContractCell mode="WORKBENCH" item={row.workbench} />
+                  </article>
                 ))}
+              </div>
+              <div className={styles.statusColorContract}>
+                <div className={styles.blockHeading}>
+                  <h3>STATUS / SEMANTIC ONLY</h3>
+                  <p>상태색은 작은 indicator·badge·message에만 사용합니다. Signal Yellow와 브랜드 cyan을 상태 의미로 대체하지 않습니다.</p>
+                </div>
+                <div className={styles.colorContractTable}>
+                  <div className={styles.colorContractHeader} aria-hidden="true">
+                    <span>ROLE / USE</span><span>SHEET</span><span>WORKBENCH</span>
+                  </div>
+                  {statusColorStandards.map((row) => (
+                    <article key={row.role} className={styles.colorContractRow}>
+                      <header><strong>{row.role}</strong><p>{row.use}</p></header>
+                      <ColorContractCell mode="SHEET" item={row.sheet} />
+                      <ColorContractCell mode="WORKBENCH" item={row.workbench} />
+                    </article>
+                  ))}
+                </div>
               </div>
             </div>
 

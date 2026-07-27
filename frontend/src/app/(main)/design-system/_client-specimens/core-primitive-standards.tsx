@@ -1,16 +1,18 @@
-import Link from "next/link"
-import type { CSSProperties } from "react"
+import type { CSSProperties, ReactNode } from "react";
 import {
   ArrowRight,
-  Check,
+  ArrowUpRight,
   ExternalLink,
   FilePlus2,
+  RotateCcw,
   Search,
+  SearchX,
   Trash2,
-} from "lucide-react"
+  TriangleAlert,
+} from "lucide-react";
 
-import { Badge } from "@/components/ui/badge"
-import { Button, buttonVariants } from "@/components/ui/button"
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import {
   Empty,
   EmptyContent,
@@ -18,15 +20,17 @@ import {
   EmptyHeader,
   EmptyMedia,
   EmptyTitle,
-} from "@/components/ui/empty"
+} from "@/components/ui/empty";
 import {
   Field,
   FieldDescription,
   FieldError,
   FieldLabel,
-} from "@/components/ui/field"
-import { Input } from "@/components/ui/input"
-import { Spinner } from "@/components/ui/spinner"
+} from "@/components/ui/field";
+import { Input } from "@/components/ui/input";
+import { SearchField } from "@/components/ui/search-field";
+import { Spinner } from "@/components/ui/spinner";
+import { StatusBadge } from "@/components/ui/status-badge";
 import {
   Table,
   TableBody,
@@ -35,12 +39,12 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@/components/ui/table"
-import { ExternalTextLink, TextLink } from "@/components/ui/text-link"
+} from "@/components/ui/table";
+import { ExternalTextLink, TextLink } from "@/components/ui/text-link";
 
-import { buttonSizeStandards, buttonVariantStandards } from "../_data/core-system"
-import styles from "../design-system-v2.module.css"
-import { CoreAlertDialogDemo, CoreTabsDemo } from "./core-interactive-standards"
+import { buttonSizeStandards, buttonVariantStandards } from "../_data/core-system";
+import styles from "../design-system-v2.module.css";
+import { CoreAlertDialogDemo, CoreSelectionDemo } from "./core-interactive-standards";
 
 const actionVariantLabels = {
   default: "대표 행동",
@@ -49,24 +53,24 @@ const actionVariantLabels = {
   ghost: "고스트",
   destructive: "삭제",
   link: "텍스트 행동",
-} as const
+} as const;
 
 const statusSpecimens = [
-  { variant: "neutral", name: "Neutral", label: "초안", token: "--border", use: "분류·미결정" },
-  { variant: "information", name: "Information", label: "검토 중", token: "--sys-action", use: "진행·검토·현재 선택" },
-  { variant: "positive", name: "Positive", label: "공개", token: "--sys-positive", use: "완료·공개·정상" },
-  { variant: "warning", name: "Warning", label: "보완 필요", token: "--sys-warning", use: "주의·보완·지연" },
-  { variant: "danger", name: "Danger", label: "동기화 실패", token: "--sys-danger", use: "오류·실패·위험" },
-] as const
+  { tone: "neutral", name: "Neutral", label: "초안", token: "--border", use: "분류·미결정" },
+  { tone: "information", name: "Information", label: "검토 중", token: "--status-information", use: "진행·검토·정보" },
+  { tone: "positive", name: "Positive", label: "공개", token: "--status-positive", use: "완료·공개·정상" },
+  { tone: "warning", name: "Warning", label: "보완 필요", token: "--status-warning", use: "주의·보완·지연" },
+  { tone: "danger", name: "Danger", label: "동기화 실패", token: "--status-danger", use: "오류·실패·위험" },
+] as const;
 
 function SpecimenHeader({
   index,
   title,
   source,
 }: {
-  index: string
-  title: string
-  source: string
+  index: string;
+  title: string;
+  source: string;
 }) {
   return (
     <header className={styles.primitiveSpecimenHeader}>
@@ -74,7 +78,7 @@ function SpecimenHeader({
       <h3>{title}</h3>
       <code translate="no">{source}</code>
     </header>
-  )
+  );
 }
 
 function SpecValueRail({ items }: { items: ReadonlyArray<readonly [string, string]> }) {
@@ -87,7 +91,7 @@ function SpecValueRail({ items }: { items: ReadonlyArray<readonly [string, strin
         </div>
       ))}
     </dl>
-  )
+  );
 }
 
 function SurfaceLabel({ mode, detail }: { mode: string; detail: string }) {
@@ -96,7 +100,27 @@ function SurfaceLabel({ mode, detail }: { mode: string; detail: string }) {
       <span>{mode}</span>
       <p>{detail}</p>
     </div>
-  )
+  );
+}
+
+function SurfaceExample({
+  mode,
+  detail,
+  children,
+}: {
+  mode: "WORKBENCH" | "SHEET";
+  detail: string;
+  children: ReactNode;
+}) {
+  const surface = mode === "WORKBENCH" ? "workbench" : "sheet";
+  const scope = mode === "WORKBENCH" ? styles.workbenchControlScope : styles.sheetControlScope;
+
+  return (
+    <section data-surface={surface} className={`${scope} ${styles.surfaceExample}`}>
+      <SurfaceLabel mode={mode} detail={detail} />
+      <div className={styles.surfaceExampleBody}>{children}</div>
+    </section>
+  );
 }
 
 export function CorePrimitiveStandards() {
@@ -109,8 +133,29 @@ export function CorePrimitiveStandards() {
           source="@/components/ui/button.tsx"
         />
 
-        <div className={styles.componentCanvas}>
-          <SurfaceLabel mode="LIVE / WORKBENCH" detail="variant는 모양이 아니라 행동 위계로 선택합니다." />
+        <div className={styles.surfaceSpecimenPair}>
+          <SurfaceExample mode="WORKBENCH" detail="Docs · console · dark tool">
+            <div className={styles.actionContext}>
+              <div><span>프로젝트</span><strong>12개의 결과</strong></div>
+              <div>
+                <Button type="button">프로젝트 추가</Button>
+                <Button type="button" variant="outline">문서 보기</Button>
+              </div>
+            </div>
+          </SurfaceExample>
+          <SurfaceExample mode="SHEET" detail="Wiki · record · editorial">
+            <div className={styles.actionContext}>
+              <div><span>개인 기록</span><strong>최근 수정 07.27</strong></div>
+              <div>
+                <Button type="button">기록 저장</Button>
+                <Button type="button" variant="outline">미리보기</Button>
+              </div>
+            </div>
+          </SurfaceExample>
+        </div>
+
+        <div className={styles.componentCanvas} data-surface="workbench">
+          <SurfaceLabel mode="VARIANT / HIERARCHY" detail="색 이름이 아니라 행동 위계로 선택합니다." />
           <div className={styles.actionVariantGrid}>
             {buttonVariantStandards.map((item) => (
               <article key={item.api}>
@@ -130,10 +175,10 @@ export function CorePrimitiveStandards() {
           </div>
         </div>
 
-        <div className={styles.controlScale}>
+        <div className={styles.controlScale} data-surface="workbench">
           <div className={styles.controlScaleHeader}>
             <span>SIZE SCALE / ACTUAL HEIGHT</span>
-            <p>청록 치수선과 control 높이가 1:1입니다.</p>
+            <p>크기 비교에서는 색을 제거해 geometry와 inset만 봅니다.</p>
           </div>
           <div className={styles.controlScaleRows}>
             {buttonSizeStandards.map((item) => (
@@ -143,7 +188,7 @@ export function CorePrimitiveStandards() {
                 style={{ "--control-height": item.height } as CSSProperties}
               >
                 <div className={styles.verticalMeasure} aria-hidden="true"><span>{item.height.replace("px", "")}</span></div>
-                <Button type="button" size={item.api}>
+                <Button type="button" size={item.api} variant="outline">
                   {item.size} · {item.height.replace("px", "")}
                   {item.api === "touch" ? <ArrowRight data-icon="inline-end" aria-hidden="true" /> : null}
                 </Button>
@@ -157,13 +202,13 @@ export function CorePrimitiveStandards() {
           </div>
         </div>
 
-        <div className={styles.stateActionRail}>
+        <div className={styles.stateActionRail} data-surface="workbench">
           <span>REQUIRED STATES</span>
           <Button type="button" disabled>비활성</Button>
-          <Button type="button" disabled focusableWhenDisabled aria-busy="true">
+          <Button type="button" variant="secondary" disabled focusableWhenDisabled aria-busy="true">
             <Spinner data-icon="inline-start" aria-label="저장 중" /> 저장 중…
           </Button>
-          <Button type="button" size="icon-sm" aria-label="검색">
+          <Button type="button" size="icon-sm" variant="outline" aria-label="검색">
             <Search aria-hidden="true" />
           </Button>
         </div>
@@ -175,51 +220,40 @@ export function CorePrimitiveStandards() {
           ["Motion", "160ms"],
         ]} />
         <p className={styles.primitiveDefinition}>
-          채워진 대표 버튼을 반복하지 않습니다. Secondary는 16% fill과 42% rule, press는 1px 하강을 사용합니다. hover에는 shadow를 더하지 않습니다.
+          Workbench는 pale cyan, Sheet는 deep blue를 대표 행동에 씁니다. 한 행동 그룹에서 bold fill은 하나만 두고 크기 표본에는 강조색을 반복하지 않습니다.
         </p>
       </article>
 
       <article id="standard-fields" className={styles.primitiveSpecimen}>
         <SpecimenHeader
           index="P-02"
-          title="Field / Input"
-          source="@/components/ui/input.tsx · field.tsx"
+          title="Field / Search"
+          source="@/components/ui/search-field.tsx · field.tsx"
         />
 
-        <div className={styles.fieldSurfacePair}>
-          <section className={styles.workbenchControlScope}>
-            <SurfaceLabel mode="WORKBENCH" detail="Docs · console · dense tool" />
-            <Field className={styles.demonstrationField}>
-              <FieldLabel htmlFor="standard-input-workbench">프로젝트 검색</FieldLabel>
-              <div className={styles.measuredControl}>
-                <div className={styles.verticalMeasure} aria-hidden="true"><span>36</span></div>
-                <Input
-                  id="standard-input-workbench"
-                  name="standard-input-workbench"
-                  autoComplete="off"
-                  placeholder="프로젝트 이름 입력…"
-                />
-              </div>
-              <FieldDescription>label · control · description을 한 계약으로 봅니다.</FieldDescription>
-            </Field>
-          </section>
-          <section className={styles.sheetControlScope}>
-            <SurfaceLabel mode="SHEET / FOCUS" detail="Wiki · record · editorial form" />
-            <Field className={styles.demonstrationField}>
-              <FieldLabel htmlFor="standard-input-sheet">프로젝트 이름</FieldLabel>
-              <Input
-                id="standard-input-sheet"
-                name="standard-input-sheet"
-                autoComplete="off"
-                defaultValue="StudyMate"
-                className={styles.demonstratedFocus}
-              />
-              <FieldDescription>focus-visible은 2px outline과 2px offset입니다.</FieldDescription>
-            </Field>
-          </section>
+        <div className={styles.surfaceSpecimenPair}>
+          <SurfaceExample mode="WORKBENCH" detail="아이콘·shortcut·result meta">
+            <SearchField
+              id="standard-search-workbench"
+              label="프로젝트 검색"
+              placeholder="이름 또는 파트로 검색"
+              description="이름과 파트를 함께 검색합니다."
+              status="12개 결과"
+              shortcut="/"
+            />
+          </SurfaceExample>
+          <SurfaceExample mode="SHEET" detail="입력값·clear affordance">
+            <SearchField
+              id="standard-search-sheet"
+              label="구성원 검색"
+              defaultValue="이우영"
+              description="이름, 학번 또는 파트로 검색합니다."
+              status="1개 결과"
+            />
+          </SurfaceExample>
         </div>
 
-        <div className={styles.fieldStateRail}>
+        <div className={styles.fieldStateRail} data-surface="workbench">
           <Field className={styles.workbenchControlScope} data-invalid="true">
             <FieldLabel htmlFor="standard-input-invalid">오류</FieldLabel>
             <Input
@@ -234,38 +268,34 @@ export function CorePrimitiveStandards() {
           </Field>
           <Field className={styles.workbenchControlScope} data-disabled="true">
             <FieldLabel htmlFor="standard-input-disabled">비활성</FieldLabel>
-            <Input
-              id="standard-input-disabled"
-              name="standard-input-disabled"
-              autoComplete="off"
-              defaultValue="수정 권한 없음"
-              disabled
-            />
+            <Input id="standard-input-disabled" name="standard-input-disabled" defaultValue="수정 권한 없음" disabled />
             <FieldDescription>조작할 수 없는 이유를 가까이 둡니다.</FieldDescription>
+          </Field>
+          <Field className={styles.workbenchControlScope}>
+            <FieldLabel htmlFor="standard-input-readonly">읽기 전용</FieldLabel>
+            <Input id="standard-input-readonly" name="standard-input-readonly" defaultValue="2025156015" readOnly />
+            <FieldDescription>값은 선택·복사할 수 있습니다.</FieldDescription>
           </Field>
         </div>
         <SpecValueRail items={[
-          ["Height", "36px"],
+          ["Height", "36px / 44px"],
           ["Inset X", "12px"],
-          ["Desktop type", "14 / 20 · 400"],
-          ["Mobile type", "16 / 24 · 400"],
+          ["Type", "14/20 · mobile 16/24"],
+          ["Meta", "12 / 16 · 400–600"],
           ["Border / radius", "1px / 0px"],
         ]} />
         <p className={styles.primitiveDefinition}>
-          surface가 달라도 geometry와 상태 계약은 같습니다. invalid는 Danger 8% fill, disabled는 Input 54% fill과 70% opacity를 사용합니다.
+          검색은 label, leading icon, clear, 설명·오류와 결과 수까지 한 visual contract입니다. 장식용 아이콘이나 별도 색을 추가하지 않고 surface가 action·border·text를 매핑합니다.
         </p>
       </article>
 
       <article id="standard-selection" className={styles.primitiveSpecimen}>
         <SpecimenHeader
           index="P-03"
-          title="Selection / Tabs"
-          source="@/components/ui/tabs.tsx"
+          title="Selection / View & Filter"
+          source="@/components/ui/tabs.tsx · toggle-group.tsx"
         />
-        <div className={styles.componentCanvas}>
-          <SurfaceLabel mode="LIVE SELECTION" detail="같은 화면 안에서 관련된 결과 묶음을 전환합니다." />
-          <CoreTabsDemo />
-        </div>
+        <CoreSelectionDemo />
         <div className={styles.indicatorMeasure} aria-label="활성 표시선 2px 시각화">
           <span />
           <div><strong>2px</strong><p>active indicator · radius 0</p></div>
@@ -274,11 +304,11 @@ export function CorePrimitiveStandards() {
           ["Trigger", "36px"],
           ["Inset X", "12px"],
           ["Type", "14 / 20 · 600"],
-          ["List / icon gap", "4 / 6px"],
+          ["List / item gap", "4 / 6px"],
           ["Focus", "2px + 2px"],
         ]} />
         <p className={styles.primitiveDefinition}>
-          검색 조건과 조합되는 필터는 Tabs가 아니라 URL query를 가진 별도 filter control로 설계합니다.
+          Tabs는 같은 상세 문맥의 view를 바꾸고 ToggleGroup은 결과 조건을 바꿉니다. 두 control 모두 pill 대신 rule과 낮은 tint로 선택을 표시합니다.
         </p>
       </article>
 
@@ -286,17 +316,29 @@ export function CorePrimitiveStandards() {
         <SpecimenHeader
           index="P-04"
           title="Status / Badge"
-          source="@/components/ui/badge.tsx"
+          source="@/components/ui/status-badge.tsx · badge.tsx"
         />
-        <div className={styles.statusAtlas}>
+
+        <div className={styles.surfaceSpecimenPair}>
+          <SurfaceExample mode="WORKBENCH" detail="상태 1개 · 메타데이터는 neutral">
+            <div className={styles.statusContextRow}>
+              <div><strong>CampusEats</strong><span>최근 검토 07.25</span></div>
+              <div><Badge variant="neutral">Product</Badge><StatusBadge tone="information">검토 중</StatusBadge></div>
+            </div>
+          </SurfaceExample>
+          <SurfaceExample mode="SHEET" detail="색은 좁은 면적에서만 의미 전달">
+            <div className={styles.statusContextRow}>
+              <div><strong>StudyMate</strong><span>최근 공개 07.27</span></div>
+              <div><Badge variant="neutral">Frontend</Badge><StatusBadge tone="positive">공개</StatusBadge></div>
+            </div>
+          </SurfaceExample>
+        </div>
+
+        <div className={`${styles.statusAtlas} ${styles.workbenchControlScope}`} data-surface="workbench">
           {statusSpecimens.map((item) => (
-            <article key={item.variant} style={{ "--status-color": `var(${item.token})` } as CSSProperties}>
-              <span className={styles.statusSignal} aria-hidden="true" />
+            <article key={item.tone}>
               <div><code>{item.name}</code><p>{item.use}</p></div>
-              <Badge variant={item.variant}>
-                {item.variant === "positive" ? <Check data-icon="inline-start" aria-hidden="true" /> : null}
-                {item.label}
-              </Badge>
+              <StatusBadge tone={item.tone}>{item.label}</StatusBadge>
               <code>{item.token}</code>
             </article>
           ))}
@@ -305,49 +347,67 @@ export function CorePrimitiveStandards() {
           ["Height", "24px"],
           ["Inset X", "8px"],
           ["Type", "12 / 16 · 600"],
-          ["Gap / icon", "4 / 12px"],
+          ["Indicator", "6px round"],
           ["Border / radius", "1px / 0px"],
         ]} />
         <p className={styles.primitiveDefinition}>
-          Badge는 상태와 분류만 전달하므로 정적 Badge에는 motion을 주지 않습니다. 모집용 Signal Yellow는 캠페인 Local 색이며 Warning과 섞지 않습니다.
+          StatusBadge는 semantic tone, Badge는 짧은 metadata에 씁니다. 상태색은 stripe나 큰 배경으로 확장하지 않고 indicator·text·subtle fill 안에서만 사용합니다.
         </p>
       </article>
 
       <article id="standard-feedback" className={styles.primitiveSpecimen}>
         <SpecimenHeader
           index="P-05"
-          title="Feedback / Empty"
+          title="Feedback / Result State"
           source="@/components/ui/empty.tsx"
         />
-        <div className={styles.feedbackCanvas}>
-          <div className={styles.sheetControlScope}>
-            <Empty className={styles.standardEmpty}>
+        <div className={`${styles.resultStateGrid} ${styles.sheetControlScope}`} data-surface="sheet">
+          <SurfaceLabel mode="SHEET / RESULT REGION" detail="first-use · filtered-empty · error" />
+          <article>
+            <span className={styles.scenarioLabel}>FIRST USE</span>
+            <Empty size="compact" className={styles.resultState}>
               <EmptyHeader>
                 <EmptyMedia variant="icon"><FilePlus2 aria-hidden="true" /></EmptyMedia>
                 <EmptyTitle>아직 등록된 프로젝트가 없습니다.</EmptyTitle>
-                <EmptyDescription>첫 프로젝트를 추가하거나 필터를 초기화해 다시 확인하세요.</EmptyDescription>
+                <EmptyDescription>첫 프로젝트를 추가해 결과 영역을 시작하세요.</EmptyDescription>
+              </EmptyHeader>
+              <EmptyContent><Button type="button" size="sm">프로젝트 추가</Button></EmptyContent>
+            </Empty>
+          </article>
+          <article>
+            <span className={styles.scenarioLabel}>FILTERED EMPTY</span>
+            <Empty size="compact" className={styles.resultState}>
+              <EmptyHeader>
+                <EmptyMedia variant="icon" tone="neutral"><SearchX aria-hidden="true" /></EmptyMedia>
+                <EmptyTitle>조건에 맞는 결과가 없습니다.</EmptyTitle>
+                <EmptyDescription>검색어를 지우거나 필터 범위를 넓혀 보세요.</EmptyDescription>
+              </EmptyHeader>
+              <EmptyContent><Button type="button" size="sm" variant="outline">필터 초기화</Button></EmptyContent>
+            </Empty>
+          </article>
+          <article>
+            <span className={styles.scenarioLabel}>ERROR / RETRY</span>
+            <Empty size="compact" role="alert" className={styles.resultState}>
+              <EmptyHeader>
+                <EmptyMedia variant="icon" tone="danger"><TriangleAlert aria-hidden="true" /></EmptyMedia>
+                <EmptyTitle>프로젝트를 불러오지 못했습니다.</EmptyTitle>
+                <EmptyDescription>연결을 확인한 뒤 같은 위치에서 다시 시도하세요.</EmptyDescription>
               </EmptyHeader>
               <EmptyContent>
-                <Button type="button" size="sm">프로젝트 추가</Button>
-                <Button type="button" size="sm" variant="ghost">필터 초기화</Button>
+                <Button type="button" size="sm" variant="destructive"><RotateCcw data-icon="inline-start" aria-hidden="true" /> 다시 시도</Button>
               </EmptyContent>
             </Empty>
-          </div>
-          <aside className={styles.feedbackAnatomy} aria-label="Empty state 구성">
-            <span>ANATOMY</span>
-            <ol><li>현재 범위</li><li>비어 있는 이유</li><li>다음 행동</li></ol>
-            <p>Loading·Error도 같은 결과 영역을 유지합니다.</p>
-          </aside>
+          </article>
         </div>
         <SpecValueRail items={[
-          ["Outer gap", "24px"],
-          ["Padding", "24 / 48px"],
-          ["Radius", "0px"],
+          ["Default padding", "24 / 48px"],
+          ["Compact padding", "24px"],
           ["Media / icon", "40 / 24px"],
           ["Copy max", "384px"],
+          ["Action count", "0–2"],
         ]} />
         <p className={styles.primitiveDefinition}>
-          Media는 Action 8% fill과 Action 30% + rule 경계를 사용합니다. 별도 surface가 필요하면 Empty가 아니라 결과 영역의 부모가 결정합니다.
+          큰 빈 캔버스를 기본값으로 만들지 않습니다. 결과 영역의 실제 밀도를 유지하고 first-use, 검색 결과 없음, error가 서로 다른 색과 다음 행동을 갖도록 합니다.
         </p>
       </article>
 
@@ -357,64 +417,93 @@ export function CorePrimitiveStandards() {
           title="Navigation / Link"
           source="@/components/ui/text-link.tsx · buttonVariants"
         />
-        <div className={styles.linkSurfacePair}>
-          <nav aria-label="밝은 표면 링크 예시" className={`${styles.sheetControlScope} ${styles.linkLane}`}>
-            <SurfaceLabel mode="SHEET" detail="읽기 흐름 속 명시적인 이동" />
-            <TextLink href="/docs">문서 읽기 <ArrowRight aria-hidden="true" /></TextLink>
-            <ExternalTextLink href="https://atlassian.design/" target="_blank">
-              외부 레퍼런스 <ExternalLink aria-hidden="true" />
-              <span className={styles.visuallyHidden}>새 창에서 열림</span>
-            </ExternalTextLink>
-          </nav>
-          <nav aria-label="어두운 표면 링크 예시" className={`${styles.workbenchControlScope} ${styles.linkLane}`}>
-            <SurfaceLabel mode="WORKBENCH" detail="버튼 모양의 이동은 Button API를 공유" />
-            <Link href="/wiki" className={buttonVariants({ variant: "outline", size: "sm" })}>사람 위키</Link>
-            <TextLink href="/docs">기술 문서 <ArrowRight aria-hidden="true" /></TextLink>
-          </nav>
+        <div className={styles.surfaceSpecimenPair}>
+          <SurfaceExample mode="WORKBENCH" detail="inline은 본문 rhythm을 상속">
+            <div className={styles.linkComposition}>
+              <p>
+                설치 전 <TextLink href="/docs" mode="inline">환경 설정 문서</TextLink>를 확인하고 프로젝트를 시작하세요.
+              </p>
+              <TextLink href="/docs">기술 문서 <ArrowRight aria-hidden="true" /></TextLink>
+            </div>
+          </SurfaceExample>
+          <SurfaceExample mode="SHEET" detail="standalone은 44px hit area">
+            <div className={styles.linkComposition}>
+              <p>
+                색 기준은 <ExternalTextLink href="https://atlassian.design/" target="_blank" mode="inline">외부 레퍼런스<ExternalLink aria-hidden="true" /><span className={styles.visuallyHidden}>새 창에서 열림</span></ExternalTextLink>와 함께 검증합니다.
+              </p>
+              <TextLink href="/wiki">사람 위키 <ArrowRight aria-hidden="true" /></TextLink>
+            </div>
+          </SurfaceExample>
         </div>
         <SpecValueRail items={[
-          ["Hit area", "min 44px"],
-          ["Type", "14 / 20 · 600"],
+          ["Inline", "inherit type / line"],
+          ["Standalone", "min 44px"],
           ["Gap / icon", "8 / 16px"],
           ["Underline offset", "4px"],
           ["Focus", "2px + 2px"],
         ]} />
         <p className={styles.primitiveDefinition}>
-          URL이 바뀌는 이동은 Link, 현재 화면의 상태를 바꾸는 동작은 Button을 사용합니다. 새 창은 아이콘과 접근 가능한 문구로 함께 알립니다.
+          본문형 Link는 문장의 글자 크기와 줄간격을 상속하고, 독립형 Link만 44px hit area를 가집니다. 이동을 버튼처럼 보이게 할 때만 buttonVariants를 공유합니다.
         </p>
       </article>
 
       <article id="standard-data" className={styles.primitiveSpecimen}>
         <SpecimenHeader
           index="P-07"
-          title="Data / Table"
+          title="Data / Structured Table"
           source="@/components/ui/table.tsx"
         />
-        <div className={`${styles.standardTableWrap} ${styles.sheetControlScope}`}>
-          <Table>
-            <TableCaption>프로젝트 공개 상태 · 최근 업데이트 순</TableCaption>
+        <div className={`${styles.standardTableWrap} ${styles.sheetControlScope}`} data-surface="sheet">
+          <div className={styles.tableScenarioHeader}>
+            <div><span>PROJECT INDEX</span><strong>공개 상태와 담당 파트</strong></div>
+            <TextLink href="/projects">전체 프로젝트 <ArrowRight aria-hidden="true" /></TextLink>
+          </div>
+          <Table containerClassName={styles.standardTableContainer}>
+            <TableCaption>프로젝트 공개 상태 · 최근 업데이트 순 · 총 3개</TableCaption>
             <TableHeader>
               <TableRow>
-                <TableHead>프로젝트</TableHead><TableHead>상태</TableHead><TableHead>파트</TableHead><TableHead className="text-right">업데이트</TableHead>
+                <TableHead scope="col">프로젝트</TableHead>
+                <TableHead scope="col">상태</TableHead>
+                <TableHead scope="col">파트</TableHead>
+                <TableHead scope="col" className="text-right">업데이트</TableHead>
+                <TableHead scope="col" className="text-right">이동</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
-              <TableRow><TableCell className="font-medium">StudyMate</TableCell><TableCell><Badge variant="positive">공개</Badge></TableCell><TableCell>Frontend</TableCell><TableCell className="text-right font-mono text-xs tabular-nums">07.27</TableCell></TableRow>
-              <TableRow><TableCell className="font-medium">CampusEats</TableCell><TableCell><Badge variant="information">검토 중</Badge></TableCell><TableCell>Product</TableCell><TableCell className="text-right font-mono text-xs tabular-nums">07.25</TableCell></TableRow>
-              <TableRow><TableCell className="font-medium">Session Archive</TableCell><TableCell><Badge variant="warning">보완 필요</Badge></TableCell><TableCell>Backend</TableCell><TableCell className="text-right font-mono text-xs tabular-nums">07.18</TableCell></TableRow>
+              <TableRow interactive>
+                <TableCell><div className={styles.tablePrimaryCell}><strong>StudyMate</strong><span>학습 패턴을 분석해 개인별 계획과 피드백을 제안합니다.</span></div></TableCell>
+                <TableCell><StatusBadge tone="positive">공개</StatusBadge></TableCell>
+                <TableCell>Frontend</TableCell>
+                <TableCell className="text-right font-mono text-xs tabular-nums"><time dateTime="2026-07-27">07.27</time></TableCell>
+                <TableCell className="text-right"><TextLink href="/projects" mode="inline">열기 <ArrowUpRight aria-hidden="true" /></TextLink></TableCell>
+              </TableRow>
+              <TableRow interactive>
+                <TableCell><div className={styles.tablePrimaryCell}><strong>CampusEats — 교내 주문과 배달 상태를 한 화면에서 연결</strong><span>긴 이름도 다음 열을 밀어내지 않고 셀 안에서 줄바꿈합니다.</span></div></TableCell>
+                <TableCell><StatusBadge tone="information">검토 중</StatusBadge></TableCell>
+                <TableCell>Product</TableCell>
+                <TableCell className="text-right font-mono text-xs tabular-nums"><time dateTime="2026-07-25">07.25</time></TableCell>
+                <TableCell className="text-right"><TextLink href="/projects" mode="inline">열기 <ArrowUpRight aria-hidden="true" /></TextLink></TableCell>
+              </TableRow>
+              <TableRow interactive>
+                <TableCell><div className={styles.tablePrimaryCell}><strong>Session Archive</strong><span>세션 자료와 발표 기록을 기수별로 정리합니다.</span></div></TableCell>
+                <TableCell><StatusBadge tone="warning">보완 필요</StatusBadge></TableCell>
+                <TableCell>Backend</TableCell>
+                <TableCell className="text-right font-mono text-xs tabular-nums"><time dateTime="2026-07-18">07.18</time></TableCell>
+                <TableCell className="text-right"><TextLink href="/projects" mode="inline">열기 <ArrowUpRight aria-hidden="true" /></TextLink></TableCell>
+              </TableRow>
             </TableBody>
           </Table>
         </div>
-        <div className={styles.rowMeasure} aria-label="표 행 높이 시각화"><span /><strong>48px body row</strong><code>12px block inset</code></div>
+        <div className={styles.rowMeasure} aria-label="표 행 최소 높이 시각화"><span /><strong>48px minimum row</strong><code>grows with wrapped content</code></div>
         <SpecValueRail items={[
           ["Header", "40px"],
-          ["Header type", "14 / 20 · 600"],
           ["Cell inset", "12px"],
-          ["Body type", "14 / 24 · 400"],
+          ["Body minimum", "48px"],
+          ["Numeric", "right / tabular"],
           ["Compact", "horizontal scroll"],
         ]} />
         <p className={styles.primitiveDefinition}>
-          열 제목과 비교 순서를 유지하고 숫자는 tabular figure로 정렬합니다. 정적 행에는 hover를 쓰지 않고, 링크나 행 동작이 있는 경우에만 <code>interactive</code>를 지정합니다.
+          Table은 DataGrid가 아니라 비교 가능한 구조화 데이터의 기준입니다. 실제 링크가 있는 행만 반응하며, 긴 이름과 설명은 잘리지 않고 행 높이가 늘어납니다.
         </p>
       </article>
 
@@ -425,28 +514,37 @@ export function CorePrimitiveStandards() {
           source="@/components/ui/alert-dialog.tsx"
         />
         <div className={styles.overlayDemo}>
-          <div className={styles.layerDiagram} aria-hidden="true">
-            <span>BACKDROP · 72%</span>
-            <div><span>SURFACE · 512 MAX</span><i /><i /><i /></div>
-          </div>
-          <div className={styles.overlayAction}>
-            <span className={styles.primitiveBlockLabel}>DESTRUCTIVE FLOW</span>
-            <strong>대상과 결과를 다시 말합니다.</strong>
-            <p>확인 버튼은 “확인” 대신 실행될 행동을 구체적으로 씁니다.</p>
-            <CoreAlertDialogDemo />
-          </div>
+          <section className={`${styles.dialogRecordCard} ${styles.sheetControlScope}`} data-surface="sheet">
+            <SurfaceLabel mode="DANGER ZONE" detail="실제 대상과 영향 범위" />
+            <div className={styles.dialogRecordBody}>
+              <div><span>PROJECT / 01</span><StatusBadge tone="positive">공개</StatusBadge></div>
+              <h4>StudyMate</h4>
+              <p>프로젝트 설명, 공개 이미지와 연결된 활동 기록이 있습니다.</p>
+              <dl><div><dt>이미지</dt><dd>4개</dd></div><div><dt>활동 기록</dt><dd>18개</dd></div></dl>
+              <CoreAlertDialogDemo />
+            </div>
+          </section>
+          <aside className={styles.dialogContract}>
+            <span className={styles.primitiveBlockLabel}>VISIBLE CONTRACT</span>
+            <ol>
+              <li><span>01</span><p>제목에서 대상을 다시 말함</p></li>
+              <li><span>02</span><p>삭제되는 범위를 구체적으로 표시</p></li>
+              <li><span>03</span><p>안전한 취소를 먼저 focus</p></li>
+              <li><span>04</span><p>“확인” 대신 실행 행동을 label로 사용</p></li>
+            </ol>
+          </aside>
         </div>
         <SpecValueRail items={[
           ["Max width", "512px"],
           ["Padding / gap", "24 / 16px"],
-          ["Radius", "0px"],
           ["Backdrop", "72%"],
+          ["Action", "44px compact"],
           ["Enter / exit", "260 / 210ms"],
         ]} />
         <p className={styles.primitiveDefinition}>
-          Overlay는 focus trap, Escape, 취소, focus return을 구현합니다. action은 compact에서 44px, 640px 이상에서 36px이며 긴 내용은 viewport 안에서 스크롤합니다.
+          설명용 wireframe 대신 실제 trigger와 실제 dialog를 기준으로 둡니다. overlay 안에서는 surface 색을 다시 섞지 않고 하나의 Sheet, 한 개의 danger action, neutral cancel만 사용합니다.
         </p>
       </article>
     </div>
-  )
+  );
 }

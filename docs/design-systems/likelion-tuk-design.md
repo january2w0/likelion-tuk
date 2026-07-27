@@ -26,25 +26,35 @@ Surface는 전역 light/dark theme가 아니라 콘텐츠 재질이다.
 
 `--sys-canvas`, `--sys-canvas-raised`, `--sys-canvas-strong`은 기존 route를 위한 호환 alias다. 신규 UI는 Surface 역할 이름을 사용한다.
 
-### 1.2 Semantic colors
+### 1.2 Surface color contract
 
-| Group | Token | Light | Dark | Use |
-| --- | --- | --- | --- | --- |
-| Text | `--sys-ink` | `oklch(0.17 0.025 236)` | 같음 | 밝은 표면의 기본 전경 |
-| Text | `--sys-ink-muted` | `oklch(0.35 0.032 232)` | 같음 | 밝은 표면의 보조 전경 |
-| Text | `--sys-ink-inverse` | `oklch(0.955 0.012 218)` | 같음 | 어두운 표면의 기본 전경 |
-| Text | `--sys-ink-inverse-muted` | `oklch(0.72 0.026 220)` | 같음 | 어두운 표면의 보조 전경 |
-| Boundary | `--sys-rule` | `oklch(0.79 0.025 220)` | 같음 | 밝은 표면의 구조선 |
-| Boundary | `--sys-rule-inverse` | `oklch(0.31 0.035 234)` | 같음 | 어두운 표면의 구조선 |
-| Action | `--sys-action` | `oklch(0.63 0.18 235)` | `oklch(0.72 0.16 232)` | 대표 행동·선택·focus |
-| Action | `--sys-action-soft` | `oklch(0.94 0.045 205)` | `oklch(0.82 0.08 205)` | 보조 행동·선택 배경·정보 |
-| Action | `--sys-action-ink` | `oklch(0.20 0.035 232)` | `oklch(0.08 0.02 232)` | Action 배경 위 전경 |
-| Status | `--sys-positive` | `oklch(0.48 0.14 155)` | `oklch(0.76 0.14 155)` | 완료·공개·정상 |
-| Status | `--sys-warning` | `oklch(0.63 0.15 75)` | `oklch(0.80 0.15 80)` | 주의·보완·지연 |
-| Status | `--sys-danger` | `oklch(0.577 0.245 27.325)` | `oklch(0.68 0.20 25)` | 오류·삭제·위험 |
-| Focus | `--sys-focus` | `oklch(0.63 0.18 235)` | `oklch(0.72 0.16 232)` | 2px focus-visible outline |
+Light/Dark 전역값 하나로 혼합 표면을 처리하지 않는다. `data-surface="sheet"`와 `data-surface="workbench|stage"`가 같은 component slot을 아래 값으로 매핑한다.
 
-색은 보이는 이름이 아니라 역할로 선택한다. 모집용 Signal Yellow는 캠페인 Local 색이며 `warning`을 대신하지 않는다.
+| Role | Sheet | Workbench / Stage | Use |
+| --- | --- | --- | --- |
+| Canvas | `--sys-sheet` · `oklch(0.965 0.014 218)` | `--sys-workbench` · `oklch(0.17 0.028 236)` | 페이지 기본 재질 |
+| Raised | `--sys-sheet-muted` · `oklch(0.925 0.022 218)` | `--sys-workbench-strong` · `oklch(0.205 0.032 236)` | 한 단계 구분되는 구획 |
+| Text / primary | `--sys-ink` · `oklch(0.17 0.025 236)` | `--sys-ink-inverse` · `oklch(0.955 0.012 218)` | 제목·본문 |
+| Text / muted | `--sys-ink-muted` · `oklch(0.35 0.032 232)` | `--sys-ink-inverse-muted` · `oklch(0.72 0.026 220)` | 설명·보조 metadata |
+| Border | `--sys-rule` · `oklch(0.79 0.025 220)` | `--sys-rule-inverse` · `oklch(0.31 0.035 234)` | 행·패널·입력 경계 |
+| Action / bold | `--sys-brand-bold` · `oklch(0.49 0.17 234)` | `--sys-brand-accent` · `oklch(0.86 0.075 215)` | 행동 그룹의 대표 행동 1개 |
+| On action | `--sys-brand-on-bold` · `oklch(0.955 0.012 218)` | `--sys-brand-on-accent` · `oklch(0.12 0.025 236)` | action fill 위 전경 |
+| Action / subtle | brand bold `9%` | brand accent `10%` | hover·selected 배경 |
+| Action / border | brand bold `36% + rule` | brand accent `30% + rule` | 보조 행동·selected 경계 |
+| Focus | `--color-focus` · `oklch(0.55 0.20 230)` | `--sys-brand-accent` | `2px + 2px` focus-visible |
+
+`--sys-action`, `--sys-action-subtle`, `--sys-action-border`, `--sys-action-ink`은 현재 theme의 component alias다. 혼합 표면 안에서 값을 직접 고를 때는 immutable brand token을 쓰지 않고 `data-surface`가 매핑한 `--primary / --accent / --border / --ring` slot을 사용한다.
+
+### 1.3 Status colors
+
+| Role | Sheet | Workbench / Stage | Use |
+| --- | --- | --- | --- |
+| Information | `oklch(0.49 0.125 234)` | `oklch(0.78 0.075 215)` | 진행·검토·정보 |
+| Positive | `oklch(0.46 0.115 155)` | `oklch(0.76 0.10 155)` | 완료·공개·정상 |
+| Warning | `oklch(0.58 0.125 75)` | `oklch(0.80 0.11 80)` | 주의·보완·지연 |
+| Danger | `oklch(0.55 0.19 27)` | `oklch(0.74 0.15 25)` | 오류·삭제·위험 |
+
+큰 surface는 neutral만 사용한다. 브랜드 cyan은 대표 행동·선택·focus에, 상태색은 indicator·Badge·message처럼 좁은 면적에만 쓴다. 모집용 Signal Yellow는 캠페인 Local 색이며 `warning`이나 일반 CTA를 대신하지 않는다.
 
 ## 2. Typography
 
@@ -131,7 +141,7 @@ Surface는 전역 light/dark theme가 아니라 콘텐츠 재질이다.
 
 | Variant | API | Background | Foreground | Border | Use |
 | --- | --- | --- | --- | --- | --- |
-| Primary | `default` | `--sys-action` | `--sys-action-ink` | `--sys-action` | action group의 대표 행동 1개 |
+| Primary | `default` | surface `--primary` | surface `--primary-foreground` | surface `--primary` | action group의 대표 행동 1개 |
 | Secondary | `secondary` | secondary 16% | foreground | secondary 42% + border | 대표 행동을 보조하는 안전한 행동 |
 | Outline | `outline` | transparent | foreground | border | 동일 위계의 보조 행동 |
 | Ghost | `ghost` | transparent | muted foreground | transparent | toolbar와 낮은 위계 행동 |
@@ -155,7 +165,7 @@ Surface는 전역 light/dark theme가 아니라 콘텐츠 재질이다.
 - press는 geometry를 흐리는 scale 대신 `translateY(1px)`를 사용하고, hover에는 shadow를 추가하지 않는다.
 - `path`, `path-secondary`, `path-sm`은 기존 route용 호환 API이며 Core 목록에 새 variant로 추가하지 않는다.
 
-### 4.2 Input
+### 4.2 Field / Search
 
 | Property | Value |
 | --- | --- |
@@ -172,7 +182,9 @@ Surface는 전역 light/dark theme가 아니라 콘텐츠 재질이다.
 
 Field는 label, control, description 또는 error를 하나의 계약으로 본다. label은 `14 / 20px · 600`, description과 error는 `12 / 16px · 400`이다. `name`과 상황에 맞는 `autocomplete`를 제공하며 오류는 해당 field 바로 뒤에 둔다.
 
-### 4.3 Tabs
+검색은 `SearchField`를 사용한다. `label → leading search icon → input → shortcut 또는 clear → description/error + live result meta` 순서를 유지한다. 입력값이 있으면 shortcut 대신 접근 가능한 clear button을 표시하며, clear 후 focus는 input으로 돌아간다. 별도 route가 검색 외형을 다시 만들지 않는다.
+
+### 4.3 Selection
 
 | Property | Value |
 | --- | --- |
@@ -183,7 +195,7 @@ Field는 label, control, description 또는 error를 하나의 계약으로 본�
 | Radius | `0` |
 | Focus | `2px outline + 2px offset` |
 
-같은 화면의 관련 보기를 바꿀 때 사용한다. Compact에서 trigger를 줄이거나 숨기지 않고 TabsList 내부에서만 가로 스크롤한다. URL query와 결합되는 검색 조건은 별도 filter control을 사용한다.
+Tabs는 같은 화면의 관련 보기를 바꾼다. 결과 조건은 `ToggleGroup` 또는 별도 filter control을 사용하며 Tabs로 위장하지 않는다. 둘 다 pill 대신 `2px` rule 또는 action `9–10%` tint로 선택을 표시한다. Compact에서 trigger를 줄이거나 숨기지 않고 control 내부에서만 가로 스크롤한다.
 
 ### 4.4 Badge
 
@@ -195,26 +207,28 @@ Field는 label, control, description 또는 error를 하나의 계약으로 본�
 | Border / radius | `1px / 0px` |
 | Motion | 정적 `0ms`, 링크 Badge의 hover만 `160ms` |
 
-공개 variant는 `neutral / information / positive / warning / danger`다. 색만으로 상태를 전달하지 않고 label을 함께 쓴다.
+`StatusBadge`의 공개 tone은 `neutral / information / positive / warning / danger`다. `Badge`는 part·role 같은 짧은 metadata에 사용한다. 상태색은 `6px` indicator, text, `11–12%` fill과 `34–38%` border 안에서만 쓰며 큰 stripe나 panel background로 확장하지 않는다.
 
 ### 4.5 Empty
 
 | Property | Value |
 | --- | --- |
 | Outer gap | `24px` |
-| Padding | `24px`, medium 이상 `48px` |
+| Default padding | `24px`, medium 이상 `48px` |
+| Compact padding | `24px` |
 | Radius | `0px` |
 | Media / icon | `40px / 24px` |
 | Media fill / border | action `8%` / action `30% + border` |
 | Title | `20 / 28px · 600` |
 | Body / max copy | `14 / 24px · 384px` |
 
-빈 이유, 현재 범위와 다음 행동을 포함한다. Loading과 Error도 같은 결과 영역을 유지해 layout shift를 줄인다.
+first-use, filtered-empty, error를 같은 결과 영역 안에서 구분한다. 큰 빈 캔버스를 기본값으로 만들지 않고 실제 결과 영역의 밀도를 유지한다. 빈 이유, 현재 범위와 다음 행동을 포함하며 action은 `0–2개`만 둔다.
 
 ### 4.6 Link
 
 - URL이 바뀌는 이동은 Link, 현재 화면의 상태를 바꾸는 동작은 Button을 사용한다.
-- text link의 최소 hit area는 `44px`, type은 `14 / 20px · 600`, gap은 `8px`, icon은 `16px`, underline offset은 `4px`이다.
+- `mode="inline"`은 주변 font size·family·leading·tracking을 상속하고 weight `600`, underline offset `4px`를 사용한다. 문장 line box를 늘리지 않는다.
+- `mode="standalone"`만 최소 hit area `44px`, type `14 / 20px · 600`, gap `8px`, icon `16px`를 사용한다.
 - text link의 실제 source는 `@/components/ui/text-link.tsx`이며 내부 이동은 `TextLink`, 외부 이동은 `ExternalTextLink`를 사용한다.
 - 버튼 형태의 링크는 `buttonVariants`를 사용해 Button과 같은 값을 공유한다.
 - 외부 새 창은 아이콘과 접근 가능한 문구를 함께 제공한다.
@@ -225,13 +239,13 @@ Field는 label, control, description 또는 error를 하나의 계약으로 본�
 | --- | --- |
 | Header height | `40px` |
 | Header type | `14 / 20px · 600` |
-| Body row / logical block inset | `48px / 12px` |
+| Body row / logical block inset | 최소 `48px / 12px` — 장문은 행이 증가 |
 | Cell padding X | `12px` |
 | Body type | `14 / 24px · 400` |
 | Row motion | 정적 `0ms`, `interactive`만 `160ms` |
 | Compact overflow | horizontal scroll |
 
-caption과 열 제목을 제공하고 비교 순서를 유지한다. 정적 행에는 hover를 주지 않으며 실제 링크나 행 동작이 있을 때만 `interactive`를 지정한다. 작은 화면에서 의미 있는 열을 임의로 숨기지 않는다.
+caption과 `scope="col"` 열 제목을 제공하고 비교 순서를 유지한다. 정적 행에는 hover를 주지 않으며 실제 링크나 행 동작이 있을 때만 `interactive`를 지정한다. 숫자와 날짜는 우측·tabular 정렬하고, 긴 이름과 설명은 잘리지 않고 셀 안에서 줄바꿈한다. 작은 화면에서 의미 있는 열을 임의로 숨기지 않는다.
 
 ### 4.8 AlertDialog
 

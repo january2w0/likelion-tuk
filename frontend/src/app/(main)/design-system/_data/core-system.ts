@@ -1,22 +1,85 @@
-export const colorStandards = [
-  { group: "Surface", token: "--sys-stage", light: "oklch(0.135 0.023 236)", dark: "oklch(0.135 0.023 236)", use: "브랜드 장면과 몰입형 배경" },
-  { group: "Surface", token: "--sys-workbench", light: "oklch(0.17 0.028 236)", dark: "oklch(0.17 0.028 236)", use: "문서·콘솔·운영 작업면" },
-  { group: "Surface", token: "--sys-workbench-strong", light: "oklch(0.205 0.032 236)", dark: "oklch(0.205 0.032 236)", use: "Workbench의 한 단계 높은 표면" },
-  { group: "Surface", token: "--sys-sheet", light: "oklch(0.965 0.014 218)", dark: "oklch(0.965 0.014 218)", use: "기록·목록·비교 화면" },
-  { group: "Surface", token: "--sys-sheet-muted", light: "oklch(0.925 0.022 218)", dark: "oklch(0.925 0.022 218)", use: "Sheet 내부의 보조 구획" },
-  { group: "Text", token: "--sys-ink", light: "oklch(0.17 0.025 236)", dark: "oklch(0.17 0.025 236)", use: "밝은 표면의 기본 전경" },
-  { group: "Text", token: "--sys-ink-muted", light: "oklch(0.35 0.032 232)", dark: "oklch(0.35 0.032 232)", use: "밝은 표면의 보조 전경" },
-  { group: "Text", token: "--sys-ink-inverse", light: "oklch(0.955 0.012 218)", dark: "oklch(0.955 0.012 218)", use: "어두운 표면의 기본 전경" },
-  { group: "Text", token: "--sys-ink-inverse-muted", light: "oklch(0.72 0.026 220)", dark: "oklch(0.72 0.026 220)", use: "어두운 표면의 보조 전경" },
-  { group: "Boundary", token: "--sys-rule", light: "oklch(0.79 0.025 220)", dark: "oklch(0.79 0.025 220)", use: "밝은 표면의 구조선" },
-  { group: "Boundary", token: "--sys-rule-inverse", light: "oklch(0.31 0.035 234)", dark: "oklch(0.31 0.035 234)", use: "어두운 표면의 구조선" },
-  { group: "Action", token: "--sys-action", light: "oklch(0.63 0.18 235)", dark: "oklch(0.72 0.16 232)", use: "대표 행동·선택·focus" },
-  { group: "Action", token: "--sys-action-soft", light: "oklch(0.94 0.045 205)", dark: "oklch(0.82 0.08 205)", use: "보조 행동·선택 배경·정보" },
-  { group: "Action", token: "--sys-action-ink", light: "oklch(0.20 0.035 232)", dark: "oklch(0.08 0.02 232)", use: "Action 배경 위 전경" },
-  { group: "Status", token: "--sys-positive", light: "oklch(0.48 0.14 155)", dark: "oklch(0.76 0.14 155)", use: "완료·공개·정상" },
-  { group: "Status", token: "--sys-warning", light: "oklch(0.63 0.15 75)", dark: "oklch(0.80 0.15 80)", use: "주의·보완·지연" },
-  { group: "Status", token: "--sys-danger", light: "oklch(0.577 0.245 27.325)", dark: "oklch(0.68 0.20 25)", use: "오류·삭제·위험" },
-  { group: "Focus", token: "--sys-focus", light: "oklch(0.63 0.18 235)", dark: "oklch(0.72 0.16 232)", use: "2px focus-visible 외곽선" },
+export const surfaceColorStandards = [
+  {
+    role: "Canvas",
+    use: "페이지 기본 재질",
+    sheet: { token: "--sys-sheet", value: "oklch(0.965 0.014 218)", preview: "var(--sys-sheet)", surface: "var(--sys-sheet)", foreground: "var(--sys-ink)", kind: "surface" },
+    workbench: { token: "--sys-workbench", value: "oklch(0.17 0.028 236)", preview: "var(--sys-workbench)", surface: "var(--sys-workbench)", foreground: "var(--sys-ink-inverse)", kind: "surface" },
+  },
+  {
+    role: "Raised",
+    use: "한 단계 구분되는 구획",
+    sheet: { token: "--sys-sheet-muted", value: "oklch(0.925 0.022 218)", preview: "var(--sys-sheet-muted)", surface: "var(--sys-sheet)", foreground: "var(--sys-ink)", kind: "surface" },
+    workbench: { token: "--sys-workbench-strong", value: "oklch(0.205 0.032 236)", preview: "var(--sys-workbench-strong)", surface: "var(--sys-workbench)", foreground: "var(--sys-ink-inverse)", kind: "surface" },
+  },
+  {
+    role: "Text / primary",
+    use: "제목·본문 기본 전경",
+    sheet: { token: "--sys-ink", value: "oklch(0.17 0.025 236)", preview: "var(--sys-ink)", surface: "var(--sys-sheet)", foreground: "var(--sys-ink)", kind: "text" },
+    workbench: { token: "--sys-ink-inverse", value: "oklch(0.955 0.012 218)", preview: "var(--sys-ink-inverse)", surface: "var(--sys-workbench)", foreground: "var(--sys-ink-inverse)", kind: "text" },
+  },
+  {
+    role: "Text / muted",
+    use: "설명·보조 메타데이터",
+    sheet: { token: "--sys-ink-muted", value: "oklch(0.35 0.032 232)", preview: "var(--sys-ink-muted)", surface: "var(--sys-sheet)", foreground: "var(--sys-ink-muted)", kind: "text" },
+    workbench: { token: "--sys-ink-inverse-muted", value: "oklch(0.72 0.026 220)", preview: "var(--sys-ink-inverse-muted)", surface: "var(--sys-workbench)", foreground: "var(--sys-ink-inverse-muted)", kind: "text" },
+  },
+  {
+    role: "Border / default",
+    use: "행·패널·입력 경계",
+    sheet: { token: "--sys-rule", value: "oklch(0.79 0.025 220)", preview: "var(--sys-rule)", surface: "var(--sys-sheet)", foreground: "var(--sys-ink)", kind: "border" },
+    workbench: { token: "--sys-rule-inverse", value: "oklch(0.31 0.035 234)", preview: "var(--sys-rule-inverse)", surface: "var(--sys-workbench)", foreground: "var(--sys-ink-inverse)", kind: "border" },
+  },
+  {
+    role: "Action / bold",
+    use: "행동 그룹의 대표 행동 1개",
+    sheet: { token: "--sys-action", value: "oklch(0.49 0.17 234)", preview: "var(--sys-brand-bold)", surface: "var(--sys-sheet)", foreground: "var(--sys-brand-on-bold)", kind: "action" },
+    workbench: { token: "--sys-action-on-dark", value: "oklch(0.86 0.075 215)", preview: "var(--sys-action-on-dark)", surface: "var(--sys-workbench)", foreground: "var(--sys-brand-on-accent)", kind: "action" },
+  },
+  {
+    role: "Action / subtle",
+    use: "hover·selected의 낮은 강조",
+    sheet: { token: "--sys-action-subtle", value: "action 9%", preview: "color-mix(in oklab, var(--sys-brand-bold) 9%, transparent)", surface: "var(--sys-sheet)", foreground: "var(--sys-ink)", kind: "subtle" },
+    workbench: { token: "--sys-action-subtle-on-dark", value: "action 10%", preview: "var(--sys-action-subtle-on-dark)", surface: "var(--sys-workbench)", foreground: "var(--sys-ink-inverse)", kind: "subtle" },
+  },
+  {
+    role: "Action / border",
+    use: "보조 행동과 선택 경계",
+    sheet: { token: "--sys-action-border", value: "action 36% + rule", preview: "color-mix(in oklab, var(--sys-brand-bold) 36%, var(--sys-rule))", surface: "var(--sys-sheet)", foreground: "var(--sys-ink)", kind: "border" },
+    workbench: { token: "--sys-action-border-on-dark", value: "action 30% + rule", preview: "var(--sys-action-border-on-dark)", surface: "var(--sys-workbench)", foreground: "var(--sys-ink-inverse)", kind: "border" },
+  },
+  {
+    role: "Focus",
+    use: "키보드 focus-visible 전용",
+    sheet: { token: "--sys-focus", value: "oklch(0.55 0.20 230)", preview: "var(--color-focus)", surface: "var(--sys-sheet)", foreground: "var(--sys-ink)", kind: "focus" },
+    workbench: { token: "--sys-action-on-dark", value: "oklch(0.86 0.075 215)", preview: "var(--sys-action-on-dark)", surface: "var(--sys-workbench)", foreground: "var(--sys-ink-inverse)", kind: "focus" },
+  },
+] as const
+
+export const statusColorStandards = [
+  {
+    role: "Information",
+    use: "진행·검토·정보",
+    sheet: { token: "--sys-information", value: "oklch(0.49 0.125 234)", preview: "var(--sys-information-bold)", surface: "var(--sys-sheet)", foreground: "var(--sys-information-bold)", kind: "status" },
+    workbench: { token: "--sys-information-on-dark", value: "oklch(0.78 0.075 215)", preview: "var(--sys-information-on-dark)", surface: "var(--sys-workbench)", foreground: "var(--sys-information-on-dark)", kind: "status" },
+  },
+  {
+    role: "Positive",
+    use: "완료·공개·정상",
+    sheet: { token: "--sys-positive", value: "oklch(0.46 0.115 155)", preview: "var(--sys-positive-bold)", surface: "var(--sys-sheet)", foreground: "var(--sys-positive-bold)", kind: "status" },
+    workbench: { token: "--sys-positive-on-dark", value: "oklch(0.76 0.10 155)", preview: "var(--sys-positive-on-dark)", surface: "var(--sys-workbench)", foreground: "var(--sys-positive-on-dark)", kind: "status" },
+  },
+  {
+    role: "Warning",
+    use: "주의·보완·지연",
+    sheet: { token: "--sys-warning", value: "oklch(0.58 0.125 75)", preview: "var(--sys-warning-bold)", surface: "var(--sys-sheet)", foreground: "var(--sys-warning-bold)", kind: "status" },
+    workbench: { token: "--sys-warning-on-dark", value: "oklch(0.80 0.11 80)", preview: "var(--sys-warning-on-dark)", surface: "var(--sys-workbench)", foreground: "var(--sys-warning-on-dark)", kind: "status" },
+  },
+  {
+    role: "Danger",
+    use: "오류·삭제·위험",
+    sheet: { token: "--sys-danger", value: "oklch(0.55 0.19 27)", preview: "var(--sys-danger-bold)", surface: "var(--sys-sheet)", foreground: "var(--sys-danger-bold)", kind: "status" },
+    workbench: { token: "--sys-danger-on-dark", value: "oklch(0.74 0.15 25)", preview: "var(--sys-danger-on-dark)", surface: "var(--sys-workbench)", foreground: "var(--sys-danger-on-dark)", kind: "status" },
+  },
 ] as const
 
 export const typeStandards = [
@@ -58,7 +121,7 @@ export const buttonSizeStandards = [
 ] as const
 
 export const buttonVariantStandards = [
-  { variant: "Primary", api: "default", background: "--sys-action", foreground: "--sys-action-ink", border: "--sys-action", use: "action group의 대표 행동 1개" },
+  { variant: "Primary", api: "default", background: "--primary", foreground: "--primary-foreground", border: "--primary", use: "surface가 매핑한 대표 행동 1개" },
   { variant: "Secondary", api: "secondary", background: "secondary 16%", foreground: "foreground", border: "secondary 42% + border", use: "대표 행동을 보조하는 안전한 행동" },
   { variant: "Outline", api: "outline", background: "transparent", foreground: "foreground", border: "border", use: "동일 위계의 보조 행동" },
   { variant: "Ghost", api: "ghost", background: "transparent", foreground: "muted-foreground", border: "transparent", use: "toolbar와 낮은 위계 행동" },

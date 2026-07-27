@@ -20,13 +20,13 @@ const badgeVariants = cva(
         neutral:
           'border-[var(--border)] bg-transparent text-[var(--foreground)] [a&]:hover:bg-[color-mix(in_oklab,var(--accent)_24%,transparent)]',
         information:
-          'border-[color-mix(in_oklab,var(--sys-action)_34%,transparent)] bg-[color-mix(in_oklab,var(--sys-action)_12%,transparent)] text-[var(--sys-action)] [a&]:hover:bg-[color-mix(in_oklab,var(--sys-action)_18%,transparent)]',
+          'border-[color-mix(in_oklab,var(--status-information,var(--sys-information))_34%,transparent)] bg-[color-mix(in_oklab,var(--status-information,var(--sys-information))_11%,transparent)] text-[var(--status-information,var(--sys-information))] [a&]:hover:bg-[color-mix(in_oklab,var(--status-information,var(--sys-information))_17%,transparent)]',
         positive:
-          'border-[color-mix(in_oklab,var(--sys-positive)_34%,transparent)] bg-[color-mix(in_oklab,var(--sys-positive)_12%,transparent)] text-[var(--sys-positive)] [a&]:hover:bg-[color-mix(in_oklab,var(--sys-positive)_18%,transparent)]',
+          'border-[color-mix(in_oklab,var(--status-positive,var(--sys-positive))_34%,transparent)] bg-[color-mix(in_oklab,var(--status-positive,var(--sys-positive))_11%,transparent)] text-[var(--status-positive,var(--sys-positive))] [a&]:hover:bg-[color-mix(in_oklab,var(--status-positive,var(--sys-positive))_17%,transparent)]',
         warning:
-          'border-[color-mix(in_oklab,var(--sys-warning)_38%,transparent)] bg-[color-mix(in_oklab,var(--sys-warning)_13%,transparent)] text-[var(--sys-warning)] [a&]:hover:bg-[color-mix(in_oklab,var(--sys-warning)_19%,transparent)]',
+          'border-[color-mix(in_oklab,var(--status-warning,var(--sys-warning))_38%,transparent)] bg-[color-mix(in_oklab,var(--status-warning,var(--sys-warning))_12%,transparent)] text-[var(--status-warning,var(--sys-warning))] [a&]:hover:bg-[color-mix(in_oklab,var(--status-warning,var(--sys-warning))_18%,transparent)]',
         danger:
-          'border-[color-mix(in_oklab,var(--sys-danger)_38%,transparent)] bg-[color-mix(in_oklab,var(--sys-danger)_13%,transparent)] text-[var(--sys-danger)] [a&]:hover:bg-[color-mix(in_oklab,var(--sys-danger)_19%,transparent)]',
+          'border-[color-mix(in_oklab,var(--status-danger,var(--sys-danger))_38%,transparent)] bg-[color-mix(in_oklab,var(--status-danger,var(--sys-danger))_12%,transparent)] text-[var(--status-danger,var(--sys-danger))] [a&]:hover:bg-[color-mix(in_oklab,var(--status-danger,var(--sys-danger))_18%,transparent)]',
       },
     },
     defaultVariants: {
