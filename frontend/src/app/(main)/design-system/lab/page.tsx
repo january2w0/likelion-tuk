@@ -2,37 +2,33 @@ import type { Metadata } from "next"
 
 import { DesignSystemShell } from "../_components/design-system-shell"
 import { labDesignSystemSections } from "../_data/foundations"
-import { ArchivePatternSpecimen } from "../_specimens/archive-pattern-specimen"
-import { BrandSurfaceLabSpecimen } from "../_specimens/brand-surface-lab-specimen"
-import { CompositePatternSpecimen } from "../_specimens/composite-pattern-specimen"
-import { DashboardCardSpecimen } from "../_specimens/dashboard-card-specimen"
-import { DetailLayoutSpecimen } from "../_specimens/detail-layout-specimen"
-import { DocsPatternSpecimen } from "../_specimens/docs-pattern-specimen"
-import { HomePatternSpecimen } from "../_specimens/home-pattern-specimen"
-import { MemberCardSpecimen } from "../_specimens/member-card-specimen"
-import { MotionDemoSpecimen } from "../_specimens/motion-demo-specimen"
-import { ProjectCardSpecimen } from "../_specimens/project-card-specimen"
-import { WikiPatternSpecimen } from "../_specimens/wiki-pattern-specimen"
+import { AuthDialogComponentSpecimen } from "../_specimens/auth-dialog-component-specimen"
+import {
+  ActivityAccordionComponentSpecimen,
+  AnnualTimelineComponentSpecimen,
+  ProjectGalleryComponentSpecimen,
+  StorySwitcherComponentSpecimen,
+  TrackGridComponentSpecimen,
+} from "../_specimens/component-unit-specimens"
+import { DocsCodeBlockComponentSpecimen } from "../_specimens/docs-code-block-component-specimen"
+import { HeroTitleComponentSpecimen } from "../_specimens/hero-title-component-specimen"
 
 export const metadata: Metadata = {
   title: "디자인 랩 | LIKELION TUK",
-  description: "LIKELION TUK 디자인 시스템 후보 및 실험 패턴 격리 공간",
+  description: "실제 사용 중이거나 도입 예정인 독립 컴포넌트를 검증하는 LIKELION TUK 디자인 랩",
 }
 
 export default function DesignSystemLabPage() {
   return (
-    <DesignSystemShell mode="lab" sections={labDesignSystemSections}>
-      <ProjectCardSpecimen />
-      <MemberCardSpecimen />
-      <DashboardCardSpecimen />
-      <DetailLayoutSpecimen />
-      <DocsPatternSpecimen />
-      <WikiPatternSpecimen />
-      <MotionDemoSpecimen />
-      <HomePatternSpecimen />
-      <BrandSurfaceLabSpecimen />
-      <ArchivePatternSpecimen />
-      <CompositePatternSpecimen />
+    <DesignSystemShell sections={labDesignSystemSections}>
+      <HeroTitleComponentSpecimen />
+      <DocsCodeBlockComponentSpecimen />
+      <AuthDialogComponentSpecimen />
+      <StorySwitcherComponentSpecimen />
+      <ActivityAccordionComponentSpecimen />
+      <AnnualTimelineComponentSpecimen />
+      <ProjectGalleryComponentSpecimen />
+      <TrackGridComponentSpecimen />
     </DesignSystemShell>
   )
 }

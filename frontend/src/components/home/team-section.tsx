@@ -250,7 +250,7 @@ export function TeamSection() {
 
   const selectYear = (year: string) => {
     setActiveYear(year);
-    setExpandedGroupKey(null);
+    setExpandedGroupKey("DIRECTORS");
     setExpandedMemberId(null);
   };
 

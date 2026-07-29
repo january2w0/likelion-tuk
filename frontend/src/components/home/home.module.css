@@ -43,7 +43,7 @@
 
 .heroStage {
   position: relative;
-  height: 170svh;
+  height: 145svh;
   min-height: 64rem;
   background: var(--color-paper);
 }
@@ -3260,7 +3260,7 @@
 
 .projectGallery {
   border-block: var(--rule-hair) solid var(--home-panel-rule);
-  background: transparent;
+  background: var(--home-panel-surface);
   color: var(--home-panel-foreground);
   transition:
     border-color var(--home-theme-fade) var(--ease-out),

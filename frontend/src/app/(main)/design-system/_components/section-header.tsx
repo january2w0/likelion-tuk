@@ -1,8 +1,3 @@
-import {
-  designSystemSections,
-  sectionGuidance,
-} from "../_data/foundations"
-
 export function SectionHeader({
   title,
   id,
@@ -11,21 +6,18 @@ export function SectionHeader({
 }: {
   title: string
   id: string
-  index?: string
-  eyebrow?: string
+  index: string
+  eyebrow: string
 }) {
-  const section = designSystemSections.find((item) => item.id === id)
-  const resolvedTitle = section?.title ?? title
-
   return (
     <header
       id={id}
       data-section-index={index}
       data-section-group={eyebrow}
-      className="ds-section-heading scroll-mt-28"
+      className="ds-section-heading"
     >
-      <h2>{resolvedTitle}</h2>
-      {sectionGuidance[id] && <p>{sectionGuidance[id]}</p>}
+      <span>{index} · {eyebrow}</span>
+      <h2>{title}</h2>
     </header>
   )
 }

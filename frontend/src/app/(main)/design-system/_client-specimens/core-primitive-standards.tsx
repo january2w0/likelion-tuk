@@ -67,15 +67,20 @@ function SpecimenHeader({
   index,
   title,
   source,
+  description,
 }: {
   index: string;
   title: string;
   source: string;
+  description: string;
 }) {
   return (
     <header className={styles.primitiveSpecimenHeader}>
       <span>{index}</span>
-      <h3>{title}</h3>
+      <div className={styles.primitiveSpecimenCopy}>
+        <h3>{title}</h3>
+        <p>{description}</p>
+      </div>
       <code translate="no">{source}</code>
     </header>
   );
@@ -131,6 +136,7 @@ export function CorePrimitiveStandards() {
           index="P-01"
           title="Action / Button"
           source="@/components/ui/button.tsx"
+          description="Workbench는 pale cyan, Sheet는 deep blue를 대표 행동에 씁니다. 한 행동 그룹에서 bold fill은 하나만 두고 크기 표본에는 강조색을 반복하지 않습니다."
         />
 
         <div className={styles.surfaceSpecimenPair}>
@@ -166,8 +172,14 @@ export function CorePrimitiveStandards() {
                   </Button>
                 </div>
                 <div className={styles.actionVariantContract}>
-                  <code>{item.api}</code>
-                  <span>fill {item.background} · rule {item.border}</span>
+                  <div>
+                    <code>{item.api}</code>
+                    <span>text {item.foreground}</span>
+                  </div>
+                  <dl>
+                    <div><dt>REST</dt><dd>{item.rest}</dd></div>
+                    <div><dt>HOVER</dt><dd>{item.hover}</dd></div>
+                  </dl>
                 </div>
                 <p>{item.use}</p>
               </article>
@@ -219,9 +231,6 @@ export function CorePrimitiveStandards() {
           ["Focus", "2px + 2px"],
           ["Motion", "160ms"],
         ]} />
-        <p className={styles.primitiveDefinition}>
-          Workbench는 pale cyan, Sheet는 deep blue를 대표 행동에 씁니다. 한 행동 그룹에서 bold fill은 하나만 두고 크기 표본에는 강조색을 반복하지 않습니다.
-        </p>
       </article>
 
       <article id="standard-fields" className={styles.primitiveSpecimen}>
@@ -229,6 +238,7 @@ export function CorePrimitiveStandards() {
           index="P-02"
           title="Field / Search"
           source="@/components/ui/search-field.tsx · field.tsx"
+          description="검색은 label, leading icon, clear, 설명·오류와 결과 수까지 한 visual contract입니다. 장식용 아이콘이나 별도 색을 추가하지 않고 surface가 action·border·text를 매핑합니다."
         />
 
         <div className={styles.surfaceSpecimenPair}>
@@ -284,9 +294,6 @@ export function CorePrimitiveStandards() {
           ["Meta", "12 / 16 · 400–600"],
           ["Border / radius", "1px / 0px"],
         ]} />
-        <p className={styles.primitiveDefinition}>
-          검색은 label, leading icon, clear, 설명·오류와 결과 수까지 한 visual contract입니다. 장식용 아이콘이나 별도 색을 추가하지 않고 surface가 action·border·text를 매핑합니다.
-        </p>
       </article>
 
       <article id="standard-selection" className={styles.primitiveSpecimen}>
@@ -294,6 +301,7 @@ export function CorePrimitiveStandards() {
           index="P-03"
           title="Selection / View & Filter"
           source="@/components/ui/tabs.tsx · toggle-group.tsx"
+          description="Tabs는 같은 상세 문맥의 view를 바꾸고 ToggleGroup은 결과 조건을 바꿉니다. 두 control 모두 pill 대신 rule과 낮은 tint로 선택을 표시합니다."
         />
         <CoreSelectionDemo />
         <div className={styles.indicatorMeasure} aria-label="활성 표시선 2px 시각화">
@@ -307,9 +315,6 @@ export function CorePrimitiveStandards() {
           ["List / item gap", "4 / 6px"],
           ["Focus", "2px + 2px"],
         ]} />
-        <p className={styles.primitiveDefinition}>
-          Tabs는 같은 상세 문맥의 view를 바꾸고 ToggleGroup은 결과 조건을 바꿉니다. 두 control 모두 pill 대신 rule과 낮은 tint로 선택을 표시합니다.
-        </p>
       </article>
 
       <article id="standard-status" className={styles.primitiveSpecimen}>
@@ -317,6 +322,7 @@ export function CorePrimitiveStandards() {
           index="P-04"
           title="Status / Badge"
           source="@/components/ui/status-badge.tsx · badge.tsx"
+          description="StatusBadge는 semantic tone, Badge는 짧은 metadata에 씁니다. 상태색은 stripe나 큰 배경으로 확장하지 않고 indicator·text·subtle fill 안에서만 사용합니다."
         />
 
         <div className={styles.surfaceSpecimenPair}>
@@ -350,9 +356,6 @@ export function CorePrimitiveStandards() {
           ["Indicator", "6px round"],
           ["Border / radius", "1px / 0px"],
         ]} />
-        <p className={styles.primitiveDefinition}>
-          StatusBadge는 semantic tone, Badge는 짧은 metadata에 씁니다. 상태색은 stripe나 큰 배경으로 확장하지 않고 indicator·text·subtle fill 안에서만 사용합니다.
-        </p>
       </article>
 
       <article id="standard-feedback" className={styles.primitiveSpecimen}>
@@ -360,6 +363,7 @@ export function CorePrimitiveStandards() {
           index="P-05"
           title="Feedback / Result State"
           source="@/components/ui/empty.tsx"
+          description="큰 빈 캔버스를 기본값으로 만들지 않습니다. 결과 영역의 실제 밀도를 유지하고 first-use, 검색 결과 없음, error가 서로 다른 색과 다음 행동을 갖도록 합니다."
         />
         <div className={`${styles.resultStateGrid} ${styles.sheetControlScope}`} data-surface="sheet">
           <SurfaceLabel mode="SHEET / RESULT REGION" detail="first-use · filtered-empty · error" />
@@ -406,9 +410,6 @@ export function CorePrimitiveStandards() {
           ["Copy max", "384px"],
           ["Action count", "0–2"],
         ]} />
-        <p className={styles.primitiveDefinition}>
-          큰 빈 캔버스를 기본값으로 만들지 않습니다. 결과 영역의 실제 밀도를 유지하고 first-use, 검색 결과 없음, error가 서로 다른 색과 다음 행동을 갖도록 합니다.
-        </p>
       </article>
 
       <article id="standard-links" className={styles.primitiveSpecimen}>
@@ -416,6 +417,7 @@ export function CorePrimitiveStandards() {
           index="P-06"
           title="Navigation / Link"
           source="@/components/ui/text-link.tsx · buttonVariants"
+          description="본문형 Link는 문장의 글자 크기와 줄간격을 상속하고, 독립형 Link만 44px hit area를 가집니다. 이동을 버튼처럼 보이게 할 때만 buttonVariants를 공유합니다."
         />
         <div className={styles.surfaceSpecimenPair}>
           <SurfaceExample mode="WORKBENCH" detail="inline은 본문 rhythm을 상속">
@@ -442,9 +444,6 @@ export function CorePrimitiveStandards() {
           ["Underline offset", "4px"],
           ["Focus", "2px + 2px"],
         ]} />
-        <p className={styles.primitiveDefinition}>
-          본문형 Link는 문장의 글자 크기와 줄간격을 상속하고, 독립형 Link만 44px hit area를 가집니다. 이동을 버튼처럼 보이게 할 때만 buttonVariants를 공유합니다.
-        </p>
       </article>
 
       <article id="standard-data" className={styles.primitiveSpecimen}>
@@ -452,6 +451,7 @@ export function CorePrimitiveStandards() {
           index="P-07"
           title="Data / Structured Table"
           source="@/components/ui/table.tsx"
+          description="Table은 DataGrid가 아니라 비교 가능한 구조화 데이터의 기준입니다. 실제 링크가 있는 행만 반응하며, 긴 이름과 설명은 잘리지 않고 행 높이가 늘어납니다."
         />
         <div className={`${styles.standardTableWrap} ${styles.sheetControlScope}`} data-surface="sheet">
           <div className={styles.tableScenarioHeader}>
@@ -502,9 +502,6 @@ export function CorePrimitiveStandards() {
           ["Numeric", "right / tabular"],
           ["Compact", "horizontal scroll"],
         ]} />
-        <p className={styles.primitiveDefinition}>
-          Table은 DataGrid가 아니라 비교 가능한 구조화 데이터의 기준입니다. 실제 링크가 있는 행만 반응하며, 긴 이름과 설명은 잘리지 않고 행 높이가 늘어납니다.
-        </p>
       </article>
 
       <article id="standard-overlay" className={styles.primitiveSpecimen}>
@@ -512,6 +509,7 @@ export function CorePrimitiveStandards() {
           index="P-08"
           title="Overlay / Confirmation"
           source="@/components/ui/alert-dialog.tsx"
+          description="설명용 wireframe 대신 실제 trigger와 실제 dialog를 기준으로 둡니다. overlay 안에서는 하나의 Sheet, 한 개의 danger action, neutral cancel만 사용합니다."
         />
         <div className={styles.overlayDemo}>
           <section className={`${styles.dialogRecordCard} ${styles.sheetControlScope}`} data-surface="sheet">
@@ -541,9 +539,6 @@ export function CorePrimitiveStandards() {
           ["Action", "44px compact"],
           ["Enter / exit", "260 / 210ms"],
         ]} />
-        <p className={styles.primitiveDefinition}>
-          설명용 wireframe 대신 실제 trigger와 실제 dialog를 기준으로 둡니다. overlay 안에서는 surface 색을 다시 섞지 않고 하나의 Sheet, 한 개의 danger action, neutral cancel만 사용합니다.
-        </p>
       </article>
     </div>
   );

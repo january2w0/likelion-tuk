@@ -50,8 +50,8 @@ export const surfaceColorStandards = [
   {
     role: "Focus",
     use: "키보드 focus-visible 전용",
-    sheet: { token: "--sys-focus", value: "oklch(0.55 0.20 230)", preview: "var(--color-focus)", surface: "var(--sys-sheet)", foreground: "var(--sys-ink)", kind: "focus" },
-    workbench: { token: "--sys-action-on-dark", value: "oklch(0.86 0.075 215)", preview: "var(--sys-action-on-dark)", surface: "var(--sys-workbench)", foreground: "var(--sys-ink-inverse)", kind: "focus" },
+    sheet: { token: "--ring → --color-focus", value: "oklch(0.55 0.20 230)", preview: "var(--color-focus)", surface: "var(--sys-sheet)", foreground: "var(--sys-ink)", kind: "focus" },
+    workbench: { token: "--ring → --sys-action-on-dark", value: "oklch(0.86 0.075 215)", preview: "var(--sys-action-on-dark)", surface: "var(--sys-workbench)", foreground: "var(--sys-ink-inverse)", kind: "focus" },
   },
 ] as const
 
@@ -121,12 +121,12 @@ export const buttonSizeStandards = [
 ] as const
 
 export const buttonVariantStandards = [
-  { variant: "Primary", api: "default", background: "--primary", foreground: "--primary-foreground", border: "--primary", use: "surface가 매핑한 대표 행동 1개" },
-  { variant: "Secondary", api: "secondary", background: "secondary 16%", foreground: "foreground", border: "secondary 42% + border", use: "대표 행동을 보조하는 안전한 행동" },
-  { variant: "Outline", api: "outline", background: "transparent", foreground: "foreground", border: "border", use: "동일 위계의 보조 행동" },
-  { variant: "Ghost", api: "ghost", background: "transparent", foreground: "muted-foreground", border: "transparent", use: "toolbar와 낮은 위계 행동" },
-  { variant: "Destructive", api: "destructive", background: "danger 14%", foreground: "--sys-danger", border: "danger 36%", use: "되돌리기 어려운 행동" },
-  { variant: "Link", api: "link", background: "transparent", foreground: "--sys-action", border: "none", use: "문장 안의 action; navigation은 Link 사용" },
+  { variant: "Primary", api: "default", foreground: "--primary-foreground", rest: "fill primary · rule primary", hover: "fill primary 84% + foreground", use: "surface가 매핑한 대표 행동 1개" },
+  { variant: "Secondary", api: "secondary", foreground: "foreground", rest: "fill secondary 16% · rule secondary 42% + border", hover: "fill secondary 24% · rule secondary 62% + border", use: "대표 행동을 보조하는 안전한 행동" },
+  { variant: "Outline", api: "outline", foreground: "foreground", rest: "fill transparent · rule border", hover: "fill accent 20% · rule primary 60% + border", use: "동일 위계의 보조 행동" },
+  { variant: "Ghost", api: "ghost", foreground: "muted-foreground", rest: "fill transparent · rule transparent", hover: "fill accent 34%", use: "toolbar와 낮은 위계 행동" },
+  { variant: "Destructive", api: "destructive", foreground: "--sys-danger", rest: "fill danger 14% · rule danger 36%", hover: "fill danger 22% · rule danger 58%", use: "되돌리기 어려운 행동" },
+  { variant: "Link", api: "link", foreground: "--sys-action", rest: "fill transparent · rule none", hover: "underline · offset 4px", use: "문장 안의 action; navigation은 Link 사용" },
 ] as const
 
 export const radiusStandards = [
@@ -137,10 +137,10 @@ export const radiusStandards = [
 ] as const
 
 export const depthStandards = [
-  { token: "--sys-rule-hair", value: "1px", use: "section·row·panel boundary" },
-  { token: "--sys-rule-strong", value: "2px", use: "selected·focus·active indicator" },
-  { token: "--sys-shadow-raised", value: "2 layers", use: "popover·floating toolbar" },
-  { token: "--sys-shadow-overlay", value: "2 layers", use: "dialog·modal only" },
+  { token: "--sys-rule-hair", value: "1px", kind: "rule", use: "section·row·panel boundary" },
+  { token: "--sys-rule-strong", value: "2px", kind: "rule", use: "selected·focus·active indicator" },
+  { token: "--sys-shadow-raised", value: "0 1px 2px oklch(0.08 0.02 232 / 0.18), 0 12px 32px -20px oklch(0.08 0.02 232 / 0.42)", kind: "shadow", use: "popover·floating toolbar" },
+  { token: "--sys-shadow-overlay", value: "0 2px 8px oklch(0.08 0.02 232 / 0.22), 0 28px 72px -24px oklch(0.08 0.02 232 / 0.58)", kind: "shadow", use: "dialog·modal only" },
 ] as const
 
 export const iconStandards = [
@@ -177,7 +177,7 @@ export const motionStandards = [
 
 export const interactionStandards = [
   { state: "Hover", visual: "fill 또는 rule의 대비를 한 단계 높임", timing: "160ms", access: "필수 정보는 hover에만 두지 않음" },
-  { state: "Focus", visual: "2px --sys-focus outline + 2px offset", timing: "즉시", access: ":focus-visible" },
+  { state: "Focus", visual: "2px --ring outline + 2px offset", timing: "즉시", access: ":focus-visible; surface별 --ring 매핑" },
   { state: "Disabled", visual: "크기는 유지하고 대비를 낮춤", timing: "없음", access: "disabled 또는 이유가 있는 aria-disabled" },
   { state: "Loading", visual: "label 폭과 control 위치 유지", timing: "작업 중", access: "aria-busy와 구체적인 진행 문구" },
   { state: "Empty", visual: "기존 결과 영역을 유지", timing: "없음", access: "빈 이유와 다음 행동" },
