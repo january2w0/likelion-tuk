@@ -8,6 +8,7 @@ import { HomeAnnualTimeline } from "../_lab-components/annual-timeline"
 import { HomeProjectGallery } from "../_lab-components/project-gallery"
 import { HomeStorySwitcher } from "../_lab-components/story-switcher"
 import { HomeTrackGrid } from "../_lab-components/track-grid"
+import styles from "../design-system-v2.module.css"
 
 function HomePreviewSurface({
   children,
@@ -112,10 +113,10 @@ export function StorySwitcherComponentSpecimen() {
   return (
     <section id="story-switcher-component">
       <ComponentShowcase
-        index="E-01"
+        index="P-04"
         title="Story switcher"
         description="AboutSection의 탭·이미지·설명 전환을 그대로 분리했습니다. 새 스타일을 덧씌우지 않고 실제 홈 CSS와 이미지 전환 로직을 사용합니다."
-        status="EXACT EXTRACTION"
+        status="PRODUCT PATTERN"
         source="HomeStorySwitcher"
         origin="@/components/home/about-section.tsx · storyLayout"
         contract="경험 탭 · 활성 이미지 · 순번 · 설명"
@@ -132,15 +133,19 @@ export function ActivityAccordionComponentSpecimen() {
   return (
     <section id="activity-accordion-component">
       <ComponentShowcase
-        index="E-02"
+        index="P-05"
         title="Activity accordion"
         description="RoadmapSection 안의 실제 focus accordion을 동일한 마크업과 home.module.css로 추출했습니다. 클릭·포커스·호버가 같은 활성 상태를 공유합니다."
-        status="EXACT EXTRACTION"
+        status="PRODUCT PATTERN"
         source="HomeActivityAccordion"
         origin="@/components/home/roadmap-section.tsx · activityAccordion"
         contract="활동 목록 · 단일 활성 상태 · 이미지 · 설명"
         previewLayout="wide"
-        preview={<HomePreviewSurface><HomeActivityAccordion activities={activities} /></HomePreviewSurface>}
+        preview={(
+          <HomePreviewSurface>
+            <HomeActivityAccordion activities={activities} className={styles.labActivityAccordion} />
+          </HomePreviewSurface>
+        )}
         code={'import { HomeActivityAccordion } from "@/app/(main)/design-system/_lab-components/activity-accordion"\n\n<HomeActivityAccordion activities={activities} />'}
       />
     </section>
@@ -151,10 +156,10 @@ export function AnnualTimelineComponentSpecimen() {
   return (
     <section id="annual-timeline-component">
       <ComponentShowcase
-        index="E-03"
+        index="P-06"
         title="Annual timeline"
         description="메인 로드맵의 12개월 축, event span과 track 배치를 그대로 분리했습니다. 좁은 화면에서는 실제 구현과 동일하게 정보량을 유지한 채 가로 스크롤합니다."
-        status="EXACT EXTRACTION"
+        status="PRODUCT PATTERN"
         source="HomeAnnualTimeline"
         origin="@/components/home/roadmap-section.tsx · annualTimeline"
         contract="월 축 · 기간/시점 event · track · 안내문"
@@ -170,10 +175,10 @@ export function ProjectGalleryComponentSpecimen() {
   return (
     <section id="project-gallery-component">
       <ComponentShowcase
-        index="E-04"
+        index="P-07"
         title="Project gallery"
         description="메인 프로젝트 영역의 필터, 중앙 카드 추적, wheel-to-horizontal 이동과 키보드 탐색을 그대로 컴포넌트 경계로 옮겼습니다."
-        status="EXACT EXTRACTION"
+        status="PRODUCT PATTERN"
         source="HomeProjectGallery"
         origin="@/components/home/projects-preview-section.tsx · projectGallery"
         contract="기수 필터 · project rail · 중앙 항목 · 진행 표시"
@@ -189,10 +194,10 @@ export function TrackGridComponentSpecimen() {
   return (
     <section id="track-grid-component">
       <ComponentShowcase
-        index="E-05"
+        index="P-08"
         title="Track grid"
         description="TracksSection의 비대칭 2×2 grid와 실제 카드 문법을 그대로 사용합니다. 후보 전용 아이콘이나 임의 색상은 추가하지 않았습니다."
-        status="EXACT EXTRACTION"
+        status="PRODUCT PATTERN"
         source="HomeTrackGrid"
         origin="@/components/home/tracks-section.tsx · trackGrid"
         contract="트랙 코드 · 설명 · 기술 목록 · 문서 링크"

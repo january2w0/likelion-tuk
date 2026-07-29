@@ -1,7 +1,8 @@
-import type { CSSProperties, ReactNode } from "react";
+import type { ReactNode } from "react";
 import {
   ArrowRight,
   ArrowUpRight,
+  ChevronRight,
   ExternalLink,
   FilePlus2,
   RotateCcw,
@@ -13,6 +14,7 @@ import {
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { DocsCodeBlock } from "@/components/ui/docs-code-block";
 import {
   Empty,
   EmptyContent,
@@ -62,6 +64,123 @@ const statusSpecimens = [
   { tone: "warning", name: "Warning", label: "보완 필요", token: "--status-warning", use: "주의·보완·지연" },
   { tone: "danger", name: "Danger", label: "동기화 실패", token: "--status-danger", use: "오류·실패·위험" },
 ] as const;
+
+const buttonUsageCode = `import { ArrowRight } from "lucide-react"
+
+import { Button } from "@/components/ui/button"
+
+export function ProjectActions() {
+  return (
+    <div className="flex flex-wrap gap-2">
+      <Button type="button">프로젝트 추가</Button>
+      <Button type="button" variant="outline">
+        문서 보기
+        <ArrowRight data-icon="inline-end" aria-hidden="true" />
+      </Button>
+    </div>
+  )
+}`;
+
+const searchUsageCode = `import { SearchField } from "@/components/ui/search-field"
+
+<SearchField
+  id="project-search"
+  label="프로젝트 검색"
+  name="project-search"
+  placeholder="이름 또는 파트로 검색…"
+  description="이름과 파트를 함께 검색합니다."
+/>`;
+
+const selectionUsageCode = `import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+
+<Tabs defaultValue="overview">
+  <TabsList aria-label="프로젝트 상세 보기">
+    <TabsTrigger value="overview">개요</TabsTrigger>
+    <TabsTrigger value="activity">활동</TabsTrigger>
+  </TabsList>
+  <TabsContent value="overview">프로젝트 개요</TabsContent>
+  <TabsContent value="activity">최근 활동</TabsContent>
+</Tabs>`;
+
+const statusUsageCode = `import { Badge } from "@/components/ui/badge"
+import { StatusBadge } from "@/components/ui/status-badge"
+
+<div className="flex items-center gap-2">
+  <Badge variant="neutral">Frontend</Badge>
+  <StatusBadge tone="positive">공개</StatusBadge>
+</div>`;
+
+const emptyUsageCode = `import {
+  Empty,
+  EmptyContent,
+  EmptyDescription,
+  EmptyHeader,
+  EmptyTitle,
+} from "@/components/ui/empty"
+
+<Empty size="compact">
+  <EmptyHeader>
+    <EmptyTitle>등록된 프로젝트가 없습니다.</EmptyTitle>
+    <EmptyDescription>첫 프로젝트를 추가해 시작하세요.</EmptyDescription>
+  </EmptyHeader>
+  <EmptyContent><Button size="sm">프로젝트 추가</Button></EmptyContent>
+</Empty>`;
+
+const linkUsageCode = `import { ArrowRight } from "lucide-react"
+import { TextLink } from "@/components/ui/text-link"
+
+<p>
+  시작하기 전에 <TextLink href="/docs" mode="inline">환경 설정 문서</TextLink>를 확인하세요.
+</p>
+<TextLink href="/docs">
+  기술 문서 <ArrowRight aria-hidden="true" />
+</TextLink>`;
+
+const tableUsageCode = `import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table"
+
+<Table>
+  <TableHeader>
+    <TableRow><TableHead>프로젝트</TableHead><TableHead>상태</TableHead></TableRow>
+  </TableHeader>
+  <TableBody>
+    <TableRow><TableCell>StudyMate</TableCell><TableCell>공개</TableCell></TableRow>
+  </TableBody>
+</Table>`;
+
+const dialogUsageCode = `import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "@/components/ui/alert-dialog"
+
+<AlertDialog>
+  <AlertDialogTrigger asChild>
+    <Button variant="destructive">프로젝트 삭제</Button>
+  </AlertDialogTrigger>
+  <AlertDialogContent>
+    <AlertDialogHeader>
+      <AlertDialogTitle>StudyMate 프로젝트를 삭제할까요?</AlertDialogTitle>
+      <AlertDialogDescription>이 작업은 되돌릴 수 없습니다.</AlertDialogDescription>
+    </AlertDialogHeader>
+    <AlertDialogFooter>
+      <AlertDialogCancel>취소</AlertDialogCancel>
+      <AlertDialogAction variant="destructive">StudyMate 삭제</AlertDialogAction>
+    </AlertDialogFooter>
+  </AlertDialogContent>
+</AlertDialog>`;
 
 function SpecimenHeader({
   index,
@@ -128,12 +247,32 @@ function SurfaceExample({
   );
 }
 
+function SpecimenCodeDisclosure({
+  filename,
+  code,
+}: {
+  filename: string;
+  code: string;
+}) {
+  return (
+    <details className={styles.specimenDisclosure}>
+      <summary>
+        <ChevronRight aria-hidden="true" />
+        <span>코드 보기</span>
+      </summary>
+      <div className={styles.specimenDisclosureContent}>
+        <DocsCodeBlock filename={filename} code={code} />
+      </div>
+    </details>
+  );
+}
+
 export function CorePrimitiveStandards() {
   return (
     <div className={styles.primitiveStandards}>
       <article id="standard-actions" className={styles.primitiveSpecimen}>
         <SpecimenHeader
-          index="P-01"
+          index="C-01"
           title="Action / Button"
           source="@/components/ui/button.tsx"
           description="Workbench는 pale cyan, Sheet는 deep blue를 대표 행동에 씁니다. 한 행동 그룹에서 bold fill은 하나만 두고 크기 표본에는 강조색을 반복하지 않습니다."
@@ -159,60 +298,73 @@ export function CorePrimitiveStandards() {
             </div>
           </SurfaceExample>
         </div>
+        <SpecimenCodeDisclosure filename="project-actions.tsx" code={buttonUsageCode} />
 
         <div className={styles.componentCanvas} data-surface="workbench">
-          <SurfaceLabel mode="VARIANT / HIERARCHY" detail="색 이름이 아니라 행동 위계로 선택합니다." />
-          <div className={styles.actionVariantGrid}>
+          <SurfaceLabel mode="VARIANTS" detail="한 화면에서 위계 차이만 빠르게 비교합니다." />
+          <div className={styles.buttonVariantStage}>
             {buttonVariantStandards.map((item) => (
-              <article key={item.api}>
-                <div>
-                  <Button type="button" variant={item.api}>
-                    {item.api === "destructive" ? <Trash2 data-icon="inline-start" aria-hidden="true" /> : null}
-                    {actionVariantLabels[item.api]}
-                  </Button>
-                </div>
-                <div className={styles.actionVariantContract}>
-                  <div>
-                    <code>{item.api}</code>
-                    <span>text {item.foreground}</span>
-                  </div>
-                  <dl>
-                    <div><dt>REST</dt><dd>{item.rest}</dd></div>
-                    <div><dt>HOVER</dt><dd>{item.hover}</dd></div>
-                  </dl>
-                </div>
-                <p>{item.use}</p>
-              </article>
+              <div key={item.api} className={styles.buttonVariantItem}>
+                <Button type="button" variant={item.api}>
+                  {item.api === "destructive" ? <Trash2 data-icon="inline-start" aria-hidden="true" /> : null}
+                  {actionVariantLabels[item.api]}
+                </Button>
+                <span>{item.variant}</span>
+                <code>{item.api}</code>
+              </div>
             ))}
           </div>
         </div>
 
         <div className={styles.controlScale} data-surface="workbench">
           <div className={styles.controlScaleHeader}>
-            <span>SIZE SCALE / ACTUAL HEIGHT</span>
-            <p>크기 비교에서는 색을 제거해 geometry와 inset만 봅니다.</p>
+            <span>SIZES</span>
+            <p>색을 제거하고 실제 높이와 label 밀도만 비교합니다.</p>
           </div>
           <div className={styles.controlScaleRows}>
             {buttonSizeStandards.map((item) => (
               <div
                 key={item.api}
                 className={styles.controlScaleRow}
-                style={{ "--control-height": item.height } as CSSProperties}
               >
-                <div className={styles.verticalMeasure} aria-hidden="true"><span>{item.height.replace("px", "")}</span></div>
                 <Button type="button" size={item.api} variant="outline">
-                  {item.size} · {item.height.replace("px", "")}
+                  {item.size}
                   {item.api === "touch" ? <ArrowRight data-icon="inline-end" aria-hidden="true" /> : null}
                 </Button>
                 <div className={styles.controlScaleMeta}>
-                  <strong>{item.type}</strong>
-                  <code>inset {item.padding}</code>
+                  <strong>{item.height}</strong>
+                  <code>{item.api}</code>
                   <p>{item.use}</p>
                 </div>
               </div>
             ))}
           </div>
         </div>
+
+        <details className={styles.specimenDisclosure}>
+          <summary>
+            <ChevronRight aria-hidden="true" />
+            <span>크기 규격</span>
+          </summary>
+          <div className={styles.sizeContractList}>
+            {buttonSizeStandards.map((item) => (
+              <article key={item.api}>
+                <div>
+                  <strong>{item.size}</strong>
+                  <code>{item.api}</code>
+                </div>
+                <p>{item.use}</p>
+                <dl>
+                  <div><dt>HEIGHT</dt><dd>{item.height}</dd></div>
+                  <div><dt>TYPE</dt><dd>{item.type} · {item.weight}</dd></div>
+                  <div><dt>INSET</dt><dd>{item.padding}</dd></div>
+                  <div><dt>GAP</dt><dd>{item.gap}</dd></div>
+                  <div><dt>ICON</dt><dd>{item.icon}</dd></div>
+                </dl>
+              </article>
+            ))}
+          </div>
+        </details>
 
         <div className={styles.stateActionRail} data-surface="workbench">
           <span>REQUIRED STATES</span>
@@ -224,6 +376,29 @@ export function CorePrimitiveStandards() {
             <Search aria-hidden="true" />
           </Button>
         </div>
+
+        <details className={styles.specimenDisclosure}>
+          <summary>
+            <ChevronRight aria-hidden="true" />
+            <span>위계 선택 기준</span>
+          </summary>
+          <div className={styles.variantContractList}>
+            {buttonVariantStandards.map((item) => (
+              <article key={item.api}>
+                <div>
+                  <strong>{item.variant}</strong>
+                  <code>{item.api}</code>
+                </div>
+                <p>{item.use}</p>
+                <dl>
+                  <div><dt>REST</dt><dd>{item.rest}</dd></div>
+                  <div><dt>HOVER</dt><dd>{item.hover}</dd></div>
+                </dl>
+              </article>
+            ))}
+          </div>
+        </details>
+
         <SpecValueRail items={[
           ["Radius", "0px"],
           ["Gap", "4 / 6 / 8px"],
@@ -235,7 +410,7 @@ export function CorePrimitiveStandards() {
 
       <article id="standard-fields" className={styles.primitiveSpecimen}>
         <SpecimenHeader
-          index="P-02"
+          index="C-02"
           title="Field / Search"
           source="@/components/ui/search-field.tsx · field.tsx"
           description="검색은 label, leading icon, clear, 설명·오류와 결과 수까지 한 visual contract입니다. 장식용 아이콘이나 별도 색을 추가하지 않고 surface가 action·border·text를 매핑합니다."
@@ -246,7 +421,7 @@ export function CorePrimitiveStandards() {
             <SearchField
               id="standard-search-workbench"
               label="프로젝트 검색"
-              placeholder="이름 또는 파트로 검색"
+              placeholder="이름 또는 파트로 검색…"
               description="이름과 파트를 함께 검색합니다."
               status="12개 결과"
               shortcut="/"
@@ -262,6 +437,7 @@ export function CorePrimitiveStandards() {
             />
           </SurfaceExample>
         </div>
+        <SpecimenCodeDisclosure filename="project-search.tsx" code={searchUsageCode} />
 
         <div className={styles.fieldStateRail} data-surface="workbench">
           <Field className={styles.workbenchControlScope} data-invalid="true">
@@ -298,12 +474,13 @@ export function CorePrimitiveStandards() {
 
       <article id="standard-selection" className={styles.primitiveSpecimen}>
         <SpecimenHeader
-          index="P-03"
+          index="C-03"
           title="Selection / View & Filter"
           source="@/components/ui/tabs.tsx · toggle-group.tsx"
           description="Tabs는 같은 상세 문맥의 view를 바꾸고 ToggleGroup은 결과 조건을 바꿉니다. 두 control 모두 pill 대신 rule과 낮은 tint로 선택을 표시합니다."
         />
         <CoreSelectionDemo />
+        <SpecimenCodeDisclosure filename="project-view.tsx" code={selectionUsageCode} />
         <div className={styles.indicatorMeasure} aria-label="활성 표시선 2px 시각화">
           <span />
           <div><strong>2px</strong><p>active indicator · radius 0</p></div>
@@ -319,7 +496,7 @@ export function CorePrimitiveStandards() {
 
       <article id="standard-status" className={styles.primitiveSpecimen}>
         <SpecimenHeader
-          index="P-04"
+          index="C-04"
           title="Status / Badge"
           source="@/components/ui/status-badge.tsx · badge.tsx"
           description="StatusBadge는 semantic tone, Badge는 짧은 metadata에 씁니다. 상태색은 stripe나 큰 배경으로 확장하지 않고 indicator·text·subtle fill 안에서만 사용합니다."
@@ -339,6 +516,7 @@ export function CorePrimitiveStandards() {
             </div>
           </SurfaceExample>
         </div>
+        <SpecimenCodeDisclosure filename="project-status.tsx" code={statusUsageCode} />
 
         <div className={`${styles.statusAtlas} ${styles.workbenchControlScope}`} data-surface="workbench">
           {statusSpecimens.map((item) => (
@@ -360,7 +538,7 @@ export function CorePrimitiveStandards() {
 
       <article id="standard-feedback" className={styles.primitiveSpecimen}>
         <SpecimenHeader
-          index="P-05"
+          index="C-05"
           title="Feedback / Result State"
           source="@/components/ui/empty.tsx"
           description="큰 빈 캔버스를 기본값으로 만들지 않습니다. 결과 영역의 실제 밀도를 유지하고 first-use, 검색 결과 없음, error가 서로 다른 색과 다음 행동을 갖도록 합니다."
@@ -403,6 +581,7 @@ export function CorePrimitiveStandards() {
             </Empty>
           </article>
         </div>
+        <SpecimenCodeDisclosure filename="project-empty.tsx" code={emptyUsageCode} />
         <SpecValueRail items={[
           ["Default padding", "24 / 48px"],
           ["Compact padding", "24px"],
@@ -414,7 +593,7 @@ export function CorePrimitiveStandards() {
 
       <article id="standard-links" className={styles.primitiveSpecimen}>
         <SpecimenHeader
-          index="P-06"
+          index="C-06"
           title="Navigation / Link"
           source="@/components/ui/text-link.tsx · buttonVariants"
           description="본문형 Link는 문장의 글자 크기와 줄간격을 상속하고, 독립형 Link만 44px hit area를 가집니다. 이동을 버튼처럼 보이게 할 때만 buttonVariants를 공유합니다."
@@ -437,6 +616,7 @@ export function CorePrimitiveStandards() {
             </div>
           </SurfaceExample>
         </div>
+        <SpecimenCodeDisclosure filename="project-links.tsx" code={linkUsageCode} />
         <SpecValueRail items={[
           ["Inline", "inherit type / line"],
           ["Standalone", "min 44px"],
@@ -448,7 +628,7 @@ export function CorePrimitiveStandards() {
 
       <article id="standard-data" className={styles.primitiveSpecimen}>
         <SpecimenHeader
-          index="P-07"
+          index="C-07"
           title="Data / Structured Table"
           source="@/components/ui/table.tsx"
           description="Table은 DataGrid가 아니라 비교 가능한 구조화 데이터의 기준입니다. 실제 링크가 있는 행만 반응하며, 긴 이름과 설명은 잘리지 않고 행 높이가 늘어납니다."
@@ -494,6 +674,7 @@ export function CorePrimitiveStandards() {
             </TableBody>
           </Table>
         </div>
+        <SpecimenCodeDisclosure filename="project-table.tsx" code={tableUsageCode} />
         <div className={styles.rowMeasure} aria-label="표 행 최소 높이 시각화"><span /><strong>48px minimum row</strong><code>grows with wrapped content</code></div>
         <SpecValueRail items={[
           ["Header", "40px"],
@@ -506,7 +687,7 @@ export function CorePrimitiveStandards() {
 
       <article id="standard-overlay" className={styles.primitiveSpecimen}>
         <SpecimenHeader
-          index="P-08"
+          index="C-08"
           title="Overlay / Confirmation"
           source="@/components/ui/alert-dialog.tsx"
           description="설명용 wireframe 대신 실제 trigger와 실제 dialog를 기준으로 둡니다. overlay 안에서는 하나의 Sheet, 한 개의 danger action, neutral cancel만 사용합니다."
@@ -532,6 +713,7 @@ export function CorePrimitiveStandards() {
             </ol>
           </aside>
         </div>
+        <SpecimenCodeDisclosure filename="delete-project.tsx" code={dialogUsageCode} />
         <SpecValueRail items={[
           ["Max width", "512px"],
           ["Padding / gap", "24 / 16px"],

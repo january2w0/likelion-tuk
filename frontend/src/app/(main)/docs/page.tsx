@@ -7,7 +7,6 @@ import {
   ArrowRight,
   BookOpen,
   Check,
-  ChevronDown,
   ChevronRight,
   Code2,
   Copy,
@@ -29,6 +28,7 @@ import {
 } from "lucide-react"
 
 import { cn } from "@/lib/utils"
+import { DocumentationSidebar } from "@/components/documentation-sidebar"
 import { DocsCodeBlock } from "@/components/ui/docs-code-block"
 
 import styles from "./docs.module.css"
@@ -327,83 +327,6 @@ const docContent: Record<string, ContentEntry> = {
   },
 }
 
-function SidebarSection({ section, expanded, activeItem, onToggle, onSelect }: {
-  section: DocSection
-  expanded: boolean
-  activeItem: string
-  onToggle: () => void
-  onSelect: (id: string) => void
-}) {
-  const Icon = section.icon
-
-  return (
-    <div>
-      <button
-        type="button"
-        className={cn(styles.sectionButton, expanded && styles.sectionButtonActive)}
-        onClick={onToggle}
-        aria-expanded={expanded}
-      >
-        <span className={styles.sectionTitle}><Icon size={14} /><span>{section.title}</span></span>
-        <span className="flex items-center gap-2">
-
-          <ChevronDown size={12} className={cn("transition-transform", expanded && "rotate-180")} />
-        </span>
-      </button>
-      <AnimatePresence initial={false}>
-        {expanded && (
-          <motion.div
-            className={styles.itemList}
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-          >
-            {section.items.map((item) => (
-              <button
-                type="button"
-                key={item.id}
-                className={cn(styles.itemButton, item.id === activeItem && styles.itemButtonActive)}
-                onClick={() => onSelect(item.id)}
-              >
-                {item.title}
-              </button>
-            ))}
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </div>
-  )
-}
-
-function SidebarContent({ expandedSections, activeItem, onToggle, onSelect, onOpenSearch }: {
-  expandedSections: ReadonlySet<string>
-  activeItem: string
-  onToggle: (id: string) => void
-  onSelect: (id: string) => void
-  onOpenSearch: () => void
-}) {
-  return (
-    <div className={styles.sidebarInner}>
-      <button type="button" className={styles.sidebarSearchButton} onClick={onOpenSearch}>
-        <Search size={14} />
-        <span>문서 검색</span>
-        <kbd>⌘ K</kbd>
-      </button>
-      {docSections.map((section) => (
-        <SidebarSection
-          key={section.id}
-          section={section}
-          expanded={expandedSections.has(section.id)}
-          activeItem={activeItem}
-          onToggle={() => onToggle(section.id)}
-          onSelect={onSelect}
-        />
-      ))}
-    </div>
-  )
-}
-
 export default function DocsPage() {
   const [expandedSections, setExpandedSections] = useState<Set<string>>(
     () => new Set(docSections.map((section) => section.id)),
@@ -586,7 +509,8 @@ export default function DocsPage() {
       <AnimatePresence>
         {mobileOpen && (
           <motion.aside className={styles.mobileSidebar} initial={{ opacity: 0, y: -12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }}>
-            <SidebarContent
+            <DocumentationSidebar
+              sections={docSections}
               expandedSections={expandedSections}
               activeItem={activeItem}
               onToggle={toggleSection}
@@ -599,7 +523,8 @@ export default function DocsPage() {
 
       <div className={styles.shell}>
         <aside className={styles.sidebar}>
-          <SidebarContent
+          <DocumentationSidebar
+            sections={docSections}
             expandedSections={expandedSections}
             activeItem={activeItem}
             onToggle={toggleSection}

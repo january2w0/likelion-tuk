@@ -20,7 +20,7 @@ export function ComponentShowcase({
   index: string
   title: string
   description: string
-  status: "IN USE" | "EXACT EXTRACTION"
+  status: "IN USE" | "PRODUCT PATTERN"
   source: string
   origin: string
   contract: string
@@ -58,8 +58,8 @@ export function ComponentShowcase({
         <details className="ds-showcase-disclosure">
           <summary>
             <ChevronRight aria-hidden="true" />
-            <span className="ds-showcase-code-label">Show code</span>
-            <span className="ds-showcase-code-label-open">Hide code</span>
+            <span className="ds-showcase-code-label">코드 보기</span>
+            <span className="ds-showcase-code-label-open">코드 닫기</span>
           </summary>
           <div className="ds-showcase-code">
             <DocsCodeBlock filename="usage.tsx" code={code} />

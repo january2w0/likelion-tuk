@@ -1,0 +1,129 @@
+.sidebarInner {
+  --documentation-line: var(--docs-line, color-mix(in oklab, var(--sys-rule-inverse) 32%, transparent));
+  --documentation-line-strong: var(--docs-line-strong, color-mix(in oklab, var(--sys-rule-inverse) 56%, transparent));
+  --documentation-text: var(--docs-text, var(--sys-ink-inverse));
+  --documentation-muted: var(--docs-muted, var(--sys-ink-inverse-muted));
+  --documentation-accent: var(--docs-accent, var(--sys-action-soft));
+  padding: 1.25rem .85rem 2.5rem;
+}
+
+.searchButton {
+  display: flex;
+  width: 100%;
+  height: 2.5rem;
+  align-items: center;
+  gap: .6rem;
+  margin-bottom: 1rem;
+  padding: 0 .7rem;
+  border: 1px solid var(--documentation-line-strong);
+  border-radius: .45rem;
+  color: var(--documentation-muted);
+  background: rgba(255, 255, 255, .025);
+  font-size: .75rem;
+  transition: border-color 160ms ease, background-color 160ms ease, color 160ms ease;
+}
+
+.searchButton:hover {
+  border-color: color-mix(in oklab, var(--documentation-accent) 36%, transparent);
+  color: var(--documentation-text);
+  background: color-mix(in oklab, var(--documentation-accent) 4.5%, transparent);
+}
+
+.searchButton:focus-visible,
+.sectionButton:focus-visible,
+.itemButton:focus-visible {
+  outline: 2px solid var(--documentation-accent);
+  outline-offset: 2px;
+}
+
+.searchButton kbd {
+  margin-left: auto;
+  padding: .15rem .35rem;
+  border: 1px solid var(--documentation-line);
+  border-radius: .25rem;
+  font-family: var(--font-mono);
+  font-size: .62rem;
+}
+
+.sectionButton {
+  display: flex;
+  width: 100%;
+  min-height: 2.15rem;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 .65rem;
+  border-radius: .4rem;
+  color: color-mix(in oklab, var(--documentation-muted) 88%, white);
+  font-size: .77rem;
+  transition: color 160ms ease, background-color 160ms ease;
+}
+
+.sectionButton:hover {
+  color: var(--documentation-text);
+  background: rgba(255, 255, 255, .025);
+}
+
+.sectionButtonActive { color: var(--documentation-text); }
+
+.sectionTitle {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: .55rem;
+}
+
+.sectionTitle span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.sectionChevron { transition: transform 180ms ease; }
+.sectionChevron[data-expanded="true"] { transform: rotate(180deg); }
+
+.itemList {
+  position: relative;
+  overflow: hidden;
+  margin: .2rem 0 .55rem 1.15rem;
+  padding-left: .72rem;
+}
+
+.itemList::before {
+  position: absolute;
+  top: .2rem;
+  bottom: .2rem;
+  left: 0;
+  width: 1px;
+  background: var(--documentation-line);
+  content: "";
+}
+
+.itemButton {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: .42rem .55rem;
+  border-radius: .32rem;
+  color: color-mix(in oklab, var(--documentation-muted) 94%, white);
+  text-align: left;
+  font-size: .78rem;
+  line-height: 1.35;
+  transition: color 160ms ease, background-color 160ms ease;
+}
+
+.itemButton:hover {
+  color: var(--documentation-text);
+  background: color-mix(in oklab, var(--documentation-accent) 4%, transparent);
+}
+
+.itemButtonActive {
+  color: var(--documentation-text);
+  background: color-mix(in oklab, var(--documentation-accent) 6.5%, transparent);
+}
+
+.itemButtonActive::before {
+  position: absolute;
+  top: .55rem;
+  bottom: .55rem;
+  left: -.75rem;
+  width: 2px;
+  border-radius: 999px;
+  background: var(--documentation-accent);
+  content: "";
+}

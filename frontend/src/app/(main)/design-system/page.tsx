@@ -22,103 +22,8 @@ import {
   spacingStandards,
   typeStandards,
 } from "./_data/core-system"
+import { designSystemNavigation } from "./_data/navigation"
 import styles from "./design-system-v2.module.css"
-
-const navigation = [
-  {
-    id: "foundations",
-    label: "기초 체계",
-    items: [
-      ["surface-standard", "Surface"],
-      ["color-standard", "Color"],
-      ["type-standard", "Typography"],
-      ["space-standard", "Spacing"],
-      ["layout-standard", "Layout"],
-      ["shape-standard", "Shape & depth"],
-    ],
-  },
-  {
-    id: "components",
-    label: "컴포넌트",
-    items: [
-      ["standard-actions", "Button"],
-      ["standard-fields", "Input"],
-      ["standard-selection", "Tabs"],
-      ["standard-status", "Badge"],
-      ["standard-feedback", "Empty"],
-      ["standard-links", "Link"],
-      ["standard-data", "Table"],
-      ["standard-overlay", "Dialog"],
-    ],
-  },
-  {
-    id: "behavior",
-    label: "상태와 반응",
-    items: [
-      ["interaction-standard", "Interaction"],
-      ["access-standard", "Access"],
-      ["motion-standard", "Motion"],
-      ["responsive-standard", "Responsive"],
-    ],
-  },
-] as const
-
-const overviewItems = [
-  {
-    href: "#surface-standard",
-    index: "01",
-    label: "Surface",
-    title: "세 가지 장면",
-    description: "Stage, Workbench, Sheet의 역할과 대비를 먼저 봅니다.",
-    kind: "surface",
-    count: "03 MODES",
-  },
-  {
-    href: "#color-standard",
-    index: "02",
-    label: "Colors",
-    title: "의미가 있는 색",
-    description: "같은 semantic role을 밝고 어두운 표면에서 비교합니다.",
-    kind: "color",
-    count: "02 THEMES",
-  },
-  {
-    href: "#type-standard",
-    index: "03",
-    label: "Typography",
-    title: "읽기와 표현의 위계",
-    description: "한국어, display, code가 맡는 역할을 한 흐름으로 봅니다.",
-    kind: "type",
-    count: "09 ROLES",
-  },
-  {
-    href: "#components",
-    index: "04",
-    label: "Components",
-    title: "실제 구현 시편",
-    description: "공용 UI의 preview, variant, state와 수치를 이어서 확인합니다.",
-    kind: "component",
-    count: "08 UNITS",
-  },
-  {
-    href: "#behavior",
-    index: "05",
-    label: "Behavior",
-    title: "상태와 반응 기준",
-    description: "focus, access, motion, responsive를 완료 조건으로 다룹니다.",
-    kind: "behavior",
-    count: "04 RULES",
-  },
-  {
-    href: "/design-system/lab",
-    index: "06",
-    label: "Component Lab",
-    title: "조합과 경계 실험",
-    description: "Core를 조합한 실제 화면 단위의 source와 boundary를 검증합니다.",
-    kind: "lab",
-    count: "OPEN LAB",
-  },
-] as const
 
 const behaviorRequirements = [
   ["Semantics", "행동은 button, 이동은 Link, 데이터 비교는 table을 사용합니다."],
@@ -129,11 +34,9 @@ const behaviorRequirements = [
   ["Motion", "reduced motion에서 이동을 제거하고 같은 정보 구조를 유지합니다."],
 ] as const
 
-type ColorContractValue =
-  | (typeof surfaceColorStandards)[number]["sheet" | "workbench"]
-  | (typeof statusColorStandards)[number]["sheet" | "workbench"]
+type ColorContractValue = (typeof surfaceColorStandards)[number]["sheet" | "workbench"]
 
-function ColorContractCell({ mode, item }: { mode: "SHEET" | "WORKBENCH"; item: ColorContractValue }) {
+function ColorRoleMode({ mode, item }: { mode: "SHEET" | "WORKBENCH"; item: ColorContractValue }) {
   const previewStyle = {
     "--contract-color": item.preview,
     "--contract-surface": item.surface,
@@ -141,20 +44,19 @@ function ColorContractCell({ mode, item }: { mode: "SHEET" | "WORKBENCH"; item: 
   } as CSSProperties
 
   return (
-    <div className={styles.colorContractCell} style={previewStyle} role="cell">
-      <div className={styles.colorContractMeta}>
+    <div className={styles.colorRoleMode} style={previewStyle}>
+      <div className={styles.colorRoleMeta}>
         <span>{mode}</span>
         <code>{item.token}</code>
       </div>
-      <div className={styles.colorContractPreview} data-kind={item.kind}>
+      <div className={styles.colorRolePreview} data-kind={item.kind}>
         {item.kind === "text" ? <strong>Ag <span>한글</span></strong> : null}
         {item.kind === "border" ? <i aria-hidden="true" /> : null}
         {item.kind === "action" ? <strong>대표 행동</strong> : null}
         {item.kind === "subtle" ? <span>Selected</span> : null}
         {item.kind === "focus" ? <span>Focus</span> : null}
-        {item.kind === "status" ? <span><i aria-hidden="true" /> Status</span> : null}
       </div>
-      <code className={styles.colorContractValue}>{item.value}</code>
+      <code className={styles.colorRoleValue}>{item.value}</code>
     </div>
   )
 }
@@ -181,54 +83,6 @@ function SectionHeader({
         <p>{description}</p>
       </div>
     </header>
-  )
-}
-
-function OverviewVisual({ kind }: { kind: (typeof overviewItems)[number]["kind"] }) {
-  if (kind === "surface") {
-    return (
-      <div className={styles.overviewSurfaces} aria-hidden="true">
-        <span>STAGE</span><span>WORK</span><span>SHEET</span>
-      </div>
-    )
-  }
-
-  if (kind === "color") {
-    return (
-      <div className={styles.overviewColors} aria-hidden="true">
-        {Array.from({ length: 8 }, (_, index) => <span key={index} />)}
-      </div>
-    )
-  }
-
-  if (kind === "type") {
-    return (
-      <div className={styles.overviewType} aria-hidden="true">
-        <strong>Ag</strong><span>한글</span><code>mono_12</code>
-      </div>
-    )
-  }
-
-  if (kind === "component") {
-    return (
-      <div className={styles.overviewComponents} aria-hidden="true">
-        <span>Button</span><span>Input</span><span>Status</span>
-      </div>
-    )
-  }
-
-  if (kind === "behavior") {
-    return (
-      <div className={styles.overviewBehavior} aria-hidden="true">
-        <span><i /></span><span><i /></span><span><i /></span>
-      </div>
-    )
-  }
-
-  return (
-    <div className={styles.overviewLab} aria-hidden="true">
-      <Code2 /><span>PREVIEW / CODE / BOUNDARY</span>
-    </div>
   )
 }
 
@@ -277,7 +131,7 @@ export default function DesignSystemPage() {
       </a>
 
       <div className={styles.systemShell}>
-        <DesignSystemRail groups={navigation} />
+        <DesignSystemRail groups={designSystemNavigation} />
 
         <main id="system-content" className={styles.content}>
           <header className={styles.hero}>
@@ -291,33 +145,18 @@ export default function DesignSystemPage() {
                 <div>
                   <h1><span>Design System</span></h1>
                   <p className={styles.heroLead}>
-                    LIKELION TUK의 실제 토큰, 공용 컴포넌트와 필수 상태를 한 페이지에서 비교합니다.
+                    실제 UI를 먼저 보고, 필요한 기준과 구현을 이어서 확인합니다.
+                    토큰 목록보다 사용 맥락을 앞에 둡니다.
                   </p>
                 </div>
                 <div className={styles.heroActions}>
-                  <a href="#system-overview" className={styles.primaryLink}>Reference 보기</a>
+                  <a href="#foundations" className={styles.primaryLink}>둘러보기</a>
                   <Link href="/design-system/lab" className={styles.secondaryLink}>
-                    <FlaskConical aria-hidden="true" /> Component Lab
+                    <FlaskConical aria-hidden="true" /> Pattern Lab
                   </Link>
                 </div>
               </div>
             </div>
-
-            <nav id="system-overview" className={styles.overviewGrid} aria-label="디자인 시스템 구성">
-              {overviewItems.map((item) => (
-                <Link key={item.href} href={item.href} className={styles.overviewCard}>
-                  <div className={styles.overviewCardMeta}>
-                    <span>{item.index} / {item.label}</span>
-                    <span>{item.count}</span>
-                  </div>
-                  <OverviewVisual kind={item.kind} />
-                  <div className={styles.overviewCardCopy}>
-                    <strong>{item.title}</strong>
-                    <p>{item.description}</p>
-                  </div>
-                </Link>
-              ))}
-            </nav>
           </header>
 
           <section id="foundations" className={styles.section}>
@@ -374,35 +213,50 @@ export default function DesignSystemPage() {
             <div id="color-standard" className={styles.foundationExhibit}>
               <ExhibitHeading
                 index="F-02"
-                title="Color / Semantic values"
-                description="같은 역할을 Sheet와 Workbench에서 한 행으로 비교합니다. 색상은 속성·역할·강조도에 맞는 token으로 선택합니다."
+                title="Color / 역할이 먼저입니다"
+                description="색상표 전체를 외우는 대신 역할 하나를 고른 뒤, 현재 surface에 맞는 값을 사용합니다."
               />
-              <div className={styles.colorContractTable} role="table" aria-label="표면별 semantic color 비교">
-                <div className={styles.colorContractHeader} role="row">
-                  <span role="columnheader">ROLE / USE</span><span role="columnheader">SHEET</span><span role="columnheader">WORKBENCH</span>
-                </div>
-                {surfaceColorStandards.map((row) => (
-                  <article key={row.role} className={styles.colorContractRow} role="row">
-                    <header role="rowheader"><strong>{row.role}</strong><p>{row.use}</p></header>
-                    <ColorContractCell mode="SHEET" item={row.sheet} />
-                    <ColorContractCell mode="WORKBENCH" item={row.workbench} />
+              <div className={styles.colorRoleGrid}>
+                {surfaceColorStandards.map((row, index) => (
+                  <article key={row.role} className={styles.colorRoleCard}>
+                    <header className={styles.colorRoleHeader}>
+                      <span>{String(index + 1).padStart(2, "0")}</span>
+                      <div>
+                        <h4>{row.role}</h4>
+                        <p>{row.use}</p>
+                      </div>
+                    </header>
+                    <div className={styles.colorRoleModes}>
+                      <ColorRoleMode mode="SHEET" item={row.sheet} />
+                      <ColorRoleMode mode="WORKBENCH" item={row.workbench} />
+                    </div>
                   </article>
                 ))}
               </div>
+
               <div className={styles.statusColorContract}>
                 <div className={styles.blockHeading}>
-                  <h4>STATUS / SEMANTIC ONLY</h4>
-                  <p>상태색은 작은 indicator·badge·message에만 사용합니다. Signal Yellow와 브랜드 cyan을 상태 의미로 대체하지 않습니다.</p>
+                  <h4>Status roles</h4>
+                  <p>상태색은 의미와 surface별 token만 여기서 고정합니다. 실제 badge와 message 조합은 컴포넌트 시편에서 확인합니다.</p>
                 </div>
-                <div className={styles.colorContractTable} role="table" aria-label="표면별 semantic status color 비교">
-                  <div className={styles.colorContractHeader} role="row">
-                    <span role="columnheader">ROLE / USE</span><span role="columnheader">SHEET</span><span role="columnheader">WORKBENCH</span>
-                  </div>
+
+                <div className={styles.statusTokenLegend} aria-label="상태 색상 토큰">
                   {statusColorStandards.map((row) => (
-                    <article key={row.role} className={styles.colorContractRow} role="row">
-                      <header role="rowheader"><strong>{row.role}</strong><p>{row.use}</p></header>
-                      <ColorContractCell mode="SHEET" item={row.sheet} />
-                      <ColorContractCell mode="WORKBENCH" item={row.workbench} />
+                    <article
+                      key={row.role}
+                      style={{
+                        "--status-sheet": row.sheet.preview,
+                        "--status-workbench": row.workbench.preview,
+                      } as CSSProperties}
+                    >
+                      <header>
+                        <span aria-hidden="true"><i /><i /></span>
+                        <div><strong>{row.role}</strong><p>{row.use}</p></div>
+                      </header>
+                      <dl>
+                        <div><dt>SHEET</dt><dd><code>{row.sheet.token}</code></dd></div>
+                        <div><dt>WORKBENCH</dt><dd><code>{row.workbench.token}</code></dd></div>
+                      </dl>
                     </article>
                   ))}
                 </div>
@@ -656,7 +510,7 @@ export default function DesignSystemPage() {
 
             <footer className={styles.systemFooter}>
               <div><Library aria-hidden="true" /><span>Reference baseline</span></div>
-              <p>Atlassian · Geist · Vercel · Base UI</p>
+              <p>Atlassian · Geist · shadcn/ui · Base UI</p>
               <div><Code2 aria-hidden="true" /><code>frontend/tokens.css</code></div>
             </footer>
           </section>

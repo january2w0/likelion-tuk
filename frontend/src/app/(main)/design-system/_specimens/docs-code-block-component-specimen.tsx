@@ -12,7 +12,7 @@ export function DocsCodeBlockComponentSpecimen() {
   return (
     <section id="docs-code-block-component">
       <ComponentShowcase
-        index="U-02"
+        index="P-02"
         title="Docs code block"
         description="문서 본문에서 실제 사용하는 코드 블록입니다. 파일명, 행 번호, 가로 overflow와 복사 피드백을 production source로 검수합니다."
         status="IN USE"
