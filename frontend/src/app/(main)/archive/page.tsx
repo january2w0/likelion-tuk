@@ -3,8 +3,6 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import {
-  FileText,
-  Image as ImageIcon,
   ChevronDown,
   TrendingUp,
   Layers,
@@ -14,8 +12,6 @@ import {
   ChevronLeft,
   ChevronRight,
   X,
-  ExternalLink,
-  CodeXml as Github,
 } from "lucide-react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { sessions } from "@/lib/sessions-data";

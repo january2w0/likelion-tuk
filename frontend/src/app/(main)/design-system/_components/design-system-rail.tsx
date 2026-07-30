@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useMemo, useState } from "react"
+import { useEffect, useMemo, useRef, useState } from "react"
 import { AnimatePresence, motion } from "framer-motion"
 import { Activity, Blocks, Layers3, Menu, PanelsTopLeft, X } from "lucide-react"
 import { usePathname, useRouter } from "next/navigation"
@@ -47,6 +47,8 @@ export function DesignSystemRail({
     () => new Set([pathname.startsWith("/design-system/lab") ? "patterns" : "foundations"]),
   )
   const [mobileOpen, setMobileOpen] = useState(false)
+  const mobileButtonRef = useRef<HTMLButtonElement>(null)
+  const wasMobileOpen = useRef(false)
 
   useEffect(() => {
     const targets = idsKey
@@ -61,9 +63,8 @@ export function DesignSystemRail({
       for (const target of targets) {
         const bounds = target.getBoundingClientRect()
 
-        if (bounds.top <= VIEWPORT_MARKER && bounds.bottom > VIEWPORT_MARKER) {
-          nextId = target.id
-        }
+        if (bounds.top > VIEWPORT_MARKER) break
+        nextId = target.id
       }
 
       setActiveId((currentId) => currentId === nextId ? currentId : nextId)
@@ -72,10 +73,8 @@ export function DesignSystemRail({
       ))
       if (activeGroup) {
         setExpandedSections((current) => {
-          if (current.has(activeGroup.id)) return current
-          const next = new Set(current)
-          next.add(activeGroup.id)
-          return next
+          if (current.size === 1 && current.has(activeGroup.id)) return current
+          return new Set([activeGroup.id])
         })
       }
     }
@@ -103,14 +102,43 @@ export function DesignSystemRail({
       scheduleSync()
     }
 
-    const initialFrame = window.requestAnimationFrame(syncHashTarget)
+    let cancelled = false
+    let settledFrame = 0
+    let settleTimer = 0
+    let layoutObserver: ResizeObserver | undefined
+    const initialHash = window.location.hash
+    const alignAfterLayout = () => {
+      if (cancelled || window.location.hash !== initialHash) return
+
+      window.cancelAnimationFrame(settledFrame)
+      settledFrame = window.requestAnimationFrame(syncHashTarget)
+      window.clearTimeout(settleTimer)
+      settleTimer = window.setTimeout(() => {
+        syncHashTarget()
+        layoutObserver?.disconnect()
+      }, 500)
+    }
+
+    if (initialHash) {
+      layoutObserver = new ResizeObserver(alignAfterLayout)
+      layoutObserver.observe(document.body)
+    }
+
+    const initialFrame = window.requestAnimationFrame(alignAfterLayout)
+    void document.fonts.ready.then(alignAfterLayout)
+    window.addEventListener("load", alignAfterLayout, { once: true })
     window.addEventListener("scroll", scheduleSync, { passive: true })
     window.addEventListener("resize", scheduleSync)
     window.addEventListener("hashchange", syncHashTarget)
 
     return () => {
+      cancelled = true
       window.cancelAnimationFrame(initialFrame)
+      window.cancelAnimationFrame(settledFrame)
       window.cancelAnimationFrame(animationFrame)
+      window.clearTimeout(settleTimer)
+      layoutObserver?.disconnect()
+      window.removeEventListener("load", alignAfterLayout)
       window.removeEventListener("scroll", scheduleSync)
       window.removeEventListener("resize", scheduleSync)
       window.removeEventListener("hashchange", syncHashTarget)
@@ -118,22 +146,39 @@ export function DesignSystemRail({
   }, [groups, idsKey])
 
   useEffect(() => {
-    if (!mobileOpen) return
+    if (!mobileOpen) {
+      if (wasMobileOpen.current) {
+        window.requestAnimationFrame(() => mobileButtonRef.current?.focus())
+        wasMobileOpen.current = false
+      }
+      return
+    }
+
+    wasMobileOpen.current = true
+    const mainContent = document.getElementById("system-content")
+    const previousBodyOverflow = document.body.style.overflow
+
+    document.body.style.overflow = "hidden"
+    mainContent?.setAttribute("inert", "")
+    mainContent?.setAttribute("aria-hidden", "true")
 
     const closeOnEscape = (event: KeyboardEvent) => {
       if (event.key === "Escape") setMobileOpen(false)
     }
 
     window.addEventListener("keydown", closeOnEscape)
-    return () => window.removeEventListener("keydown", closeOnEscape)
+    return () => {
+      document.body.style.overflow = previousBodyOverflow
+      mainContent?.removeAttribute("inert")
+      mainContent?.removeAttribute("aria-hidden")
+      window.removeEventListener("keydown", closeOnEscape)
+    }
   }, [mobileOpen])
 
   const toggleSection = (id: string) => {
     setExpandedSections((current) => {
-      const next = new Set(current)
-      if (next.has(id)) next.delete(id)
-      else next.add(id)
-      return next
+      if (current.size === 1 && current.has(id)) return new Set()
+      return new Set([id])
     })
   }
 
@@ -152,27 +197,30 @@ export function DesignSystemRail({
     if (!target) return
 
     window.history.replaceState(null, "", item.href)
-    target.scrollIntoView({
-      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
-      block: "start",
-    })
+    const previousScrollBehavior = document.documentElement.style.scrollBehavior
+    document.documentElement.style.scrollBehavior = "auto"
+    target.scrollIntoView({ behavior: "auto", block: "start" })
+    document.documentElement.style.scrollBehavior = previousScrollBehavior
     setActiveId(id)
     setMobileOpen(false)
   }
 
   return (
     <>
-      <button
-        type="button"
-        className={styles.mobileRailButton}
-        onClick={() => setMobileOpen((open) => !open)}
-        aria-label={mobileOpen ? "디자인 시스템 메뉴 닫기" : "디자인 시스템 메뉴 열기"}
-        aria-expanded={mobileOpen}
-        aria-controls="design-system-mobile-navigation"
-      >
-        {mobileOpen ? <X size={17} /> : <Menu size={17} />}
-        <span>{mobileOpen ? "목차 닫기" : "목차"}</span>
-      </button>
+      <div className={styles.mobileRailToolbar}>
+        <button
+          ref={mobileButtonRef}
+          type="button"
+          className={styles.mobileRailButton}
+          onClick={() => setMobileOpen((open) => !open)}
+          aria-label={mobileOpen ? "디자인 시스템 메뉴 닫기" : "디자인 시스템 메뉴 열기"}
+          aria-expanded={mobileOpen}
+          aria-controls="design-system-mobile-navigation"
+        >
+          {mobileOpen ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
+          <span>{mobileOpen ? "목차 닫기" : "목차"}</span>
+        </button>
+      </div>
 
       <AnimatePresence>
         {mobileOpen ? (

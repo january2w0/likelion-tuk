@@ -4,6 +4,7 @@ import { useCallback, useState } from "react"
 import { Check, Copy } from "lucide-react"
 
 import { cn } from "@/lib/utils"
+import { Button } from "@/components/ui/button"
 
 type DocsCodeBlockProps = {
   code: string
@@ -12,48 +13,58 @@ type DocsCodeBlockProps = {
 }
 
 export function DocsCodeBlock({ code, filename, className }: DocsCodeBlockProps) {
-  const [copied, setCopied] = useState(false)
+  const [copyState, setCopyState] = useState<"idle" | "copied" | "error">("idle")
 
   const copy = useCallback(async () => {
-    await navigator.clipboard.writeText(code)
-    setCopied(true)
-    window.setTimeout(() => setCopied(false), 1600)
+    try {
+      await navigator.clipboard.writeText(code)
+      setCopyState("copied")
+    } catch {
+      setCopyState("error")
+    }
+
+    window.setTimeout(() => setCopyState("idle"), 1600)
   }, [code])
+
+  const copyLabel = copyState === "copied"
+    ? "복사됨"
+    : copyState === "error"
+      ? "다시 시도"
+      : "복사"
 
   return (
     <div
       className={cn(
-        "group overflow-hidden rounded-lg border border-white/[0.06] bg-[#10151d]",
+        "group overflow-hidden rounded-[var(--sys-radius-panel)] border border-[color-mix(in_oklab,var(--sys-rule-inverse)_58%,transparent)] bg-[var(--sys-workbench)] text-[var(--sys-ink-inverse)] [--accent:var(--sys-action-on-dark)] [--foreground:var(--sys-ink-inverse)] [--muted-foreground:var(--sys-ink-inverse-muted)] [--ring:var(--sys-focus)]",
         className,
       )}
     >
-      <div className="flex min-h-10 items-center justify-between border-b border-white/[0.06] px-4 py-2">
-        <span className="flex items-center gap-2 font-mono text-[11px] text-muted-foreground/60">
-          <span className="flex gap-1" aria-hidden="true">
-            <span className="size-1.5 rounded-full bg-red-400/70" />
-            <span className="size-1.5 rounded-full bg-amber-400/70" />
-            <span className="size-1.5 rounded-full bg-secondary/70" />
-          </span>
+      <div className="flex min-h-11 items-center justify-between gap-3 border-b border-[color-mix(in_oklab,var(--sys-rule-inverse)_58%,transparent)] px-3 py-1 sm:px-4">
+        <span className="min-w-0 truncate font-mono text-xs text-muted-foreground">
           {filename}
         </span>
-        <button
+        <Button
           type="button"
-          className="flex items-center gap-1.5 text-[11px] text-muted-foreground/50 transition-colors hover:text-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
+          variant="ghost"
+          size="sm"
+          className="min-h-11 sm:min-h-8"
           onClick={copy}
-          aria-label={`${filename} 코드 복사`}
+          aria-label={`${filename} 코드 ${copyLabel}`}
         >
-          {copied ? <Check className="size-3" /> : <Copy className="size-3" />}
-          {copied ? "복사됨" : "복사"}
-        </button>
+          {copyState === "copied"
+            ? <Check data-icon="inline-start" aria-hidden="true" />
+            : <Copy data-icon="inline-start" aria-hidden="true" />}
+          <span aria-live="polite">{copyLabel}</span>
+        </Button>
       </div>
       <pre className="overflow-x-auto p-4 font-mono text-[13px] leading-[1.7]">
         <code className="block min-w-max">
           {code.split("\n").map((line, index) => (
             <span className="flex" key={`${index}-${line}`}>
-              <span className="inline-block w-8 shrink-0 pr-4 text-right text-muted-foreground/20 select-none">
+              <span className="inline-block w-8 shrink-0 pr-4 text-right text-muted-foreground/60 select-none">
                 {index + 1}
               </span>
-              <span className="text-muted-foreground/70">{line || " "}</span>
+              <span className="text-muted-foreground">{line || " "}</span>
             </span>
           ))}
         </code>

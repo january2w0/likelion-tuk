@@ -4,14 +4,12 @@ import { useParams, useRouter } from "next/navigation";
 import Link from "next/link";
 import {
   ArrowLeft,
-  ExternalLink,
   BookOpen,
   Calendar,
   User,
   Layers,
   Award,
   Clock,
-  ChevronRight,
   Sparkles,
   CheckCircle2,
 } from "lucide-react";

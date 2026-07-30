@@ -1,6 +1,5 @@
 "use client"
 
-import { useState } from "react"
 import { 
   Users, 
   BarChart3, 
@@ -12,7 +11,6 @@ import {
   ShieldCheck, 
   Settings, 
   Bell, 
-  Calendar,
   Layers
 } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
@@ -71,8 +69,6 @@ const trackDistribution = [
 ]
 
 export default function AdminPage() {
-  const [activeTab, setActiveTab] = useState("dashboard")
-
   return (
     <div className="min-h-screen pt-24 pb-16 bg-[#08090d] relative overflow-hidden">
       

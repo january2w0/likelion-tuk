@@ -273,7 +273,7 @@ body:has(.ds-scope) {
 .ds-component-showcase {
   display: grid;
   min-width: 0;
-  gap: var(--sys-space-6);
+  gap: var(--system-exhibit-heading-gap, var(--sys-space-6));
   scroll-margin-top: 5rem;
 }
 
@@ -302,12 +302,13 @@ body:has(.ds-scope) {
   letter-spacing: var(--sys-type-meta-tracking);
 }
 
-.ds-showcase-heading h2 {
+.ds-showcase-heading h3 {
   font-family: var(--font-display);
-  font-size: 1.5rem;
+  font-size: var(--system-exhibit-title-size, 1.5rem);
   font-weight: 650;
-  line-height: 1.33;
-  letter-spacing: -0.035em;
+  line-height: 1.15;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
 }
 
 .ds-showcase-title > p {
@@ -354,21 +355,23 @@ body:has(.ds-scope) {
 
 .ds-showcase-disclosure {
   border-top: var(--sys-rule-hair) solid var(--border);
+  background: color-mix(in oklab, var(--system-panel) 72%, transparent);
 }
 
 .ds-showcase-disclosure summary {
   display: flex;
-  min-height: 3rem;
+  min-height: var(--system-disclosure-height, 3rem);
   align-items: center;
   gap: var(--sys-space-2);
   padding-inline: var(--sys-space-4);
-  background: color-mix(in oklab, var(--sys-workbench-strong) 88%, var(--sys-workbench));
+  background: transparent;
   color: var(--muted-foreground);
   cursor: pointer;
   font-size: var(--sys-type-ui-size);
   font-weight: var(--sys-type-ui-weight);
   line-height: var(--sys-type-ui-leading);
   list-style: none;
+  transition: color var(--sys-motion-fast) var(--sys-ease-standard), background-color var(--sys-motion-fast) var(--sys-ease-standard);
 }
 
 .ds-showcase-disclosure summary::-webkit-details-marker {
@@ -387,6 +390,7 @@ body:has(.ds-scope) {
 
 .ds-showcase-disclosure summary:hover {
   color: var(--foreground);
+  background: color-mix(in oklab, var(--sys-action) 6%, transparent);
 }
 
 .ds-showcase-disclosure summary:focus-visible {
@@ -409,7 +413,7 @@ body:has(.ds-scope) {
 .ds-showcase-preview {
   display: grid;
   min-width: 0;
-  min-height: 22rem;
+  min-height: 10rem;
   place-items: center;
   overflow: hidden;
   padding: clamp(var(--sys-space-8), 5vw, var(--sys-space-12));
@@ -753,7 +757,7 @@ body:has(.ds-scope) {
 }
 
 .ds-live-component-stage[data-component="hero-title"] {
-  min-height: clamp(30rem, 52vw, 44rem);
+  min-height: 0;
 }
 
 .ds-live-component-stage[data-component="hero-title"] #hero-title {
@@ -762,7 +766,7 @@ body:has(.ds-scope) {
 }
 
 .ds-live-component-stage[data-component="docs-code-block"] {
-  min-height: 30rem;
+  min-height: 0;
 }
 
 .ds-component-canvas {
@@ -892,14 +896,6 @@ body:has(.ds-scope) {
 
   .ds-specimen-tokens {
     justify-content: flex-start;
-  }
-
-  .ds-live-component-stage[data-component="hero-title"] {
-    min-height: 28rem;
-  }
-
-  .ds-live-component-stage[data-component="docs-code-block"] {
-    min-height: 24rem;
   }
 
   .ds-component-canvas {

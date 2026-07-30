@@ -1,4 +1,3 @@
-import Link from "next/link"
 import type { CSSProperties } from "react"
 import {
   Code2,
@@ -11,7 +10,6 @@ import { CorePrimitiveStandards } from "./_client-specimens/core-primitive-stand
 import { DesignSystemRail } from "./_components/design-system-rail"
 import {
   breakpointStandards,
-  statusColorStandards,
   surfaceColorStandards,
   depthStandards,
   iconStandards,
@@ -23,6 +21,16 @@ import {
   typeStandards,
 } from "./_data/core-system"
 import { designSystemNavigation } from "./_data/navigation"
+import { AuthDialogComponentSpecimen } from "./_specimens/auth-dialog-component-specimen"
+import {
+  ActivityAccordionComponentSpecimen,
+  AnnualTimelineComponentSpecimen,
+  ProjectGalleryComponentSpecimen,
+  StorySwitcherComponentSpecimen,
+  TrackGridComponentSpecimen,
+} from "./_specimens/component-unit-specimens"
+import { DocsCodeBlockComponentSpecimen } from "./_specimens/docs-code-block-component-specimen"
+import { HeroTitleComponentSpecimen } from "./_specimens/hero-title-component-specimen"
 import styles from "./design-system-v2.module.css"
 
 const behaviorRequirements = [
@@ -47,7 +55,10 @@ function ColorRoleMode({ mode, item }: { mode: "SHEET" | "WORKBENCH"; item: Colo
     <div className={styles.colorRoleMode} style={previewStyle}>
       <div className={styles.colorRoleMeta}>
         <span>{mode}</span>
-        <code>{item.token}</code>
+        <div>
+          <code>{item.token}</code>
+          <small>{item.value}</small>
+        </div>
       </div>
       <div className={styles.colorRolePreview} data-kind={item.kind}>
         {item.kind === "text" ? <strong>Ag <span>한글</span></strong> : null}
@@ -56,28 +67,19 @@ function ColorRoleMode({ mode, item }: { mode: "SHEET" | "WORKBENCH"; item: Colo
         {item.kind === "subtle" ? <span>Selected</span> : null}
         {item.kind === "focus" ? <span>Focus</span> : null}
       </div>
-      <code className={styles.colorRoleValue}>{item.value}</code>
     </div>
   )
 }
 
 function SectionHeader({
-  index,
-  eyebrow,
   title,
   description,
 }: {
-  index: string
-  eyebrow: string
   title: string
   description: string
 }) {
   return (
     <header className={styles.sectionHeader}>
-      <div className={styles.sectionKicker}>
-        <span>{index}</span>
-        <span>{eyebrow}</span>
-      </div>
       <div className={styles.sectionHeadingCopy}>
         <h2>{title}</h2>
         <p>{description}</p>
@@ -87,39 +89,16 @@ function SectionHeader({
 }
 
 function ExhibitHeading({
-  index,
   title,
-  description,
 }: {
-  index: string
   title: string
-  description: string
 }) {
   return (
     <header className={styles.exhibitHeading}>
-      <span>{index}</span>
       <div>
         <h3>{title}</h3>
-        <p>{description}</p>
       </div>
     </header>
-  )
-}
-
-function DefinitionIndex({
-  label,
-  items,
-}: {
-  label: string
-  items: ReadonlyArray<readonly [string, string]>
-}) {
-  return (
-    <nav className={styles.definitionIndex} aria-label={`${label} 세부 목차`}>
-      <span>{label}</span>
-      <div>
-        {items.map(([id, name]) => <a key={id} href={`#${id}`}>{name}</a>)}
-      </div>
-    </nav>
   )
 }
 
@@ -136,24 +115,15 @@ export default function DesignSystemPage() {
         <main id="system-content" className={styles.content}>
           <header className={styles.hero}>
             <div className={styles.heroInner}>
-              <div className={styles.heroStatus}>
-                <i className={styles.statusDot} aria-hidden="true" />
-                <span>DESIGN SYSTEM / CORE</span>
-                <time dateTime="2026-07-27">2026.07</time>
-              </div>
               <div className={styles.heroGrid}>
                 <div>
                   <h1><span>Design System</span></h1>
-                  <p className={styles.heroLead}>
-                    실제 UI를 먼저 보고, 필요한 기준과 구현을 이어서 확인합니다.
-                    토큰 목록보다 사용 맥락을 앞에 둡니다.
-                  </p>
                 </div>
                 <div className={styles.heroActions}>
                   <a href="#foundations" className={styles.primaryLink}>둘러보기</a>
-                  <Link href="/design-system/lab" className={styles.secondaryLink}>
-                    <FlaskConical aria-hidden="true" /> Pattern Lab
-                  </Link>
+                  <a href="#patterns" className={styles.secondaryLink}>
+                    <FlaskConical aria-hidden="true" /> Patterns
+                  </a>
                 </div>
               </div>
             </div>
@@ -161,66 +131,41 @@ export default function DesignSystemPage() {
 
           <section id="foundations" className={styles.section}>
             <SectionHeader
-              index="01"
-              eyebrow="Foundations"
-              title="값을 고르고, 그대로 씁니다."
-              description="색·글자·간격·경계·레이아웃을 역할과 실제 값으로 함께 고정합니다. 비슷해 보이는 임의값은 Core에 추가하지 않습니다."
-            />
-
-            <DefinitionIndex
-              label="FOUNDATION REFERENCE"
-              items={[
-                ["surface-standard", "Surface"],
-                ["color-standard", "Color"],
-                ["type-standard", "Typography"],
-                ["space-standard", "Spacing"],
-                ["layout-standard", "Layout"],
-                ["shape-standard", "Shape & depth"],
-              ]}
+              title="Foundations"
+              description="색상, 타이포그래피, 간격과 레이아웃의 공통 기준입니다."
             />
 
             <div id="surface-standard" className={styles.foundationExhibit}>
-              <ExhibitHeading
-                index="F-01"
-                title="Surface / Three modes"
-                description="콘텐츠의 목적에 따라 Stage, Workbench, Sheet를 고릅니다. 같은 페이지 안에서도 역할이 바뀔 때만 표면을 전환합니다."
-              />
+              <ExhibitHeading title="Surface / Three modes" />
               <div className={styles.surfaceTrio}>
                 <article className={styles.stageSurface}>
                   <div className={styles.surfaceMeta}><span>STAGE</span><code>--sys-stage</code></div>
                   <div className={styles.stageType}>
                     <strong>상상을<br />코드로.</strong>
-                    <p>브랜드 hero · signature scene</p>
                   </div>
                 </article>
                 <article className={styles.workbenchSurface}>
                   <div className={styles.surfaceMeta}><span>WORKBENCH</span><code>--sys-workbench</code></div>
                   <div className={styles.workbenchType}>
                     <strong>찾고, 읽고,<br />실행합니다.</strong>
-                    <p>문서 · 콘솔 · 운영 도구</p>
                   </div>
                 </article>
                 <article className={styles.sheetSurface}>
                   <div className={styles.surfaceMeta}><span>SHEET</span><code>--sys-sheet</code></div>
                   <div className={styles.sheetType}>
                     <strong>사람과 기록을<br />또렷하게.</strong>
-                    <p>위키 · 목록 · 상세 기록</p>
                   </div>
                 </article>
               </div>
             </div>
 
             <div id="color-standard" className={styles.foundationExhibit}>
-              <ExhibitHeading
-                index="F-02"
-                title="Color / 역할이 먼저입니다"
-                description="색상표 전체를 외우는 대신 역할 하나를 고른 뒤, 현재 surface에 맞는 값을 사용합니다."
-              />
+              <ExhibitHeading title="Color / 역할이 먼저입니다" />
+
               <div className={styles.colorRoleGrid}>
-                {surfaceColorStandards.map((row, index) => (
+                {surfaceColorStandards.map((row) => (
                   <article key={row.role} className={styles.colorRoleCard}>
                     <header className={styles.colorRoleHeader}>
-                      <span>{String(index + 1).padStart(2, "0")}</span>
                       <div>
                         <h4>{row.role}</h4>
                         <p>{row.use}</p>
@@ -233,42 +178,10 @@ export default function DesignSystemPage() {
                   </article>
                 ))}
               </div>
-
-              <div className={styles.statusColorContract}>
-                <div className={styles.blockHeading}>
-                  <h4>Status roles</h4>
-                  <p>상태색은 의미와 surface별 token만 여기서 고정합니다. 실제 badge와 message 조합은 컴포넌트 시편에서 확인합니다.</p>
-                </div>
-
-                <div className={styles.statusTokenLegend} aria-label="상태 색상 토큰">
-                  {statusColorStandards.map((row) => (
-                    <article
-                      key={row.role}
-                      style={{
-                        "--status-sheet": row.sheet.preview,
-                        "--status-workbench": row.workbench.preview,
-                      } as CSSProperties}
-                    >
-                      <header>
-                        <span aria-hidden="true"><i /><i /></span>
-                        <div><strong>{row.role}</strong><p>{row.use}</p></div>
-                      </header>
-                      <dl>
-                        <div><dt>SHEET</dt><dd><code>{row.sheet.token}</code></dd></div>
-                        <div><dt>WORKBENCH</dt><dd><code>{row.workbench.token}</code></dd></div>
-                      </dl>
-                    </article>
-                  ))}
-                </div>
-              </div>
             </div>
 
             <div id="type-standard" className={styles.foundationExhibit}>
-              <ExhibitHeading
-                index="F-03"
-                title="Type / Composite roles"
-                description="한 역할의 크기·두께·줄간격·자간은 함께 사용합니다. 한국어 본문은 Pretendard, display와 영문은 Geist, 코드는 Geist Mono입니다."
-              />
+              <ExhibitHeading title="Type / Composite roles" />
               <div className={styles.typeScale}>
                 {typeStandards.map((type) => (
                   <article key={type.key} data-type={type.key}>
@@ -285,11 +198,7 @@ export default function DesignSystemPage() {
             </div>
 
             <div id="space-standard" className={styles.foundationExhibit}>
-              <ExhibitHeading
-                index="F-04"
-                title="Spacing / 4px core"
-                description="2px는 optical correction, 6px는 compact control 내부에만 허용합니다. 일반 layout은 4px 기반 scale을 사용합니다."
-              />
+              <ExhibitHeading title="Spacing / 4px core" />
               <div className={styles.tokenReferenceGrid}>
                 <article>
                   <h4>Spacing scale</h4>
@@ -311,19 +220,28 @@ export default function DesignSystemPage() {
             </div>
 
             <div id="layout-standard" className={styles.foundationExhibit}>
-              <ExhibitHeading
-                index="F-05"
-                title="Layout / Shared frame"
-                description="100rem 외곽선과 12열을 공유하고, 읽기 본문은 46rem을 넘기지 않습니다."
-              />
-              <div className={styles.layoutPair}>
-                <div className={styles.gridSpecimen}>
-                  <div className={styles.gridDiagram} role="img" aria-label="12열 레이아웃 그리드">
-                    {Array.from({ length: 12 }, (_, index) => <span key={index} />)}
-                    <strong>CONTENT</strong>
+              <ExhibitHeading title="Layout / Shared frame" />
+              <div className={styles.layoutReference}>
+                <div className={styles.layoutFrame}>
+                  <div className={styles.layoutFrameHeader}>
+                    <span>DESKTOP FRAME</span>
+                    <code>100rem max</code>
+                  </div>
+                  <div className={styles.gridDiagram} role="img" aria-label="100rem 컨테이너 안의 12열 그리드와 46rem 읽기 영역">
+                    <div className={styles.gridColumns} aria-hidden="true">
+                      {Array.from({ length: 12 }, (_, index) => <span key={index} />)}
+                    </div>
+                    <div className={styles.readingColumn}>
+                      <span>READING COLUMN</span>
+                      <strong>46rem</strong>
+                    </div>
+                  </div>
+                  <div className={styles.layoutFrameFooter}>
+                    <span>GUTTER · 20–72px</span>
+                    <span>12 COLUMNS</span>
                   </div>
                 </div>
-                <dl className={styles.metricList}>
+                <dl className={styles.layoutMetricGrid}>
                   {layoutStandards.map((item) => (
                     <div key={item.token}>
                       <dt><code>{item.token}</code><span>{item.use}</span></dt>
@@ -335,11 +253,7 @@ export default function DesignSystemPage() {
             </div>
 
             <div id="shape-standard" className={styles.foundationExhibit}>
-              <ExhibitHeading
-                index="F-06"
-                title="Shape / Rule before shadow"
-                description="반복 콘텐츠는 선과 간격으로 구분하고, shadow는 실제로 겹치는 floating surface에만 사용합니다."
-              />
+              <ExhibitHeading title="Shape / Rule before shadow" />
               <div className={`${styles.tokenReferenceGrid} ${styles.shapeReferenceGrid}`}>
                 <article>
                   <h4>Radius</h4>
@@ -392,24 +306,8 @@ export default function DesignSystemPage() {
 
           <section id="components" className={styles.section}>
             <SectionHeader
-              index="02"
-              eyebrow="Components"
-              title="문서와 실제 구현이 같습니다."
-              description="각 시편은 components/ui를 직접 렌더링합니다. 값이 없는 모형이나 route 전용 표현은 Core 컴포넌트로 문서화하지 않습니다."
-            />
-
-            <DefinitionIndex
-              label="COMPONENT REFERENCE"
-              items={[
-                ["standard-actions", "Button"],
-                ["standard-fields", "Input"],
-                ["standard-selection", "Tabs"],
-                ["standard-status", "Badge"],
-                ["standard-feedback", "Empty"],
-                ["standard-links", "Link"],
-                ["standard-data", "Table"],
-                ["standard-overlay", "Dialog"],
-              ]}
+              title="Components"
+              description="프로젝트와 위키에서 사용하는 핵심 UI와 상태를 확인합니다."
             />
 
             <CorePrimitiveStandards />
@@ -417,28 +315,12 @@ export default function DesignSystemPage() {
 
           <section id="behavior" className={styles.section}>
             <SectionHeader
-              index="03"
-              eyebrow="Behavior"
-              title="상태와 reflow까지 기준입니다."
-              description="기본 모양만 맞는 컴포넌트는 완료가 아닙니다. focus·loading·empty·error·reduced motion과 좁은 화면의 정보 순서를 함께 보장합니다."
-            />
-
-            <DefinitionIndex
-              label="BEHAVIOR REFERENCE"
-              items={[
-                ["interaction-standard", "Interaction"],
-                ["access-standard", "Access"],
-                ["motion-standard", "Motion"],
-                ["responsive-standard", "Responsive"],
-              ]}
+              title="Behavior"
+              description="상호작용, 접근성, 모션과 반응형 동작의 공통 규칙입니다."
             />
 
             <article id="interaction-standard" className={styles.behaviorExhibit}>
-              <ExhibitHeading
-                index="B-01"
-                title="Interaction / Core states"
-                description="보이는 변화, timing과 접근성 신호를 하나의 상태 계약으로 확인합니다."
-              />
+              <ExhibitHeading title="Interaction / Core states" />
               <div className={styles.stateTableWrap}>
                 <table className={styles.stateTable}>
                   <caption>Core interaction states</caption>
@@ -453,11 +335,7 @@ export default function DesignSystemPage() {
             </article>
 
             <article id="access-standard" className={styles.behaviorExhibit}>
-              <ExhibitHeading
-                index="B-02"
-                title="Access / Required behavior"
-                description="semantic, focus, form, async와 content를 구현 완료의 필수 조건으로 둡니다."
-              />
+              <ExhibitHeading title="Access / Required behavior" />
               <div className={styles.definitionTableWrap}>
                 <table className={styles.definitionTable}>
                   <caption>Required interface behavior</caption>
@@ -472,11 +350,7 @@ export default function DesignSystemPage() {
             </article>
 
             <article id="motion-standard" className={styles.behaviorExhibit}>
-              <ExhibitHeading
-                index="B-03"
-                title="Motion / Role before duration"
-                description="상태 피드백과 Home의 signature scene을 같은 권한으로 취급하지 않습니다."
-              />
+              <ExhibitHeading title="Motion / Role before duration" />
               <div className={styles.motionMatrix}>
                 <div>
                   {motionStandards.map((item) => (
@@ -490,11 +364,7 @@ export default function DesignSystemPage() {
             </article>
 
             <article id="responsive-standard" className={styles.behaviorExhibit}>
-              <ExhibitHeading
-                index="B-04"
-                title="Responsive / Information order"
-                description="화면이 좁아져도 비교 구조와 다음 행동을 잃지 않도록 reflow 순서를 고정합니다."
-              />
+              <ExhibitHeading title="Responsive / Information order" />
               <div className={styles.definitionTableWrap}>
                 <table className={styles.definitionTable}>
                   <caption>Responsive behavior</caption>
@@ -507,6 +377,27 @@ export default function DesignSystemPage() {
                 </table>
               </div>
             </article>
+
+          </section>
+
+          <section id="patterns" className={styles.section}>
+            <SectionHeader
+              title="Patterns"
+              description="실제 페이지에서 반복 사용하는 UI 조합과 화면 패턴입니다."
+            />
+
+            <div className={`ds-scope ${styles.patternSpecimenScope}`}>
+              <div className="ds-content">
+                <HeroTitleComponentSpecimen />
+                <DocsCodeBlockComponentSpecimen />
+                <AuthDialogComponentSpecimen />
+                <StorySwitcherComponentSpecimen />
+                <ActivityAccordionComponentSpecimen />
+                <AnnualTimelineComponentSpecimen />
+                <ProjectGalleryComponentSpecimen />
+                <TrackGridComponentSpecimen />
+              </div>
+            </div>
 
             <footer className={styles.systemFooter}>
               <div><Library aria-hidden="true" /><span>Reference baseline</span></div>

@@ -2,7 +2,7 @@
 
 import { useParams, useRouter } from "next/navigation"
 import Link from "next/link"
-import { ArrowLeft, ExternalLink, CodeXml as Github, Users, Award, Cpu, BookOpen, Layers } from "lucide-react"
+import { ArrowLeft, ExternalLink, CodeXml as Github, Award, BookOpen } from "lucide-react"
 import { projects } from "@/lib/projects-data"
 import {
   Empty,

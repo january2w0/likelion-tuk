@@ -5,14 +5,22 @@ import { cn } from '@/lib/utils'
 function Table({
   className,
   containerClassName,
+  containerProps,
   ...props
-}: React.ComponentProps<'table'> & { containerClassName?: string }) {
+}: React.ComponentProps<'table'> & {
+  containerClassName?: string
+  containerProps?: Omit<React.ComponentProps<'div'>, 'children'>
+}) {
+  const { className: containerPropsClassName, ...containerRestProps } = containerProps ?? {}
+
   return (
     <div
       data-slot="table-container"
+      {...containerRestProps}
       className={cn(
         'relative w-full touch-pan-x overflow-x-auto overscroll-x-contain [-webkit-overflow-scrolling:touch]',
         containerClassName,
+        containerPropsClassName,
       )}
     >
       <table

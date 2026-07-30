@@ -23,13 +23,7 @@ export function AuthDialogComponentSpecimen() {
   return (
     <section id="auth-dialog-component">
       <ComponentShowcase
-        index="P-03"
         title="Wiki auth gate"
-        description="WikiEditor가 직접 import하는 인증 Dialog입니다. 입력, 오류, 로딩과 제출 흐름까지 production source를 그대로 엽니다."
-        status="IN USE"
-        source="AuthDialog"
-        origin="@/components/wiki/auth-dialog.tsx"
-        contract="open contract · 학번 입력 · 오류 · 로딩 · 인증 제출"
         preview={<AuthDialogLiveTrigger />}
         code={authDialogUsage}
       />

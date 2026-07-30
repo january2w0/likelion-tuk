@@ -55,35 +55,8 @@ export const surfaceColorStandards = [
   },
 ] as const
 
-export const statusColorStandards = [
-  {
-    role: "Information",
-    use: "진행·검토·정보",
-    sheet: { token: "--sys-information", value: "oklch(0.49 0.125 234)", preview: "var(--sys-information-bold)", surface: "var(--sys-sheet)", foreground: "var(--sys-information-bold)", kind: "status" },
-    workbench: { token: "--sys-information-on-dark", value: "oklch(0.78 0.075 215)", preview: "var(--sys-information-on-dark)", surface: "var(--sys-workbench)", foreground: "var(--sys-information-on-dark)", kind: "status" },
-  },
-  {
-    role: "Positive",
-    use: "완료·공개·정상",
-    sheet: { token: "--sys-positive", value: "oklch(0.46 0.115 155)", preview: "var(--sys-positive-bold)", surface: "var(--sys-sheet)", foreground: "var(--sys-positive-bold)", kind: "status" },
-    workbench: { token: "--sys-positive-on-dark", value: "oklch(0.76 0.10 155)", preview: "var(--sys-positive-on-dark)", surface: "var(--sys-workbench)", foreground: "var(--sys-positive-on-dark)", kind: "status" },
-  },
-  {
-    role: "Warning",
-    use: "주의·보완·지연",
-    sheet: { token: "--sys-warning", value: "oklch(0.58 0.125 75)", preview: "var(--sys-warning-bold)", surface: "var(--sys-sheet)", foreground: "var(--sys-warning-bold)", kind: "status" },
-    workbench: { token: "--sys-warning-on-dark", value: "oklch(0.80 0.11 80)", preview: "var(--sys-warning-on-dark)", surface: "var(--sys-workbench)", foreground: "var(--sys-warning-on-dark)", kind: "status" },
-  },
-  {
-    role: "Danger",
-    use: "오류·삭제·위험",
-    sheet: { token: "--sys-danger", value: "oklch(0.55 0.19 27)", preview: "var(--sys-danger-bold)", surface: "var(--sys-sheet)", foreground: "var(--sys-danger-bold)", kind: "status" },
-    workbench: { token: "--sys-danger-on-dark", value: "oklch(0.74 0.15 25)", preview: "var(--sys-danger-on-dark)", surface: "var(--sys-workbench)", foreground: "var(--sys-danger-on-dark)", kind: "status" },
-  },
-] as const
-
 export const typeStandards = [
-  { key: "display", role: "Display", token: "--sys-type-display-*", size: "clamp(4rem, 10vw, 10rem)", weight: "700", leading: "0.82", tracking: "−0.08em", use: "Home hero와 signature scene 전용", sample: "상상을\n코드로." },
+  { key: "display", role: "Display", token: "--sys-type-display-*", size: "clamp(4rem, 10vw, 10rem)", weight: "700", leading: "0.82", tracking: "−0.08em", use: "Home hero와 signature scene 전용", sample: "상상력." },
   { key: "section", role: "Section", token: "--sys-type-section-*", size: "clamp(2.7rem, 5.8vw, 5.6rem)", weight: "700", leading: "1.03", tracking: "−0.06em", use: "에디토리얼 route의 주요 section", sample: "작동하는 결과까지." },
   { key: "title", role: "Title", token: "--sys-type-title-*", size: "clamp(1.75rem, 3vw, 3rem)", weight: "700", leading: "1.10", tracking: "−0.04em", use: "feature·route·large panel 제목", sample: "만들면서 배우는 기록" },
   { key: "heading", role: "Heading", token: "--sys-type-heading-*", size: "1.25rem / 20px", weight: "600", leading: "1.40", tracking: "−0.025em", use: "component·dialog·panel 제목", sample: "프로젝트 공개 상태" },

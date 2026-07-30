@@ -37,7 +37,7 @@
   --destructive: var(--sys-danger);
   --destructive-foreground: oklch(0.95 0 0);
   --border: var(--sys-rule);
-  --input: var(--sys-sheet-muted);
+  --input: var(--sys-rule);
   --ring: var(--sys-focus);
   
   /* Ice/Sky ladder - adjacent cool hues, clear role separation */
@@ -127,7 +127,7 @@
   --destructive: var(--sys-danger);
   --destructive-foreground: oklch(0.98 0.01 24);
   --border: var(--sys-rule-inverse);
-  --input: var(--sys-workbench-strong);
+  --input: var(--sys-rule-inverse);
   --ring: var(--sys-focus);
 
   --chart-1: oklch(0.82 0.08 205);

@@ -1,16 +1,26 @@
 "use client";
 
 import { useState } from "react";
-import { LogIn, X } from "lucide-react";
+import { LogIn, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import {
+  Field,
+  FieldDescription,
+  FieldError,
+  FieldGroup,
+  FieldLabel,
+} from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import {
   Dialog,
+  DialogClose,
   DialogContent,
+  DialogFooter,
   DialogHeader,
   DialogTitle,
   DialogDescription,
 } from "@/components/ui/dialog";
+import { Spinner } from "@/components/ui/spinner";
 import { useAuthStore } from "@/store/auth-store";
 
 type Props = {
@@ -39,7 +49,7 @@ export function AuthDialog({ open, onOpenChange }: Props) {
       const data = await res.json();
 
       if (!res.ok) {
-        setError(data.error ?? "인증에 실패했습니다.");
+        setError(data.error ?? "인증 정보를 확인하지 못했습니다.");
         return;
       }
 
@@ -47,7 +57,7 @@ export function AuthDialog({ open, onOpenChange }: Props) {
       onOpenChange(false);
       setStudentId("");
     } catch {
-      setError("서버 오류가 발생했습니다.");
+      setError("서버에 연결하지 못했습니다. 잠시 후 다시 시도해 주세요.");
     } finally {
       setLoading(false);
     }
@@ -55,34 +65,79 @@ export function AuthDialog({ open, onOpenChange }: Props) {
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-sm bg-card border-border">
-        <DialogHeader>
-          <DialogTitle className="flex items-center gap-2 text-foreground">
-            <LogIn className="size-5 text-primary" />
-            멋사 TUK 회원 인증
-          </DialogTitle>
-          <DialogDescription className="text-muted-foreground">
-            학번을 입력하면 위키 편집 권한이 활성화됩니다.
-          </DialogDescription>
-        </DialogHeader>
-
-        <form onSubmit={handleSubmit} className="space-y-4 mt-2">
-          <div className="space-y-1.5">
-            <label className="text-sm font-medium text-foreground">학번</label>
-            <Input
-              placeholder="예: 2024156040"
-              value={studentId}
-              onChange={(e) => setStudentId(e.target.value)}
-              className="bg-input border-border"
-              disabled={loading}
-              autoFocus
-            />
-            {error && <p className="text-xs text-destructive">{error}</p>}
+      <DialogContent className="overflow-hidden p-0 sm:max-w-md">
+        <form onSubmit={handleSubmit} className="flex flex-col">
+          <div className="border-b border-border px-6 pt-6 pr-14 pb-5">
+            <div className="mb-4 flex items-center gap-2 text-primary [font-size:var(--sys-type-meta-size)] [font-weight:var(--sys-type-meta-weight)] [line-height:var(--sys-type-meta-leading)] [letter-spacing:.08em] [&_svg]:size-4">
+              <ShieldCheck aria-hidden="true" />
+              <span>WIKI ACCESS</span>
+            </div>
+            <DialogHeader>
+              <DialogTitle>위키 편집 권한 확인</DialogTitle>
+              <DialogDescription>
+                한국공학대학교 멋쟁이사자처럼 구성원 학번으로 인증합니다.
+              </DialogDescription>
+            </DialogHeader>
           </div>
 
-          <Button type="submit" className="w-full" disabled={loading || !studentId.trim()}>
-            {loading ? "확인 중..." : "인증하기"}
-          </Button>
+          <div className="px-6 py-5">
+            <FieldGroup className="gap-4">
+              <Field
+                data-invalid={error ? "true" : undefined}
+                data-disabled={loading ? "true" : undefined}
+              >
+                <FieldLabel htmlFor="wiki-auth-student-id">학번</FieldLabel>
+                <Input
+                  id="wiki-auth-student-id"
+                  name="student-id"
+                  inputMode="numeric"
+                  autoComplete="off"
+                  placeholder="예: 2024156040"
+                  value={studentId}
+                  onChange={(event) => {
+                    setStudentId(event.target.value);
+                    if (error) setError("");
+                  }}
+                  aria-invalid={error ? true : undefined}
+                  aria-describedby={
+                    error
+                      ? "wiki-auth-student-id-error"
+                      : "wiki-auth-student-id-description"
+                  }
+                  disabled={loading}
+                  autoFocus
+                />
+                {error ? (
+                  <FieldError id="wiki-auth-student-id-error">{error}</FieldError>
+                ) : (
+                  <FieldDescription id="wiki-auth-student-id-description">
+                    하이픈 없이 숫자만 입력하세요.
+                  </FieldDescription>
+                )}
+              </Field>
+            </FieldGroup>
+          </div>
+
+          <DialogFooter className="border-t border-border bg-muted/50 px-6 py-4">
+            <DialogClose asChild>
+              <Button type="button" variant="outline" disabled={loading}>
+                취소
+              </Button>
+            </DialogClose>
+            <Button type="submit" disabled={loading || !studentId.trim()}>
+              {loading ? (
+                <>
+                  <Spinner data-icon="inline-start" aria-label="인증 중" />
+                  인증 중
+                </>
+              ) : (
+                <>
+                  <LogIn data-icon="inline-start" aria-hidden="true" />
+                  인증하기
+                </>
+              )}
+            </Button>
+          </DialogFooter>
         </form>
       </DialogContent>
     </Dialog>
