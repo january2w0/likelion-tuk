@@ -39,7 +39,7 @@ function DialogOverlay({
     <DialogPrimitive.Overlay
       data-slot="dialog-overlay"
       className={cn(
-        'data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 fixed inset-0 z-50 bg-black/55 supports-backdrop-filter:backdrop-blur-[2px]',
+        'data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 fixed inset-0 z-[var(--sys-z-overlay)] bg-[var(--color-overlay)] duration-[var(--sys-motion-state)] motion-reduce:transition-none',
         className,
       )}
       {...props}
@@ -61,7 +61,7 @@ function DialogContent({
       <DialogPrimitive.Content
         data-slot="dialog-content"
         className={cn(
-          'bg-popover text-popover-foreground data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 fixed top-1/2 left-1/2 z-50 grid w-full max-w-[calc(100%-2rem)] -translate-x-1/2 -translate-y-1/2 gap-4 rounded-[var(--sys-radius-workbench)] border border-border p-6 shadow-2xl duration-200 outline-none sm:max-w-lg',
+          'bg-popover text-popover-foreground data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 fixed top-1/2 left-1/2 z-[var(--sys-z-overlay)] grid max-h-[calc(100dvh-2rem)] w-full max-w-[calc(100%-2rem)] -translate-x-1/2 -translate-y-1/2 gap-4 overflow-y-auto overscroll-contain rounded-[var(--sys-radius-surface)] border border-border p-6 shadow-[var(--sys-shadow-overlay)] duration-[var(--sys-motion-state)] outline-none motion-reduce:transition-none sm:max-w-lg',
           className,
         )}
         {...props}
@@ -75,7 +75,7 @@ function DialogContent({
               size="icon-sm"
               className="absolute top-3 right-3"
             >
-              <XIcon aria-hidden="true" />
+              <XIcon data-icon="inline-start" aria-hidden="true" />
               <span className="sr-only">닫기</span>
             </Button>
           </DialogPrimitive.Close>

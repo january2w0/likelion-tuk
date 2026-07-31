@@ -113,7 +113,6 @@
   --sys-action: var(--sys-brand-bold);
   --sys-action-hover: oklch(0.44 0.16 234);
   --sys-action-subtle: color-mix(in oklab, var(--sys-brand-bold) 9%, transparent);
-  --sys-action-border: color-mix(in oklab, var(--sys-brand-bold) 36%, var(--sys-rule));
   --sys-action-soft: var(--sys-brand-accent);
   --sys-action-ink: var(--sys-brand-on-bold);
   --sys-information-bold: oklch(0.49 0.125 234);
@@ -131,8 +130,8 @@
   --sys-action-on-dark: var(--sys-brand-accent);
   --sys-action-hover-on-dark: oklch(0.90 0.06 213);
   --sys-action-subtle-on-dark: color-mix(in oklab, var(--sys-brand-accent) 10%, transparent);
-  --sys-action-border-on-dark: color-mix(in oklab, var(--sys-brand-accent) 30%, var(--sys-rule-inverse));
   --sys-action-ink-on-dark: var(--sys-brand-on-accent);
+  --sys-focus-on-dark: var(--sys-action-on-dark);
   --sys-information-on-dark: oklch(0.78 0.075 215);
   --sys-positive-on-dark: oklch(0.76 0.10 155);
   --sys-warning-on-dark: oklch(0.80 0.11 80);
@@ -252,14 +251,12 @@
   --sys-action: var(--sys-action-on-dark);
   --sys-action-hover: var(--sys-action-hover-on-dark);
   --sys-action-subtle: var(--sys-action-subtle-on-dark);
-  --sys-action-border: var(--sys-action-border-on-dark);
   --sys-action-soft: var(--sys-brand-accent);
   --sys-action-ink: var(--sys-action-ink-on-dark);
   --sys-information: var(--sys-information-on-dark);
   --sys-positive: var(--sys-positive-on-dark);
   --sys-warning: var(--sys-warning-on-dark);
   --sys-danger: var(--sys-danger-on-dark);
-  --sys-focus: var(--sys-action-on-dark);
 }
 
 :where([data-surface="stage"], [data-surface="workbench"]) {
@@ -276,7 +273,7 @@
   --secondary: var(--sys-action-on-dark);
   --accent: var(--sys-action-subtle-on-dark);
   --accent-foreground: var(--sys-ink-inverse);
-  --ring: var(--sys-action-on-dark);
+  --ring: var(--sys-focus-on-dark);
   --status-information: var(--sys-information-on-dark);
   --status-positive: var(--sys-positive-on-dark);
   --status-warning: var(--sys-warning-on-dark);
@@ -297,7 +294,7 @@
   --secondary: var(--sys-brand-accent);
   --accent: color-mix(in oklab, var(--sys-brand-bold) 9%, transparent);
   --accent-foreground: var(--sys-ink);
-  --ring: var(--color-focus);
+  --ring: var(--sys-focus);
   --destructive: var(--sys-danger-bold);
   --status-information: var(--sys-information-bold);
   --status-positive: var(--sys-positive-bold);

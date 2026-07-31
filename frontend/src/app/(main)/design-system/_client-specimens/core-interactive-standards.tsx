@@ -1,23 +1,10 @@
 "use client";
 
 import * as React from "react";
-import { AlertTriangle, Trash2 } from "lucide-react";
-
-import {
-  AlertDialog,
-  AlertDialogAction,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-  AlertDialogTrigger,
-} from "@/components/ui/alert-dialog";
-import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 
+import { OverlayPreviewFrame } from "../_components/overlay-preview-frame";
 import styles from "../design-system-v2.module.css";
 
 function CoreSelectionDemo() {
@@ -79,32 +66,10 @@ function CoreSelectionDemo() {
 
 function CoreAlertDialogDemo() {
   return (
-    <AlertDialog>
-      <AlertDialogTrigger asChild>
-        <Button type="button" variant="destructive">
-          <Trash2 data-icon="inline-start" aria-hidden="true" /> 프로젝트 삭제
-        </Button>
-      </AlertDialogTrigger>
-      <AlertDialogContent data-surface="sheet">
-        <AlertDialogHeader>
-          <AlertDialogTitle>StudyMate 프로젝트를 삭제할까요?</AlertDialogTitle>
-          <AlertDialogDescription>
-            프로젝트 설명, 공개 이미지 4개와 연결된 활동 기록이 함께 제거됩니다. 이 작업은 되돌릴 수 없습니다.
-          </AlertDialogDescription>
-        </AlertDialogHeader>
-        <div className={styles.dialogImpactList}>
-          <AlertTriangle aria-hidden="true" />
-          <div>
-            <strong>영향 범위</strong>
-            <span>프로젝트 1개 · 이미지 4개 · 활동 기록 18개</span>
-          </div>
-        </div>
-        <AlertDialogFooter>
-          <AlertDialogCancel autoFocus>취소</AlertDialogCancel>
-          <AlertDialogAction variant="destructive">StudyMate 삭제</AlertDialogAction>
-        </AlertDialogFooter>
-      </AlertDialogContent>
-    </AlertDialog>
+    <OverlayPreviewFrame
+      src="/design-system-preview/alert-dialog"
+      title="AlertDialog 실제 동작 미리보기"
+    />
   );
 }
 

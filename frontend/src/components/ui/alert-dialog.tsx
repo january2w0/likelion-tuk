@@ -37,7 +37,7 @@ function AlertDialogOverlay({
     <AlertDialogPrimitive.Overlay
       data-slot="alert-dialog-overlay"
       className={cn(
-        'data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=open]:duration-[var(--sys-motion-state)] data-[state=closed]:duration-[var(--sys-motion-exit)] fixed inset-0 z-[var(--sys-z-overlay)] bg-[var(--color-overlay)] motion-reduce:animate-none',
+        'data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 fixed inset-0 z-[var(--sys-z-overlay)] bg-[var(--color-overlay)] duration-[var(--sys-motion-state)] motion-reduce:transition-none',
         className,
       )}
       {...props}
@@ -55,7 +55,7 @@ function AlertDialogContent({
       <AlertDialogPrimitive.Content
         data-slot="alert-dialog-content"
         className={cn(
-          'bg-background text-foreground data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[state=open]:duration-[var(--sys-motion-state)] data-[state=closed]:duration-[var(--sys-motion-exit)] fixed top-[50%] left-[50%] z-[var(--sys-z-overlay)] grid max-h-[calc(100dvh-2rem)] w-full max-w-[calc(100%-2rem)] translate-x-[-50%] translate-y-[-50%] gap-4 overflow-y-auto overscroll-contain rounded-[var(--sys-radius-surface)] border p-6 shadow-[var(--sys-shadow-overlay)] motion-reduce:animate-none sm:max-w-lg',
+          'bg-popover text-popover-foreground data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 fixed top-1/2 left-1/2 z-[var(--sys-z-overlay)] grid max-h-[calc(100dvh-2rem)] w-full max-w-[calc(100%-2rem)] -translate-x-1/2 -translate-y-1/2 gap-4 overflow-y-auto overscroll-contain rounded-[var(--sys-radius-surface)] border border-border p-6 shadow-[var(--sys-shadow-overlay)] duration-[var(--sys-motion-state)] outline-none motion-reduce:transition-none sm:max-w-lg',
           className,
         )}
         {...props}
@@ -85,7 +85,7 @@ function AlertDialogFooter({
     <div
       data-slot="alert-dialog-footer"
       className={cn(
-        'flex flex-col gap-2 sm:flex-row sm:justify-end',
+        'flex flex-col-reverse gap-2 sm:flex-row sm:justify-end',
         className,
       )}
       {...props}
@@ -137,7 +137,6 @@ function AlertDialogAction({
       data-slot="alert-dialog-action"
       className={cn(
         buttonVariants({ variant, size }),
-        'min-h-11 sm:min-h-9',
         className,
       )}
       {...props}
@@ -157,7 +156,6 @@ function AlertDialogCancel({
       data-slot="alert-dialog-cancel"
       className={cn(
         buttonVariants({ variant, size }),
-        'min-h-11 sm:min-h-9',
         className,
       )}
       {...props}

@@ -51,14 +51,7 @@
 }
 
 .breadcrumb {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.45rem;
   margin-bottom: 2.2rem;
-  color: #52636a;
-  font-family: var(--font-mono);
-  font-size: 0.66rem;
 }
 
 .articleHeader {
@@ -472,38 +465,6 @@
 
 .tocInner { padding: 2.8rem 0.85rem; }
 
-.tocTitle {
-  margin-bottom: 1rem;
-  color: #53656c;
-  font-family: var(--font-mono);
-  font-size: 0.62rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
-
-.tocLink {
-  position: relative;
-  display: block;
-  padding: 0.4rem 0 0.4rem 0.8rem;
-  color: #5e7078;
-  font-size: 0.7rem;
-  line-height: 1.45;
-  transition: color 160ms ease;
-}
-
-.tocLink:hover { color: #a3b5bb; }
-.tocLinkActive { color: var(--docs-text); }
-
-.tocLinkActive::before {
-  content: "";
-  position: absolute;
-  top: 0.55rem;
-  bottom: 0.55rem;
-  left: 0;
-  width: 1px;
-  background: var(--docs-accent);
-}
-
 .prevNext {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -595,7 +556,8 @@
   padding: 0.7rem;
   color: #a8b9bf;
   text-align: left;
-  transition: color 150ms ease, background-color 150ms ease;
+  cursor: pointer;
+  transition: color var(--sys-motion-fast) var(--sys-ease-standard), background-color var(--sys-motion-fast) var(--sys-ease-standard);
 }
 
 .searchResult:hover {

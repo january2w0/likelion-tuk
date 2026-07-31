@@ -117,7 +117,7 @@ export function StorySwitcherComponentSpecimen() {
         previewLayout="wide"
         previewTone="light"
         preview={<HomePreviewSurface surface="sheet"><HomeStorySwitcher stories={stories} /></HomePreviewSurface>}
-        code={'import { HomeStorySwitcher } from "@/app/(main)/design-system/_lab-components/story-switcher"\n\n<HomeStorySwitcher stories={stories} />'}
+        code={'// Experimental preview\n// Public API가 확정되기 전에는 애플리케이션에서 import하지 않습니다.'}
       />
     </section>
   )
@@ -134,7 +134,7 @@ export function ActivityAccordionComponentSpecimen() {
             <HomeActivityAccordion activities={activities} className={styles.labActivityAccordion} />
           </HomePreviewSurface>
         )}
-        code={'import { HomeActivityAccordion } from "@/app/(main)/design-system/_lab-components/activity-accordion"\n\n<HomeActivityAccordion activities={activities} />'}
+        code={'// Experimental preview\n// Public API가 확정되기 전에는 애플리케이션에서 import하지 않습니다.'}
       />
     </section>
   )
@@ -147,7 +147,7 @@ export function AnnualTimelineComponentSpecimen() {
         title="Annual timeline"
         previewLayout="wide"
         preview={<HomePreviewSurface><HomeAnnualTimeline className={styles.timelineSpecimen} year={2026} events={timelineEvents} note="* 연간 일정은 변경될 수 있으며, 해당 시점에 상세 공지 및 가이드가 배포될 예정입니다." /></HomePreviewSurface>}
-        code={'import { HomeAnnualTimeline } from "@/app/(main)/design-system/_lab-components/annual-timeline"\n\n<HomeAnnualTimeline year={2026} events={events} />'}
+        code={'// Experimental preview\n// Public API가 확정되기 전에는 애플리케이션에서 import하지 않습니다.'}
       />
     </section>
   )
@@ -160,7 +160,7 @@ export function ProjectGalleryComponentSpecimen() {
         title="Project gallery"
         previewLayout="wide"
         preview={<HomePreviewSurface><HomeProjectGallery projects={projects} /></HomePreviewSurface>}
-        code={'import { HomeProjectGallery } from "@/app/(main)/design-system/_lab-components/project-gallery"\n\n<HomeProjectGallery projects={projects} />'}
+        code={'// Experimental preview\n// Public API가 확정되기 전에는 애플리케이션에서 import하지 않습니다.'}
       />
     </section>
   )
@@ -173,7 +173,7 @@ export function TrackGridComponentSpecimen() {
         title="Track grid"
         previewLayout="wide"
         preview={<HomePreviewSurface><HomeTrackGrid tracks={tracks} /></HomePreviewSurface>}
-        code={'import { HomeTrackGrid } from "@/app/(main)/design-system/_lab-components/track-grid"\n\n<HomeTrackGrid tracks={tracks} />'}
+        code={'// Experimental preview\n// Public API가 확정되기 전에는 애플리케이션에서 import하지 않습니다.'}
       />
     </section>
   )

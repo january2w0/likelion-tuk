@@ -19,6 +19,7 @@
   border-radius: .45rem;
   color: var(--documentation-muted);
   background: rgba(255, 255, 255, .025);
+  cursor: pointer;
   font-size: .75rem;
   transition: border-color 160ms ease, background-color 160ms ease, color 160ms ease;
 }
@@ -34,6 +35,10 @@
 .itemButton:focus-visible {
   outline: 2px solid var(--documentation-accent);
   outline-offset: 2px;
+}
+
+.itemButton:focus-visible {
+  outline-offset: -2px;
 }
 
 .searchButton kbd {
@@ -54,6 +59,7 @@
   padding: 0 .65rem;
   border-radius: .4rem;
   color: color-mix(in oklab, var(--documentation-muted) 88%, white);
+  cursor: pointer;
   font-size: .77rem;
   transition: color 160ms ease, background-color 160ms ease;
 }
@@ -101,6 +107,7 @@
   padding: .42rem .55rem;
   border-radius: .32rem;
   color: color-mix(in oklab, var(--documentation-muted) 94%, white);
+  cursor: pointer;
   text-align: left;
   font-size: .78rem;
   line-height: 1.35;

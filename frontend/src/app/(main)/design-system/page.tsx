@@ -1,15 +1,16 @@
 import type { CSSProperties } from "react"
 import {
   Code2,
-  FlaskConical,
   LayoutGrid,
   Library,
 } from "lucide-react"
 
 import { CorePrimitiveStandards } from "./_client-specimens/core-primitive-standards"
+import { DesignSystemParticles } from "./_components/design-system-particles"
 import { DesignSystemRail } from "./_components/design-system-rail"
 import {
   breakpointStandards,
+  colorPaletteStandards,
   surfaceColorStandards,
   depthStandards,
   iconStandards,
@@ -35,7 +36,7 @@ import styles from "./design-system-v2.module.css"
 
 const behaviorRequirements = [
   ["Semantics", "행동은 button, 이동은 Link, 데이터 비교는 table을 사용합니다."],
-  ["Focus", "모든 조작 요소는 2px focus-visible outline과 2px offset을 가집니다."],
+  ["Focus", "단일 컨트롤은 2px outline과 2px offset, 복합 필드는 3px group ring을 가집니다."],
   ["Forms", "label·name·autocomplete를 제공하고 오류는 해당 field 바로 뒤에 둡니다."],
   ["Async", "변경 결과는 aria-live, 진행 중 control은 aria-busy로 전달합니다."],
   ["Content", "빈 값, 긴 이름, 좁은 폭에서도 정보와 다음 행동을 잃지 않습니다."],
@@ -43,6 +44,37 @@ const behaviorRequirements = [
 ] as const
 
 type ColorContractValue = (typeof surfaceColorStandards)[number]["sheet" | "workbench"]
+type ColorPaletteFamilyValue = (typeof colorPaletteStandards)[number]
+
+function ColorPaletteFamily({ palette }: { palette: ColorPaletteFamilyValue }) {
+  return (
+    <section className={styles.paletteFamily}>
+      <header className={styles.paletteFamilyHeader}>
+        <div>
+          <h4>{palette.family}</h4>
+          <p>{palette.description}</p>
+        </div>
+      </header>
+      <div className={styles.paletteSwatches}>
+        {palette.colors.map((color) => (
+          <article key={color.token} className={styles.paletteItem}>
+            <div
+              className={styles.paletteColor}
+              style={{ "--palette-color": color.preview } as CSSProperties}
+              role="img"
+              aria-label={`${color.name} 색상 견본`}
+            />
+            <div className={styles.paletteItemMeta}>
+              <strong>{color.name}</strong>
+              <code>{color.token}</code>
+              <small>{color.value}</small>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+  )
+}
 
 function ColorRoleMode({ mode, item }: { mode: "SHEET" | "WORKBENCH"; item: ColorContractValue }) {
   const previewStyle = {
@@ -114,18 +146,45 @@ export default function DesignSystemPage() {
 
         <main id="system-content" className={styles.content}>
           <header className={styles.hero}>
+            <DesignSystemParticles />
             <div className={styles.heroInner}>
               <div className={styles.heroGrid}>
-                <div>
+                <div className={styles.heroCopy}>
                   <h1><span>Design System</span></h1>
-                </div>
-                <div className={styles.heroActions}>
-                  <a href="#foundations" className={styles.primaryLink}>둘러보기</a>
-                  <a href="#patterns" className={styles.secondaryLink}>
-                    <FlaskConical aria-hidden="true" /> Patterns
-                  </a>
+                  <p className={styles.heroLead}>
+                    홈, 문서, 위키와 프로젝트가 같은 언어로 보이고 작동하도록 토큰과 컴포넌트, 행동 규칙을 하나의 계약으로 관리합니다.
+                  </p>
                 </div>
               </div>
+              <section className={styles.systemManifest} aria-label="디자인 시스템 운영 기준">
+                <div className={styles.manifestPrinciple}>
+                  <span>Core principle</span>
+                  <strong>Role over value.</strong>
+                  <p>화면마다 값을 고르지 않고 의미가 있는 역할을 선택합니다.</p>
+                </div>
+                <div className={styles.manifestDetails}>
+                  <div className={styles.manifestSurface}>
+                    <span>Surface system</span>
+                    <div className={styles.surfaceScale} aria-label="Stage, Workbench, Sheet 표면 스케일">
+                      <div><i data-surface="stage" /><small>Stage</small></div>
+                      <div><i data-surface="workbench" /><small>Workbench</small></div>
+                      <div><i data-surface="sheet" /><small>Sheet</small></div>
+                    </div>
+                  </div>
+                  <div className={styles.manifestBuild}>
+                    <span>Implementation</span>
+                    <div><code>--sys-*</code><code>shadcn/ui</code><code>Base UI / Radix UI</code></div>
+                  </div>
+                  <div className={styles.manifestReference}>
+                    <span>Reference logic</span>
+                    <ul>
+                      <li><strong>Atlassian</strong><small>roles</small></li>
+                      <li><strong>Geist</strong><small>density</small></li>
+                      <li><strong>shadcn/ui</strong><small>tokens</small></li>
+                    </ul>
+                  </div>
+                </div>
+              </section>
             </div>
           </header>
 
@@ -160,23 +219,32 @@ export default function DesignSystemPage() {
             </div>
 
             <div id="color-standard" className={styles.foundationExhibit}>
-              <ExhibitHeading title="Color / 역할이 먼저입니다" />
+              <ExhibitHeading title="Color palette" />
 
-              <div className={styles.colorRoleGrid}>
-                {surfaceColorStandards.map((row) => (
-                  <article key={row.role} className={styles.colorRoleCard}>
-                    <header className={styles.colorRoleHeader}>
-                      <div>
-                        <h4>{row.role}</h4>
-                        <p>{row.use}</p>
-                      </div>
-                    </header>
-                    <div className={styles.colorRoleModes}>
-                      <ColorRoleMode mode="SHEET" item={row.sheet} />
-                      <ColorRoleMode mode="WORKBENCH" item={row.workbench} />
-                    </div>
-                  </article>
+              <div className={styles.paletteFamilies}>
+                {colorPaletteStandards.map((palette) => (
+                  <ColorPaletteFamily key={palette.family} palette={palette} />
                 ))}
+              </div>
+
+              <div className={styles.colorRolesSection}>
+                <ExhibitHeading title="Semantic color roles" />
+                <div className={styles.colorRoleGrid}>
+                  {surfaceColorStandards.map((row) => (
+                    <article key={row.role} className={styles.colorRoleCard}>
+                      <header className={styles.colorRoleHeader}>
+                        <div>
+                          <h4>{row.role}</h4>
+                          <p>{row.use}</p>
+                        </div>
+                      </header>
+                      <div className={styles.colorRoleModes}>
+                        <ColorRoleMode mode="SHEET" item={row.sheet} />
+                        <ColorRoleMode mode="WORKBENCH" item={row.workbench} />
+                      </div>
+                    </article>
+                  ))}
+                </div>
               </div>
             </div>
 
@@ -401,7 +469,7 @@ export default function DesignSystemPage() {
 
             <footer className={styles.systemFooter}>
               <div><Library aria-hidden="true" /><span>Reference baseline</span></div>
-              <p>Atlassian · Geist · shadcn/ui · Base UI</p>
+              <p>Atlassian · Geist · shadcn/ui · Base UI / Radix UI</p>
               <div><Code2 aria-hidden="true" /><code>frontend/tokens.css</code></div>
             </footer>
           </section>

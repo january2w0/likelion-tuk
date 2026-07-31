@@ -1,14 +1,22 @@
 "use client"
 
-import { useEffect, useMemo, useRef, useState } from "react"
-import { AnimatePresence, motion } from "framer-motion"
-import { Activity, Blocks, Layers3, Menu, PanelsTopLeft, X } from "lucide-react"
+import { useEffect, useMemo, useState } from "react"
+import { Activity, Blocks, Layers3, Menu, PanelsTopLeft } from "lucide-react"
 import { usePathname, useRouter } from "next/navigation"
 
 import {
   DocumentationSidebar,
   type DocumentationSidebarSection,
 } from "@/components/documentation-sidebar"
+import { Button } from "@/components/ui/button"
+import {
+  Sheet,
+  SheetContent,
+  SheetDescription,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from "@/components/ui/sheet"
 
 import type { DesignSystemNavigationGroup } from "../_data/navigation"
 import styles from "../design-system-v2.module.css"
@@ -40,15 +48,17 @@ export function DesignSystemRail({
   const idsKey = groups
     .flatMap((group) => [group.id, ...group.items.map(({ id }) => id)])
     .join("|")
+  const itemsById = useMemo(
+    () => new Map(groups.flatMap((group) => group.items).map((item) => [item.id, item])),
+    [groups],
+  )
   const [activeId, setActiveId] = useState(
     pathname.startsWith("/design-system/lab") ? "patterns" : (groups[0]?.id ?? ""),
   )
   const [expandedSections, setExpandedSections] = useState<Set<string>>(
-    () => new Set([pathname.startsWith("/design-system/lab") ? "patterns" : "foundations"]),
+    () => new Set(groups.map((group) => group.id)),
   )
   const [mobileOpen, setMobileOpen] = useState(false)
-  const mobileButtonRef = useRef<HTMLButtonElement>(null)
-  const wasMobileOpen = useRef(false)
 
   useEffect(() => {
     const targets = idsKey
@@ -59,22 +69,33 @@ export function DesignSystemRail({
 
     const syncActiveId = () => {
       let nextId = targets[0]?.id ?? ""
+      const atPageEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2
 
-      for (const target of targets) {
-        const bounds = target.getBoundingClientRect()
+      if (atPageEnd) {
+        nextId = targets.at(-1)?.id ?? nextId
+      } else {
+        for (const target of targets) {
+          const bounds = target.getBoundingClientRect()
 
-        if (bounds.top > VIEWPORT_MARKER) break
-        nextId = target.id
+          if (bounds.top > VIEWPORT_MARKER) break
+          nextId = target.id
+        }
       }
 
       setActiveId((currentId) => currentId === nextId ? currentId : nextId)
+      const nextItem = itemsById.get(nextId)
+      if (nextItem && window.location.hash !== `#${nextId}`) {
+        window.history.replaceState(null, "", nextItem.href)
+      }
       const activeGroup = groups.find((group) => (
         group.id === nextId || group.items.some((item) => item.id === nextId)
       ))
       if (activeGroup) {
         setExpandedSections((current) => {
-          if (current.size === 1 && current.has(activeGroup.id)) return current
-          return new Set([activeGroup.id])
+          if (current.has(activeGroup.id)) return current
+          const next = new Set(current)
+          next.add(activeGroup.id)
+          return next
         })
       }
     }
@@ -143,47 +164,19 @@ export function DesignSystemRail({
       window.removeEventListener("resize", scheduleSync)
       window.removeEventListener("hashchange", syncHashTarget)
     }
-  }, [groups, idsKey])
-
-  useEffect(() => {
-    if (!mobileOpen) {
-      if (wasMobileOpen.current) {
-        window.requestAnimationFrame(() => mobileButtonRef.current?.focus())
-        wasMobileOpen.current = false
-      }
-      return
-    }
-
-    wasMobileOpen.current = true
-    const mainContent = document.getElementById("system-content")
-    const previousBodyOverflow = document.body.style.overflow
-
-    document.body.style.overflow = "hidden"
-    mainContent?.setAttribute("inert", "")
-    mainContent?.setAttribute("aria-hidden", "true")
-
-    const closeOnEscape = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setMobileOpen(false)
-    }
-
-    window.addEventListener("keydown", closeOnEscape)
-    return () => {
-      document.body.style.overflow = previousBodyOverflow
-      mainContent?.removeAttribute("inert")
-      mainContent?.removeAttribute("aria-hidden")
-      window.removeEventListener("keydown", closeOnEscape)
-    }
-  }, [mobileOpen])
+  }, [groups, idsKey, itemsById])
 
   const toggleSection = (id: string) => {
     setExpandedSections((current) => {
-      if (current.size === 1 && current.has(id)) return new Set()
-      return new Set([id])
+      const next = new Set(current)
+      if (next.has(id)) next.delete(id)
+      else next.add(id)
+      return next
     })
   }
 
   const selectItem = (id: string) => {
-    const item = groups.flatMap((group) => group.items).find((candidate) => candidate.id === id)
+    const item = itemsById.get(id)
     if (!item) return
 
     const [targetPath] = item.href.split("#")
@@ -207,31 +200,33 @@ export function DesignSystemRail({
 
   return (
     <>
-      <div className={styles.mobileRailToolbar}>
-        <button
-          ref={mobileButtonRef}
-          type="button"
-          className={styles.mobileRailButton}
-          onClick={() => setMobileOpen((open) => !open)}
-          aria-label={mobileOpen ? "디자인 시스템 메뉴 닫기" : "디자인 시스템 메뉴 열기"}
-          aria-expanded={mobileOpen}
-          aria-controls="design-system-mobile-navigation"
-        >
-          {mobileOpen ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
-          <span>{mobileOpen ? "목차 닫기" : "목차"}</span>
-        </button>
-      </div>
+      <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
+        <div className={styles.mobileRailToolbar}>
+          <SheetTrigger asChild>
+            <Button
+              type="button"
+              variant="ghost"
+              size="touch"
+              className={styles.mobileRailButton}
+              aria-label="디자인 시스템 목차 열기"
+            >
+              <Menu data-icon="inline-start" aria-hidden="true" />
+              <span>목차</span>
+            </Button>
+          </SheetTrigger>
+        </div>
 
-      <AnimatePresence>
-        {mobileOpen ? (
-          <motion.aside
-            id="design-system-mobile-navigation"
-            className={styles.mobileRailSidebar}
-            aria-label="디자인 시스템 모바일 목차"
-            initial={{ opacity: 0, y: -12 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-          >
+        <SheetContent
+          id="design-system-mobile-navigation"
+          side="left"
+          className={styles.mobileRailSheet}
+          aria-label="디자인 시스템 모바일 목차"
+        >
+          <SheetHeader className="sr-only">
+            <SheetTitle>디자인 시스템 목차</SheetTitle>
+            <SheetDescription>Foundations, Components, Behavior, Patterns로 이동합니다.</SheetDescription>
+          </SheetHeader>
+          <div className={styles.mobileRailSidebar}>
             <DocumentationSidebar
               sections={sections}
               expandedSections={expandedSections}
@@ -239,9 +234,9 @@ export function DesignSystemRail({
               onToggle={toggleSection}
               onSelect={selectItem}
             />
-          </motion.aside>
-        ) : null}
-      </AnimatePresence>
+          </div>
+        </SheetContent>
+      </Sheet>
 
       <aside className={styles.rail} aria-label="디자인 시스템 목차">
         <DocumentationSidebar

@@ -12,7 +12,7 @@ body:has(.ds-scope) {
   --muted-foreground: var(--sys-ink-inverse-muted);
   --border: var(--sys-rule-inverse);
   --input: var(--sys-rule-inverse);
-  --ring: var(--sys-action-on-dark);
+  --ring: var(--sys-focus-on-dark);
   --primary: var(--sys-action-on-dark);
   --primary-foreground: var(--sys-action-ink-on-dark);
   --secondary: var(--sys-brand-accent);
@@ -348,7 +348,7 @@ body:has(.ds-scope) {
 .ds-showcase-frame {
   min-width: 0;
   overflow: hidden;
-  border: var(--sys-rule-hair) solid var(--border);
+  border-block: var(--sys-rule-hair) solid var(--border);
   border-radius: var(--sys-radius-workbench);
   background: var(--sys-workbench);
 }
@@ -433,18 +433,26 @@ body:has(.ds-scope) {
   padding: clamp(var(--sys-space-4), 2.4vw, var(--sys-space-6));
 }
 
+.ds-overlay-preview-frame {
+  display: block;
+  width: 100%;
+  min-height: 22rem;
+  border: 0;
+  background: var(--sys-workbench);
+}
+
 .ds-showcase-code {
   min-height: 0;
   padding: var(--sys-space-5);
   border-top: var(--sys-rule-hair) solid var(--border);
-  background: var(--sys-workbench-strong);
+  background: var(--sys-stage);
 }
 
 .ds-showcase-contract {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   margin: 0;
-  border-block: var(--sys-rule-hair) solid var(--border);
+  border: var(--sys-rule-hair) solid var(--border);
   background: transparent;
 }
 
@@ -761,7 +769,7 @@ body:has(.ds-scope) {
 }
 
 .ds-live-component-stage[data-component="hero-title"] #hero-title {
-  width: min(calc(100% - var(--sys-space-16)), 60rem);
+  width: min(calc(100% - var(--sys-space-16) - var(--sys-space-16)), 60rem);
   margin: 0;
 }
 

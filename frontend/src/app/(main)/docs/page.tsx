@@ -7,7 +7,6 @@ import {
   ArrowRight,
   BookOpen,
   Check,
-  ChevronRight,
   Code2,
   Copy,
   Database,
@@ -29,7 +28,16 @@ import {
 
 import { cn } from "@/lib/utils"
 import { DocumentationSidebar } from "@/components/documentation-sidebar"
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+} from "@/components/ui/breadcrumb"
 import { DocsCodeBlock } from "@/components/ui/docs-code-block"
+import { OnThisPage } from "@/components/ui/on-this-page"
 
 import styles from "./docs.module.css"
 
@@ -543,9 +551,15 @@ export default function DocsPage() {
               exit={{ opacity: 0, y: -6 }}
               transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
             >
-              <div className={styles.breadcrumb}>
-                <span>문서</span><ChevronRight size={11} /><span>{selectedMeta.sectionTitle.toUpperCase()}</span><ChevronRight size={11} /><span className="text-[#a8bbc1]">{selectedMeta.title}</span>
-              </div>
+              <Breadcrumb className={styles.breadcrumb}>
+                <BreadcrumbList>
+                  <BreadcrumbItem><BreadcrumbLink href="/docs">문서</BreadcrumbLink></BreadcrumbItem>
+                  <BreadcrumbSeparator />
+                  <BreadcrumbItem><BreadcrumbLink href="/docs">{selectedMeta.sectionTitle}</BreadcrumbLink></BreadcrumbItem>
+                  <BreadcrumbSeparator />
+                  <BreadcrumbItem><BreadcrumbPage>{selectedMeta.title}</BreadcrumbPage></BreadcrumbItem>
+                </BreadcrumbList>
+              </Breadcrumb>
               <header className={styles.articleHeader}>
                 <h1>{entry.title}</h1>
                 <p>{entry.subtitle}</p>
@@ -580,25 +594,12 @@ export default function DocsPage() {
         </main>
 
         <aside className={styles.toc}>
-          <div className={styles.tocInner}>
-            <div className={styles.tocTitle}>On this page</div>
-            <nav>
-              {entry.headings.map((heading) => (
-                <a
-                  key={heading.id}
-                  href={`#${heading.id}`}
-                  className={cn(styles.tocLink, activeHeading === heading.id && styles.tocLinkActive, heading.level === 3 && "pl-5")}
-                  aria-current={activeHeading === heading.id ? "location" : undefined}
-                  onClick={(event) => {
-                    event.preventDefault()
-                    scrollToHeading(heading.id)
-                  }}
-                >
-                  {heading.title}
-                </a>
-              ))}
-            </nav>
-          </div>
+          <OnThisPage
+            className={styles.tocInner}
+            items={entry.headings.map((heading) => ({ id: heading.id, label: heading.title, level: heading.level }))}
+            activeId={activeHeading}
+            onItemSelect={scrollToHeading}
+          />
         </aside>
       </div>
 

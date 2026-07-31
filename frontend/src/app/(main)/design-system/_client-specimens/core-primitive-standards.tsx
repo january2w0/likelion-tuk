@@ -14,6 +14,15 @@ import {
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import {
+  Breadcrumb,
+  BreadcrumbEllipsis,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+} from "@/components/ui/breadcrumb";
 import { DocsCodeBlock } from "@/components/ui/docs-code-block";
 import {
   Empty,
@@ -30,6 +39,7 @@ import {
   FieldLabel,
 } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
+import { OnThisPage } from "@/components/ui/on-this-page";
 import { SearchField } from "@/components/ui/search-field";
 import { Spinner } from "@/components/ui/spinner";
 import { StatusBadge } from "@/components/ui/status-badge";
@@ -136,21 +146,62 @@ import { TextLink } from "@/components/ui/text-link"
   기술 문서 <ArrowRight aria-hidden="true" />
 </TextLink>`;
 
+const breadcrumbUsageCode = `import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+} from "@/components/ui/breadcrumb"
+
+<Breadcrumb>
+  <BreadcrumbList>
+    <BreadcrumbItem><BreadcrumbLink href="/docs">문서</BreadcrumbLink></BreadcrumbItem>
+    <BreadcrumbSeparator />
+    <BreadcrumbItem><BreadcrumbLink href="/docs">시작하기</BreadcrumbLink></BreadcrumbItem>
+    <BreadcrumbSeparator />
+    <BreadcrumbItem><BreadcrumbPage>소개</BreadcrumbPage></BreadcrumbItem>
+  </BreadcrumbList>
+</Breadcrumb>`;
+
+const onThisPageUsageCode = `import { OnThisPage } from "@/components/ui/on-this-page"
+
+<OnThisPage
+  items={[
+    { id: "role", label: "문서의 역할" },
+    { id: "tracks", label: "4개의 트랙" },
+    { id: "usage", label: "사용 방법" },
+  ]}
+  activeId="role"
+/>`;
+
 const tableUsageCode = `import {
   Table,
   TableBody,
+  TableCaption,
   TableCell,
   TableHead,
   TableHeader,
   TableRow,
 } from "@/components/ui/table"
+import { StatusBadge } from "@/components/ui/status-badge"
 
 <Table>
+  <TableCaption>최근 업데이트 순 · 3개 프로젝트</TableCaption>
   <TableHeader>
-    <TableRow><TableHead>프로젝트</TableHead><TableHead>상태</TableHead></TableRow>
+    <TableRow>
+      <TableHead>프로젝트</TableHead>
+      <TableHead>상태</TableHead>
+      <TableHead className="text-right">업데이트</TableHead>
+    </TableRow>
   </TableHeader>
   <TableBody>
-    <TableRow><TableCell>StudyMate</TableCell><TableCell>공개</TableCell></TableRow>
+    <TableRow interactive>
+      <TableCell>StudyMate</TableCell>
+      <TableCell><StatusBadge tone="positive">공개</StatusBadge></TableCell>
+      <TableCell className="text-right tabular-nums">07.27</TableCell>
+    </TableRow>
   </TableBody>
 </Table>`;
 
@@ -173,7 +224,9 @@ const dialogUsageCode = `import {
   <AlertDialogContent>
     <AlertDialogHeader>
       <AlertDialogTitle>StudyMate 프로젝트를 삭제할까요?</AlertDialogTitle>
-      <AlertDialogDescription>이 작업은 되돌릴 수 없습니다.</AlertDialogDescription>
+      <AlertDialogDescription>
+        공개 이미지 4개와 활동 기록 18개가 함께 제거됩니다. 이 작업은 되돌릴 수 없습니다.
+      </AlertDialogDescription>
     </AlertDialogHeader>
     <AlertDialogFooter>
       <AlertDialogCancel>취소</AlertDialogCancel>
@@ -303,6 +356,27 @@ export function CorePrimitiveStandards() {
               </div>
             ))}
           </div>
+          <details className={`${styles.specimenDisclosure} ${styles.variantDisclosure}`}>
+            <summary>
+              <ChevronRight aria-hidden="true" />
+              <span>위계 선택 기준</span>
+            </summary>
+            <div className={styles.variantContractList}>
+              {buttonVariantStandards.map((item) => (
+                <article key={item.api}>
+                  <div>
+                    <strong>{item.variant}</strong>
+                    <code>{item.api}</code>
+                  </div>
+                  <p>{item.use}</p>
+                  <dl>
+                    <div><dt>REST</dt><dd>{item.rest}</dd></div>
+                    <div><dt>HOVER</dt><dd>{item.hover}</dd></div>
+                  </dl>
+                </article>
+              ))}
+            </div>
+          </details>
         </div>
 
         <div className={styles.controlScale} data-surface="workbench">
@@ -328,32 +402,31 @@ export function CorePrimitiveStandards() {
               </div>
             ))}
           </div>
+          <details className={`${styles.specimenDisclosure} ${styles.variantDisclosure}`}>
+            <summary>
+              <ChevronRight aria-hidden="true" />
+              <span>크기 규격</span>
+            </summary>
+            <div className={styles.sizeContractList}>
+              {buttonSizeStandards.map((item) => (
+                <article key={item.api}>
+                  <div>
+                    <strong>{item.size}</strong>
+                    <code>{item.api}</code>
+                  </div>
+                  <p>{item.use}</p>
+                  <dl>
+                    <div><dt>HEIGHT</dt><dd>{item.height}</dd></div>
+                    <div><dt>TYPE</dt><dd>{item.type} · {item.weight}</dd></div>
+                    <div><dt>INSET</dt><dd>{item.padding}</dd></div>
+                    <div><dt>GAP</dt><dd>{item.gap}</dd></div>
+                    <div><dt>ICON</dt><dd>{item.icon}</dd></div>
+                  </dl>
+                </article>
+              ))}
+            </div>
+          </details>
         </div>
-
-        <details className={styles.specimenDisclosure}>
-          <summary>
-            <ChevronRight aria-hidden="true" />
-            <span>크기 규격</span>
-          </summary>
-          <div className={styles.sizeContractList}>
-            {buttonSizeStandards.map((item) => (
-              <article key={item.api}>
-                <div>
-                  <strong>{item.size}</strong>
-                  <code>{item.api}</code>
-                </div>
-                <p>{item.use}</p>
-                <dl>
-                  <div><dt>HEIGHT</dt><dd>{item.height}</dd></div>
-                  <div><dt>TYPE</dt><dd>{item.type} · {item.weight}</dd></div>
-                  <div><dt>INSET</dt><dd>{item.padding}</dd></div>
-                  <div><dt>GAP</dt><dd>{item.gap}</dd></div>
-                  <div><dt>ICON</dt><dd>{item.icon}</dd></div>
-                </dl>
-              </article>
-            ))}
-          </div>
-        </details>
 
         <div className={styles.stateActionRail} data-surface="workbench">
           <span>REQUIRED STATES</span>
@@ -362,38 +435,16 @@ export function CorePrimitiveStandards() {
             <Spinner data-icon="inline-start" aria-label="저장 중" /> 저장 중…
           </Button>
           <Button type="button" size="icon-sm" variant="outline" aria-label="검색">
-            <Search aria-hidden="true" />
+            <Search data-icon="inline-start" aria-hidden="true" />
           </Button>
         </div>
-
-        <details className={styles.specimenDisclosure}>
-          <summary>
-            <ChevronRight aria-hidden="true" />
-            <span>위계 선택 기준</span>
-          </summary>
-          <div className={styles.variantContractList}>
-            {buttonVariantStandards.map((item) => (
-              <article key={item.api}>
-                <div>
-                  <strong>{item.variant}</strong>
-                  <code>{item.api}</code>
-                </div>
-                <p>{item.use}</p>
-                <dl>
-                  <div><dt>REST</dt><dd>{item.rest}</dd></div>
-                  <div><dt>HOVER</dt><dd>{item.hover}</dd></div>
-                </dl>
-              </article>
-            ))}
-          </div>
-        </details>
 
         <SpecValueRail items={[
           ["Radius", "0px"],
           ["Gap", "4 / 6 / 8px"],
           ["Icon", "12 / 14 / 16px"],
-          ["Focus", "3px ring"],
-          ["Motion", "150ms"],
+          ["Focus", "2px + 2px"],
+          ["Motion", "150ms · translateY(1px)"],
         ]} />
       </article>
 
@@ -454,7 +505,7 @@ export function CorePrimitiveStandards() {
           ["Inset X", "12px"],
           ["Type", "14/20 · mobile 16/24"],
           ["Meta", "12 / 16 · 400–600"],
-          ["Border / radius", "1px / 0px"],
+          ["Border · radius · focus", "1px · 0px · 3px ring"],
         ]} />
       </article>
 
@@ -600,15 +651,87 @@ export function CorePrimitiveStandards() {
         ]} />
       </article>
 
+      <article id="standard-breadcrumb" className={styles.primitiveSpecimen}>
+        <SpecimenHeader title="Navigation / Breadcrumb" />
+        <div className={styles.surfaceSpecimenPair}>
+          <SurfaceExample mode="WORKBENCH" detail="상위 경로는 링크 · 현재 위치는 텍스트">
+            <Breadcrumb>
+              <BreadcrumbList>
+                <BreadcrumbItem><BreadcrumbLink href="/docs">문서</BreadcrumbLink></BreadcrumbItem>
+                <BreadcrumbSeparator />
+                <BreadcrumbItem><BreadcrumbLink href="/docs">시작하기</BreadcrumbLink></BreadcrumbItem>
+                <BreadcrumbSeparator />
+                <BreadcrumbItem><BreadcrumbPage>소개</BreadcrumbPage></BreadcrumbItem>
+              </BreadcrumbList>
+            </Breadcrumb>
+          </SurfaceExample>
+          <SurfaceExample mode="SHEET" detail="긴 경로는 중간 단계를 접어 유지">
+            <Breadcrumb>
+              <BreadcrumbList>
+                <BreadcrumbItem><BreadcrumbLink href="/projects">프로젝트</BreadcrumbLink></BreadcrumbItem>
+                <BreadcrumbSeparator />
+                <BreadcrumbItem><BreadcrumbEllipsis /></BreadcrumbItem>
+                <BreadcrumbSeparator />
+                <BreadcrumbItem><BreadcrumbPage>활동 기록</BreadcrumbPage></BreadcrumbItem>
+              </BreadcrumbList>
+            </Breadcrumb>
+          </SurfaceExample>
+        </div>
+        <SpecimenCodeDisclosure filename="docs-breadcrumb.tsx" code={breadcrumbUsageCode} />
+        <SpecValueRail items={[
+          ["Semantics", "nav > ol"],
+          ["Current", "aria-current=page"],
+          ["Separator", "presentation"],
+          ["Type", "12.48 / 16.85 · 400"],
+          ["Focus", "2px + 2px"],
+        ]} />
+      </article>
+
+      <article id="standard-on-this-page" className={styles.primitiveSpecimen}>
+        <SpecimenHeader title="Navigation / On this page" />
+        <div className={styles.surfaceSpecimenPair}>
+          <SurfaceExample mode="WORKBENCH" detail="현재 섹션은 선과 텍스트로 함께 표시">
+            <OnThisPage
+              className="max-w-64"
+              items={[
+                { id: "role", label: "문서의 역할" },
+                { id: "tracks", label: "4개의 트랙" },
+                { id: "usage", label: "사용 방법" },
+                { id: "flow", label: "학습 플로우" },
+              ]}
+              activeId="role"
+            />
+          </SurfaceExample>
+          <SurfaceExample mode="SHEET" detail="하위 제목은 한 단계 들여쓰기">
+            <OnThisPage
+              className="max-w-64"
+              title="Page outline"
+              items={[
+                { id: "foundation", label: "Foundation" },
+                { id: "practice", label: "Practice", level: 3 },
+                { id: "collaboration", label: "Collaboration", level: 3 },
+                { id: "ship", label: "Ship" },
+              ]}
+              activeId="practice"
+            />
+          </SurfaceExample>
+        </div>
+        <SpecimenCodeDisclosure filename="docs-page-outline.tsx" code={onThisPageUsageCode} />
+        <SpecValueRail items={[
+          ["Semantics", "nav > ol"],
+          ["Current", "aria-current=location"],
+          ["Levels", "2 / 3"],
+          ["Type", "12.48 / 16.85 · 400"],
+          ["Focus", "2px + 2px"],
+        ]} />
+      </article>
+
       <article id="standard-data" className={styles.primitiveSpecimen}>
         <SpecimenHeader
-          title="Data / Structured Table"
+          title="Data / Table"
         />
         <div className={`${styles.standardTableWrap} ${styles.sheetControlScope}`} data-surface="sheet">
-          <div className={styles.tableScenarioHeader}>
-            <div><span>PROJECT INDEX</span><strong>공개 상태와 담당 파트</strong></div>
-            <TextLink href="/projects">전체 프로젝트 <ArrowRight aria-hidden="true" /></TextLink>
-          </div>
+          <SurfaceLabel mode="SHEET / TABLE" detail="명사형 열 · 행 hover · 숫자 정렬" />
           <Table
             containerClassName={styles.standardTableContainer}
             containerProps={{
@@ -617,37 +740,37 @@ export function CorePrimitiveStandards() {
               "aria-label": "프로젝트 표 가로 스크롤 영역",
             }}
           >
-            <TableCaption>프로젝트 공개 상태 · 최근 업데이트 순 · 총 3개</TableCaption>
+            <TableCaption>최근 업데이트 순 · 3개 프로젝트</TableCaption>
             <TableHeader>
               <TableRow>
                 <TableHead scope="col">프로젝트</TableHead>
                 <TableHead scope="col">상태</TableHead>
                 <TableHead scope="col">파트</TableHead>
                 <TableHead scope="col" className="text-right">업데이트</TableHead>
-                <TableHead scope="col" className="text-right">이동</TableHead>
+                <TableHead scope="col" className="text-right"><span className={styles.visuallyHidden}>이동</span></TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
               <TableRow interactive>
-                <TableCell><div className={styles.tablePrimaryCell}><strong>StudyMate</strong><span>학습 패턴을 분석해 개인별 계획과 피드백을 제안합니다.</span></div></TableCell>
+                <TableCell className={styles.tableEntityCell}><strong>StudyMate</strong></TableCell>
                 <TableCell><StatusBadge tone="positive">공개</StatusBadge></TableCell>
-                <TableCell>Frontend</TableCell>
+                <TableCell><Badge variant="neutral">Frontend</Badge></TableCell>
                 <TableCell className="text-right font-mono text-xs tabular-nums"><time dateTime="2026-07-27">07.27</time></TableCell>
-                <TableCell className="text-right"><TextLink href="/projects" mode="inline">열기 <ArrowUpRight aria-hidden="true" /></TextLink></TableCell>
+                <TableCell className="text-right"><TextLink href="/projects" mode="inline">상세 <ArrowUpRight aria-hidden="true" /></TextLink></TableCell>
               </TableRow>
               <TableRow interactive>
-                <TableCell><div className={styles.tablePrimaryCell}><strong>CampusEats — 교내 주문과 배달 상태를 한 화면에서 연결</strong><span>긴 이름도 다음 열을 밀어내지 않고 셀 안에서 줄바꿈합니다.</span></div></TableCell>
+                <TableCell className={styles.tableEntityCell}><strong>CampusEats</strong></TableCell>
                 <TableCell><StatusBadge tone="information">검토 중</StatusBadge></TableCell>
-                <TableCell>Product</TableCell>
+                <TableCell><Badge variant="neutral">Product</Badge></TableCell>
                 <TableCell className="text-right font-mono text-xs tabular-nums"><time dateTime="2026-07-25">07.25</time></TableCell>
-                <TableCell className="text-right"><TextLink href="/projects" mode="inline">열기 <ArrowUpRight aria-hidden="true" /></TextLink></TableCell>
+                <TableCell className="text-right"><TextLink href="/projects" mode="inline">상세 <ArrowUpRight aria-hidden="true" /></TextLink></TableCell>
               </TableRow>
               <TableRow interactive>
-                <TableCell><div className={styles.tablePrimaryCell}><strong>Session Archive</strong><span>세션 자료와 발표 기록을 기수별로 정리합니다.</span></div></TableCell>
+                <TableCell className={styles.tableEntityCell}><strong>Session Archive</strong></TableCell>
                 <TableCell><StatusBadge tone="warning">보완 필요</StatusBadge></TableCell>
-                <TableCell>Backend</TableCell>
+                <TableCell><Badge variant="neutral">Backend</Badge></TableCell>
                 <TableCell className="text-right font-mono text-xs tabular-nums"><time dateTime="2026-07-18">07.18</time></TableCell>
-                <TableCell className="text-right"><TextLink href="/projects" mode="inline">열기 <ArrowUpRight aria-hidden="true" /></TextLink></TableCell>
+                <TableCell className="text-right"><TextLink href="/projects" mode="inline">상세 <ArrowUpRight aria-hidden="true" /></TextLink></TableCell>
               </TableRow>
             </TableBody>
           </Table>
@@ -665,36 +788,21 @@ export function CorePrimitiveStandards() {
 
       <article id="standard-overlay" className={styles.primitiveSpecimen}>
         <SpecimenHeader
-          title="Overlay / Confirmation"
+          title="Dialog / Alert dialog"
         />
-        <div className={styles.overlayDemo}>
-          <section className={`${styles.dialogRecordCard} ${styles.sheetControlScope}`} data-surface="sheet">
-            <SurfaceLabel mode="DANGER ZONE" detail="실제 대상과 영향 범위" />
-            <div className={styles.dialogRecordBody}>
-              <div><span>PROJECT / 01</span><StatusBadge tone="positive">공개</StatusBadge></div>
-              <h4>StudyMate</h4>
-              <p>프로젝트 설명, 공개 이미지와 연결된 활동 기록이 있습니다.</p>
-              <dl><div><dt>이미지</dt><dd>4개</dd></div><div><dt>활동 기록</dt><dd>18개</dd></div></dl>
-              <CoreAlertDialogDemo />
-            </div>
-          </section>
-          <aside className={styles.dialogContract}>
-            <span className={styles.primitiveBlockLabel}>VISIBLE CONTRACT</span>
-            <ol>
-              <li><span>01</span><p>제목에서 대상을 다시 말함</p></li>
-              <li><span>02</span><p>삭제되는 범위를 구체적으로 표시</p></li>
-              <li><span>03</span><p>안전한 취소를 먼저 focus</p></li>
-              <li><span>04</span><p>“확인” 대신 실행 행동을 label로 사용</p></li>
-            </ol>
-          </aside>
+        <div className={`${styles.dialogSpecimenCanvas} ${styles.workbenchControlScope}`} data-surface="workbench">
+          <SurfaceLabel mode="ALERT DIALOG" detail="되돌릴 수 없는 작업에만 사용" />
+          <div className={styles.dialogSpecimenStage}>
+            <CoreAlertDialogDemo />
+          </div>
         </div>
         <SpecimenCodeDisclosure filename="delete-project.tsx" code={dialogUsageCode} />
         <SpecValueRail items={[
-          ["Max width", "512px"],
-          ["Padding / gap", "24 / 16px"],
-          ["Backdrop", "72%"],
-          ["Action", "44px compact"],
-          ["Enter / exit", "260 / 210ms"],
+          ["Pattern", "AlertDialog"],
+          ["Use", "되돌릴 수 없는 작업"],
+          ["First focus", "취소"],
+          ["Action label", "대상 + 삭제"],
+          ["Surface", "Dialog 공통"],
         ]} />
       </article>
     </div>

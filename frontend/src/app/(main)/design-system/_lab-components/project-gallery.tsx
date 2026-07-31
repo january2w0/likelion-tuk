@@ -27,6 +27,7 @@ export function HomeProjectGallery({ projects }: { projects: HomeProjectItem[] }
   const cardRefs = useRef<Array<HTMLElement | null>>([])
   const activeIndexRef = useRef(0)
   const pendingIndexRef = useRef<number | null>(null)
+  const filterFrameRef = useRef(0)
   const visibleProjects = useMemo(
     () => projects.filter(
       (project) => activeFilter === "ALL" || project.cohort === activeFilter,
@@ -150,12 +151,18 @@ export function HomeProjectGallery({ projects }: { projects: HomeProjectItem[] }
     }
   }, [visibleProjects.length])
 
+  useEffect(() => () => {
+    window.cancelAnimationFrame(filterFrameRef.current)
+  }, [])
+
   const selectFilter = (filter: string) => {
     setActiveFilter(filter)
     pendingIndexRef.current = 0
     activeIndexRef.current = 0
     setActiveIndex(0)
-    requestAnimationFrame(() => {
+    window.cancelAnimationFrame(filterFrameRef.current)
+    filterFrameRef.current = window.requestAnimationFrame(() => {
+      filterFrameRef.current = 0
       railRef.current?.scrollTo({ left: 0, behavior: prefersReducedMotion() ? "auto" : "smooth" })
     })
   }

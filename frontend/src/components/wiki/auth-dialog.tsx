@@ -26,9 +26,10 @@ import { useAuthStore } from "@/store/auth-store";
 type Props = {
   open: boolean;
   onOpenChange: (open: boolean) => void;
+  modal?: boolean;
 };
 
-export function AuthDialog({ open, onOpenChange }: Props) {
+export function AuthDialog({ open, onOpenChange, modal = true }: Props) {
   const [studentId, setStudentId] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
@@ -64,7 +65,7 @@ export function AuthDialog({ open, onOpenChange }: Props) {
   }
 
   return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
+    <Dialog open={open} onOpenChange={onOpenChange} modal={modal}>
       <DialogContent className="overflow-hidden p-0 sm:max-w-md">
         <form onSubmit={handleSubmit} className="flex flex-col">
           <div className="border-b border-border px-6 pt-6 pr-14 pb-5">
@@ -89,9 +90,9 @@ export function AuthDialog({ open, onOpenChange }: Props) {
                 <FieldLabel htmlFor="wiki-auth-student-id">학번</FieldLabel>
                 <Input
                   id="wiki-auth-student-id"
-                  name="student-id"
+                  name="studentId"
                   inputMode="numeric"
-                  autoComplete="off"
+                  autoComplete="username"
                   placeholder="예: 2024156040"
                   value={studentId}
                   onChange={(event) => {
@@ -105,7 +106,6 @@ export function AuthDialog({ open, onOpenChange }: Props) {
                       : "wiki-auth-student-id-description"
                   }
                   disabled={loading}
-                  autoFocus
                 />
                 {error ? (
                   <FieldError id="wiki-auth-student-id-error">{error}</FieldError>

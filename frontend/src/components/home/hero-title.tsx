@@ -1,6 +1,6 @@
 ﻿"use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import styles from "./home.module.css";
 
 const heroAccent = "코드로 바꾸는";
@@ -22,35 +22,57 @@ const typingFrames = [
 ];
 
 export function HeroTitle() {
+  const titleRef = useRef<HTMLHeadingElement>(null);
   const [typedAccent, setTypedAccent] = useState("");
   const [introStarted, setIntroStarted] = useState(false);
 
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      const timer = window.setTimeout(() => {
+    const title = titleRef.current;
+    if (!title) return;
+
+    let started = false;
+    let timers: number[] = [];
+
+    const startIntro = () => {
+      if (started) return;
+      started = true;
+
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
         setTypedAccent(heroAccent);
         setIntroStarted(true);
-      }, 0);
-      return () => window.clearTimeout(timer);
-    }
+        return;
+      }
 
-    const timers = typingFrames.map((frame, index) => (
-      window.setTimeout(
+      timers = typingFrames.map((frame, index) => window.setTimeout(
         () => {
           if (index === 0) setIntroStarted(true);
           setTypedAccent(frame);
         },
         120 + index * 70,
-      )
-    ));
+      ));
+    };
+
+    if (!("IntersectionObserver" in window)) {
+      startIntro();
+      return () => timers.forEach((timer) => window.clearTimeout(timer));
+    }
+
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry?.isIntersecting) return;
+      observer.disconnect();
+      startIntro();
+    });
+    observer.observe(title);
 
     return () => {
+      observer.disconnect();
       timers.forEach((timer) => window.clearTimeout(timer));
     };
   }, []);
 
   return (
     <h1
+      ref={titleRef}
       id="hero-title"
       className={styles.heroTitle}
       aria-label="상상을 코드로 바꾸는 사람들"

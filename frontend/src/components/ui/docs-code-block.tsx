@@ -1,6 +1,6 @@
 "use client"
 
-import { useCallback, useState } from "react"
+import { useCallback, useEffect, useRef, useState } from "react"
 import { Check, Copy } from "lucide-react"
 
 import { cn } from "@/lib/utils"
@@ -14,8 +14,19 @@ type DocsCodeBlockProps = {
 
 export function DocsCodeBlock({ code, filename, className }: DocsCodeBlockProps) {
   const [copyState, setCopyState] = useState<"idle" | "copied" | "error">("idle")
+  const resetTimerRef = useRef<number | null>(null)
+
+  useEffect(() => () => {
+    if (resetTimerRef.current !== null) {
+      window.clearTimeout(resetTimerRef.current)
+    }
+  }, [])
 
   const copy = useCallback(async () => {
+    if (resetTimerRef.current !== null) {
+      window.clearTimeout(resetTimerRef.current)
+    }
+
     try {
       await navigator.clipboard.writeText(code)
       setCopyState("copied")
@@ -23,7 +34,10 @@ export function DocsCodeBlock({ code, filename, className }: DocsCodeBlockProps)
       setCopyState("error")
     }
 
-    window.setTimeout(() => setCopyState("idle"), 1600)
+    resetTimerRef.current = window.setTimeout(() => {
+      resetTimerRef.current = null
+      setCopyState("idle")
+    }, 1600)
   }, [code])
 
   const copyLabel = copyState === "copied"
@@ -35,7 +49,7 @@ export function DocsCodeBlock({ code, filename, className }: DocsCodeBlockProps)
   return (
     <div
       className={cn(
-        "group overflow-hidden rounded-[var(--sys-radius-panel)] border border-[color-mix(in_oklab,var(--sys-rule-inverse)_58%,transparent)] bg-[var(--sys-workbench)] text-[var(--sys-ink-inverse)] [--accent:var(--sys-action-on-dark)] [--foreground:var(--sys-ink-inverse)] [--muted-foreground:var(--sys-ink-inverse-muted)] [--ring:var(--sys-focus)]",
+        "group overflow-hidden rounded-[var(--sys-radius-workbench)] border border-[color-mix(in_oklab,var(--sys-rule-inverse)_58%,transparent)] bg-[var(--sys-workbench)] text-[var(--sys-ink-inverse)] [--accent:var(--sys-action-on-dark)] [--foreground:var(--sys-ink-inverse)] [--muted-foreground:var(--sys-ink-inverse-muted)] [--ring:var(--sys-focus-on-dark)]",
         className,
       )}
     >

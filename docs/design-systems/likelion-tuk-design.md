@@ -36,14 +36,13 @@ Light/Dark 전역값 하나로 혼합 표면을 처리하지 않는다. `data-su
 | Raised | `--sys-sheet-muted` · `oklch(0.925 0.022 218)` | `--sys-workbench-strong` · `oklch(0.205 0.032 236)` | 한 단계 구분되는 구획 |
 | Text / primary | `--sys-ink` · `oklch(0.17 0.025 236)` | `--sys-ink-inverse` · `oklch(0.955 0.012 218)` | 제목·본문 |
 | Text / muted | `--sys-ink-muted` · `oklch(0.35 0.032 232)` | `--sys-ink-inverse-muted` · `oklch(0.72 0.026 220)` | 설명·보조 metadata |
-| Border | `--sys-rule` · `oklch(0.79 0.025 220)` | `--sys-rule-inverse` · `oklch(0.31 0.035 234)` | 행·패널·입력 경계 |
+| Border | `--border → --sys-rule` | `--border → --sys-rule-inverse` | 행·패널·입력 경계 |
 | Action / bold | `--sys-brand-bold` · `oklch(0.49 0.17 234)` | `--sys-brand-accent` · `oklch(0.86 0.075 215)` | 행동 그룹의 대표 행동 1개 |
 | On action | `--sys-brand-on-bold` · `oklch(0.955 0.012 218)` | `--sys-brand-on-accent` · `oklch(0.12 0.025 236)` | action fill 위 전경 |
 | Action / subtle | brand bold `9%` | brand accent `10%` | hover·selected 배경 |
-| Action / border | brand bold `36% + rule` | brand accent `30% + rule` | 보조 행동·selected 경계 |
-| Focus | `--color-focus` · `oklch(0.55 0.20 230)` | `--sys-brand-accent` | `2px + 2px` focus-visible |
+| Focus | `--ring → --sys-focus` · `oklch(0.63 0.18 235)` | `--ring → --sys-focus-on-dark` · `oklch(0.86 0.075 215)` | 단일 `2px + 2px` · 복합 필드 `3px` ring |
 
-`--sys-action`, `--sys-action-subtle`, `--sys-action-border`, `--sys-action-ink`은 현재 theme의 component alias다. 혼합 표면 안에서 값을 직접 고를 때는 immutable brand token을 쓰지 않고 `data-surface`가 매핑한 `--primary / --accent / --border / --ring` slot을 사용한다.
+`--sys-action`, `--sys-action-subtle`, `--sys-action-ink`은 현재 theme의 component alias다. 컴포넌트 경계는 `--border`를 기본으로 사용하고, 상태별 강조는 컴포넌트에서 `--primary`와 `--border`를 조합한다. 혼합 표면 안에서는 immutable brand token 대신 `data-surface`가 매핑한 `--primary / --accent / --border / --ring` slot을 사용한다.
 
 ### 1.3 Status colors
 
@@ -162,7 +161,7 @@ Light/Dark 전역값 하나로 혼합 표면을 처리하지 않는다. `data-su
 - padding의 두 번째 값은 inline start/end 아이콘이 닿는 쪽의 optical edge padding이다.
 - `disabled`는 조작과 focus가 모두 불가능한 경우에 사용한다. 이유를 설명하면서 focus 순서를 유지해야 하면 Base Button의 `disabled + focusableWhenDisabled`를 사용하고 `aria-disabled`만 수동으로 붙이지 않는다.
 - busy 상태는 label 폭과 control 위치를 유지하고 `aria-busy`와 구체적인 진행 문구를 제공한다.
-- press는 geometry를 흐리는 scale 대신 `translateY(1px)`를 사용하고, hover에는 shadow를 추가하지 않는다.
+- Button motion은 shadcn/Base Nova 기본값을 따른다. `transition-all`과 `active:not-aria-[haspopup]:translate-y-px`만 사용하며 scale은 추가하지 않는다. `prefers-reduced-motion`에서는 transform을 제거한다.
 - `path`, `path-secondary`, `path-sm`은 기존 route용 호환 API이며 Core 목록에 새 variant로 추가하지 않는다.
 
 ### 4.2 Field / Search
@@ -174,7 +173,7 @@ Light/Dark 전역값 하나로 혼합 표면을 처리하지 않는다. `data-su
 | Desktop type | `14 / 20px · 400` |
 | Compact type | `16 / 24px · 400` — mobile zoom 방지 |
 | Border / radius | `1px / 0px` |
-| Focus | `2px outline + 2px offset` |
+| Focus | 단일 input `2px outline + 2px offset` · InputGroup `3px` 반투명 group ring |
 | Hover | action 34% + border |
 | Invalid | danger border + danger 8% fill, focus일 때 danger outline |
 | Disabled | input 54% fill + `opacity: .7` |
@@ -267,16 +266,19 @@ caption과 `scope="col"` 열 제목을 제공하고 비교 순서를 유지한�
 | State | Visual | Timing | Accessibility |
 | --- | --- | --- | --- |
 | Hover | fill 또는 rule 대비를 한 단계 높임 | `160ms` | 필수 정보는 hover에만 두지 않음 |
-| Focus | `2px --sys-focus` outline + `2px` offset | 즉시 | `:focus-visible` |
+| Press | `translateY(1px)` · popup trigger 제외 | 기본 `150ms` transition | shadcn Button 기본 동작, reduced motion에서는 transform 제거 |
+| Focus | 단일 `2px --ring` outline + `2px` offset · 복합 필드 `3px` group ring | 즉시 | `:focus-visible`; surface별 focus token 매핑 |
 | Disabled | 크기는 유지하고 대비를 낮춤 | 없음 | `disabled` 또는 이유가 있는 `aria-disabled` |
 | Loading | label 폭과 control 위치 유지 | 작업 중 | `aria-busy`와 구체적인 진행 문구 |
 | Empty | 기존 결과 영역 유지 | 없음 | 빈 이유와 다음 행동 |
 | Error | 원인 가까이에 Danger 역할 사용 | 없음 | 수정 또는 재시도 방법 |
 
+커서는 의미를 보조하되 유일한 상태 표현으로 사용하지 않는다. 링크·버튼·탭·선택 항목은 `pointer`, 텍스트 입력은 `text`, 비활성 요소는 `not-allowed`, 진행 중인 요소는 `wait`, drag handle은 `grab / grabbing`, resize handle은 축에 맞는 `col-resize / row-resize`를 사용한다.
+
 | Token | Duration | Use |
 | --- | --- | --- |
 | `--sys-motion-instant` | `100ms` | focus ring·immediate acknowledgement |
-| `--sys-motion-fast` | `160ms` | hover·press·compact feedback |
+| `--sys-motion-fast` | `160ms` | hover·compact feedback |
 | `--sys-motion-state` | `260ms` | selection·filter·result change |
 | `--sys-motion-layout` | `420ms` | panel·nearby layout transition |
 | `--sys-motion-enter` | `520ms` | 안정적인 entrance |

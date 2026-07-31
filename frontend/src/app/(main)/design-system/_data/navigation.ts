@@ -33,8 +33,10 @@ export const designSystemNavigation = [
       { id: "standard-status", title: "Badge", href: "/design-system#standard-status" },
       { id: "standard-feedback", title: "Empty", href: "/design-system#standard-feedback" },
       { id: "standard-links", title: "Link", href: "/design-system#standard-links" },
+      { id: "standard-breadcrumb", title: "Breadcrumb", href: "/design-system#standard-breadcrumb" },
+      { id: "standard-on-this-page", title: "On this page", href: "/design-system#standard-on-this-page" },
       { id: "standard-data", title: "Table", href: "/design-system#standard-data" },
-      { id: "standard-overlay", title: "Dialog", href: "/design-system#standard-overlay" },
+      { id: "standard-overlay", title: "Alert dialog", href: "/design-system#standard-overlay" },
     ],
   },
   {

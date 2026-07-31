@@ -128,7 +128,7 @@
   --destructive-foreground: oklch(0.98 0.01 24);
   --border: var(--sys-rule-inverse);
   --input: var(--sys-rule-inverse);
-  --ring: var(--sys-focus);
+  --ring: var(--sys-focus-on-dark);
 
   --chart-1: oklch(0.82 0.08 205);
   --chart-2: oklch(0.72 0.16 232);
@@ -230,6 +230,30 @@
     outline: 2px solid var(--ring);
     outline-offset: 2px;
     border-radius: inherit;
+  }
+
+  :where(a[href], button:not(:disabled):not([aria-disabled="true"]), summary, label[for], select:not(:disabled), [role="button"]:not([aria-disabled="true"])) {
+    cursor: pointer;
+  }
+
+  :where(button:disabled, button[aria-disabled="true"], select:disabled, [role="button"][aria-disabled="true"]) {
+    cursor: not-allowed;
+  }
+
+  :where([aria-busy="true"]) {
+    cursor: wait;
+  }
+
+  :where(input:not([type="button"]):not([type="checkbox"]):not([type="radio"]):not([type="range"]), textarea, [contenteditable="true"]) {
+    cursor: text;
+  }
+
+  :where([draggable="true"], [data-cursor="grab"]) {
+    cursor: grab;
+  }
+
+  :where([draggable="true"]:active, [data-cursor="grab"]:active) {
+    cursor: grabbing;
   }
 
   /* ══ 텍스트 선택 — 브랜드 경험 확장 ══ */
