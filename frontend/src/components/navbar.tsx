@@ -191,7 +191,7 @@ export function Navbar() {
 
         <Button
           variant="ghost"
-          size="icon"
+          size="icon-touch"
           className={cn(
             "justify-self-end md:hidden",
             usesLightSurface

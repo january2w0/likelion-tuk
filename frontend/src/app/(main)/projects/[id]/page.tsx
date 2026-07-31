@@ -108,9 +108,9 @@ export default function ProjectDetailPage() {
         <div className="mb-12">
           <Link
             href="/projects"
-            className="inline-flex items-center gap-2 text-xs font-semibold text-muted-foreground hover:text-white bg-white/5 hover:bg-white/10 border border-white/5 px-4 py-2 rounded-full backdrop-blur-sm transition-all duration-200 group cursor-pointer"
+              className="inline-flex items-center gap-2 text-xs font-semibold text-muted-foreground hover:text-white bg-white/5 hover:bg-white/10 border border-white/5 px-4 py-2 rounded-full backdrop-blur-sm transition-[background-color,border-color,color] duration-[var(--sys-motion-fast)] ease-[var(--sys-ease-standard)] group cursor-pointer"
           >
-            <ArrowLeft className="size-3.5 group-hover:-translate-x-0.5 transition-transform duration-200" />
+              <ArrowLeft className="size-3.5 transition-transform duration-[var(--sys-motion-fast)] ease-[var(--sys-ease-standard)] group-hover:-translate-x-0.5 motion-reduce:transform-none" />
             <span>갤러리로 돌아가기</span>
           </Link>
         </div>
@@ -167,7 +167,7 @@ export default function ProjectDetailPage() {
                 {project.tags.map((tag) => (
                   <div
                     key={tag}
-                    className="flex items-center gap-2 px-4 py-2 rounded-xl border border-white/5 text-muted-foreground bg-white/[0.02] hover:text-white hover:bg-white/5 transition-all duration-200 font-mono text-xs cursor-default"
+                className="flex items-center gap-2 rounded-xl border border-white/5 bg-white/[0.02] px-4 py-2 font-mono text-xs text-muted-foreground transition-[background-color,border-color,color] duration-[var(--sys-motion-fast)] ease-[var(--sys-ease-standard)] hover:bg-white/5 hover:text-white"
                   >
                     <span className="w-1.5 h-1.5 rounded-full bg-secondary shrink-0" />
                     {tag}
@@ -231,7 +231,7 @@ export default function ProjectDetailPage() {
                       href={getGithubUrl(member)}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-center justify-between p-2 px-2.5 rounded-xl border border-white/5 bg-white/[0.01] hover:bg-white/[0.04] hover:border-white/10 transition-all duration-200 group cursor-pointer"
+                        className="flex items-center justify-between p-2 px-2.5 rounded-xl border border-white/5 bg-white/[0.01] hover:bg-white/[0.04] hover:border-white/10 transition-[background-color,border-color,color] duration-[var(--sys-motion-fast)] ease-[var(--sys-ease-standard)] group cursor-pointer"
                     >
                       <div className="flex items-center gap-2">
                         <div className="size-5 rounded-md bg-gradient-to-br from-primary/10 to-secondary/10 flex items-center justify-center text-[9px] font-bold text-primary font-mono group-hover:scale-105 transition-transform shrink-0">
@@ -254,7 +254,7 @@ export default function ProjectDetailPage() {
                   href={project.demo}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center justify-center gap-1.5 py-3 bg-premium-mesh text-slate-950 font-bold rounded-full border border-white/30 hover:opacity-90 active:scale-[var(--scale-press)] transition-all duration-[var(--duration-fast)] shadow-[0_0_24px_oklch(0.78_0.16_220/0.15)] font-sans text-xs tracking-wide cursor-pointer text-center"
+                    className="flex items-center justify-center gap-1.5 py-3 bg-premium-mesh text-slate-950 font-bold rounded-full border border-white/30 hover:opacity-90 active:scale-[var(--scale-press)] transition-[transform,opacity,background-color,border-color,box-shadow] duration-[var(--sys-motion-fast)] ease-[var(--sys-ease-standard)] shadow-[0_0_24px_oklch(0.78_0.16_220/0.15)] font-sans text-xs tracking-wide cursor-pointer text-center motion-reduce:transform-none"
                 >
                   <ExternalLink className="size-3.5 shrink-0" />
                   실시간 데모
@@ -265,7 +265,7 @@ export default function ProjectDetailPage() {
                   href={project.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center justify-center gap-1.5 py-3 bg-white/5 hover:bg-white/10 active:scale-[var(--scale-press)] text-xs text-muted-foreground hover:text-white border border-white/10 hover:border-white/20 rounded-full transition-all duration-[var(--duration-fast)] font-semibold cursor-pointer text-center"
+                    className="flex items-center justify-center gap-1.5 py-3 bg-white/5 hover:bg-white/10 active:scale-[var(--scale-press)] text-xs text-muted-foreground hover:text-white border border-white/10 hover:border-white/20 rounded-full transition-[transform,background-color,border-color,color] duration-[var(--sys-motion-fast)] ease-[var(--sys-ease-standard)] font-semibold cursor-pointer text-center motion-reduce:transform-none"
                 >
                   <Github className="size-3.5 shrink-0" />
                   GitHub 저장소

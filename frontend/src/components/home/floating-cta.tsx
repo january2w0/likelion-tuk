@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import styles from "./home.module.css";
+import styles from "@/components/home/home.module.css";
 
 export function FloatingCTA() {
   const [isVisible, setIsVisible] = useState(false);

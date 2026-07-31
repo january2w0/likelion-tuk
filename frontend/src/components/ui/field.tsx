@@ -115,7 +115,7 @@ function FieldLabel({
       className={cn(
         'group/field-label peer/field-label flex w-fit gap-[var(--sys-space-2)] [font-size:var(--sys-type-ui-size)] [font-weight:var(--sys-type-ui-weight)] [line-height:var(--sys-type-ui-leading)] group-data-[disabled=true]/field:opacity-60',
         'has-[>[data-slot=field]]:w-full has-[>[data-slot=field]]:flex-col has-[>[data-slot=field]]:rounded-[var(--sys-radius-control)] has-[>[data-slot=field]]:border [&>*]:data-[slot=field]:p-[var(--sys-space-4)]',
-        'has-data-[state=checked]:border-primary has-data-[state=checked]:bg-[color-mix(in_oklab,var(--primary)_8%,transparent)]',
+        'has-data-checked:border-primary has-data-checked:bg-[color-mix(in_oklab,var(--primary)_8%,transparent)]',
         className,
       )}
       {...props}

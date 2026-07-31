@@ -290,13 +290,13 @@ export default function ArchivePage() {
           <TabsList className="grid w-full max-w-xs mx-auto grid-cols-2 h-11 p-1 bg-card/60 border border-white/5 backdrop-blur-md rounded-xl elevation-1 mb-10">
             <TabsTrigger
               value="sessions"
-              className="rounded-lg h-full data-[state=active]:bg-primary data-[state=active]:text-primary-foreground data-[state=active]:border-transparent dark:data-[state=active]:bg-primary dark:data-[state=active]:text-primary-foreground dark:data-[state=active]:border-transparent transition-all font-medium text-sm text-muted-foreground"
+                  className="rounded-lg h-full data-active:bg-primary data-active:text-primary-foreground data-active:border-transparent dark:data-active:bg-primary dark:data-active:text-primary-foreground dark:data-active:border-transparent transition-[background-color,border-color,color] duration-[var(--sys-motion-fast)] ease-[var(--sys-ease-standard)] font-medium text-sm text-muted-foreground"
             >
               세션 자료
             </TabsTrigger>
             <TabsTrigger
               value="activities"
-              className="rounded-lg h-full data-[state=active]:bg-primary data-[state=active]:text-primary-foreground data-[state=active]:border-transparent dark:data-[state=active]:bg-primary dark:data-[state=active]:text-primary-foreground dark:data-[state=active]:border-transparent transition-all font-medium text-sm text-muted-foreground"
+                  className="rounded-lg h-full data-active:bg-primary data-active:text-primary-foreground data-active:border-transparent dark:data-active:bg-primary dark:data-active:text-primary-foreground dark:data-active:border-transparent transition-[background-color,border-color,color] duration-[var(--sys-motion-fast)] ease-[var(--sys-ease-standard)] font-medium text-sm text-muted-foreground"
             >
               활동 기록
             </TabsTrigger>
@@ -316,7 +316,7 @@ export default function ArchivePage() {
                     <select
                       value={selectedYear}
                       onChange={(e) => setSelectedYear(e.target.value)}
-                      className="w-full bg-[#111218] border border-white/10 text-white rounded-lg pl-3.5 pr-9 py-2.5 text-sm focus:outline-none appearance-none cursor-pointer focus:border-white/20 transition-all font-medium"
+                  className="w-full bg-[#111218] border border-white/10 text-white rounded-lg pl-3.5 pr-9 py-2.5 text-sm focus:outline-none appearance-none cursor-pointer focus:border-white/20 transition-[background-color,border-color,color] duration-[var(--sys-motion-fast)] ease-[var(--sys-ease-standard)] font-medium"
                     >
                       <option value="2026">2026</option>
                       <option value="2025">2025</option>
@@ -335,7 +335,7 @@ export default function ArchivePage() {
                     <select
                       value={selectedSemester}
                       onChange={(e) => setSelectedSemester(e.target.value)}
-                      className="w-full bg-[#111218] border border-white/10 text-white rounded-lg pl-3.5 pr-9 py-2.5 text-sm focus:outline-none appearance-none cursor-pointer focus:border-white/20 transition-all font-medium"
+                  className="w-full bg-[#111218] border border-white/10 text-white rounded-lg pl-3.5 pr-9 py-2.5 text-sm focus:outline-none appearance-none cursor-pointer focus:border-white/20 transition-[background-color,border-color,color] duration-[var(--sys-motion-fast)] ease-[var(--sys-ease-standard)] font-medium"
                     >
                       <option value="1학기">1학기</option>
                       <option value="2학기">2학기</option>
@@ -353,7 +353,7 @@ export default function ArchivePage() {
                     <select
                       value={selectedDifficulty}
                       onChange={(e) => setSelectedDifficulty(e.target.value)}
-                      className="w-full bg-[#111218] border border-white/10 text-white rounded-lg pl-3.5 pr-9 py-2.5 text-sm focus:outline-none appearance-none cursor-pointer focus:border-white/20 transition-all font-medium"
+                  className="w-full bg-[#111218] border border-white/10 text-white rounded-lg pl-3.5 pr-9 py-2.5 text-sm focus:outline-none appearance-none cursor-pointer focus:border-white/20 transition-[background-color,border-color,color] duration-[var(--sys-motion-fast)] ease-[var(--sys-ease-standard)] font-medium"
                     >
                       <option value="전체">전체</option>
                       <option value="입문">입문</option>
@@ -368,7 +368,7 @@ export default function ArchivePage() {
               {/* 스터디 가이드 버튼 */}
               <button
                 onClick={() => window.open("/docs", "_blank")}
-                className="bg-white text-[#08090d] hover:bg-white/90 active:scale-[var(--scale-press)] font-semibold text-sm px-4.5 py-2.5 rounded-lg flex items-center gap-1.5 transition-all self-start md:self-end shadow-[0_4px_12px_rgba(255,255,255,0.1)]"
+                className="bg-white text-[#08090d] hover:bg-white/90 active:scale-[var(--scale-press)] font-semibold text-sm px-4.5 py-2.5 rounded-lg flex items-center gap-1.5 transition-[transform,background-color,color,box-shadow] duration-[var(--sys-motion-fast)] ease-[var(--sys-ease-standard)] self-start md:self-end shadow-[0_4px_12px_rgba(255,255,255,0.1)] motion-reduce:transform-none"
               >
                 스터디 가이드
                 <ArrowUpRight className="w-4 h-4 text-[#08090d]" />
@@ -406,7 +406,7 @@ export default function ArchivePage() {
                     >
                       {/* 그라데이션 카드 본체 */}
                       <div
-                        className={`w-full rounded-[2.2rem] bg-gradient-to-b ${session.gradient} p-8 flex flex-col justify-between shadow-[0_15px_35px_rgba(0,0,0,0.35)] relative overflow-hidden transition-all duration-500 hover:-translate-y-2.5 hover:shadow-[0_25px_50px_rgba(59,130,246,0.3)] min-h-[480px]`}
+                  className={`w-full rounded-[2.2rem] bg-gradient-to-b ${session.gradient} p-8 flex flex-col justify-between shadow-[0_15px_35px_rgba(0,0,0,0.35)] relative overflow-hidden transition-[transform,box-shadow] duration-[var(--sys-motion-layout)] ease-[var(--sys-ease-standard)] hover:-translate-y-2.5 hover:shadow-[0_25px_50px_rgba(59,130,246,0.3)] min-h-[480px] motion-reduce:transform-none`}
                       >
                         <div className="absolute inset-0 bg-white/[0.02] bg-noise-overlay pointer-events-none" />
                         <div className="absolute top-0 right-0 w-36 h-36 bg-white/5 rounded-full blur-3xl pointer-events-none" />
@@ -463,7 +463,7 @@ export default function ArchivePage() {
                                 {Array.from({ length: 5 }).map((_, i) => (
                                   <span
                                     key={i}
-                                    className={`w-2.5 h-2.5 rounded-full transition-all duration-300 ${
+                    className={`w-2.5 h-2.5 rounded-full transition-[transform,background-color,opacity] duration-[var(--sys-motion-state)] ease-[var(--sys-ease-standard)] ${
                                       i < session.difficulty
                                         ? "bg-[#f97316] shadow-[0_0_8px_rgba(249,115,22,0.9)]"
                                         : "bg-white/20"
@@ -494,7 +494,7 @@ export default function ArchivePage() {
 
                       {/* 카드 하단 외부 메타 정보 라벨 */}
                       <div className="mt-4.5 px-3 select-all">
-                        <h4 className="text-base font-bold text-white tracking-tight leading-snug group-hover:text-primary transition-colors duration-300">
+                      <h4 className="text-base font-bold leading-snug tracking-tight text-white transition-colors duration-[var(--sys-motion-fast)] ease-[var(--sys-ease-standard)] group-hover:text-primary">
                           {session.title}
                         </h4>
                         <p className="text-xs text-muted-foreground mt-1 font-medium">
@@ -598,7 +598,7 @@ export default function ArchivePage() {
                       <button
                         key={sem}
                         onClick={() => handleSemesterClick(sem)}
-                        className={`text-sm font-bold tracking-tight text-left transition-all duration-300 relative pl-0 md:pl-2 whitespace-nowrap active:scale-95 py-0.5 select-none ${
+                className={`text-sm font-bold tracking-tight text-left transition-[transform,color,opacity] duration-[var(--sys-motion-state)] ease-[var(--sys-ease-standard)] relative pl-0 md:pl-2 whitespace-nowrap active:scale-95 py-0.5 select-none motion-reduce:transform-none ${
                           isSelected
                             ? "text-white font-extrabold"
                             : "text-muted-foreground/50 hover:text-white/80"
@@ -639,7 +639,7 @@ export default function ArchivePage() {
       {/* 활동 기록 상세 카드 뷰어 모달 */}
       {selectedActivity && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/55 backdrop-blur-[3px] transition-opacity duration-300"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-4 backdrop-blur-[3px] transition-opacity duration-[var(--sys-motion-state)] ease-[var(--sys-ease-standard)]"
           onClick={() => setSelectedActivity(null)}
         >
           <div
@@ -657,7 +657,7 @@ export default function ArchivePage() {
                   {/* 닫기 버튼 */}
                   <button
                     onClick={() => setSelectedActivity(null)}
-                    className="absolute top-4 right-4 z-50 p-2.5 rounded-full bg-black/40 hover:bg-black/65 text-white transition-all active:scale-90"
+              className="absolute top-4 right-4 z-50 p-2.5 rounded-full bg-black/40 hover:bg-black/65 text-white transition-[transform,background-color,opacity] duration-[var(--sys-motion-fast)] ease-[var(--sys-ease-standard)] active:scale-90 motion-reduce:transform-none"
                   >
                     <X className="w-4 h-4" />
                   </button>
@@ -692,7 +692,7 @@ export default function ArchivePage() {
                     <img
                       src={activityImages[currentImageIndex] || activityImages[0]}
                       alt={`${selectedActivity.title} 이미지 ${currentImageIndex + 1}`}
-                      className="w-full h-full object-cover transition-all duration-500 ease-in-out"
+              className="w-full h-full object-cover transition-[transform,opacity] duration-[var(--sys-motion-layout)] ease-[var(--sys-ease-standard)] motion-reduce:transition-none"
                     />
 
                     {/* 그라데이션 오버레이 */}
@@ -707,7 +707,7 @@ export default function ArchivePage() {
                             prev === 0 ? activityImages.length - 1 : prev - 1
                           );
                         }}
-                        className="absolute left-4 top-1/2 -translate-y-1/2 p-2.5 rounded-full bg-black/40 hover:bg-black/65 text-white opacity-85 hover:opacity-100 hover:scale-105 active:scale-95 transition-all duration-200 shadow-md z-20"
+                className="absolute left-4 top-1/2 -translate-y-1/2 p-2.5 rounded-full bg-black/40 hover:bg-black/65 text-white opacity-85 hover:opacity-100 hover:scale-105 active:scale-95 transition-[transform,background-color,opacity] duration-[var(--sys-motion-fast)] ease-[var(--sys-ease-standard)] shadow-md z-20 motion-reduce:transform-none"
                       >
                         <ChevronLeft className="w-5 h-5" />
                       </button>
@@ -722,7 +722,7 @@ export default function ArchivePage() {
                             prev === activityImages.length - 1 ? 0 : prev + 1
                           );
                         }}
-                        className="absolute right-4 top-1/2 -translate-y-1/2 p-2.5 rounded-full bg-black/40 hover:bg-black/65 text-white opacity-85 hover:opacity-100 hover:scale-105 active:scale-95 transition-all duration-200 shadow-md z-20"
+                className="absolute right-4 top-1/2 -translate-y-1/2 p-2.5 rounded-full bg-black/40 hover:bg-black/65 text-white opacity-85 hover:opacity-100 hover:scale-105 active:scale-95 transition-[transform,background-color,opacity] duration-[var(--sys-motion-fast)] ease-[var(--sys-ease-standard)] shadow-md z-20 motion-reduce:transform-none"
                       >
                         <ChevronRight className="w-5 h-5" />
                       </button>
@@ -735,7 +735,7 @@ export default function ArchivePage() {
                           <button
                             key={i}
                             onClick={() => setCurrentImageIndex(i)}
-                            className={`h-1.5 rounded-full transition-all duration-300 ${
+                    className={`h-1.5 rounded-full transition-[width,background-color,opacity] duration-[var(--sys-motion-state)] ease-[var(--sys-ease-standard)] ${
                               i === currentImageIndex ? "w-6 bg-white" : "w-1.5 bg-white/40 hover:bg-white/70"
                             }`}
                           />

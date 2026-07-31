@@ -2,18 +2,19 @@
 /* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V4 */
 
 .page {
-  --home-shared-surface: var(--color-sheet);
-  --home-shared-foreground: var(--color-ink);
-  --home-shared-muted: var(--color-ink-2);
-  --home-shared-accent: var(--color-accent);
-  --home-shared-rule: var(--color-rule);
-  --home-panel-surface: var(--color-sheet-2);
-  --home-panel-surface-raised: var(--color-sheet);
-  --home-panel-foreground: var(--color-ink);
-  --home-panel-muted: var(--color-ink-2);
-  --home-panel-accent: var(--color-accent);
-  --home-panel-rule: var(--color-rule);
+  --home-shared-surface: var(--sys-sheet);
+  --home-shared-foreground: var(--sys-ink);
+  --home-shared-muted: var(--sys-ink-muted);
+  --home-shared-accent: var(--sys-brand-bold);
+  --home-shared-rule: var(--sys-rule);
+  --home-panel-surface: var(--sys-sheet-muted);
+  --home-panel-surface-raised: var(--sys-sheet);
+  --home-panel-foreground: var(--sys-ink);
+  --home-panel-muted: var(--sys-ink-muted);
+  --home-panel-accent: var(--sys-brand-bold);
+  --home-panel-rule: var(--sys-rule);
   --home-theme-fade: 1000ms;
+  --home-hero-duration: 760ms;
 
   min-height: 100vh;
   overflow-x: clip;
@@ -23,17 +24,17 @@
 }
 
 .page[data-project-theme="dark"] {
-  --home-shared-surface: var(--color-paper);
-  --home-shared-foreground: var(--color-ink-on-dark);
-  --home-shared-muted: var(--color-muted-on-dark);
-  --home-shared-accent: var(--color-accent-soft);
-  --home-shared-rule: var(--color-rule-dark);
-  --home-panel-surface: var(--color-paper-2);
-  --home-panel-surface-raised: var(--color-paper-3);
-  --home-panel-foreground: var(--color-ink-on-dark);
-  --home-panel-muted: var(--color-muted-on-dark);
-  --home-panel-accent: var(--color-accent-soft);
-  --home-panel-rule: var(--color-rule-dark);
+  --home-shared-surface: var(--sys-stage);
+  --home-shared-foreground: var(--sys-ink-inverse);
+  --home-shared-muted: var(--sys-ink-inverse-muted);
+  --home-shared-accent: var(--sys-brand-accent);
+  --home-shared-rule: var(--sys-rule-inverse);
+  --home-panel-surface: var(--sys-workbench);
+  --home-panel-surface-raised: var(--sys-workbench-strong);
+  --home-panel-foreground: var(--sys-ink-inverse);
+  --home-panel-muted: var(--sys-ink-inverse-muted);
+  --home-panel-accent: var(--sys-brand-accent);
+  --home-panel-rule: var(--sys-rule-inverse);
 }
 
 .sectionFrame {
@@ -179,11 +180,11 @@
 }
 
 .heroTitle[data-intro-started] > span:nth-child(1) {
-  animation: hero-line-enter-from-left calc(var(--dur-hero) + 200ms) var(--ease-out) both;
+  animation: hero-line-enter-from-left calc(var(--home-hero-duration) + 200ms) var(--ease-out) both;
 }
 
 .heroTitle[data-intro-started] > span:nth-child(3) {
-  animation: hero-line-enter-from-right calc(var(--dur-hero) + 200ms) var(--ease-out) both;
+  animation: hero-line-enter-from-right calc(var(--home-hero-duration) + 200ms) var(--ease-out) both;
 }
 
 .heroTitleAccent {
@@ -483,7 +484,7 @@
   right: var(--space-md);
   bottom: var(--space-md);
   padding: var(--space-xs) var(--space-sm);
-  background: var(--color-overlay);
+  background: var(--sys-overlay-scrim);
   color: var(--color-ink-on-dark);
   font-family: var(--font-display);
   font-size: var(--text-xs);
@@ -705,7 +706,7 @@
   top: var(--space-lg);
   align-items: center;
   padding: var(--space-sm) var(--space-md);
-  background: var(--color-overlay);
+  background: var(--sys-overlay-scrim);
   font-size: var(--text-xs);
   letter-spacing: 0.08em;
 }
@@ -726,7 +727,7 @@
 
 .yearChapterTitle span {
   padding: var(--space-xs) var(--space-sm);
-  background: var(--color-overlay);
+  background: var(--sys-overlay-scrim);
   font-size: var(--text-xs);
   letter-spacing: 0.08em;
   white-space: nowrap;
@@ -869,7 +870,7 @@
   top: var(--space-lg);
   align-items: center;
   padding: var(--space-sm) var(--space-md);
-  background: var(--color-overlay);
+  background: var(--sys-overlay-scrim);
   font-size: var(--text-xs);
   letter-spacing: 0.08em;
 }
@@ -881,7 +882,7 @@
 
 .projectMediaTitle span {
   padding: var(--space-xs) var(--space-sm);
-  background: var(--color-overlay);
+  background: var(--sys-overlay-scrim);
   font-size: var(--text-xs);
   letter-spacing: 0.06em;
 }
@@ -2614,7 +2615,7 @@
 .projectSpotlightMedia::after {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, transparent 6%, transparent 45%, var(--color-overlay));
+  background: linear-gradient(180deg, transparent 6%, transparent 45%, var(--sys-overlay-scrim));
   content: "";
   pointer-events: none;
 }
@@ -2847,7 +2848,7 @@
 .activityCardMedia::after {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, transparent 42%, var(--color-overlay));
+  background: linear-gradient(180deg, transparent 42%, var(--sys-overlay-scrim));
   content: "";
   pointer-events: none;
 }
@@ -3425,7 +3426,7 @@
   position: absolute;
   z-index: 1;
   inset: 0;
-  background: linear-gradient(180deg, var(--color-overlay), transparent 28%);
+  background: linear-gradient(180deg, var(--sys-overlay-scrim), transparent 28%);
   content: "";
   pointer-events: none;
 }
@@ -3910,7 +3911,7 @@
   position: absolute;
   z-index: var(--z-base);
   inset: 0;
-  background: linear-gradient(180deg, transparent 32%, var(--color-overlay) 100%);
+  background: linear-gradient(180deg, transparent 32%, var(--sys-overlay-scrim) 100%);
   pointer-events: none;
 }
 
@@ -4393,7 +4394,7 @@
   position: absolute;
   z-index: var(--z-base);
   inset: 0;
-  background: linear-gradient(180deg, color-mix(in oklab, var(--color-overlay) 52%, transparent), transparent 34%, color-mix(in oklab, var(--color-overlay) 82%, transparent));
+  background: linear-gradient(180deg, color-mix(in oklab, var(--sys-overlay-scrim) 52%, transparent), transparent 34%, color-mix(in oklab, var(--sys-overlay-scrim) 82%, transparent));
   content: "";
   pointer-events: none;
 }
@@ -6066,7 +6067,7 @@
 }
 
 .activityAccordion .activityPanelShade {
-  background: linear-gradient(180deg, var(--color-overlay), transparent 38%, var(--color-overlay));
+  background: linear-gradient(180deg, var(--sys-overlay-scrim), transparent 38%, var(--sys-overlay-scrim));
   opacity: 0.9;
   transition: opacity var(--activity-motion) var(--activity-ease);
 }
@@ -6847,6 +6848,12 @@
     transition-duration: 0.01ms;
   }
 
+  .activityAccordion .activityPanelMeta > span:last-child,
+  .activityAccordion .activityPanelCopy,
+  .activityAccordion .activityPanelCopy > span {
+    transition-delay: 0s !important;
+  }
+
   .activityAccordion .activityPanel[aria-pressed="true"] .activityPanelCopy small,
   .activityAccordion .activityPanel[aria-pressed="true"] .activityPanelCopy > span {
     animation: none;
@@ -7625,6 +7632,11 @@
   overscroll-behavior-inline: contain;
   scrollbar-color: color-mix(in oklab, var(--home-panel-accent) 58%, transparent) transparent;
   scrollbar-width: thin;
+}
+
+.annualTimelineViewport:focus-visible {
+  outline: var(--rule-strong) solid var(--color-focus);
+  outline-offset: calc(var(--rule-strong) * -1);
 }
 
 .annualTimelineViewport::-webkit-scrollbar {

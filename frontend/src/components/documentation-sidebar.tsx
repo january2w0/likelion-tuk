@@ -1,9 +1,13 @@
 "use client"
 
 import type { ElementType, MouseEvent } from "react"
-import { AnimatePresence, motion } from "framer-motion"
 import { ChevronDown, Search } from "lucide-react"
 
+import {
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
+} from "@/components/ui/collapsible"
 import { cn } from "@/lib/utils"
 
 import styles from "./documentation-sidebar.module.css"
@@ -59,12 +63,18 @@ export function DocumentationSidebar({
           || section.items.some((item) => item.id === activeItem)
 
         return (
-          <div key={section.id}>
-            <button
-              type="button"
-              className={cn(styles.sectionButton, active && styles.sectionButtonActive)}
-              onClick={() => onToggle(section.id)}
-              aria-expanded={expanded}
+          <Collapsible
+            key={section.id}
+            open={expanded}
+            onOpenChange={(open) => {
+              if (open !== expanded) onToggle(section.id)
+            }}
+          >
+            <CollapsibleTrigger
+              render={<button
+                type="button"
+                className={cn(styles.sectionButton, active && styles.sectionButtonActive)}
+              />}
             >
               <span className={styles.sectionTitle}>
                 <Icon size={14} aria-hidden="true" />
@@ -76,66 +86,55 @@ export function DocumentationSidebar({
                 data-expanded={expanded ? "true" : undefined}
                 aria-hidden="true"
               />
-            </button>
+            </CollapsibleTrigger>
 
-            <AnimatePresence initial={false}>
-              {expanded ? (
-                <motion.div
-                  key={`${section.id}-items`}
-                  className={styles.itemList}
-                  initial={{ height: 0, opacity: 0 }}
-                  animate={{ height: "auto", opacity: 1 }}
-                  exit={{ height: 0, opacity: 0 }}
-                  transition={{ duration: .22, ease: [0.22, 1, 0.36, 1] }}
-                >
-                  {section.items.map((item) => {
-                    const className = cn(
-                      styles.itemButton,
-                      item.id === activeItem && styles.itemButtonActive,
-                    )
-                    const current = item.id === activeItem ? "location" as const : undefined
+            <CollapsibleContent className={styles.itemList}>
+              {section.items.map((item) => {
+                const className = cn(
+                  styles.itemButton,
+                  item.id === activeItem && styles.itemButtonActive,
+                )
+                const current = item.id === activeItem ? "location" as const : undefined
 
-                    if (item.href) {
-                      return (
-                        <a
-                          key={item.id}
-                          href={item.href}
-                          className={className}
-                          aria-current={current}
-                          onClick={(event: MouseEvent<HTMLAnchorElement>) => {
-                            if (
-                              event.button !== 0
-                              || event.metaKey
-                              || event.ctrlKey
-                              || event.shiftKey
-                              || event.altKey
-                            ) return
+                if (item.href) {
+                  return (
+                    <a
+                      key={item.id}
+                      href={item.href}
+                      className={className}
+                      aria-current={current}
+                      onClick={(event: MouseEvent<HTMLAnchorElement>) => {
+                        if (
+                          event.button !== 0
+                          || event.metaKey
+                          || event.ctrlKey
+                          || event.shiftKey
+                          || event.altKey
+                        ) return
 
-                            event.preventDefault()
-                            onSelect(item.id)
-                          }}
-                        >
-                          {item.title}
-                        </a>
-                      )
-                    }
+                        event.preventDefault()
+                        onSelect(item.id)
+                      }}
+                    >
+                      {item.title}
+                    </a>
+                  )
+                }
 
-                    return (
-                      <button
-                        type="button"
-                        key={item.id}
-                        className={className}
-                        onClick={() => onSelect(item.id)}
-                        aria-current={current}
-                      >
-                        {item.title}
-                      </button>
-                    )
-                  })}
-                </motion.div>
-              ) : null}
-            </AnimatePresence>
-          </div>
+                return (
+                  <button
+                    type="button"
+                    key={item.id}
+                    className={className}
+                    onClick={() => onSelect(item.id)}
+                    aria-current={current}
+                  >
+                    {item.title}
+                  </button>
+                )
+              })}
+            </CollapsibleContent>
+          </Collapsible>
         )
       })}
     </div>

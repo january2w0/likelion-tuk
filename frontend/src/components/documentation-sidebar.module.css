@@ -86,8 +86,19 @@
 .itemList {
   position: relative;
   overflow: hidden;
+  height: var(--collapsible-panel-height);
   margin: .2rem 0 .55rem 1.15rem;
   padding-left: .72rem;
+  opacity: 1;
+  transition:
+    height var(--sys-motion-fast) var(--sys-ease-enter),
+    opacity var(--sys-motion-fast) var(--sys-ease-enter);
+}
+
+.itemList[data-starting-style],
+.itemList[data-ending-style] {
+  height: 0;
+  opacity: 0;
 }
 
 .itemList::before {
@@ -133,4 +144,11 @@
   border-radius: 999px;
   background: var(--documentation-accent);
   content: "";
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .itemList,
+  .sectionChevron {
+    transition-duration: .01ms;
+  }
 }

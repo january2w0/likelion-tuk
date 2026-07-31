@@ -61,12 +61,12 @@ export default function ProjectsPage() {
             <Link
               key={project.id}
               href={`/projects/${project.id}`}
-              className="group block rounded-2xl elevation-2 bg-card/50 border border-white/5 backdrop-blur-md hover:border-white/15 card-interactive transition-all duration-300 relative overflow-hidden cursor-pointer"
+              className="group block rounded-2xl elevation-2 bg-card/50 border border-white/5 backdrop-blur-md hover:border-white/15 card-interactive transition-[transform,background-color,border-color,box-shadow] duration-[var(--sys-motion-state)] ease-[var(--sys-ease-standard)] relative overflow-hidden cursor-pointer motion-reduce:transform-none"
             >
               {/* Image Decorator - Premium Mesh & Wave aspect-video */}
               <div className="aspect-video bg-gradient-to-br from-muted/20 to-muted/5 relative overflow-hidden border-b border-white/5">
                 {/* 물결치는 프리미엄 메쉬 배경을 축소 삽입하여 시각적 경이로움 제공 */}
-                <div className="absolute inset-0 bg-premium-mesh opacity-85 group-hover:scale-105 transition-transform duration-500" />
+                <div className="absolute inset-0 bg-premium-mesh opacity-85 group-hover:scale-105 transition-transform duration-[var(--sys-motion-layout)] ease-[var(--sys-ease-standard)] motion-reduce:transform-none" />
                 <div className="absolute inset-0 bg-noise-overlay opacity-[0.05]" />
                 
                 {/* 흐릿하게 깔린 이니셜 데코 */}

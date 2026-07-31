@@ -4,10 +4,10 @@ import Image from "next/image"
 import { useState } from "react"
 import type { CSSProperties } from "react"
 
-import homeStyles from "@/components/home/home.module.css"
+import homeStyles from "./home.module.css"
 import { cn } from "@/lib/utils"
 
-export type HomeActivityItem = {
+export type ActivityAccordionItem = {
   number: string
   title: string
   englishTitle: string
@@ -15,26 +15,14 @@ export type HomeActivityItem = {
   image: string
 }
 
-export function HomeActivityAccordion({
+export function ActivityAccordion({
   activities,
-  value,
-  defaultValue = activities[0]?.title ?? "",
-  onValueChange,
   className,
 }: {
-  activities: HomeActivityItem[]
-  value?: string
-  defaultValue?: string
-  onValueChange?: (value: string) => void
+  activities: readonly ActivityAccordionItem[]
   className?: string
 }) {
-  const [internalValue, setInternalValue] = useState(defaultValue)
-  const activeValue = value ?? internalValue
-
-  const activate = (nextValue: string) => {
-    if (value === undefined) setInternalValue(nextValue)
-    onValueChange?.(nextValue)
-  }
+  const [activeValue, setActiveValue] = useState(activities[0]?.title ?? "")
 
   return (
     <div
@@ -48,9 +36,9 @@ export function HomeActivityAccordion({
           type="button"
           className={homeStyles.activityPanel}
           aria-pressed={activeValue === activity.title}
-          onClick={() => activate(activity.title)}
-          onFocus={() => activate(activity.title)}
-          onMouseEnter={() => activate(activity.title)}
+          onClick={() => setActiveValue(activity.title)}
+          onFocus={() => setActiveValue(activity.title)}
+          onMouseEnter={() => setActiveValue(activity.title)}
           style={{ "--activity-index": index } as CSSProperties}
         >
           <Image

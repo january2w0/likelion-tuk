@@ -1,9 +1,8 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
-import styles from "./home.module.css";
+import { TrackGrid } from "@/components/home/track-grid";
+import styles from "@/components/home/home.module.css";
 
 const tracks = [
   {
@@ -112,29 +111,7 @@ export function TracksSection() {
             </p>
           </header>
 
-          <div className={styles.trackGrid}>
-            {tracks.map((track, index) => (
-              <article
-                key={track.code}
-                className={styles.trackCard}
-                style={{ "--track-index": index } as React.CSSProperties}
-              >
-                <div className={styles.trackGlyph} aria-hidden="true">
-                  {track.code}
-                </div>
-                <h3>{track.name}</h3>
-                <p>{track.description}</p>
-                <ul className={styles.trackSkills} aria-label={`${track.name} 주요 학습 영역`}>
-                  {track.skills.map((skill) => (
-                    <li key={skill}>{skill}</li>
-                  ))}
-                </ul>
-                <Link href={track.href} aria-label={`${track.name} 트랙 자세히 보기`}>
-                  커리큘럼 보기 <ArrowUpRight aria-hidden="true" />
-                </Link>
-              </article>
-            ))}
-          </div>
+          <TrackGrid tracks={tracks} />
         </div>
       </div>
     </section>

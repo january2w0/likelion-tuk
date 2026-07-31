@@ -6,18 +6,18 @@
 /* Hallmark · pre-emit critique: P5 H5 E4 S5 R4 V5 */
 
 .wikiRoot {
-  --wiki-paper: var(--color-paper);
-  --wiki-paper-raised: var(--color-paper-2);
-  --wiki-ink: var(--color-ink-on-dark);
-  --wiki-muted: var(--color-muted-on-dark);
-  --wiki-rule: var(--color-rule-dark);
-  --wiki-sheet: var(--color-sheet);
-  --wiki-sheet-muted: var(--color-sheet-2);
-  --wiki-sheet-ink: var(--color-ink);
-  --wiki-sheet-subtle: var(--color-ink-2);
-  --wiki-sheet-rule: var(--color-rule);
-  --wiki-accent: var(--color-accent-soft);
-  --wiki-accent-strong: var(--color-accent);
+  --wiki-paper: var(--sys-stage);
+  --wiki-paper-raised: var(--sys-workbench);
+  --wiki-ink: var(--sys-ink-inverse);
+  --wiki-muted: var(--sys-ink-inverse-muted);
+  --wiki-rule: var(--sys-rule-inverse);
+  --wiki-sheet: var(--sys-sheet);
+  --wiki-sheet-muted: var(--sys-sheet-muted);
+  --wiki-sheet-ink: var(--sys-ink);
+  --wiki-sheet-subtle: var(--sys-ink-muted);
+  --wiki-sheet-rule: var(--sys-rule);
+  --wiki-accent: var(--sys-brand-accent);
+  --wiki-accent-strong: var(--sys-brand-bold);
   --wiki-signal: var(--color-signal);
   --wiki-signal-ink: var(--color-signal-ink);
   min-height: 100vh;

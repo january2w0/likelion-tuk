@@ -1,10 +1,21 @@
 "use client"
 
-import { useCallback, useEffect, useRef, useState } from "react"
-import { Check, Copy } from "lucide-react"
+import { Highlight, Prism, themes } from "prism-react-renderer"
 
+import { DocsCodeCopyButton } from "@/components/ui/docs-code-copy-button"
 import { cn } from "@/lib/utils"
-import { Button } from "@/components/ui/button"
+
+globalThis.Prism = Prism
+// prism-react-renderer requires this synchronous load for custom grammars.
+// eslint-disable-next-line @typescript-eslint/no-require-imports
+require("prismjs/components/prism-java")
+
+const languageByExtension: Record<string, string> = {
+  java: "java",
+  py: "python",
+  ts: "typescript",
+  tsx: "tsx",
+}
 
 type DocsCodeBlockProps = {
   code: string
@@ -13,43 +24,14 @@ type DocsCodeBlockProps = {
 }
 
 export function DocsCodeBlock({ code, filename, className }: DocsCodeBlockProps) {
-  const [copyState, setCopyState] = useState<"idle" | "copied" | "error">("idle")
-  const resetTimerRef = useRef<number | null>(null)
-
-  useEffect(() => () => {
-    if (resetTimerRef.current !== null) {
-      window.clearTimeout(resetTimerRef.current)
-    }
-  }, [])
-
-  const copy = useCallback(async () => {
-    if (resetTimerRef.current !== null) {
-      window.clearTimeout(resetTimerRef.current)
-    }
-
-    try {
-      await navigator.clipboard.writeText(code)
-      setCopyState("copied")
-    } catch {
-      setCopyState("error")
-    }
-
-    resetTimerRef.current = window.setTimeout(() => {
-      resetTimerRef.current = null
-      setCopyState("idle")
-    }, 1600)
-  }, [code])
-
-  const copyLabel = copyState === "copied"
-    ? "복사됨"
-    : copyState === "error"
-      ? "다시 시도"
-      : "복사"
+  const extension = filename.split(".").pop()?.toLowerCase() ?? ""
+  const language = languageByExtension[extension] ?? "plain"
 
   return (
     <div
+      data-surface="workbench"
       className={cn(
-        "group overflow-hidden rounded-[var(--sys-radius-workbench)] border border-[color-mix(in_oklab,var(--sys-rule-inverse)_58%,transparent)] bg-[var(--sys-workbench)] text-[var(--sys-ink-inverse)] [--accent:var(--sys-action-on-dark)] [--foreground:var(--sys-ink-inverse)] [--muted-foreground:var(--sys-ink-inverse-muted)] [--ring:var(--sys-focus-on-dark)]",
+        "group overflow-hidden rounded-[var(--sys-radius-workbench)] border border-[color-mix(in_oklab,var(--sys-rule-inverse)_58%,transparent)] bg-background text-foreground",
         className,
       )}
     >
@@ -57,31 +39,32 @@ export function DocsCodeBlock({ code, filename, className }: DocsCodeBlockProps)
         <span className="min-w-0 truncate font-mono text-xs text-muted-foreground">
           {filename}
         </span>
-        <Button
-          type="button"
-          variant="ghost"
-          size="sm"
-          className="min-h-11 sm:min-h-8"
-          onClick={copy}
-          aria-label={`${filename} 코드 ${copyLabel}`}
-        >
-          {copyState === "copied"
-            ? <Check data-icon="inline-start" aria-hidden="true" />
-            : <Copy data-icon="inline-start" aria-hidden="true" />}
-          <span aria-live="polite">{copyLabel}</span>
-        </Button>
+        <DocsCodeCopyButton code={code} filename={filename} />
       </div>
-      <pre className="overflow-x-auto p-4 font-mono text-[13px] leading-[1.7]">
-        <code className="block min-w-max">
-          {code.split("\n").map((line, index) => (
-            <span className="flex" key={`${index}-${line}`}>
-              <span className="inline-block w-8 shrink-0 pr-4 text-right text-muted-foreground/60 select-none">
-                {index + 1}
-              </span>
-              <span className="text-muted-foreground">{line || " "}</span>
-            </span>
-          ))}
-        </code>
+      <pre
+        className="overflow-x-auto overscroll-x-contain p-4 font-mono [font-size:var(--sys-type-code-size)] [font-weight:var(--sys-type-code-weight)] [letter-spacing:var(--sys-type-code-tracking)] [line-height:var(--sys-type-code-leading)] outline-none focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-ring"
+        role="region"
+        tabIndex={0}
+        aria-label={`${filename} 코드 가로 스크롤 영역`}
+      >
+        <Highlight theme={themes.vsDark} code={code} language={language}>
+          {({ tokens, getTokenProps }) => (
+            <code className="block min-w-max text-muted-foreground">
+              {tokens.map((line, index) => (
+                <span className="flex" key={index}>
+                  <span aria-hidden="true" className="inline-block w-8 shrink-0 pr-4 text-right text-muted-foreground/60 select-none">
+                    {index + 1}
+                  </span>
+                  <span>
+                    {line.map((token, tokenIndex) => (
+                      <span {...getTokenProps({ token })} key={tokenIndex} />
+                    ))}
+                  </span>
+                </span>
+              ))}
+            </code>
+          )}
+        </Highlight>
       </pre>
     </div>
   )

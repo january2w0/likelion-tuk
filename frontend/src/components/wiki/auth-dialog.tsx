@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { LogIn, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
@@ -29,45 +29,62 @@ type Props = {
   modal?: boolean;
 };
 
-export function AuthDialog({ open, onOpenChange, modal = true }: Props) {
+export function AuthDialog({
+  open,
+  onOpenChange,
+  modal = true,
+}: Props) {
+  const login = useAuthStore((state) => state.login);
   const [studentId, setStudentId] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
-  const login = useAuthStore((s) => s.login);
+  const requestIdRef = useRef(0);
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
+    const requestId = ++requestIdRef.current;
     setError("");
     setLoading(true);
 
     try {
-      const res = await fetch("/api/wiki/auth", {
+      const response = await fetch("/api/wiki/auth", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ studentId }),
+        body: JSON.stringify({ studentId: studentId.trim() }),
       });
+      const data = await response.json();
 
-      const data = await res.json();
-
-      if (!res.ok) {
+      if (requestId !== requestIdRef.current) return;
+      if (!response.ok) {
         setError(data.error ?? "인증 정보를 확인하지 못했습니다.");
         return;
       }
-
       login(data);
-      onOpenChange(false);
-      setStudentId("");
+      handleOpenChange(false);
     } catch {
-      setError("서버에 연결하지 못했습니다. 잠시 후 다시 시도해 주세요.");
+      if (requestId === requestIdRef.current) {
+        setError("서버에 연결하지 못했습니다. 잠시 후 다시 시도해 주세요.");
+      }
     } finally {
-      setLoading(false);
+      if (requestId === requestIdRef.current) setLoading(false);
     }
   }
 
+  function handleOpenChange(nextOpen: boolean) {
+    if (!nextOpen) {
+      requestIdRef.current += 1;
+      setLoading(false);
+      setStudentId("");
+      setError("");
+    }
+
+    onOpenChange(nextOpen);
+  }
+
   return (
-    <Dialog open={open} onOpenChange={onOpenChange} modal={modal}>
+    <Dialog open={open} onOpenChange={handleOpenChange} modal={modal}>
       <DialogContent className="overflow-hidden p-0 sm:max-w-md">
-        <form onSubmit={handleSubmit} className="flex flex-col">
+        <form onSubmit={handleSubmit} className="flex flex-col" aria-busy={loading}>
           <div className="border-b border-border px-6 pt-6 pr-14 pb-5">
             <div className="mb-4 flex items-center gap-2 text-primary [font-size:var(--sys-type-meta-size)] [font-weight:var(--sys-type-meta-weight)] [line-height:var(--sys-type-meta-leading)] [letter-spacing:.08em] [&_svg]:size-4">
               <ShieldCheck aria-hidden="true" />
@@ -119,16 +136,19 @@ export function AuthDialog({ open, onOpenChange, modal = true }: Props) {
           </div>
 
           <DialogFooter className="border-t border-border bg-muted/50 px-6 py-4">
-            <DialogClose asChild>
-              <Button type="button" variant="outline" disabled={loading}>
-                취소
-              </Button>
+            <DialogClose render={<Button type="button" variant="outline" />}>
+              취소
             </DialogClose>
-            <Button type="submit" disabled={loading || !studentId.trim()}>
+            <Button
+              type="submit"
+              disabled={loading || !studentId.trim()}
+              focusableWhenDisabled={loading}
+              aria-busy={loading}
+            >
               {loading ? (
                 <>
-                  <Spinner data-icon="inline-start" aria-label="인증 중" />
-                  인증 중
+                  <Spinner data-icon="inline-start" aria-hidden="true" />
+                  인증 중…
                 </>
               ) : (
                 <>

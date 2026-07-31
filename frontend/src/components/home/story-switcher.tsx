@@ -1,21 +1,22 @@
 "use client"
 
 import Image from "next/image"
-import { useId, useState } from "react"
+import { type KeyboardEvent, useId, useRef, useState } from "react"
 
-import homeStyles from "@/components/home/home.module.css"
+import homeStyles from "./home.module.css"
 
-export type HomeStoryItem = {
+export type StorySwitcherItem = {
   kicker: string
   title: string
   description: string
   image: string
 }
 
-export function HomeStorySwitcher({ stories }: { stories: HomeStoryItem[] }) {
+export function StorySwitcher({ stories }: { stories: readonly StorySwitcherItem[] }) {
   const [activeIndex, setActiveIndex] = useState(0)
   const [mountedIndexes, setMountedIndexes] = useState<Set<number>>(() => new Set([0]))
-  const panelId = `home-story-${useId().replaceAll(":", "")}`
+  const panelId = `story-${useId().replaceAll(":", "")}`
+  const tabRefs = useRef<Array<HTMLButtonElement | null>>([])
   const activeStory = stories[activeIndex]
 
   if (!activeStory) return null
@@ -28,20 +29,42 @@ export function HomeStorySwitcher({ stories }: { stories: HomeStoryItem[] }) {
     setActiveIndex(index)
   }
 
+  const activateAndFocus = (index: number) => {
+    activate(index)
+    tabRefs.current[index]?.focus()
+  }
+
+  const handleTabKeyDown = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
+    let nextIndex: number | null = null
+
+    if (event.key === "ArrowRight") nextIndex = (index + 1) % stories.length
+    if (event.key === "ArrowLeft") nextIndex = (index - 1 + stories.length) % stories.length
+    if (event.key === "Home") nextIndex = 0
+    if (event.key === "End") nextIndex = stories.length - 1
+    if (nextIndex === null) return
+
+    event.preventDefault()
+    activateAndFocus(nextIndex)
+  }
+
   return (
     <div className={homeStyles.storyLayout}>
       <div className={homeStyles.storyTabs} role="tablist" aria-label="멋쟁이사자처럼 주요 경험">
         {stories.map((story, index) => (
           <button
             key={story.kicker}
+            ref={(node) => { tabRefs.current[index] = node }}
+            id={`${panelId}-tab-${index}`}
             type="button"
             role="tab"
             aria-selected={activeIndex === index}
             aria-controls={panelId}
+            tabIndex={activeIndex === index ? 0 : -1}
             className={homeStyles.storyTab}
             onMouseEnter={() => activate(index)}
             onFocus={() => activate(index)}
             onClick={() => activate(index)}
+            onKeyDown={(event) => handleTabKeyDown(event, index)}
           >
             <strong>{story.kicker}</strong>
             <span aria-hidden="true">↗</span>
@@ -49,7 +72,12 @@ export function HomeStorySwitcher({ stories }: { stories: HomeStoryItem[] }) {
         ))}
       </div>
 
-      <div id={panelId} role="tabpanel" className={homeStyles.storyPanel}>
+      <div
+        id={panelId}
+        role="tabpanel"
+        aria-labelledby={`${panelId}-tab-${activeIndex}`}
+        className={homeStyles.storyPanel}
+      >
         <div className={homeStyles.storyImage}>
           {stories.map((story, index) => mountedIndexes.has(index) ? (
             <Image

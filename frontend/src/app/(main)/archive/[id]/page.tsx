@@ -88,7 +88,7 @@ export default function SessionDetailPage() {
             href={session.applyUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center justify-center gap-2 w-full py-3.5 bg-premium-mesh text-slate-950 font-bold rounded-full border border-white/30 hover:opacity-90 active:scale-[var(--scale-press)] transition-all duration-[var(--duration-fast)] shadow-[0_0_24px_oklch(0.78_0.16_220/0.15)] font-sans text-sm tracking-wide cursor-pointer text-center"
+                    className="flex items-center justify-center gap-2 w-full py-3.5 bg-premium-mesh text-slate-950 font-bold rounded-full border border-white/30 hover:opacity-90 active:scale-[var(--scale-press)] transition-[transform,opacity,background-color,border-color,box-shadow] duration-[var(--sys-motion-fast)] ease-[var(--sys-ease-standard)] shadow-[0_0_24px_oklch(0.78_0.16_220/0.15)] font-sans text-sm tracking-wide cursor-pointer text-center motion-reduce:transform-none"
           >
             <Sparkles className="size-4 shrink-0" />
             세션 신청하기
@@ -123,9 +123,9 @@ export default function SessionDetailPage() {
         <div className="mb-12">
           <Link
             href="/archive"
-            className="inline-flex items-center gap-2 text-xs font-semibold text-muted-foreground hover:text-white bg-white/5 hover:bg-white/10 border border-white/5 px-4 py-2 rounded-full backdrop-blur-sm transition-all duration-200 group cursor-pointer"
+              className="inline-flex items-center gap-2 text-xs font-semibold text-muted-foreground hover:text-white bg-white/5 hover:bg-white/10 border border-white/5 px-4 py-2 rounded-full backdrop-blur-sm transition-[background-color,border-color,color] duration-[var(--sys-motion-fast)] ease-[var(--sys-ease-standard)] group cursor-pointer"
           >
-            <ArrowLeft className="size-3.5 group-hover:-translate-x-0.5 transition-transform duration-200" />
+              <ArrowLeft className="size-3.5 transition-transform duration-[var(--sys-motion-fast)] ease-[var(--sys-ease-standard)] group-hover:-translate-x-0.5 motion-reduce:transform-none" />
             <span>아카이브 목록으로 돌아가기</span>
           </Link>
         </div>
@@ -190,7 +190,7 @@ export default function SessionDetailPage() {
                 {session.detailedPlan.map((plan, idx) => (
                   <div
                     key={idx}
-                    className="flex flex-col sm:flex-row sm:items-start gap-2 sm:gap-8 py-2 group transition-all duration-200"
+                  className="flex flex-col sm:flex-row sm:items-start gap-2 sm:gap-8 py-2 group"
                   >
                     {/* 주차 번호 */}
                     <span className="text-sm font-semibold text-neutral-400 shrink-0 w-16 tracking-wider font-sans">
@@ -199,11 +199,11 @@ export default function SessionDetailPage() {
                     
                     {/* 학습 내용 */}
                     <div className="space-y-1 flex-1">
-                      <h4 className="text-sm sm:text-[15px] font-semibold text-neutral-200 group-hover:text-white transition-colors duration-200">
+                  <h4 className="text-sm sm:text-[15px] font-semibold text-neutral-200 transition-colors duration-[var(--sys-motion-fast)] ease-[var(--sys-ease-standard)] group-hover:text-white">
                         {plan.title}
                       </h4>
                       {plan.description && (
-                        <p className="text-xs text-neutral-500 group-hover:text-neutral-400 leading-relaxed transition-colors duration-200 max-w-2xl font-light">
+                  <p className="max-w-2xl text-xs font-light leading-relaxed text-neutral-500 transition-colors duration-[var(--sys-motion-fast)] ease-[var(--sys-ease-standard)] group-hover:text-neutral-400">
                           {plan.description}
                         </p>
                       )}

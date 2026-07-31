@@ -128,7 +128,7 @@ export default function AdminPage() {
           {kpiStats.map((kpi, idx) => (
             <div
               key={idx}
-              className={`p-6 rounded-2xl elevation-2 bg-card/50 border border-white/5 backdrop-blur-md card-interactive transition-all duration-300 relative overflow-hidden ${kpi.glowClass}`}
+              className={`p-6 rounded-2xl elevation-2 bg-card/50 border border-white/5 backdrop-blur-md card-interactive transition-[transform,background-color,border-color,box-shadow] duration-[var(--sys-motion-state)] ease-[var(--sys-ease-standard)] relative overflow-hidden motion-reduce:transform-none ${kpi.glowClass}`}
             >
               <div className="flex items-center justify-between mb-4">
                 <span className="text-xs font-semibold text-muted-foreground tracking-tight">{kpi.title}</span>

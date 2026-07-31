@@ -1,24 +1,9 @@
-"use client";
-
-import Image from "next/image";
-import { useState } from "react";
-import type { CSSProperties } from "react";
-import styles from "./home.module.css";
-
-const calendarMonths = [
-  "JAN",
-  "FEB",
-  "MAR",
-  "APR",
-  "MAY",
-  "JUN",
-  "JUL",
-  "AUG",
-  "SEP",
-  "OCT",
-  "NOV",
-  "DEC",
-];
+import { ActivityAccordion } from "@/components/home/activity-accordion";
+import {
+  AnnualTimeline,
+  type AnnualTimelineEvent,
+} from "@/components/home/annual-timeline";
+import styles from "@/components/home/home.module.css";
 
 const activities = [
   {
@@ -77,10 +62,8 @@ const calendarEvents = [
     type: "moment",
     track: 2,
   },
-];
+ ] satisfies readonly AnnualTimelineEvent[];
 export function RoadmapSection() {
-  const [activeActivityIndex, setActiveActivityIndex] = useState(0);
-
   return (
     <section
       id="schedule"
@@ -103,88 +86,14 @@ export function RoadmapSection() {
         </header>
 
         <div className={styles.programmeBoard}>
-          <div
-            className={styles.activityAccordion}
-            role="group"
-            aria-label="주요 활동 네 가지"
-          >
-            {activities.map((activity, index) => {
-              const isActive = activeActivityIndex === index;
-
-              return (
-                <button
-                  key={activity.title}
-                  type="button"
-                  className={styles.activityPanel}
-                  aria-pressed={isActive}
-                  onClick={() => setActiveActivityIndex(index)}
-                  onFocus={() => setActiveActivityIndex(index)}
-                  onMouseEnter={() => setActiveActivityIndex(index)}
-                  style={{ "--activity-index": index } as CSSProperties}
-                >
-                  <Image
-                    src={activity.image}
-                    alt=""
-                    fill
-                    sizes="(max-width: 959px) 100vw, 72vw"
-                    className={styles.coverImage}
-                  />
-                  <span className={styles.activityPanelShade} aria-hidden="true" />
-                  <span className={styles.activityPanelMeta}>
-                    <span>{activity.englishTitle}</span>
-                  </span>
-                  <span className={styles.activityPanelCopy}>
-                    <strong>{activity.title}</strong>
-                    <span>{activity.description}</span>
-                  </span>
-                </button>
-              );
-            })}
-          </div>
+          <ActivityAccordion activities={activities} />
         </div>
 
-        <section className={styles.yearFlowFrame} aria-labelledby="annual-calendar-title">
-          <h3 id="annual-calendar-title" className={styles.srOnly}>
-            2026년 연간 일정
-          </h3>
-
-          <div className={styles.annualTimelineViewport}>
-            <div className={styles.annualTimelineCanvas}>
-              <ol className={styles.annualTimelineMonths} aria-label="2026년 월별 일정">
-                {calendarMonths.map((month, index) => (
-                  <li key={month}>
-                    <strong>{index + 1}월</strong>
-                  </li>
-                ))}
-              </ol>
-
-              <div className={styles.annualTimelineAxis} aria-hidden="true">
-                {calendarMonths.map((month) => <span key={month} />)}
-              </div>
-
-              <ol className={styles.annualTimelineEvents} aria-label="2026년 연간 주요 일정">
-                {calendarEvents.map((event) => (
-                  <li
-                    key={event.title}
-                    data-event-type={event.type}
-                    style={
-                      {
-                        "--timeline-start": event.start,
-                        "--timeline-span": event.end - event.start,
-                        "--timeline-track": event.track,
-                      } as CSSProperties
-                    }
-                  >
-                    <strong>{event.title}</strong>
-                  </li>
-                ))}
-              </ol>
-            </div>
-          </div>
-        </section>
-        <p className={styles.annualTimelineNote}>
-          * 연간 일정은 변경될 수 있으며, 해당 시점에 상세 공지 및 가이드가 배포될 예정입니다.
-        </p>
+        <AnnualTimeline
+          year={2026}
+          events={calendarEvents}
+          note="* 연간 일정은 변경될 수 있으며, 해당 시점에 상세 공지 및 가이드가 배포될 예정입니다."
+        />
       </div>
     </section>
   );

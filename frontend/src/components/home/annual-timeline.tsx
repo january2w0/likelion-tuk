@@ -1,9 +1,9 @@
 import type { CSSProperties } from "react"
 
-import homeStyles from "@/components/home/home.module.css"
+import homeStyles from "./home.module.css"
 import { cn } from "@/lib/utils"
 
-export type HomeTimelineEvent = {
+export type AnnualTimelineEvent = {
   title: string
   start: number
   end: number
@@ -11,23 +11,28 @@ export type HomeTimelineEvent = {
   track: number
 }
 
-export function HomeAnnualTimeline({
+export function AnnualTimeline({
   year,
   events,
   note,
   className,
 }: {
   year: number
-  events: HomeTimelineEvent[]
+  events: readonly AnnualTimelineEvent[]
   note?: string
   className?: string
 }) {
   const months = Array.from({ length: 12 }, (_, index) => index + 1)
 
   return (
-    <div className={cn(className)}>
-      <section className={homeStyles.yearFlowFrame} aria-label={`${year}년 연간 일정`}>
-        <div className={homeStyles.annualTimelineViewport} tabIndex={0}>
+    <>
+      <section className={cn(homeStyles.yearFlowFrame, className)} aria-label={`${year}년 연간 일정`}>
+        <div
+          className={homeStyles.annualTimelineViewport}
+          role="region"
+          tabIndex={0}
+          aria-label={`${year}년 월별 일정 가로 스크롤 영역`}
+        >
           <div className={homeStyles.annualTimelineCanvas}>
             <ol className={homeStyles.annualTimelineMonths} aria-label={`${year}년 월별 일정`}>
               {months.map((month) => (
@@ -56,6 +61,6 @@ export function HomeAnnualTimeline({
         </div>
       </section>
       {note ? <p className={homeStyles.annualTimelineNote}>{note}</p> : null}
-    </div>
+    </>
   )
 }

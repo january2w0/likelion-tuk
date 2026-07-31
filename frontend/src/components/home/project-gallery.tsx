@@ -3,9 +3,9 @@
 import Image from "next/image"
 import { useEffect, useMemo, useRef, useState } from "react"
 
-import homeStyles from "@/components/home/home.module.css"
+import homeStyles from "./home.module.css"
 
-export type HomeProjectItem = {
+export type ProjectGalleryItem = {
   title: string
   description: string
   image: string
@@ -16,7 +16,7 @@ export type HomeProjectItem = {
 const prefersReducedMotion = () =>
   window.matchMedia("(prefers-reduced-motion: reduce)").matches
 
-export function HomeProjectGallery({ projects }: { projects: HomeProjectItem[] }) {
+export function ProjectGallery({ projects }: { projects: readonly ProjectGalleryItem[] }) {
   const filters = useMemo(
     () => ["ALL", ...Array.from(new Set(projects.map((project) => project.cohort)))],
     [projects],
@@ -85,7 +85,9 @@ export function HomeProjectGallery({ projects }: { projects: HomeProjectItem[] }
     }
 
     const translateWheelToRail = (event: globalThis.WheelEvent) => {
-      if (Math.abs(event.deltaY) <= Math.abs(event.deltaX) || Math.abs(event.deltaY) < 4) return
+      if (Math.abs(event.deltaY) <= Math.abs(event.deltaX)) return
+      if (Math.abs(event.deltaY) < 4) return
+
       if (gestureLocked) {
         event.preventDefault()
         scheduleGestureRelease()
@@ -101,6 +103,7 @@ export function HomeProjectGallery({ projects }: { projects: HomeProjectItem[] }
 
       const targetCard = cardRefs.current[nextIndex]
       if (!targetCard) return
+
       event.preventDefault()
       gestureLocked = true
       animationFinished = false
@@ -129,16 +132,19 @@ export function HomeProjectGallery({ projects }: { projects: HomeProjectItem[] }
         const progress = Math.min((time - startTime) / duration, 1)
         const easedProgress = 1 - (1 - progress) ** 3
         rail.scrollLeft = startScrollLeft + (targetScrollLeft - startScrollLeft) * easedProgress
+
         if (progress < 1) {
           wheelAnimationFrame = window.requestAnimationFrame(animateToProject)
           return
         }
+
         rail.scrollLeft = targetScrollLeft
         wheelAnimationFrame = 0
         animationFinished = true
         delete rail.dataset.wheelScrolling
         scheduleGestureRelease()
       }
+
       wheelAnimationFrame = window.requestAnimationFrame(animateToProject)
     }
 
@@ -184,7 +190,7 @@ export function HomeProjectGallery({ projects }: { projects: HomeProjectItem[] }
   return (
     <div className={homeStyles.projectGallery}>
       <div className={homeStyles.projectGalleryTopbar}>
-        <div className={homeStyles.projectFilters} aria-label="프로젝트 기수 필터">
+        <div className={homeStyles.projectFilters} role="group" aria-label="프로젝트 기수 필터">
           {filters.map((filter) => {
             const count = projects.filter(
               (project) => filter === "ALL" || project.cohort === filter,

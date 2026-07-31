@@ -4,7 +4,6 @@ import * as React from "react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 
-import { OverlayPreviewFrame } from "../_components/overlay-preview-frame";
 import styles from "../design-system-v2.module.css";
 
 function CoreSelectionDemo() {
@@ -43,11 +42,10 @@ function CoreSelectionDemo() {
         <div className={styles.filterDemo}>
           <span id="project-filter-label">공개 상태</span>
           <ToggleGroup
-            type="single"
             variant="outline"
-            value={filter}
+            value={[filter]}
             onValueChange={(nextValue) => {
-              if (nextValue) setFilter(nextValue);
+              if (nextValue[0]) setFilter(nextValue[0]);
             }}
             aria-labelledby="project-filter-label"
           >
@@ -64,13 +62,4 @@ function CoreSelectionDemo() {
   );
 }
 
-function CoreAlertDialogDemo() {
-  return (
-    <OverlayPreviewFrame
-      src="/design-system-preview/alert-dialog"
-      title="AlertDialog 실제 동작 미리보기"
-    />
-  );
-}
-
-export { CoreAlertDialogDemo, CoreSelectionDemo };
+export { CoreSelectionDemo };

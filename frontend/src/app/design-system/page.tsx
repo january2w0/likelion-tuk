@@ -1,11 +1,9 @@
+import type { Metadata } from "next"
 import type { CSSProperties } from "react"
-import {
-  Code2,
-  LayoutGrid,
-  Library,
-} from "lucide-react"
+import { LayoutGrid } from "lucide-react"
 
 import { CorePrimitiveStandards } from "./_client-specimens/core-primitive-standards"
+import { MotionReference } from "./_client-specimens/motion-reference"
 import { DesignSystemParticles } from "./_components/design-system-particles"
 import { DesignSystemRail } from "./_components/design-system-rail"
 import {
@@ -16,23 +14,19 @@ import {
   iconStandards,
   interactionStandards,
   layoutStandards,
-  motionStandards,
   radiusStandards,
   spacingStandards,
   typeStandards,
 } from "./_data/core-system"
 import { designSystemNavigation } from "./_data/navigation"
-import { AuthDialogComponentSpecimen } from "./_specimens/auth-dialog-component-specimen"
-import {
-  ActivityAccordionComponentSpecimen,
-  AnnualTimelineComponentSpecimen,
-  ProjectGalleryComponentSpecimen,
-  StorySwitcherComponentSpecimen,
-  TrackGridComponentSpecimen,
-} from "./_specimens/component-unit-specimens"
 import { DocsCodeBlockComponentSpecimen } from "./_specimens/docs-code-block-component-specimen"
-import { HeroTitleComponentSpecimen } from "./_specimens/hero-title-component-specimen"
+import "./design-system.css"
 import styles from "./design-system-v2.module.css"
+
+export const metadata: Metadata = {
+  title: "디자인 시스템 | LIKELION TUK",
+  description: "메인·문서·위키에 공통으로 적용하는 LIKELION TUK의 토큰, 컴포넌트, 페이지 문법",
+}
 
 const behaviorRequirements = [
   ["Semantics", "행동은 button, 이동은 Link, 데이터 비교는 table을 사용합니다."],
@@ -60,7 +54,7 @@ function ColorPaletteFamily({ palette }: { palette: ColorPaletteFamilyValue }) {
           <article key={color.token} className={styles.paletteItem}>
             <div
               className={styles.paletteColor}
-              style={{ "--palette-color": color.preview } as CSSProperties}
+              style={{ "--palette-color": `var(${color.token})` } as CSSProperties}
               role="img"
               aria-label={`${color.name} 색상 견본`}
             />
@@ -77,14 +71,17 @@ function ColorPaletteFamily({ palette }: { palette: ColorPaletteFamilyValue }) {
 }
 
 function ColorRoleMode({ mode, item }: { mode: "SHEET" | "WORKBENCH"; item: ColorContractValue }) {
+  const surface = mode === "SHEET" ? "sheet" : "workbench"
   const previewStyle = {
-    "--contract-color": item.preview,
-    "--contract-surface": item.surface,
-    "--contract-foreground": item.foreground,
+    "--contract-color": `var(${item.token})`,
+    "--contract-surface": "var(--background)",
+    "--contract-foreground": item.kind === "action"
+      ? "var(--primary-foreground)"
+      : "var(--foreground)",
   } as CSSProperties
 
   return (
-    <div className={styles.colorRoleMode} style={previewStyle}>
+    <div className={styles.colorRoleMode} style={previewStyle} data-surface={surface}>
       <div className={styles.colorRoleMeta}>
         <span>{mode}</span>
         <div>
@@ -144,7 +141,7 @@ export default function DesignSystemPage() {
       <div className={styles.systemShell}>
         <DesignSystemRail groups={designSystemNavigation} />
 
-        <main id="system-content" className={styles.content}>
+        <div id="system-content" className={styles.content} tabIndex={-1}>
           <header className={styles.hero}>
             <DesignSystemParticles />
             <div className={styles.heroInner}>
@@ -165,7 +162,7 @@ export default function DesignSystemPage() {
                 <div className={styles.manifestDetails}>
                   <div className={styles.manifestSurface}>
                     <span>Surface system</span>
-                    <div className={styles.surfaceScale} aria-label="Stage, Workbench, Sheet 표면 스케일">
+                    <div className={styles.surfaceScale} role="img" aria-label="Stage, Workbench, Sheet 표면 스케일">
                       <div><i data-surface="stage" /><small>Stage</small></div>
                       <div><i data-surface="workbench" /><small>Workbench</small></div>
                       <div><i data-surface="sheet" /><small>Sheet</small></div>
@@ -173,7 +170,7 @@ export default function DesignSystemPage() {
                   </div>
                   <div className={styles.manifestBuild}>
                     <span>Implementation</span>
-                    <div><code>--sys-*</code><code>shadcn/ui</code><code>Base UI / Radix UI</code></div>
+                    <div><code>--sys-*</code><code>shadcn/ui</code><code>Base UI</code></div>
                   </div>
                   <div className={styles.manifestReference}>
                     <span>Reference logic</span>
@@ -268,14 +265,15 @@ export default function DesignSystemPage() {
             <div id="space-standard" className={styles.foundationExhibit}>
               <ExhibitHeading title="Spacing / 4px core" />
               <div className={styles.tokenReferenceGrid}>
-                <article>
+                <article role="region" tabIndex={0} aria-label="간격 토큰 표 가로 스크롤 영역">
                   <h4>Spacing scale</h4>
                   <table className={styles.compactTokenTable}>
-                    <thead><tr><th>Token</th><th>Value</th><th>Preview</th><th>Use</th></tr></thead>
+                    <caption className={styles.visuallyHidden}>Spacing tokens</caption>
+                    <thead><tr><th scope="col">Token</th><th scope="col">Value</th><th scope="col">Preview</th><th scope="col">Use</th></tr></thead>
                     <tbody>
                       {spacingStandards.map((item) => (
                         <tr key={item.token}>
-                          <th><code>{item.token}</code></th>
+                          <th scope="row"><code>{item.token}</code></th>
                           <td>{item.value}</td>
                           <td><span className={styles.spacingPreview} style={{ width: `var(${item.token})` }} /></td>
                           <td>{item.use}</td>
@@ -334,14 +332,15 @@ export default function DesignSystemPage() {
                     ))}
                   </div>
                 </article>
-                <article>
+                <article role="region" tabIndex={0} aria-label="선과 깊이 토큰 표 가로 스크롤 영역">
                   <h4>Rule & depth</h4>
                   <table className={`${styles.compactTokenTable} ${styles.depthTokenTable}`}>
-                    <thead><tr><th>Token</th><th>Preview</th><th>Value</th><th>Use</th></tr></thead>
+                    <caption className={styles.visuallyHidden}>Rule and depth tokens</caption>
+                    <thead><tr><th scope="col">Token</th><th scope="col">Preview</th><th scope="col">Value</th><th scope="col">Use</th></tr></thead>
                     <tbody>
                       {depthStandards.map((item) => (
                         <tr key={item.token}>
-                          <th><code>{item.token}</code></th>
+                          <th scope="row"><code>{item.token}</code></th>
                           <td>
                             <span
                               className={styles.depthPreview}
@@ -375,10 +374,14 @@ export default function DesignSystemPage() {
           <section id="components" className={styles.section}>
             <SectionHeader
               title="Components"
-              description="프로젝트와 위키에서 사용하는 핵심 UI와 상태를 확인합니다."
+              description="프로젝트와 위키에서 사용하는 핵심 UI와 상태를 확인합니다. 이 섹션에 명시된 항목만 새 화면에서 지원하는 공개 컴포넌트 계약입니다."
             />
 
             <CorePrimitiveStandards />
+
+            <div className={`ds-scope ${styles.componentShowcaseScope} ${styles.standaloneComponentShowcase}`}>
+              <DocsCodeBlockComponentSpecimen />
+            </div>
           </section>
 
           <section id="behavior" className={styles.section}>
@@ -389,13 +392,18 @@ export default function DesignSystemPage() {
 
             <article id="interaction-standard" className={styles.behaviorExhibit}>
               <ExhibitHeading title="Interaction / Core states" />
-              <div className={styles.stateTableWrap}>
+              <div
+                className={styles.stateTableWrap}
+                role="region"
+                tabIndex={0}
+                aria-label="핵심 상호작용 상태 표 가로 스크롤 영역"
+              >
                 <table className={styles.stateTable}>
                   <caption>Core interaction states</caption>
-                  <thead><tr><th>State</th><th>Visual</th><th>Timing</th><th>Accessibility</th></tr></thead>
+                  <thead><tr><th scope="col">State</th><th scope="col">Visual</th><th scope="col">Timing</th><th scope="col">Accessibility</th></tr></thead>
                   <tbody>
                     {interactionStandards.map((item) => (
-                      <tr key={item.state}><th>{item.state}</th><td>{item.visual}</td><td>{item.timing}</td><td>{item.access}</td></tr>
+                      <tr key={item.state}><th scope="row">{item.state}</th><td>{item.visual}</td><td>{item.timing}</td><td>{item.access}</td></tr>
                     ))}
                   </tbody>
                 </table>
@@ -404,13 +412,18 @@ export default function DesignSystemPage() {
 
             <article id="access-standard" className={styles.behaviorExhibit}>
               <ExhibitHeading title="Access / Required behavior" />
-              <div className={styles.definitionTableWrap}>
+              <div
+                className={styles.definitionTableWrap}
+                role="region"
+                tabIndex={0}
+                aria-label="필수 접근성 동작 표 가로 스크롤 영역"
+              >
                 <table className={styles.definitionTable}>
                   <caption>Required interface behavior</caption>
-                  <thead><tr><th>Area</th><th>Requirement</th></tr></thead>
+                  <thead><tr><th scope="col">Area</th><th scope="col">Requirement</th></tr></thead>
                   <tbody>
                     {behaviorRequirements.map(([area, requirement]) => (
-                      <tr key={area}><th>{area}</th><td>{requirement}</td></tr>
+                      <tr key={area}><th scope="row">{area}</th><td>{requirement}</td></tr>
                     ))}
                   </tbody>
                 </table>
@@ -419,27 +432,23 @@ export default function DesignSystemPage() {
 
             <article id="motion-standard" className={styles.behaviorExhibit}>
               <ExhibitHeading title="Motion / Role before duration" />
-              <div className={styles.motionMatrix}>
-                <div>
-                  {motionStandards.map((item) => (
-                    <article key={item.name}>
-                      <span>{item.name}</span><code>{item.token}</code><strong>{item.duration}</strong>
-                      <p>{item.use}</p><small>{item.level}</small>
-                    </article>
-                  ))}
-                </div>
-              </div>
+              <MotionReference />
             </article>
 
             <article id="responsive-standard" className={styles.behaviorExhibit}>
               <ExhibitHeading title="Responsive / Information order" />
-              <div className={styles.definitionTableWrap}>
+              <div
+                className={styles.definitionTableWrap}
+                role="region"
+                tabIndex={0}
+                aria-label="반응형 동작 표 가로 스크롤 영역"
+              >
                 <table className={styles.definitionTable}>
                   <caption>Responsive behavior</caption>
-                  <thead><tr><th>Range</th><th>Width</th><th>Required behavior</th></tr></thead>
+                  <thead><tr><th scope="col">Range</th><th scope="col">Width</th><th scope="col">Required behavior</th></tr></thead>
                   <tbody>
                     {breakpointStandards.map((item) => (
-                      <tr key={item.name}><th>{item.name}</th><td><code>{item.range}</code></td><td>{item.behavior}</td></tr>
+                      <tr key={item.name}><th scope="row">{item.name}</th><td><code>{item.range}</code></td><td>{item.behavior}</td></tr>
                     ))}
                   </tbody>
                 </table>
@@ -447,33 +456,7 @@ export default function DesignSystemPage() {
             </article>
 
           </section>
-
-          <section id="patterns" className={styles.section}>
-            <SectionHeader
-              title="Patterns"
-              description="실제 페이지에서 반복 사용하는 UI 조합과 화면 패턴입니다."
-            />
-
-            <div className={`ds-scope ${styles.patternSpecimenScope}`}>
-              <div className="ds-content">
-                <HeroTitleComponentSpecimen />
-                <DocsCodeBlockComponentSpecimen />
-                <AuthDialogComponentSpecimen />
-                <StorySwitcherComponentSpecimen />
-                <ActivityAccordionComponentSpecimen />
-                <AnnualTimelineComponentSpecimen />
-                <ProjectGalleryComponentSpecimen />
-                <TrackGridComponentSpecimen />
-              </div>
-            </div>
-
-            <footer className={styles.systemFooter}>
-              <div><Library aria-hidden="true" /><span>Reference baseline</span></div>
-              <p>Atlassian · Geist · shadcn/ui · Base UI / Radix UI</p>
-              <div><Code2 aria-hidden="true" /><code>frontend/tokens.css</code></div>
-            </footer>
-          </section>
-        </main>
+        </div>
       </div>
     </div>
   )

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import styles from "./home.module.css";
+import styles from "@/components/home/home.module.css";
 
 const teamMembers = [
   // ==========================================

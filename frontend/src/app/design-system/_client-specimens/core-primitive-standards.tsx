@@ -39,7 +39,6 @@ import {
   FieldLabel,
 } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
-import { OnThisPage } from "@/components/ui/on-this-page";
 import { SearchField } from "@/components/ui/search-field";
 import { Spinner } from "@/components/ui/spinner";
 import { StatusBadge } from "@/components/ui/status-badge";
@@ -56,7 +55,9 @@ import { ExternalTextLink, TextLink } from "@/components/ui/text-link";
 
 import { buttonSizeStandards, buttonVariantStandards } from "../_data/core-system";
 import styles from "../design-system-v2.module.css";
-import { CoreAlertDialogDemo, CoreSelectionDemo } from "./core-interactive-standards";
+import { AlertDialogLiveTrigger } from "./alert-dialog-live-trigger";
+import { CoreSelectionDemo } from "./core-interactive-standards";
+import { OnThisPageDemo } from "./on-this-page-demo";
 
 const actionVariantLabels = {
   default: "대표 행동",
@@ -218,8 +219,8 @@ const dialogUsageCode = `import {
 } from "@/components/ui/alert-dialog"
 
 <AlertDialog>
-  <AlertDialogTrigger asChild>
-    <Button variant="destructive">프로젝트 삭제</Button>
+  <AlertDialogTrigger render={<Button variant="destructive" />}>
+    프로젝트 삭제
   </AlertDialogTrigger>
   <AlertDialogContent>
     <AlertDialogHeader>
@@ -432,7 +433,7 @@ export function CorePrimitiveStandards() {
           <span>REQUIRED STATES</span>
           <Button type="button" disabled>비활성</Button>
           <Button type="button" variant="secondary" disabled focusableWhenDisabled aria-busy="true">
-            <Spinner data-icon="inline-start" aria-label="저장 중" /> 저장 중…
+            <Spinner data-icon="inline-start" aria-hidden="true" /> 저장 중…
           </Button>
           <Button type="button" size="icon-sm" variant="outline" aria-label="검색">
             <Search data-icon="inline-start" aria-hidden="true" />
@@ -515,7 +516,7 @@ export function CorePrimitiveStandards() {
         />
         <CoreSelectionDemo />
         <SpecimenCodeDisclosure filename="project-view.tsx" code={selectionUsageCode} />
-        <div className={styles.indicatorMeasure} aria-label="활성 표시선 2px 시각화">
+        <div className={styles.indicatorMeasure} role="img" aria-label="활성 표시선 2px 시각화">
           <span />
           <div><strong>2px</strong><p>active indicator · radius 0</p></div>
         </div>
@@ -597,7 +598,7 @@ export function CorePrimitiveStandards() {
           </article>
           <article>
             <span className={styles.scenarioLabel}>ERROR / RETRY</span>
-            <Empty size="compact" role="alert" className={styles.resultState}>
+            <Empty size="compact" className={styles.resultState}>
               <EmptyHeader>
                 <EmptyMedia variant="icon" tone="danger"><TriangleAlert aria-hidden="true" /></EmptyMedia>
                 <EmptyTitle>프로젝트를 불러오지 못했습니다.</EmptyTitle>
@@ -691,7 +692,7 @@ export function CorePrimitiveStandards() {
         <SpecimenHeader title="Navigation / On this page" />
         <div className={styles.surfaceSpecimenPair}>
           <SurfaceExample mode="WORKBENCH" detail="현재 섹션은 선과 텍스트로 함께 표시">
-            <OnThisPage
+            <OnThisPageDemo
               className="max-w-64"
               items={[
                 { id: "role", label: "문서의 역할" },
@@ -699,11 +700,11 @@ export function CorePrimitiveStandards() {
                 { id: "usage", label: "사용 방법" },
                 { id: "flow", label: "학습 플로우" },
               ]}
-              activeId="role"
+              initialActiveId="role"
             />
           </SurfaceExample>
           <SurfaceExample mode="SHEET" detail="하위 제목은 한 단계 들여쓰기">
-            <OnThisPage
+            <OnThisPageDemo
               className="max-w-64"
               title="Page outline"
               items={[
@@ -712,7 +713,7 @@ export function CorePrimitiveStandards() {
                 { id: "collaboration", label: "Collaboration", level: 3 },
                 { id: "ship", label: "Ship" },
               ]}
-              activeId="practice"
+              initialActiveId="practice"
             />
           </SurfaceExample>
         </div>
@@ -776,7 +777,7 @@ export function CorePrimitiveStandards() {
           </Table>
         </div>
         <SpecimenCodeDisclosure filename="project-table.tsx" code={tableUsageCode} />
-        <div className={styles.rowMeasure} aria-label="표 행 최소 높이 시각화"><span /><strong>48px minimum row</strong><code>grows with wrapped content</code></div>
+        <div className={styles.rowMeasure} role="img" aria-label="표 행 최소 높이 시각화"><span /><strong>48px minimum row</strong><code>grows with wrapped content</code></div>
         <SpecValueRail items={[
           ["Header", "40px"],
           ["Cell inset", "12px"],
@@ -793,7 +794,7 @@ export function CorePrimitiveStandards() {
         <div className={`${styles.dialogSpecimenCanvas} ${styles.workbenchControlScope}`} data-surface="workbench">
           <SurfaceLabel mode="ALERT DIALOG" detail="되돌릴 수 없는 작업에만 사용" />
           <div className={styles.dialogSpecimenStage}>
-            <CoreAlertDialogDemo />
+            <AlertDialogLiveTrigger />
           </div>
         </div>
         <SpecimenCodeDisclosure filename="delete-project.tsx" code={dialogUsageCode} />

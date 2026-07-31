@@ -56,7 +56,7 @@ export default function LoginPage() {
                   id="email"
                   type="email"
                   placeholder="name@example.com"
-                  className="pl-10 h-11 bg-input/50 border-border/50 focus-visible:ring-primary rounded-xl"
+                  className="h-11 rounded-xl border-border/50 bg-input/50 pl-10 focus-visible:outline-primary"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   required
@@ -84,7 +84,7 @@ export default function LoginPage() {
                   id="password"
                   type="password"
                   placeholder="••••••••"
-                  className="pl-10 h-11 bg-input/50 border-border/50 focus-visible:ring-primary rounded-xl"
+                  className="h-11 rounded-xl border-border/50 bg-input/50 pl-10 focus-visible:outline-primary"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   required

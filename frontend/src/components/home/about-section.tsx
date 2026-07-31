@@ -1,10 +1,10 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import Image from "next/image";
+import { useEffect, useRef } from "react";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import styles from "./home.module.css";
+import { StorySwitcher } from "@/components/home/story-switcher";
+import styles from "@/components/home/home.module.css";
 
 const stories = [
   {
@@ -31,11 +31,6 @@ const stories = [
 ];
 
 export function AboutSection() {
-  const [activeIndex, setActiveIndex] = useState(0);
-  const [mountedStoryIndexes, setMountedStoryIndexes] = useState<Set<number>>(
-    () => new Set([0]),
-  );
-  const activeStory = stories[activeIndex];
   const sectionRef = useRef<HTMLElement>(null);
   const revealRef = useRef<HTMLDivElement>(null);
 
@@ -96,14 +91,6 @@ export function AboutSection() {
     };
   }, []);
 
-  const activateStory = (index: number) => {
-    setMountedStoryIndexes((current) => {
-      if (current.has(index)) return current;
-      return new Set(current).add(index);
-    });
-    setActiveIndex(index);
-  };
-
   return (
     <section
       ref={sectionRef}
@@ -130,52 +117,7 @@ export function AboutSection() {
           </div>
           </header>
 
-          <div className={styles.storyLayout}>
-            <div className={styles.storyTabs} role="tablist" aria-label="멋쟁이사자처럼 주요 경험">
-            {stories.map((story, index) => (
-              <button
-                key={story.kicker}
-                type="button"
-                role="tab"
-                aria-selected={activeIndex === index}
-                aria-controls="about-story-panel"
-                className={styles.storyTab}
-                onMouseEnter={() => activateStory(index)}
-                onClick={() => activateStory(index)}
-              >
-
-                <strong>{story.kicker}</strong>
-                <span aria-hidden="true">↗</span>
-              </button>
-            ))}
-            </div>
-
-            <div id="about-story-panel" role="tabpanel" className={styles.storyPanel}>
-              <div className={styles.storyImage}>
-              {stories.map((story, index) =>
-                mountedStoryIndexes.has(index) ? (
-                  <Image
-                    key={story.image}
-                    src={story.image}
-                    alt={activeIndex === index ? story.title : ""}
-                    aria-hidden={activeIndex !== index}
-                    fill
-                    sizes="(max-width: 768px) 100vw, 64vw"
-                    className={`${styles.coverImage} ${styles.storyImageLayer}`}
-                    data-active={activeIndex === index}
-                  />
-                ) : null,
-              )}
-              <span className={styles.imageCounter}>
-                0{activeIndex + 1} / 03
-              </span>
-              </div>
-              <div className={styles.storyCopy} key={activeStory.title}>
-                <h3>{activeStory.title}</h3>
-                <p>{activeStory.description}</p>
-              </div>
-            </div>
-          </div>
+          <StorySwitcher stories={stories} />
         </div>
       </div>
     </section>

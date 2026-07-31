@@ -360,9 +360,9 @@ export default function DocsPage() {
     headings: [],
     content: () => (
       <div className="py-20 text-center">
-        <FileText className="mx-auto mb-5 text-[#8bddea]" size={28} />
-        <p className="text-sm text-[#8da0a7]">이 문서는 커리큘럼과 함께 업데이트될 예정입니다.</p>
-        <p className="mt-2 text-xs text-[#53656c]">다른 문서를 탐색하거나 검색을 이용해 주세요.</p>
+        <FileText className="mx-auto mb-5 text-[var(--docs-accent)]" size={28} />
+        <p className="text-sm text-[var(--docs-muted)]">이 문서는 커리큘럼과 함께 업데이트될 예정입니다.</p>
+        <p className="mt-2 text-xs text-[var(--docs-muted)]">다른 문서를 탐색하거나 검색을 이용해 주세요.</p>
       </div>
     ),
   }), [selectedMeta.description, selectedMeta.sectionTitle, selectedMeta.title])
@@ -618,7 +618,7 @@ export default function DocsPage() {
               onMouseDown={(event) => event.stopPropagation()}
             >
               <div className={styles.searchInputWrap}>
-                <Search size={17} className="text-[#8bddea]" />
+                <Search size={17} className="text-[var(--docs-accent)]" />
                 <input
                   autoFocus
                   value={query}

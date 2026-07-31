@@ -5,12 +5,12 @@
 /* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V5 */
 
 .directoryPage {
-  --directory-paper: var(--color-sheet);
-  --directory-paper-2: var(--color-sheet-2);
-  --directory-ink: var(--color-ink);
-  --directory-muted: var(--color-ink-2);
-  --directory-rule: var(--color-rule);
-  --directory-accent: var(--color-accent);
+  --directory-paper: var(--sys-sheet);
+  --directory-paper-2: var(--sys-sheet-muted);
+  --directory-ink: var(--sys-ink);
+  --directory-muted: var(--sys-ink-muted);
+  --directory-rule: var(--sys-rule);
+  --directory-accent: var(--sys-brand-bold);
   min-height: 100vh;
   overflow-x: clip;
   background: var(--directory-paper);

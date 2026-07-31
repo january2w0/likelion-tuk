@@ -9,7 +9,7 @@ import styles from "@/components/home/home.module.css";
 
 export default function Home() {
   return (
-    <div className={styles.page}>
+    <div className={styles.page} data-page="home">
       <HeroSection />
       <AboutSection />
       <RoadmapSection />

@@ -1,10 +1,8 @@
 import Link from "next/link"
 import { ArrowUpRight } from "lucide-react"
-import type { CSSProperties } from "react"
+import homeStyles from "./home.module.css"
 
-import homeStyles from "@/components/home/home.module.css"
-
-export type HomeTrackItem = {
+export type TrackGridItem = {
   code: string
   name: string
   description: string
@@ -12,14 +10,13 @@ export type HomeTrackItem = {
   href: string
 }
 
-export function HomeTrackGrid({ tracks }: { tracks: HomeTrackItem[] }) {
+export function TrackGrid({ tracks }: { tracks: readonly TrackGridItem[] }) {
   return (
     <div className={homeStyles.trackGrid}>
-      {tracks.map((track, index) => (
+      {tracks.map((track) => (
         <article
           key={track.code}
           className={homeStyles.trackCard}
-          style={{ "--track-index": index } as CSSProperties}
         >
           <div className={homeStyles.trackGlyph} aria-hidden="true">{track.code}</div>
           <h3>{track.name}</h3>

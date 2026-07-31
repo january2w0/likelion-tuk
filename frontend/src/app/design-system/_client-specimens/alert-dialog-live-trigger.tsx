@@ -1,5 +1,3 @@
-"use client"
-
 import { Trash2 } from "lucide-react"
 
 import {
@@ -18,11 +16,9 @@ import { Button } from "@/components/ui/button"
 export function AlertDialogLiveTrigger() {
   return (
     <AlertDialog>
-      <AlertDialogTrigger asChild>
-        <Button type="button" variant="destructive">
-          <Trash2 data-icon="inline-start" aria-hidden="true" />
-          StudyMate 삭제
-        </Button>
+      <AlertDialogTrigger render={<Button type="button" variant="destructive" />}>
+        <Trash2 data-icon="inline-start" aria-hidden="true" />
+        StudyMate 삭제
       </AlertDialogTrigger>
       <AlertDialogContent>
         <AlertDialogHeader>

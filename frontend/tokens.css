@@ -27,8 +27,10 @@
   --color-focus: oklch(0.55 0.2 230);
   --color-overlay: oklch(0.11 0.022 236 / 0.72);
 
-  --font-display: "Geist", "Pretendard", sans-serif;
-  --font-body: "Pretendard", sans-serif;
+  --font-display: var(--font-geist), "Pretendard", sans-serif;
+  --font-body: "Pretendard", var(--font-geist), sans-serif;
+  --font-sans: var(--font-body);
+  --font-mono: var(--font-geist-mono), monospace;
   --font-wordmark: var(--font-bricolage), var(--font-display);
 
   --space-3xs: 0.125rem;
@@ -53,24 +55,23 @@
   --text-4xl: 3.815rem;
   --text-display: clamp(4.5rem, 13vw, 11.5rem);
 
-  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
+  --ease-out: var(--sys-ease-enter);
+  --ease-in: var(--sys-ease-exit);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
   --dur-micro: 120ms;
   --dur-short: 220ms;
-  --dur-long: 420ms;
-  --dur-hero: 760ms;
+  --dur-long: var(--sys-motion-layout);
 
-  --rule-hair: 1px;
-  --rule-strong: 2px;
-  --radius-sm: 0.375rem;
+  --rule-hair: var(--sys-rule-hair);
+  --rule-strong: var(--sys-rule-strong);
+  --radius-sm: var(--sys-radius-workbench);
   --radius-md: 0.75rem;
   --radius-lg: 1.5rem;
-  --radius-pill: 999rem;
+  --radius-pill: var(--sys-radius-round);
 
   --z-base: 1;
-  --z-raised: 10;
-  --z-sticky: 200;
+  --z-raised: var(--sys-z-raised);
+  --z-sticky: var(--sys-z-sticky);
   /*
    * LIKELION TUK system v2
    * ----------------------
@@ -100,6 +101,9 @@
 
   --sys-rule: var(--color-rule);
   --sys-rule-inverse: var(--color-rule-dark);
+  /* Derived transparency is reserved for boundaries and modal scrims. */
+  --sys-rule-inverse-subtle: color-mix(in oklab, var(--sys-rule-inverse) 64%, transparent);
+  --sys-overlay-scrim: var(--color-overlay);
   /*
    * Brand palette is immutable. Component roles below map it by surface.
    * Bold is used on Sheet; Accent is used on Stage and Workbench.
@@ -241,7 +245,6 @@
   --sys-motion-layout: 420ms;
   --sys-motion-enter: 520ms;
   --sys-motion-exit: 210ms;
-  --sys-motion-scene: 760ms;
   --sys-ease-standard: cubic-bezier(0.25, 0.1, 0.25, 1);
   --sys-ease-enter: cubic-bezier(0.16, 1, 0.3, 1);
   --sys-ease-exit: cubic-bezier(0.7, 0, 0.84, 0);
@@ -260,24 +263,34 @@
 }
 
 :where([data-surface="stage"], [data-surface="workbench"]) {
-  --background: var(--sys-workbench);
   --foreground: var(--sys-ink-inverse);
-  --card: var(--sys-workbench-strong);
   --card-foreground: var(--sys-ink-inverse);
   --muted: var(--sys-workbench-strong);
   --muted-foreground: var(--sys-ink-inverse-muted);
   --border: var(--sys-rule-inverse);
-  --input: var(--sys-workbench-strong);
+  --input: var(--sys-rule-inverse);
   --primary: var(--sys-action-on-dark);
   --primary-foreground: var(--sys-action-ink-on-dark);
   --secondary: var(--sys-action-on-dark);
+  --secondary-foreground: var(--sys-brand-on-accent);
   --accent: var(--sys-action-subtle-on-dark);
   --accent-foreground: var(--sys-ink-inverse);
+  --destructive: var(--sys-danger-on-dark);
   --ring: var(--sys-focus-on-dark);
   --status-information: var(--sys-information-on-dark);
   --status-positive: var(--sys-positive-on-dark);
   --status-warning: var(--sys-warning-on-dark);
   --status-danger: var(--sys-danger-on-dark);
+}
+
+:where([data-surface="stage"]) {
+  --background: var(--sys-stage);
+  --card: var(--sys-workbench);
+}
+
+:where([data-surface="workbench"]) {
+  --background: var(--sys-workbench);
+  --card: var(--sys-workbench-strong);
 }
 
 :where([data-surface="sheet"]) {
@@ -288,10 +301,11 @@
   --muted: var(--sys-sheet-muted);
   --muted-foreground: var(--sys-ink-muted);
   --border: var(--sys-rule);
-  --input: var(--sys-sheet-muted);
+  --input: var(--sys-rule);
   --primary: var(--sys-brand-bold);
   --primary-foreground: var(--sys-brand-on-bold);
   --secondary: var(--sys-brand-accent);
+  --secondary-foreground: var(--sys-brand-on-accent);
   --accent: color-mix(in oklab, var(--sys-brand-bold) 9%, transparent);
   --accent-foreground: var(--sys-ink);
   --ring: var(--sys-focus);
