@@ -18,7 +18,7 @@ import {
 } from "@/components/ui/sheet"
 
 import type { DesignSystemNavigationGroup } from "../_data/navigation"
-import styles from "../design-system-v2.module.css"
+import styles from "../design-system.module.css"
 
 const VIEWPORT_MARKER = 160
 
@@ -189,30 +189,28 @@ export function DesignSystemRail({
   return (
     <>
       <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
-        <div className={styles.mobileRailToolbar}>
-          <SheetTrigger
-            render={<Button
-              type="button"
-              variant="ghost"
-              size="touch"
-              className={styles.mobileRailButton}
-              aria-label="디자인 시스템 목차 열기"
-            />}
-          >
-            <Menu data-icon="inline-start" aria-hidden="true" />
-            <span>목차</span>
-          </SheetTrigger>
-        </div>
+        <SheetTrigger
+          render={<Button
+            type="button"
+            variant="secondary"
+            size="default"
+            className={styles.mobileRailButton}
+            aria-label="디자인 시스템 목차 열기"
+          />}
+        >
+          <Menu data-icon="inline-start" aria-hidden="true" />
+          <span>목차</span>
+        </SheetTrigger>
 
         <SheetContent
           id="design-system-mobile-navigation"
-          side="left"
+          side="bottom"
           className={styles.mobileRailSheet}
-          aria-label="디자인 시스템 모바일 목차"
+          data-surface="stage"
         >
-          <SheetHeader className="sr-only">
-            <SheetTitle>디자인 시스템 목차</SheetTitle>
-            <SheetDescription>Foundations, Components, Behavior로 이동합니다.</SheetDescription>
+          <SheetHeader className={styles.mobileRailSheetHeader}>
+            <SheetTitle>목차</SheetTitle>
+            <SheetDescription className="sr-only">Foundations, Components, Behavior로 이동합니다.</SheetDescription>
           </SheetHeader>
           <nav className={styles.mobileRailSidebar} aria-label="디자인 시스템 모바일 목차">
             <DocumentationSidebar

@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react"
 
 import { motionStandards } from "../_data/core-system"
-import styles from "../design-system-v2.module.css"
+import styles from "../design-system.module.css"
 
 type MotionId = (typeof motionStandards)[number]["id"]
 

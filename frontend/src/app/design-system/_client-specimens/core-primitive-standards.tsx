@@ -54,7 +54,7 @@ import {
 import { ExternalTextLink, TextLink } from "@/components/ui/text-link";
 
 import { buttonSizeStandards, buttonVariantStandards } from "../_data/core-system";
-import styles from "../design-system-v2.module.css";
+import styles from "../design-system.module.css";
 import { AlertDialogLiveTrigger } from "./alert-dialog-live-trigger";
 import { CoreSelectionDemo } from "./core-interactive-standards";
 import { OnThisPageDemo } from "./on-this-page-demo";

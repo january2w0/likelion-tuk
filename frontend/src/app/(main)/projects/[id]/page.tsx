@@ -1,6 +1,3 @@
-"use client"
-
-import { useParams, useRouter } from "next/navigation"
 import Link from "next/link"
 import { ArrowLeft, ExternalLink, CodeXml as Github, Award, BookOpen } from "lucide-react"
 import { projects } from "@/lib/projects-data"
@@ -11,7 +8,12 @@ import {
   EmptyTitle,
   EmptyDescription,
 } from "@/components/ui/empty"
-import { Button } from "@/components/ui/button"
+import { buttonVariants } from "@/components/ui/button"
+import { cn } from "@/lib/utils"
+
+type ProjectDetailPageProps = {
+  params: Promise<{ id: string }>
+}
 
 /* ─── 디자인 시스템 기반의 공통 에디토리얼 섹션 헤더 컴포넌트 ─── */
 function ProjectSectionHeader({ index, title }: { index: string; title: string }) {
@@ -55,10 +57,9 @@ const getGithubUrl = (name: string) => {
   return `https://github.com/${mapping[name] || "likelion-tuk"}`
 }
 
-export default function ProjectDetailPage() {
-  const params = useParams()
-  const router = useRouter()
-  const projectId = Number(params?.id)
+export default async function ProjectDetailPage({ params }: ProjectDetailPageProps) {
+  const { id } = await params
+  const projectId = Number(id)
   
   // 해당하는 프로젝트 매칭
   const project = projects.find((p) => p.id === projectId)
@@ -79,16 +80,16 @@ export default function ProjectDetailPage() {
               </EmptyDescription>
             </EmptyHeader>
             <div className="mt-6">
-              <Button
-                type="button"
-                variant="path"
-                size="path"
-                className="w-full"
-                onClick={() => router.push("/projects")}
+              <Link
+                href="/projects"
+                className={cn(
+                  buttonVariants({ variant: "path", size: "path" }),
+                  "w-full",
+                )}
               >
                 <ArrowLeft data-icon="inline-start" />
                 목록으로 돌아가기
-              </Button>
+              </Link>
             </div>
           </Empty>
         </div>

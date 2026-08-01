@@ -4,7 +4,7 @@ import * as React from "react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 
-import styles from "../design-system-v2.module.css";
+import styles from "../design-system.module.css";
 
 function CoreSelectionDemo() {
   const [filter, setFilter] = React.useState("all");

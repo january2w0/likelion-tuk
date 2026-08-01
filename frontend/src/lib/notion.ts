@@ -1,4 +1,5 @@
 import { Client } from "@notionhq/client";
+import { cache } from "react";
 import type {
   PageObjectResponse,
   RichTextItemResponse,
@@ -130,7 +131,7 @@ export async function getAllMembers(): Promise<Member[]> {
 }
 
 // 5. 슬러그로 멤버 가져오기
-export async function getMemberBySlug(slug: string): Promise<Member | null> {
+export const getMemberBySlug = cache(async (slug: string): Promise<Member | null> => {
   const dataSourceId = await getDataSourceId();
   const response = await notion.dataSources.query({
     data_source_id: dataSourceId,
@@ -143,7 +144,7 @@ export async function getMemberBySlug(slug: string): Promise<Member | null> {
   const pages = response.results as PageObjectResponse[];
   if (pages.length === 0) return null;
   return pageToMember(pages[0]);
-}
+});
 
 // 6. 학번으로 멤버 가져오기
 export async function getMemberByStudentId(studentId: string): Promise<Member | null> {

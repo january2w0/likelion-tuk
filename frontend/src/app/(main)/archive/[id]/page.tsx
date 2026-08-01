@@ -1,6 +1,3 @@
-"use client";
-
-import { useParams, useRouter } from "next/navigation";
 import Link from "next/link";
 import {
   ArrowLeft,
@@ -21,7 +18,12 @@ import {
   EmptyTitle,
   EmptyDescription,
 } from "@/components/ui/empty";
-import { Button } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
+
+type SessionDetailPageProps = {
+  params: Promise<{ id: string }>;
+};
 
 /* ─── 디자인 시스템 기반의 공통 에디토리얼 섹션 헤더 컴포넌트 ─── */
 function SessionSectionHeader({ index, title }: { index: string; title: string }) {
@@ -38,10 +40,9 @@ function SessionSectionHeader({ index, title }: { index: string; title: string }
   );
 }
 
-export default function SessionDetailPage() {
-  const params = useParams();
-  const router = useRouter();
-  const sessionId = Number(params?.id);
+export default async function SessionDetailPage({ params }: SessionDetailPageProps) {
+  const { id } = await params;
+  const sessionId = Number(id);
 
   // 해당하는 세션 매칭
   const session = sessions.find((s) => s.id === sessionId);
@@ -62,16 +63,16 @@ export default function SessionDetailPage() {
               </EmptyDescription>
             </EmptyHeader>
             <div className="mt-6">
-              <Button
-                type="button"
-                variant="path"
-                size="path"
-                className="w-full"
-                onClick={() => router.push("/archive")}
+              <Link
+                href="/archive"
+                className={cn(
+                  buttonVariants({ variant: "path", size: "path" }),
+                  "w-full",
+                )}
               >
                 <ArrowLeft data-icon="inline-start" />
                 목록으로 돌아가기
-              </Button>
+              </Link>
             </div>
           </Empty>
         </div>

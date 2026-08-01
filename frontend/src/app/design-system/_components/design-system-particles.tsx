@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react"
 
-import styles from "../design-system-v2.module.css"
+import styles from "../design-system.module.css"
 
 type Particle = {
   x: number

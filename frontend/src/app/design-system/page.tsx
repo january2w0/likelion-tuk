@@ -21,7 +21,7 @@ import {
 import { designSystemNavigation } from "./_data/navigation"
 import { DocsCodeBlockComponentSpecimen } from "./_specimens/docs-code-block-component-specimen"
 import "./design-system.css"
-import styles from "./design-system-v2.module.css"
+import styles from "./design-system.module.css"
 
 export const metadata: Metadata = {
   title: "디자인 시스템 | LIKELION TUK",
