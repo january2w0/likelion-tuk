@@ -1,147 +1,179 @@
-"use client"
-
-import { useState } from "react"
 import Image from "next/image"
 import Link from "next/link"
-import { FolderOpen } from "lucide-react"
+import { ArrowUpRight } from "lucide-react"
+
 import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
-import {
-  Empty,
-  EmptyHeader,
-  EmptyMedia,
-  EmptyTitle,
-  EmptyDescription,
-} from "@/components/ui/empty"
-import { projects, cohorts } from "@/lib/projects-data"
+import { Separator } from "@/components/ui/separator"
+import { cohorts, projects } from "@/lib/projects-data"
+import styles from "./page.module.css"
 
 export default function ProjectsPage() {
-  const [selectedCohort, setSelectedCohort] = useState("전체")
-
-  const filteredProjects =
-    selectedCohort === "전체"
-      ? projects
-      : projects.filter((p) => p.cohort === selectedCohort)
+  const projectCohorts = cohorts.slice(1).map((cohort) => ({
+    cohort,
+    projects: projects.filter((project) => project.cohort === cohort),
+  }))
 
   return (
-    <div className="min-h-screen pt-24 pb-16 bg-[#08090d] relative overflow-hidden">
-
-      {/* 앰비언트 글로우 데코레이터 */}
-      <div className="absolute top-20 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-secondary/[0.02] rounded-full blur-3xl pointer-events-none" aria-hidden="true" />
-
-      <div className="container mx-auto px-4 max-w-6xl relative z-10">
-        {/* Header */}
-        <header className="max-w-3xl mx-auto text-center mb-12 animate-reveal">
-          <h1 className="text-4xl sm:text-5xl font-bold mb-5 tracking-tight text-white">
-            <span className="gradient-text">프로젝트</span> 갤러리
+    <main
+      data-surface="stage"
+      className={`${styles.page} min-h-screen bg-background pt-[var(--sys-navigation-height)] text-foreground`}
+    >
+      <header className="mx-auto grid w-full max-w-[var(--sys-container-max)] gap-10 px-[var(--sys-gutter)] py-[clamp(4rem,8vw,7rem)] lg:grid-cols-12 lg:items-end">
+        <div className="lg:col-span-8">
+          <h1 className="[font-family:var(--font-display)] [font-size:var(--sys-type-section-size)] [font-weight:var(--sys-type-section-weight)] [letter-spacing:var(--sys-type-section-tracking)] [line-height:var(--sys-type-section-leading)]">
+            프로젝트{" "}
+            <br />
+            <span className="text-primary">갤러리.</span>
           </h1>
-          <p className="text-muted-foreground text-base sm:text-lg leading-relaxed text-pretty">
+        </div>
+
+        <div className="lg:col-span-4">
+          <p className="max-w-[var(--sys-reading-max)] text-pretty [font-size:var(--sys-type-body-lg-size)] [line-height:var(--sys-type-body-lg-leading)] text-muted-foreground">
             멋쟁이사자처럼 한국공학대학교 부원들이 끝없는 고민과 협업 끝에 탄생시킨 열정의 결실들을 감상하세요.
           </p>
-        </header>
+          <dl className="mt-8 grid grid-cols-2 gap-6 border-t border-border pt-5">
+            <div>
+              <dt className="font-mono text-xs font-semibold tracking-[0.12em] text-muted-foreground">
+                COHORTS
+              </dt>
+              <dd className="mt-1 font-mono text-lg font-semibold">
+                {String(projectCohorts.length).padStart(2, "0")}
+              </dd>
+            </div>
+            <div>
+              <dt className="font-mono text-xs font-semibold tracking-[0.12em] text-muted-foreground">
+                PROJECTS
+              </dt>
+              <dd className="mt-1 font-mono text-lg font-semibold">
+                {String(projects.length).padStart(2, "0")}
+              </dd>
+            </div>
+          </dl>
+        </div>
+      </header>
 
-        {/* Filter Bar */}
-        <div className="flex items-center justify-center gap-2 mb-12 flex-wrap">
-          {cohorts.map((cohort) => (
-            <Button
+      <div className="sticky top-[var(--sys-navigation-height)] z-20 border-b border-border bg-background">
+        <nav
+          aria-label="프로젝트 기수 목차"
+          className="mx-auto flex w-full max-w-[var(--sys-container-max)] gap-2 overflow-x-auto px-[var(--sys-gutter)] pt-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        >
+          <a
+            href="#project-list"
+            className={styles.cohortLink}
+          >
+            전체 <span>{String(projects.length).padStart(2, "0")}</span>
+          </a>
+          {projectCohorts.map(({ cohort, projects: cohortProjects }) => (
+            <a
               key={cohort}
-              type="button"
-              variant={selectedCohort === cohort ? "path" : "path-secondary"}
-              size="path-sm"
-              className={selectedCohort === cohort ? undefined : "text-muted-foreground hover:text-foreground"}
-              onClick={() => setSelectedCohort(cohort)}
+              href={`#cohort-${cohort.replace("기", "")}`}
+              className={styles.cohortLink}
             >
               {cohort}
-            </Button>
+              <span>{String(cohortProjects.length).padStart(2, "0")}</span>
+            </a>
           ))}
-        </div>
-
-        {/* Projects Grid */}
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
-          {filteredProjects.map((project) => (
-            <Link
-              key={project.id}
-              href={`/projects/${project.id}`}
-              className="group block rounded-2xl elevation-2 bg-card/50 border border-white/5 backdrop-blur-md hover:border-white/15 card-interactive transition-[transform,background-color,border-color,box-shadow] duration-[var(--sys-motion-state)] ease-[var(--sys-ease-standard)] relative overflow-hidden cursor-pointer motion-reduce:transform-none"
-            >
-              {/* Image Decorator - Premium Mesh & Wave aspect-video */}
-              <div className="aspect-video bg-gradient-to-br from-muted/20 to-muted/5 relative overflow-hidden border-b border-white/5">
-                {project.image ? (
-                  <Image
-                    src={project.image}
-                    alt={`${project.title} 프로젝트 화면`}
-                    fill
-                    sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw"
-                    className="object-cover transition-transform duration-[var(--sys-motion-layout)] ease-[var(--sys-ease-standard)] group-hover:scale-105 motion-reduce:transform-none"
-                  />
-                ) : (
-                  <>
-                    <div className="absolute inset-0 bg-premium-mesh opacity-85 group-hover:scale-105 transition-transform duration-[var(--sys-motion-layout)] ease-[var(--sys-ease-standard)] motion-reduce:transform-none" />
-                    <div className="absolute inset-0 bg-noise-overlay opacity-[0.05]" />
-                    <div className="absolute inset-0 flex items-center justify-center">
-                      <span className="text-7xl font-extrabold text-slate-900/10 tracking-tighter select-none font-mono">
-                        {project.title}
-                      </span>
-                    </div>
-                  </>
-                )}
-                
-                {/* 타이틀 텍스트 미러 오버레이 */}
-                <div className="absolute bottom-3 left-4">
-                  <span className="text-[10px] font-mono font-bold tracking-widest text-slate-800 bg-white/40 px-2 py-0.5 rounded-full backdrop-blur-sm">
-                    {project.title.toUpperCase()}
-                  </span>
-                </div>
-
-                <div className="absolute top-4 right-4">
-                  <Badge className="bg-slate-900/70 border border-white/20 text-white backdrop-blur-sm font-mono text-[10px] font-bold px-2.5 py-0.5 rounded-full">
-                    {project.cohort}
-                  </Badge>
-                </div>
-              </div>
-
-              {/* Content */}
-              <div className="p-6">
-                <h2 className="font-bold text-xl mb-2.5 group-hover:text-primary transition-colors text-white tracking-tight">
-                  {project.title}
-                </h2>
-                <p className="text-muted-foreground text-sm mb-4 leading-relaxed line-clamp-3 text-pretty">
-                  {project.description}
-                </p>
-
-                {/* Tags */}
-                <div className="flex flex-wrap gap-1.5 mb-4.5">
-                  {project.tags.map((tag) => (
-                    <Badge key={tag} variant="outline" className="rounded-full text-[10px] border-white/10 text-muted-foreground bg-white/5 font-mono">
-                      {tag}
-                    </Badge>
-                  ))}
-                </div>
-
-                {/* Team */}
-                <div className="text-xs text-muted-foreground/80 flex items-center gap-1.5">
-                  <span className="inline-block w-1.5 h-1.5 rounded-full bg-primary" />
-                  팀원: <span className="font-medium text-foreground">{project.team.join(", ")}</span>
-                </div>
-              </div>
-            </Link>
-          ))}
-        </div>
-
-        {/* Empty State */}
-        {filteredProjects.length === 0 && (
-          <div className="max-w-md mx-auto mt-12 animate-reveal">
-            <Empty className="bg-card/50 border border-white/5 backdrop-blur-md rounded-2xl p-8 elevation-1">
-              <EmptyHeader>
-                <EmptyMedia variant="icon" className="text-muted-foreground/60"><FolderOpen className="size-8" /></EmptyMedia>
-                <EmptyTitle className="text-white font-bold">프로젝트가 없습니다</EmptyTitle>
-                <EmptyDescription className="text-muted-foreground">해당 기수의 프로젝트가 등록 대기 중입니다.</EmptyDescription>
-              </EmptyHeader>
-            </Empty>
-          </div>
-        )}
+        </nav>
       </div>
-    </div>
+
+      <div
+        id="project-list"
+        className="mx-auto w-full max-w-[var(--sys-container-max)] scroll-mt-32 px-[var(--sys-gutter)] pb-[var(--sys-section-space)]"
+      >
+        {projectCohorts.map(({ cohort, projects: cohortProjects }, cohortIndex) => {
+          const cohortId = `cohort-${cohort.replace("기", "")}`
+
+          return (
+            <section
+              key={cohort}
+              id={cohortId}
+              aria-labelledby={`${cohortId}-title`}
+              className="scroll-mt-32"
+            >
+              {cohortIndex > 0 && <Separator />}
+              <div className="py-[clamp(4rem,8vw,7rem)]">
+                <header className="mb-10">
+                  <h2
+                    id={`${cohortId}-title`}
+                    className="text-primary [font-family:var(--font-display)] [font-size:var(--sys-type-title-size)] [font-weight:var(--sys-type-title-weight)] [letter-spacing:var(--sys-type-title-tracking)] [line-height:var(--sys-type-title-leading)]"
+                  >
+                    {cohort}
+                  </h2>
+                </header>
+
+                <ul
+                  aria-label={`${cohort} 프로젝트`}
+                  className="grid auto-rows-fr gap-x-6 gap-y-14 sm:grid-cols-2 xl:grid-cols-3"
+                >
+                  {cohortProjects.map((project) => (
+                    <li key={project.id} className="min-w-0">
+                      <Link
+                        href={`/projects/${project.id}`}
+                        aria-label={`${project.title} 프로젝트 상세 보기`}
+                        className="group flex h-full min-w-0 flex-col focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+                      >
+                        <figure className="relative aspect-[5/3] overflow-hidden border border-border bg-card">
+                          {project.image ? (
+                            <Image
+                              src={project.image}
+                              alt={`${project.title} 프로젝트 화면`}
+                              fill
+                              sizes="(max-width: 639px) calc(100vw - 2.5rem), (max-width: 1279px) 50vw, 33vw"
+                              className="object-cover transition-transform duration-[var(--sys-motion-layout)] ease-[var(--sys-ease-standard)] group-hover:scale-[1.01] motion-reduce:transform-none"
+                            />
+                          ) : (
+                            <div
+                              className="absolute inset-0 flex items-end justify-end bg-card p-6"
+                              aria-hidden="true"
+                            >
+                              <span className="text-muted-foreground [font-family:var(--font-display)] text-[clamp(4rem,8vw,7rem)] font-bold leading-none tracking-[-0.08em]">
+                                {project.title.slice(0, 2).toUpperCase()}
+                              </span>
+                            </div>
+                          )}
+                        </figure>
+
+                        <div className="flex flex-1 flex-col pt-5">
+                          <h3 className="[font-family:var(--font-display)] [font-size:var(--sys-type-heading-size)] [font-weight:var(--sys-type-heading-weight)] [letter-spacing:var(--sys-type-heading-tracking)] [line-height:var(--sys-type-heading-leading)] transition-colors group-hover:text-primary">
+                            {project.title}
+                          </h3>
+                          <p className="mt-3 text-pretty [font-size:var(--sys-type-body-size)] [line-height:var(--sys-type-body-leading)] text-muted-foreground">
+                            {project.description}
+                          </p>
+
+                          <ul
+                            aria-label={`${project.title} 기술 스택`}
+                            className="mt-5 flex flex-wrap gap-2"
+                          >
+                            {project.tags.map((tag) => (
+                              <li key={tag}>
+                                <Badge variant="neutral">{tag}</Badge>
+                              </li>
+                            ))}
+                          </ul>
+
+                          <div className="mt-auto flex items-end justify-between gap-5 pt-7">
+                            <p className="min-w-0 truncate text-sm font-semibold">
+                              {project.team.join(", ")}
+                            </p>
+                            <span className="inline-flex shrink-0 items-center gap-1 text-sm font-semibold text-primary">
+                              상세 보기
+                              <ArrowUpRight
+                                aria-hidden="true"
+                                className="size-4 transition-transform duration-[var(--sys-motion-fast)] ease-[var(--sys-ease-standard)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transform-none"
+                              />
+                            </span>
+                          </div>
+                        </div>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </section>
+          )
+        })}
+      </div>
+    </main>
   )
 }
-

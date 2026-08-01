@@ -1,0 +1,56 @@
+.page {
+  isolation: isolate;
+}
+
+.cohortLink {
+  display: inline-flex;
+  min-height: 2.75rem;
+  flex: none;
+  align-items: center;
+  gap: var(--sys-space-3);
+  padding-inline: var(--sys-space-4);
+  border: var(--sys-rule-hair) solid var(--border);
+  border-bottom: 0;
+  color: var(--foreground);
+  font-size: var(--sys-type-ui-size);
+  font-weight: var(--sys-type-ui-weight);
+  line-height: var(--sys-type-ui-leading);
+  text-decoration: none;
+  transition:
+    border-color var(--sys-motion-fast) var(--sys-ease-standard),
+    background-color var(--sys-motion-fast) var(--sys-ease-standard),
+    color var(--sys-motion-fast) var(--sys-ease-standard);
+}
+
+.cohortLink span {
+  color: currentColor;
+  font-family: var(--font-mono);
+  font-size: var(--sys-type-meta-size);
+  opacity: 0.64;
+}
+
+.cohortLink:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.cohortLink:focus-visible {
+  outline: var(--sys-rule-strong) solid var(--ring);
+  outline-offset: var(--sys-space-1);
+}
+
+.page:not(:has(section:target)) .cohortLink[href="#project-list"],
+.page:has(:global(#project-list:target)) .cohortLink[href="#project-list"],
+.page:has(:global(#cohort-12:target)) .cohortLink[href="#cohort-12"],
+.page:has(:global(#cohort-11:target)) .cohortLink[href="#cohort-11"],
+.page:has(:global(#cohort-10:target)) .cohortLink[href="#cohort-10"] {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cohortLink {
+    transition: none;
+  }
+}

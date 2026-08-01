@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -16,8 +16,6 @@ import {
   type CarouselApi,
   CarouselContent,
   CarouselItem,
-  CarouselNext,
-  CarouselPrevious,
 } from "@/components/ui/carousel";
 import {
   Dialog,
@@ -36,7 +34,13 @@ import {
   EmptyMedia,
   EmptyTitle,
 } from "@/components/ui/empty";
-import { Field, FieldGroup, FieldLabel } from "@/components/ui/field";
+import {
+  Field,
+  FieldDescription,
+  FieldGroup,
+  FieldLabel,
+} from "@/components/ui/field";
+import { Input } from "@/components/ui/input";
 import {
   Pagination,
   PaginationContent,
@@ -54,7 +58,8 @@ import {
 import { SearchField } from "@/components/ui/search-field";
 import { Separator } from "@/components/ui/separator";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { ExternalTextLink, TextLink } from "@/components/ui/text-link";
+import { TextLink } from "@/components/ui/text-link";
+import { Textarea } from "@/components/ui/textarea";
 import { cn } from "@/lib/utils";
 import { sessions } from "@/lib/sessions-data";
 
@@ -72,6 +77,40 @@ const difficultyItems = Object.fromEntries(
   difficultyOptions.map((value) => [value, value]),
 );
 const SESSION_PAGE_SIZE = 6;
+// ponytail: local-only persistence; replace with an authenticated API when shared moderation is needed.
+const CREATED_SESSIONS_KEY = "likelion-created-sessions-v1";
+
+interface CreatedSession {
+  id: string;
+  title: string;
+  mentor: string;
+  schedule: string;
+  difficulty: number;
+  difficultyText: string;
+  tags: string[];
+  bullets: string[];
+  year: string;
+  semester: string;
+  applyStatus: "ready";
+}
+
+const isCreatedSession = (value: unknown): value is CreatedSession => {
+  if (!value || typeof value !== "object") return false;
+  const session = value as Record<string, unknown>;
+  return (
+    typeof session.id === "string" &&
+    typeof session.title === "string" &&
+    typeof session.mentor === "string" &&
+    typeof session.schedule === "string" &&
+    typeof session.difficulty === "number" &&
+    typeof session.difficultyText === "string" &&
+    Array.isArray(session.tags) && session.tags.every((tag) => typeof tag === "string") &&
+    Array.isArray(session.bullets) && session.bullets.every((bullet) => typeof bullet === "string") &&
+    typeof session.year === "string" &&
+    typeof session.semester === "string" &&
+    session.applyStatus === "ready"
+  );
+};
 
 // 확장된 활동 기록 데이터 목록 (기수별 풀 스크롤 방식 지원)
 const activities = [
@@ -217,6 +256,8 @@ interface ActivityDetail {
 
 export default function ArchivePage() {
   const [sessionQuery, setSessionQuery] = useState("");
+  const [createdSessions, setCreatedSessions] = useState<CreatedSession[]>([]);
+  const [isCreateDialogOpen, setIsCreateDialogOpen] = useState(false);
   const [selectedYear, setSelectedYear] = useState("전체");
   const [selectedSemester, setSelectedSemester] = useState("전체");
   const [selectedDifficulty, setSelectedDifficulty] = useState("전체");
@@ -225,6 +266,18 @@ export default function ArchivePage() {
   const [selectedActivity, setSelectedActivity] = useState<ActivityDetail | null>(null);
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const [carouselApi, setCarouselApi] = useState<CarouselApi>();
+
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => {
+      try {
+        const stored = JSON.parse(localStorage.getItem(CREATED_SESSIONS_KEY) ?? "[]");
+        if (Array.isArray(stored)) setCreatedSessions(stored.filter(isCreatedSession));
+      } catch {
+        localStorage.removeItem(CREATED_SESSIONS_KEY);
+      }
+    });
+    return () => cancelAnimationFrame(frame);
+  }, []);
 
   useEffect(() => {
     if (!carouselApi) return;
@@ -239,7 +292,7 @@ export default function ArchivePage() {
   const semestersWithActivities = activitySemesters.filter((semester) =>
     activities.some((activity) => activity.yearSemester === semester),
   );
-  const filteredSessions = sessions.filter((session) => {
+  const filteredSessions = [...createdSessions, ...sessions].filter((session) => {
     const normalizedQuery = sessionQuery.trim().toLocaleLowerCase("ko-KR");
     const matchesQuery =
       !normalizedQuery ||
@@ -272,6 +325,51 @@ export default function ArchivePage() {
         : "smooth",
       block: "start",
     });
+  };
+
+  const handleCreateSession = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const form = event.currentTarget;
+    const formData = new FormData(form);
+    const value = (name: string) => String(formData.get(name) ?? "").trim();
+    const title = value("title");
+    const mentor = value("mentor");
+    const schedule = value("schedule");
+    const tags = value("tags");
+    const introduction = value("introduction");
+    const year = value("year");
+    const semester = value("semester");
+    const difficultyText = value("difficulty");
+    if (![title, mentor, schedule, tags, introduction, year, semester].every(Boolean)) return;
+    const difficulty = difficultyText === "입문" ? 2 : difficultyText === "심화" ? 4 : 3;
+    const createdSession: CreatedSession = {
+      id: `created-${crypto.randomUUID()}`,
+      title,
+      mentor,
+      schedule,
+      difficulty,
+      difficultyText: difficultyText === "입문" || difficultyText === "심화" ? difficultyText : "보통",
+      tags: tags.split(",").map((tag) => tag.trim()).filter(Boolean),
+      bullets: [introduction],
+      year,
+      semester,
+      applyStatus: "ready",
+    };
+    const nextSessions = [createdSession, ...createdSessions];
+
+    setCreatedSessions(nextSessions);
+    try {
+      localStorage.setItem(CREATED_SESSIONS_KEY, JSON.stringify(nextSessions));
+    } catch {
+      // The newly created session remains available for the current page visit.
+    }
+    setSessionQuery("");
+    setSelectedYear("전체");
+    setSelectedSemester("전체");
+    setSelectedDifficulty("전체");
+    setSessionPage(1);
+    setIsCreateDialogOpen(false);
+    form.reset();
   };
 
   const handleSemesterClick = (semester: string) => {
@@ -307,9 +405,6 @@ export default function ArchivePage() {
   const selectedActivityImages = selectedActivity?.images?.length
     ? selectedActivity.images
     : [FALLBACK_ACTIVITY_IMAGE];
-  const selectedActivityLinks =
-    selectedActivity?.links?.filter((link) => link.url !== "#") ?? [];
-
   return (
     <main
       data-surface="sheet"
@@ -451,73 +546,151 @@ export default function ArchivePage() {
                 </FieldGroup>
 
                 <div className="border-t border-border bg-muted p-5 sm:p-6">
-                  <Dialog>
+                  <Dialog open={isCreateDialogOpen} onOpenChange={setIsCreateDialogOpen}>
                     <DialogTrigger
                       render={<Button type="button" variant="secondary" className="w-full" />}
                     >
                       <BookOpen data-icon="inline-start" aria-hidden="true" />
                       세션 개설
                     </DialogTrigger>
-                    <DialogContent className="sm:max-w-2xl">
+                    <DialogContent data-surface="sheet" className="sm:max-w-2xl">
                       <DialogHeader>
-                        <DialogTitle>세션 개설 가이드</DialogTitle>
+                        <DialogTitle>세션 개설</DialogTitle>
                         <DialogDescription>
-                          운영진과 논의하기 전에 아래 내용을 먼저 정리해 주세요.
+                          입력한 세션은 모집 예정 상태로 이 아카이브에 추가됩니다.
                         </DialogDescription>
                       </DialogHeader>
 
-                      <section aria-labelledby="session-requirements-title">
-                        <h3
-                          id="session-requirements-title"
-                          className="mb-3 [font-size:var(--sys-type-ui-size)] [font-weight:var(--sys-type-ui-weight)] [line-height:var(--sys-type-ui-leading)]"
-                        >
-                          준비할 내용
-                        </h3>
-                        <dl className="grid border border-border sm:grid-cols-2">
-                          {[
-                            ["주제와 목표", "세션명, 한 줄 소개, 완료 후 얻는 결과"],
-                            ["대상과 난이도", "권장 대상, 필요한 선행 지식"],
-                            ["일정과 모집", "진행 요일·시간, 기간, 모집 일정"],
-                            ["운영 계획", "회차별 커리큘럼, 자료와 과제 방식"],
-                          ].map(([term, description]) => (
-                            <div
-                              key={term}
-                              className="border-b border-border p-4 last:border-b-0 sm:odd:border-r sm:[&:nth-last-child(-n+2)]:border-b-0"
-                            >
-                              <dt className="[font-size:var(--sys-type-ui-size)] [font-weight:var(--sys-type-ui-weight)]">
-                                {term}
-                              </dt>
-                              <dd className="mt-1 text-pretty [font-size:var(--sys-type-meta-size)] [line-height:var(--sys-type-meta-leading)] text-muted-foreground">
-                                {description}
-                              </dd>
-                            </div>
-                          ))}
-                        </dl>
-                      </section>
+                      <form onSubmit={handleCreateSession} className="grid gap-5">
+                        <FieldGroup className="gap-4">
+                          <Field>
+                            <FieldLabel htmlFor="create-session-title">세션명</FieldLabel>
+                            <Input
+                              id="create-session-title"
+                              name="title"
+                              placeholder="예: React 상태 관리 기초"
+                              required
+                            />
+                          </Field>
 
-                      <section aria-labelledby="session-guide-title" className="bg-muted p-4">
-                        <h3
-                          id="session-guide-title"
-                          className="[font-size:var(--sys-type-ui-size)] [font-weight:var(--sys-type-ui-weight)] [line-height:var(--sys-type-ui-leading)]"
-                        >
-                          진행 가이드
-                        </h3>
-                        <ul className="mt-3 grid list-disc gap-2 pl-5 [font-size:var(--sys-type-body-size)] [line-height:var(--sys-type-body-leading)] text-muted-foreground">
-                          <li>목표와 대상이 한눈에 이해되도록 범위를 좁혀 정합니다.</li>
-                          <li>회차별 학습 내용과 결과물을 미리 구분합니다.</li>
-                          <li>공유할 자료와 일정 변경 방식을 함께 정합니다.</li>
-                        </ul>
-                      </section>
+                          <FieldGroup className="grid gap-4 sm:grid-cols-2">
+                            <Field>
+                              <FieldLabel htmlFor="create-session-mentor">멘토</FieldLabel>
+                              <Input
+                                id="create-session-mentor"
+                                name="mentor"
+                                placeholder="이름"
+                                required
+                              />
+                            </Field>
+                            <Field>
+                              <FieldLabel htmlFor="create-session-schedule">일정</FieldLabel>
+                              <Input
+                                id="create-session-schedule"
+                                name="schedule"
+                                placeholder="예: 화요일 19:00 - 21:00"
+                                required
+                              />
+                            </Field>
+                          </FieldGroup>
 
-                      <DialogFooter className="items-center sm:justify-between">
-                        <TextLink href="/docs">
-                          전체 스터디 가이드
-                          <ArrowUpRight aria-hidden="true" />
-                        </TextLink>
-                        <DialogClose render={<Button type="button" variant="secondary" />}>
-                          확인
-                        </DialogClose>
-                      </DialogFooter>
+                          <FieldGroup className="grid gap-4 sm:grid-cols-3">
+                            <Field>
+                              <FieldLabel htmlFor="create-session-year">연도</FieldLabel>
+                              <Input
+                                id="create-session-year"
+                                name="year"
+                                defaultValue="2026"
+                                inputMode="numeric"
+                                pattern="[0-9]{4}"
+                                maxLength={4}
+                                required
+                              />
+                            </Field>
+                            <Field>
+                              <FieldLabel htmlFor="create-session-semester">학기</FieldLabel>
+                              <Select
+                                name="semester"
+                                defaultValue="1학기"
+                                items={{ "1학기": "1학기", "2학기": "2학기" }}
+                                required
+                              >
+                                <SelectTrigger id="create-session-semester" className="w-full">
+                                  <SelectValue />
+                                </SelectTrigger>
+                                <SelectContent data-surface="sheet" align="start">
+                                  <SelectGroup>
+                                    <SelectItem value="1학기">1학기</SelectItem>
+                                    <SelectItem value="2학기">2학기</SelectItem>
+                                  </SelectGroup>
+                                </SelectContent>
+                              </Select>
+                            </Field>
+                            <Field>
+                              <FieldLabel htmlFor="create-session-difficulty">난이도</FieldLabel>
+                              <Select
+                                name="difficulty"
+                                defaultValue="보통"
+                                items={{ 입문: "입문", 보통: "보통", 심화: "심화" }}
+                                required
+                              >
+                                <SelectTrigger id="create-session-difficulty" className="w-full">
+                                  <SelectValue />
+                                </SelectTrigger>
+                                <SelectContent data-surface="sheet" align="start">
+                                  <SelectGroup>
+                                    <SelectItem value="입문">입문</SelectItem>
+                                    <SelectItem value="보통">보통</SelectItem>
+                                    <SelectItem value="심화">심화</SelectItem>
+                                  </SelectGroup>
+                                </SelectContent>
+                              </Select>
+                            </Field>
+                          </FieldGroup>
+
+                          <Field>
+                            <FieldLabel htmlFor="create-session-tags">태그</FieldLabel>
+                            <Input
+                              id="create-session-tags"
+                              name="tags"
+                              placeholder="프론트엔드, React"
+                              required
+                            />
+                            <FieldDescription>쉼표로 구분해 입력합니다.</FieldDescription>
+                          </Field>
+
+                          <Field>
+                            <FieldLabel htmlFor="create-session-introduction">세션 소개</FieldLabel>
+                            <Textarea
+                              id="create-session-introduction"
+                              name="introduction"
+                              placeholder="학습 목표와 진행 내용을 간단히 설명해 주세요."
+                              rows={4}
+                              required
+                            />
+                            <FieldDescription>
+                              목표와 대상, 회차별 결과물이 드러나도록 작성합니다.
+                            </FieldDescription>
+                          </Field>
+                        </FieldGroup>
+
+                        <div className="flex items-center justify-between gap-4 bg-muted p-4">
+                          <p className="[font-size:var(--sys-type-meta-size)] text-muted-foreground">
+                            세부 운영 기준이 필요하다면 가이드를 확인하세요.
+                          </p>
+                          <TextLink href="/docs" className="shrink-0">
+                            스터디 가이드
+                            <ArrowUpRight aria-hidden="true" />
+                          </TextLink>
+                        </div>
+
+                        <DialogFooter>
+                          <DialogClose render={<Button type="button" variant="secondary" />}>
+                            취소
+                          </DialogClose>
+                          <Button type="submit">세션 개설</Button>
+                        </DialogFooter>
+                      </form>
                     </DialogContent>
                   </Dialog>
                 </div>
@@ -532,14 +705,8 @@ export default function ArchivePage() {
                           .map((bullet) => bullet.replace(/[.!?]$/, ""))
                           .join(". ")}.`;
 
-                        return (
-                          <Link
-                            key={session.id}
-                            href={`/archive/${session.id}`}
-                            aria-label={`${session.title} 세션 상세 보기`}
-                            className="group block border border-border bg-background transition-[background-color,border-color] duration-[var(--sys-motion-fast)] hover:border-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
-                          >
-                            <article className="grid gap-6 p-5 sm:p-6 xl:grid-cols-[minmax(0,1fr)_minmax(18rem,0.72fr)] xl:gap-8">
+                        const card = (
+                          <article className="grid gap-6 p-5 sm:p-6 xl:grid-cols-[minmax(0,1fr)_minmax(18rem,0.72fr)] xl:gap-8">
                               <div className="min-w-0 self-center">
                                 <div className="mb-4 flex flex-wrap gap-2">
                                   <Badge
@@ -598,8 +765,26 @@ export default function ArchivePage() {
                                   </dd>
                                 </dl>
                               </div>
-                            </article>
+                          </article>
+                        );
+
+                        return typeof session.id === "number" ? (
+                          <Link
+                            key={session.id}
+                            href={`/archive/${session.id}`}
+                            aria-label={`${session.title} 세션 상세 보기`}
+                            className="group block border border-border bg-background transition-[background-color,border-color] duration-[var(--sys-motion-fast)] hover:border-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+                          >
+                            {card}
                           </Link>
+                        ) : (
+                          <div
+                            key={session.id}
+                            aria-label={`${session.title} 새로 개설한 세션`}
+                            className="group border border-border bg-background"
+                          >
+                            {card}
+                          </div>
                         );
                       })}
                     </div>
@@ -701,7 +886,7 @@ export default function ArchivePage() {
             <div className="grid items-start gap-10 pt-8 lg:grid-cols-[minmax(0,1fr)_9rem]">
               <aside
                 aria-label="활동 기록 기수"
-                className="order-first overflow-x-auto py-2 lg:order-last lg:sticky lg:top-20 lg:pl-5"
+                className="order-first overflow-x-auto lg:order-last lg:sticky lg:top-20"
               >
                 <div className="flex w-max gap-2 lg:w-full lg:flex-col">
                   {semestersWithActivities.map((semester) => (
@@ -712,7 +897,7 @@ export default function ArchivePage() {
                       size="sm"
                       aria-current={selectedSemesterFilter === semester ? "location" : undefined}
                       onClick={() => handleSemesterClick(semester)}
-                      className="justify-start font-mono"
+                      className="justify-start tabular-nums"
                     >
                       {semester}
                     </Button>
@@ -725,10 +910,6 @@ export default function ArchivePage() {
                   const semesterActivities = activities.filter(
                     (activity) => activity.yearSemester === semester,
                   );
-                  const subtitle =
-                    semesterActivities[0]?.subtitle ??
-                    "청춘들의 열정이 가득한 프로젝트들을 만나보세요.";
-
                   return (
                     <section
                       key={semester}
@@ -736,41 +917,26 @@ export default function ArchivePage() {
                       data-semester={semester}
                       className="semester-section mb-[var(--sys-section-space)] scroll-mt-28"
                     >
-                      <header className="grid gap-3 py-6 md:grid-cols-[10rem_1fr] md:items-end">
-                        <h2 className="[font-size:var(--sys-type-title-size)] [font-weight:var(--sys-type-title-weight)] [line-height:var(--sys-type-title-leading)] [letter-spacing:var(--sys-type-title-tracking)]">
+                      <header className="py-5">
+                        <h2 className="text-[28px] [font-weight:var(--sys-type-heading-weight)] [line-height:var(--sys-type-heading-leading)] [letter-spacing:var(--sys-type-heading-tracking)]">
                           {semester}
                         </h2>
-                        <p className="max-w-[var(--sys-reading-max)] text-pretty [font-size:var(--sys-type-body-size)] [line-height:var(--sys-type-body-leading)] text-muted-foreground">
-                          {subtitle}
-                        </p>
                       </header>
 
-                      <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+                      <div className="grid grid-cols-1 gap-x-4 gap-y-8 sm:grid-cols-2 xl:grid-cols-3">
                         {semesterActivities.map((activity, activityIndex) => (
                           <button
                             key={activity.id}
                             type="button"
                             aria-label={`${activity.title} 활동 상세 보기`}
                             onClick={() => openActivity(activity)}
-                            className={cn(
-                              "group touch-manipulation text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring",
-                              semesterActivities.length % 2 === 1 &&
-                                activityIndex === 0 &&
-                                "md:col-span-2",
-                            )}
+                            className="group touch-manipulation text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
                           >
                             <article
                               data-surface="sheet"
-                              className="h-full bg-background"
+                              className="h-full border border-border bg-background transition-colors duration-[var(--sys-motion-fast)] group-hover:border-primary"
                             >
-                              <div
-                                className={cn(
-                                  "relative aspect-[4/3] overflow-hidden rounded-[var(--sys-radius-workbench)] bg-muted",
-                                  semesterActivities.length % 2 === 1 &&
-                                    activityIndex === 0 &&
-                                    "md:aspect-[16/7]",
-                                )}
-                              >
+                              <div className="relative aspect-[16/10] overflow-hidden border-b border-border bg-muted">
                                 <Image
                                   src={activity.images?.[0] ?? FALLBACK_ACTIVITY_IMAGE}
                                   alt={activity.title}
@@ -781,11 +947,11 @@ export default function ArchivePage() {
                                       ? "eager"
                                       : "lazy"
                                   }
-                                  sizes="(max-width: 767px) calc(100vw - 2.5rem), (max-width: 1279px) 50vw, 33vw"
-                                  className="object-cover transition-opacity duration-[var(--sys-motion-fast)] group-hover:opacity-90"
+                                  sizes="(max-width: 639px) calc(100vw - 2.5rem), (max-width: 1279px) 50vw, 28vw"
+                                  className="object-cover transition-[opacity,transform] duration-[var(--sys-motion-state)] group-hover:scale-[1.02] group-hover:opacity-90 motion-reduce:transform-none"
                                 />
                               </div>
-                              <div className="flex flex-col gap-3 px-1 py-4">
+                              <div className="flex flex-col gap-2 p-4">
                                 <Badge variant="neutral">{activity.category}</Badge>
                                 <h3 className="[font-size:var(--sys-type-heading-size)] [font-weight:var(--sys-type-heading-weight)] [line-height:var(--sys-type-heading-leading)] [letter-spacing:var(--sys-type-heading-tracking)]">
                                   {activity.title}
@@ -821,8 +987,8 @@ export default function ArchivePage() {
                 <Button
                   type="button"
                   variant="secondary"
-                  size="icon-sm"
-                  className="absolute right-3 top-3 z-30"
+                  size="icon"
+                  className="absolute right-3 top-3 z-30 border border-foreground/30 bg-background text-foreground shadow-[var(--sys-shadow-raised)] hover:bg-accent"
                 />
               }
             >
@@ -853,7 +1019,7 @@ export default function ArchivePage() {
                           type="button"
                           aria-label="다음 이미지 보기"
                           onClick={() => carouselApi?.scrollNext()}
-                          className="absolute inset-0 cursor-e-resize focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-ring"
+                          className="absolute inset-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-ring"
                         />
                       )}
                     </div>
@@ -862,41 +1028,21 @@ export default function ArchivePage() {
               </CarouselContent>
 
               {selectedActivityImages.length > 1 && (
-                <>
-                  <CarouselPrevious
-                    variant="secondary"
-                    size="icon-sm"
-                    aria-label="이전 이미지"
-                    className="left-3 z-20"
-                  />
-                  <CarouselNext
-                    variant="secondary"
-                    size="icon-sm"
-                    aria-label="다음 이미지"
-                    className="right-3 z-20"
-                  />
-                  <div className="absolute bottom-4 left-1/2 z-20 flex -translate-x-1/2 items-center gap-1 border border-border bg-background/90 p-2">
-                    {selectedActivityImages.map((image, index) => (
-                      <button
-                        key={image}
-                        type="button"
-                        aria-label={`${index + 1}번째 이미지로 이동`}
-                        aria-current={index === currentImageIndex ? "true" : undefined}
-                        onClick={() => carouselApi?.scrollTo(index)}
-                        className={cn(
-                          "h-1.5 transition-[width,background-color] duration-[var(--sys-motion-fast)]",
-                          index === currentImageIndex ? "w-6 bg-primary" : "w-1.5 bg-border",
-                        )}
-                      />
-                    ))}
-                  </div>
-                  <Badge
-                    variant="secondary"
-                    className="absolute bottom-4 right-4 z-20 font-mono"
-                  >
-                    {currentImageIndex + 1} / {selectedActivityImages.length}
-                  </Badge>
-                </>
+                <div className="absolute bottom-4 left-1/2 z-20 flex -translate-x-1/2 items-center gap-1 border border-border bg-background/90 p-2">
+                  {selectedActivityImages.map((image, index) => (
+                    <button
+                      key={image}
+                      type="button"
+                      aria-label={`${index + 1}번째 이미지로 이동`}
+                      aria-current={index === currentImageIndex ? "true" : undefined}
+                      onClick={() => carouselApi?.scrollTo(index)}
+                      className={cn(
+                        "h-1.5 transition-[width,background-color] duration-[var(--sys-motion-fast)]",
+                        index === currentImageIndex ? "w-6 bg-primary" : "w-1.5 bg-border",
+                      )}
+                    />
+                  ))}
+                </div>
               )}
             </Carousel>
 
@@ -923,16 +1069,6 @@ export default function ArchivePage() {
                 </>
               )}
 
-              {selectedActivityLinks.length > 0 && (
-                <div className="flex flex-wrap gap-5">
-                  {selectedActivityLinks.map((link) => (
-                    <ExternalTextLink key={link.label} href={link.url} target="_blank">
-                      {link.label}
-                      <ArrowUpRight aria-hidden="true" />
-                    </ExternalTextLink>
-                  ))}
-                </div>
-              )}
             </DialogHeader>
           </DialogContent>
         )}
