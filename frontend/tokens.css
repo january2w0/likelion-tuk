@@ -265,6 +265,8 @@
 :where([data-surface="stage"], [data-surface="workbench"]) {
   --foreground: var(--sys-ink-inverse);
   --card-foreground: var(--sys-ink-inverse);
+  --popover: var(--sys-workbench-strong);
+  --popover-foreground: var(--sys-ink-inverse);
   --muted: var(--sys-workbench-strong);
   --muted-foreground: var(--sys-ink-inverse-muted);
   --border: var(--sys-rule-inverse);
@@ -298,6 +300,8 @@
   --foreground: var(--sys-ink);
   --card: var(--sys-sheet);
   --card-foreground: var(--sys-ink);
+  --popover: var(--sys-sheet);
+  --popover-foreground: var(--sys-ink);
   --muted: var(--sys-sheet-muted);
   --muted-foreground: var(--sys-ink-muted);
   --border: var(--sys-rule);

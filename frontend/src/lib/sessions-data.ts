@@ -15,8 +15,6 @@ export interface SessionStudy {
   bullets: string[];
   year: string;
   semester: string;
-  iconType: string;
-  gradient: string;
   description: string;
   detailedPlan: DetailedPlanItem[];
   applyUrl: string;
@@ -40,8 +38,6 @@ export const sessions: SessionStudy[] = [
     ],
     year: "2026",
     semester: "1학기",
-    iconType: "chart",
-    gradient: "from-[#477ef4] via-[#2d5be3] to-[#122fa4]",
     description: "컴퓨터공학적 기법과 금융 데이터 분석을 융합하여 정량적 투자(Quant) 전략을 개발하고 검증하는 스터디입니다. 단순한 감에 의존한 투자가 아닌, 통계와 수학적 알고리즘을 기반으로 한 합리적인 포트폴리오 구성 및 자산 배분 프로세스를 완성합니다. 금융 지식이 전혀 없더라도 프로그래밍을 통한 실증 데이터 처리에 관심이 있는 크루라면 누구나 환영합니다.",
     targetAudience: [
       "파이썬이나 데이터 분석 기본기를 갖춘 분",
@@ -72,8 +68,6 @@ export const sessions: SessionStudy[] = [
     ],
     year: "2026",
     semester: "1학기",
-    iconType: "stairs",
-    gradient: "from-[#3e84f6] via-[#2360db] to-[#153caa]",
     description: "웹 서비스를 실제로 구축하는 과정에서 직면하는 핵심 개념들을 프론트엔드(Client), 백엔드(Server), 데이터베이스(DB) 관점에서 균형 있게 다루는 풀스택 기초 입문 스터디입니다. 복잡한 이론에 매몰되지 않고, 각 주차별로 작동하는 결과물을 직접 눈으로 보며 웹 개발의 전체적인 큰 그림을 확실하게 이해할 수 있도록 구성했습니다.",
     targetAudience: [
       "기본적인 HTML/CSS 학습을 마쳤으나 다음 단계로 나아가지 못하는 분",
@@ -104,8 +98,6 @@ export const sessions: SessionStudy[] = [
     ],
     year: "2026",
     semester: "1학기",
-    iconType: "chart",
-    gradient: "from-[#2968ed] via-[#1a47cd] to-[#0e2794]",
     description: "컴퓨터공학 및 테크니컬 코딩 테스트의 필수 관문인 자료구조와 알고리즘의 원리를 깨우치는 스터디입니다. 문제를 무작정 많이 풀기보다 큐, 스택, 트리, 그래프 등 핵심 자료구조가 작동하는 시각적이고 직관적인 이해를 제공합니다. 자료구조의 효율적인 활용 방안과 탐색 알고리즘의 최적화 패턴을 토의 형식으로 익힙니다.",
     targetAudience: [
       "파이썬, 자바, C++ 등 최소 한 개 언어의 기본 문법을 떼신 분",
@@ -136,8 +128,6 @@ export const sessions: SessionStudy[] = [
     ],
     year: "2026",
     semester: "1학기",
-    iconType: "stairs",
-    gradient: "from-[#1d4ed8] via-[#1e40af] to-[#1e3a8a]",
     description: "React 생태계의 최고 핵심 기술인 Next.js의 최신 버전(v16) App Router 아키텍처를 심도 있게 격파하는 하드코어 실무 중심 스터디입니다. Client Component와 Server Component의 경계를 이해하고, 데이터 페칭 캐싱 전략과 PPR(Partial Prerendering), 미들웨어, SEO 전략까지 복잡한 대형 프로덕션 서비스 개발을 위해 필요한 어드밴스드 기법들을 완벽 마스터합니다.",
     targetAudience: [
       "React에 대한 깊은 이해를 갖추고 Next.js로 확장하고 싶은 분",
@@ -168,8 +158,6 @@ export const sessions: SessionStudy[] = [
     ],
     year: "2026",
     semester: "1학기",
-    iconType: "code",
-    gradient: "from-[#db2777] via-[#9d174d] to-[#4c0519]",
     description: "생각만 하던 서비스 아이디어를 누구나 감동을 느낄 수 있는 시각적 UI와 프로토타입으로 탄생시키는 기획/디자인 입문 스터디입니다. 툴의 기본 조작법에서 출발하여 컴포넌트 관리, 변수(Variables)를 활용한 다크 모드 설계, 생동감 넘치는 스마트 애니메이션(Smart Animate)까지 다루며 디자이너와 협업할 준비가 된 매력적인 기획자/개발자로 성장합니다.",
     targetAudience: [
       "디자인이나 기획은 처음이지만 내 아이디어를 시각화해보고 싶은 분",
@@ -200,8 +188,6 @@ export const sessions: SessionStudy[] = [
     ],
     year: "2026",
     semester: "1학기",
-    iconType: "chart",
-    gradient: "from-[#d97706] via-[#b45309] to-[#78350f]",
     description: "생성형 AI 패러다임에 맞서, 단순히 Chat GPT를 사용하는 수준을 넘어 GPT/Claude API를 연동한 똑똑한 나만의 웹 에이전트를 프로그래밍하는 스터디입니다. 프롬프트 엔지니어링 패턴 기법을 학습하고, 파이썬 기반 LangChain을 사용하여 외부 검색이나 메모리를 지닌 AI 챗봇을 설계하며, 내 문서를 기반으로 대답하는 RAG(검색 증강 생성) 시스템을 손수 완성합니다.",
     targetAudience: [
       "파이썬 기초 문법 및 비동기 API 통신에 대한 기초가 있는 분",
@@ -232,8 +218,6 @@ export const sessions: SessionStudy[] = [
     ],
     year: "2025",
     semester: "2학기",
-    iconType: "database",
-    gradient: "from-[#059669] via-[#047857] to-[#064e3b]",
     description: "로컬에서 구동되던 스프링 부트 서버 프로젝트를 가상 컨테이너 환경인 Docker에 얹고, 대규모 유저 인프라가 대기하는 AWS 클라우드로 전송하는 실무 서버 배포 및 운영 가이드 스터디입니다. 깃허브 커밋 하나만으로 테스트, 빌드, 배포가 자동으로 일어나며 유저 서비스 중단 없이 순식간에 신버전이 업데이트되는 무중단 배포의 핵심 로드맵을 체계적으로 익힙니다.",
     targetAudience: [
       "스프링 부트나 기타 백엔드 프레임워크로 API 개발을 해보신 분",
@@ -263,8 +247,6 @@ export const sessions: SessionStudy[] = [
     ],
     year: "2024",
     semester: "1학기",
-    iconType: "code",
-    gradient: "from-[#14b8a6] via-[#0d9488] to-[#115e59]",
     description: "모던 웹 사용자 인터페이스 디자인의 글로벌 사실 표준(de facto standard)인 React의 가장 근본적인 핵심, 컴포넌트 기반 아키텍처와 데이터 바인딩을 배우는 프론트엔드 최우선 입문 스터디입니다. 복잡한 모듈 번들러나 설정의 늪을 건너뛰고 React가 일하는 핵심 패러다임을 직관적인 코드 패턴을 통해 빠르게 체득할 수 있도록 돕습니다.",
     targetAudience: [
       "HTML, CSS, 기본 JavaScript 문법만 간신히 다룰 줄 아는 분",
@@ -294,8 +276,6 @@ export const sessions: SessionStudy[] = [
     ],
     year: "2024",
     semester: "1학기",
-    iconType: "code",
-    gradient: "from-[#0ea5e9] via-[#0284c7] to-[#0369a1]",
     description: "단순히 화면을 정적으로 그리고 조립하는 단계를 지나, 화면 내부의 실시간 상태 변화(State)를 추적하고, 컴포넌트의 생성/소멸 생명주기(Lifecycle)에 맞추어 외부 서버 API 통신 등의 부가 기능(Side Effect)을 제어하는 마법 같은 React Hooks 시스템의 2대 축을 완벽하게 해독하는 응용 스터디입니다.",
     targetAudience: [
       "React의 컴포넌트 구성법은 알지만 정적인 화면 렌더링 수준에 멈춰있는 분",
@@ -325,8 +305,6 @@ export const sessions: SessionStudy[] = [
     ],
     year: "2024",
     semester: "1학기",
-    iconType: "database",
-    gradient: "from-[#6366f1] via-[#4f46e5] to-[#3730a3]",
     description: "프론트엔드 영역에서 널리 활용하는 JavaScript 언어 하나만으로 고성능 이벤트 루프 기반 비동기 백엔드 API 서버를 구축하는 백엔드 입문 필수 마일스톤입니다. Node.js 생태계의 대표 프레임워크인 Express.js를 손수 조립하며, 라우팅 설계, 공통 미들웨어 가로채기 설계, 그리고 JSON 요청/응답 통신 아키텍처를 실감나게 이해하게 됩니다.",
     targetAudience: [
       "백엔드 공부를 새로이 입문하고 싶지만 Java/Python 등 새 언어 습득이 부담스러우신 분",
@@ -356,8 +334,6 @@ export const sessions: SessionStudy[] = [
     ],
     year: "2024",
     semester: "1학기",
-    iconType: "database",
-    gradient: "from-[#8b5cf6] via-[#7c3aed] to-[#5b21b6]",
     description: "모든 시스템의 핵심이자 기둥인 데이터베이스의 구조를 논리적이고 정규화된 완벽한 테이블 설계로 완성하는 어드밴스드 백엔드 엔지니어링 스터디입니다. 서비스 기획안을 바탕으로 엔티티 관계도(ERD)를 직접 도식화하고, 1/2/3차 정규화 및 외래키 연관관계 설정, 그리고 대량의 동시 접속 조회 트래픽을 빛의 속도로 인덱스 튜닝하는 기법을 실증합니다.",
     targetAudience: [
       "기본적인 SQL SELECT 문법은 알지만 실제 테이블들을 어떻게 관계 맺고 쪼개야 하는지 모르는 분",

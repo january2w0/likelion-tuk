@@ -23,10 +23,12 @@ export function Navbar() {
   const [isLightSurface, setIsLightSurface] = useState(
     () =>
       pathname.startsWith("/wiki") ||
+      pathname.startsWith("/archive") ||
       pathname.startsWith("/docs"),
   );
   const usesLightSurface =
-    !isDesignSystem && (pathname.startsWith("/wiki") || isLightSurface);
+    !isDesignSystem &&
+    (pathname.startsWith("/wiki") || pathname.startsWith("/archive") || isLightSurface);
 
   useEffect(() => {
     const header = headerRef.current;

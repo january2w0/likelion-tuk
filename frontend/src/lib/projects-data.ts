@@ -5,6 +5,7 @@ export interface Project {
   tags: string[]
   cohort: string
   team: string[]
+  image?: string
   github: string
   demo: string
 }
@@ -19,6 +20,7 @@ export const projects: Project[] = [
     tags: ["React", "Node.js", "OpenAI", "MongoDB"],
     cohort: "12기",
     team: ["김철수", "이영희", "박지민"],
+    image: "/projects/studymate.png",
     github: "#",
     demo: "#",
   },
@@ -29,6 +31,7 @@ export const projects: Project[] = [
     tags: ["Next.js", "Supabase", "Kakao API"],
     cohort: "12기",
     team: ["정민수", "한소희"],
+    image: "/projects/campuseats.png",
     github: "#",
     demo: "#",
   },
@@ -39,6 +42,7 @@ export const projects: Project[] = [
     tags: ["Vue.js", "FastAPI", "GPT-4", "PostgreSQL"],
     cohort: "11기",
     team: ["최준혁", "김나연", "이서준"],
+    image: "/projects/resumebot.png",
     github: "#",
     demo: "#",
   },
@@ -49,6 +53,7 @@ export const projects: Project[] = [
     tags: ["Flutter", "Firebase", "Charts"],
     cohort: "11기",
     team: ["박서연", "김도윤"],
+    image: "/projects/greenstep.png",
     github: "#",
     demo: "#",
   },
@@ -59,6 +64,7 @@ export const projects: Project[] = [
     tags: ["React Native", "Express", "MySQL"],
     cohort: "11기",
     team: ["이하늘", "정우진", "김지우"],
+    image: "/projects/bookbridge.png",
     github: "#",
     demo: "#",
   },
@@ -79,6 +85,7 @@ export const projects: Project[] = [
     tags: ["React", "Python", "Whisper AI"],
     cohort: "10기",
     team: ["장현우", "김예진", "이준서"],
+    image: "/projects/classnote.png",
     github: "#",
     demo: "#",
   },

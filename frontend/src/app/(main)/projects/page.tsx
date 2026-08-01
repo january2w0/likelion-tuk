@@ -1,6 +1,7 @@
 "use client"
 
 import { useState } from "react"
+import Image from "next/image"
 import Link from "next/link"
 import { FolderOpen } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
@@ -65,16 +66,25 @@ export default function ProjectsPage() {
             >
               {/* Image Decorator - Premium Mesh & Wave aspect-video */}
               <div className="aspect-video bg-gradient-to-br from-muted/20 to-muted/5 relative overflow-hidden border-b border-white/5">
-                {/* 물결치는 프리미엄 메쉬 배경을 축소 삽입하여 시각적 경이로움 제공 */}
-                <div className="absolute inset-0 bg-premium-mesh opacity-85 group-hover:scale-105 transition-transform duration-[var(--sys-motion-layout)] ease-[var(--sys-ease-standard)] motion-reduce:transform-none" />
-                <div className="absolute inset-0 bg-noise-overlay opacity-[0.05]" />
-                
-                {/* 흐릿하게 깔린 이니셜 데코 */}
-                <div className="absolute inset-0 flex items-center justify-center">
-                  <span className="text-7xl font-extrabold text-slate-900/10 tracking-tighter select-none font-mono">
-                    {project.title}
-                  </span>
-                </div>
+                {project.image ? (
+                  <Image
+                    src={project.image}
+                    alt={`${project.title} 프로젝트 화면`}
+                    fill
+                    sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw"
+                    className="object-cover transition-transform duration-[var(--sys-motion-layout)] ease-[var(--sys-ease-standard)] group-hover:scale-105 motion-reduce:transform-none"
+                  />
+                ) : (
+                  <>
+                    <div className="absolute inset-0 bg-premium-mesh opacity-85 group-hover:scale-105 transition-transform duration-[var(--sys-motion-layout)] ease-[var(--sys-ease-standard)] motion-reduce:transform-none" />
+                    <div className="absolute inset-0 bg-noise-overlay opacity-[0.05]" />
+                    <div className="absolute inset-0 flex items-center justify-center">
+                      <span className="text-7xl font-extrabold text-slate-900/10 tracking-tighter select-none font-mono">
+                        {project.title}
+                      </span>
+                    </div>
+                  </>
+                )}
                 
                 {/* 타이틀 텍스트 미러 오버레이 */}
                 <div className="absolute bottom-3 left-4">
