@@ -6,7 +6,6 @@ import Link from "next/link";
 import {
   ArrowUpRight,
   BookOpen,
-  UserRound,
   X,
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
@@ -56,7 +55,6 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { SearchField } from "@/components/ui/search-field";
-import { Separator } from "@/components/ui/separator";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { TextLink } from "@/components/ui/text-link";
 import { Textarea } from "@/components/ui/textarea";
@@ -915,7 +913,7 @@ export default function ArchivePage() {
                       key={semester}
                       id={`semester-${semester}`}
                       data-semester={semester}
-                      className="semester-section mb-[var(--sys-section-space)] scroll-mt-28"
+                      className="semester-section mb-16 scroll-mt-28 lg:mb-20"
                     >
                       <header className="py-5">
                         <h2 className="text-[28px] [font-weight:var(--sys-type-heading-weight)] [line-height:var(--sys-type-heading-leading)] [letter-spacing:var(--sys-type-heading-tracking)]">
@@ -1006,7 +1004,7 @@ export default function ArchivePage() {
               <CarouselContent className="ml-0">
                 {selectedActivityImages.map((image, index) => (
                   <CarouselItem key={image} className="pl-0">
-                    <div className="relative aspect-[16/10]">
+                    <div className="relative aspect-[2/1]">
                       <Image
                         src={image}
                         alt={`${selectedActivity.title} 이미지 ${index + 1}`}
@@ -1055,19 +1053,6 @@ export default function ArchivePage() {
                 {selectedActivity.title}
               </DialogTitle>
               <DialogDescription>{selectedActivity.description}</DialogDescription>
-
-              {selectedActivity.makers && (
-                <>
-                  <Separator />
-                  <dl className="grid gap-2 [font-size:var(--sys-type-body-size)] sm:grid-cols-[6rem_1fr]">
-                    <dt className="flex items-center gap-2 text-muted-foreground">
-                      <UserRound aria-hidden="true" className="size-4" />
-                      만든 사람
-                    </dt>
-                    <dd>{selectedActivity.makers}</dd>
-                  </dl>
-                </>
-              )}
 
             </DialogHeader>
           </DialogContent>

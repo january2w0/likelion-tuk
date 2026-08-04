@@ -167,7 +167,7 @@ export function Navbar() {
                 "inline-flex h-16 items-center border-b px-4 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-[-4px]",
                 pathname === link.href
                   ? usesLightSurface
-                    ? "border-primary text-slate-950 focus-visible:outline-primary"
+                    ? "border-slate-950 text-slate-950 focus-visible:outline-primary"
                     : "border-white text-white focus-visible:outline-white"
                   : usesLightSurface
                     ? "border-transparent text-slate-600 hover:text-slate-950 focus-visible:outline-primary active:text-slate-950"

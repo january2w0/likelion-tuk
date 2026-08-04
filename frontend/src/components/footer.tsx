@@ -16,7 +16,10 @@ const lightFooterTheme = {
 
 export function Footer() {
   const pathname = usePathname();
-  const usesLightTheme = pathname === "/" || pathname.startsWith("/wiki");
+  const usesLightTheme =
+    pathname === "/" ||
+    pathname.startsWith("/wiki") ||
+    pathname.startsWith("/archive");
 
   return (
     <footer
