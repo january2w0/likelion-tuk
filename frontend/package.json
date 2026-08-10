@@ -2,12 +2,16 @@
   "name": "web",
   "version": "0.1.0",
   "private": true,
+  "packageManager": "pnpm@11.1.1",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "check:design-system": "node scripts/check-design-system-tokens.mjs"
+    "check:markdown": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --experimental-strip-types scripts/check-markdown-renderer.mjs",
+    "check:design-system": "node scripts/check-design-system-tokens.mjs",
+    "check:notion-webhook": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --experimental-strip-types scripts/check-notion-webhook.mjs",
+    "check:wiki-auth": "node scripts/check-wiki-auth.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.6.0",
@@ -25,6 +29,7 @@
     "input-otp": "^1.4.2",
     "lucide-react": "^1.14.0",
     "next": "16.2.6",
+    "next-auth": "5.0.0-beta.32",
     "next-themes": "^0.4.6",
     "prism-react-renderer": "^2.4.1",
     "prismjs": "^1.30.0",
@@ -52,12 +57,5 @@
     "eslint-config-next": "16.2.6",
     "tailwindcss": "^4",
     "typescript": "^5"
-  },
-  "pnpm": {
-    "onlyBuiltDependencies": [
-      "msw",
-      "sharp",
-      "unrs-resolver"
-    ]
   }
 }

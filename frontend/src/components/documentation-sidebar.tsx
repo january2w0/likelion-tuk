@@ -1,13 +1,14 @@
 "use client"
 
 import type { ElementType, MouseEvent } from "react"
-import { ChevronDown, Search } from "lucide-react"
+import { ChevronDown } from "lucide-react"
 
 import {
   Collapsible,
   CollapsibleContent,
   CollapsibleTrigger,
 } from "@/components/ui/collapsible"
+import { SearchField } from "@/components/ui/search-field"
 import { cn } from "@/lib/utils"
 
 import styles from "./documentation-sidebar.module.css"
@@ -31,7 +32,8 @@ export function DocumentationSidebar({
   activeItem,
   onToggle,
   onSelect,
-  onOpenSearch,
+  searchQuery,
+  onSearchQueryChange,
   searchLabel = "문서 검색",
   searchShortcut = "⌘ K",
   className,
@@ -41,19 +43,33 @@ export function DocumentationSidebar({
   activeItem: string
   onToggle: (id: string) => void
   onSelect: (id: string) => void
-  onOpenSearch?: () => void
+  searchQuery?: string
+  onSearchQueryChange?: (value: string) => void
   searchLabel?: string
   searchShortcut?: string
   className?: string
 }) {
   return (
     <div className={cn(styles.sidebarInner, className)} data-documentation-sidebar>
-      {onOpenSearch ? (
-        <button type="button" className={styles.searchButton} onClick={onOpenSearch}>
-          <Search size={14} aria-hidden="true" />
-          <span>{searchLabel}</span>
-          <kbd>{searchShortcut}</kbd>
-        </button>
+      {onSearchQueryChange ? (
+        <SearchField
+          data-documentation-search
+          label={searchLabel}
+          labelHidden
+          value={searchQuery ?? ""}
+          onValueChange={onSearchQueryChange}
+          placeholder={searchLabel}
+          shortcut={searchShortcut}
+          clearLabel="검색어 지우기"
+          className="mb-4"
+          inputClassName="text-xs"
+        />
+      ) : null}
+
+      {searchQuery?.trim() && sections.length === 0 ? (
+        <p role="status" className="px-2 py-4 text-center text-xs text-muted-foreground">
+          일치하는 문서가 없습니다.
+        </p>
       ) : null}
 
       {sections.map((section) => {

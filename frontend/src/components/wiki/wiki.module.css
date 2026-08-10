@@ -511,14 +511,15 @@
 
 .wikiContent {
   padding-top: clamp(var(--space-xl), 5vw, var(--space-2xl));
-  color: var(--wiki-sheet-subtle);
+  color: var(--wiki-sheet-subtle, var(--muted-foreground));
   font-size: var(--text-base);
   line-height: 1.85;
 }
 
 .wikiContent h2,
-.wikiContent h3 {
-  color: var(--wiki-sheet-ink);
+.wikiContent h3,
+.wikiContent h4 {
+  color: var(--wiki-sheet-ink, var(--foreground));
   font-family: var(--font-display);
   font-style: normal;
   overflow-wrap: anywhere;
@@ -527,7 +528,7 @@
 .wikiContent h2 {
   margin: var(--space-2xl) 0 var(--space-lg);
   padding-top: var(--space-md);
-  border-top: var(--rule-hair) solid var(--wiki-sheet-rule);
+  border-top: var(--rule-hair) solid var(--wiki-sheet-rule, var(--border));
   font-size: clamp(var(--text-xl), 3vw, var(--text-2xl));
   font-weight: 560;
   letter-spacing: -0.04em;
@@ -545,34 +546,223 @@
   letter-spacing: -0.025em;
 }
 
+.wikiContent h4 {
+  margin: var(--space-lg) 0 var(--space-xs);
+  font-size: var(--text-base);
+  font-weight: 650;
+}
+
+.compactContent {
+  padding-top: 0;
+  font-size: 0.9rem;
+}
+
+.compactContent h2 {
+  margin: 2.5rem 0 1rem;
+  padding-top: 0;
+  border-top: 0;
+  font-size: 1.45rem;
+  font-weight: 620;
+  letter-spacing: -0.035em;
+  line-height: var(--sys-type-heading-leading);
+}
+
+.compactContent h2:first-child {
+  margin-top: 0;
+}
+
+.compactContent h3 {
+  margin: 1.75rem 0 0.65rem;
+  font-size: 0.98rem;
+  font-weight: 600;
+  line-height: var(--sys-type-heading-leading);
+}
+
+.compactContent h4 {
+  margin: 1.35rem 0 0.45rem;
+  font-size: 0.84rem;
+}
+
+.compactContent p {
+  margin-bottom: 0;
+}
+
+.compactContent p + p,
+.compactContent p + ul,
+.compactContent p + ol {
+  margin-top: 0.9rem;
+}
+
+.compactContent strong {
+  font-weight: 620;
+}
+
+.compactContent table th:first-child,
+.compactContent table td:first-child {
+  width: 5rem;
+  white-space: nowrap;
+}
+
+.markdownTableWrap {
+  max-width: 100%;
+  margin: var(--space-xl) 0;
+  overflow-x: auto;
+  border: var(--rule-hair) solid var(--docs-line, var(--wiki-sheet-rule, var(--border)));
+}
+
+.markdownTableWrap table {
+  width: 100%;
+  min-width: 32rem;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+}
+
+.markdownTableWrap th,
+.markdownTableWrap td {
+  padding: 0.75rem 0.9rem;
+  border-right: var(--rule-hair) solid var(--docs-line, var(--wiki-sheet-rule, var(--border)));
+  border-bottom: var(--rule-hair) solid var(--docs-line, var(--wiki-sheet-rule, var(--border)));
+  vertical-align: top;
+}
+
+.markdownTableWrap th {
+  color: var(--docs-text, var(--wiki-sheet-ink, var(--foreground)));
+  background: var(--docs-panel, var(--wiki-sheet-muted, var(--muted)));
+  font-weight: 650;
+}
+
+.markdownTableWrap tr:last-child td { border-bottom: 0; }
+.markdownTableWrap th:last-child,
+.markdownTableWrap td:last-child { border-right: 0; }
+
+.taskList {
+  list-style: none !important;
+  padding-left: 0 !important;
+}
+
+.taskList li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  padding-left: 0 !important;
+}
+
+.taskList li::before { display: none !important; }
+
+.taskList input {
+  width: 0.95rem;
+  height: 0.95rem;
+  margin-top: 0.35rem;
+  flex: 0 0 auto;
+  accent-color: var(--docs-accent, var(--wiki-accent-strong, var(--primary)));
+}
+
+.markdownCallout {
+  margin: var(--space-xl) 0;
+  padding: 1rem 1.1rem;
+  border: var(--rule-hair) solid var(--docs-line-strong, var(--wiki-sheet-rule, var(--border)));
+  border-left: 3px solid var(--docs-accent, var(--wiki-accent-strong, var(--primary)));
+  background: color-mix(in oklab, var(--docs-accent, var(--wiki-accent-strong, var(--primary))) 5%, transparent);
+}
+
+.markdownCallout[data-tone="warning"],
+.markdownCallout[data-tone="caution"] {
+  border-left-color: var(--sys-warning-on-dark, #f59e0b);
+}
+
+.markdownCallout strong {
+  display: block;
+  margin-bottom: 0.35rem;
+  color: var(--docs-text, var(--wiki-sheet-ink, var(--foreground)));
+  font-size: 0.78rem;
+}
+
+.markdownCallout p { margin: 0 !important; }
+
+.markdownSeparator {
+  margin: var(--space-2xl) 0;
+  border: 0;
+  border-top: var(--rule-hair) solid var(--docs-line-strong, var(--wiki-sheet-rule, var(--border)));
+}
+
 .wikiContent p {
-  max-width: 46rem;
   margin: 0 0 var(--space-md);
   text-wrap: pretty;
 }
 
-.wikiContent ul {
+.wikiContent a {
+  color: var(--wiki-sheet-ink, var(--foreground));
+  text-decoration: underline;
+  text-decoration-color: color-mix(in oklab, var(--wiki-accent-strong, var(--primary)) 45%, transparent);
+  text-underline-offset: 0.22em;
+}
+
+.wikiContent a:hover {
+  text-decoration-color: var(--wiki-accent-strong, var(--primary));
+}
+
+.wikiContent strong {
+  color: var(--wiki-sheet-ink, var(--foreground));
+  font-weight: 650;
+}
+
+.wikiContent :not(pre) > code {
+  padding: 0.12rem 0.32rem;
+  border: var(--rule-hair) solid var(--wiki-sheet-rule, var(--border));
+  color: var(--wiki-accent-strong, var(--primary));
+  background: var(--wiki-sheet-muted, var(--muted));
+  font-family: var(--font-mono);
+  font-size: 0.82em;
+}
+
+.wikiContent ul,
+.wikiContent ol {
   display: grid;
   gap: var(--space-sm);
-  max-width: 46rem;
   margin: var(--space-lg) 0;
+}
+
+.wikiContent ul {
   padding: 0;
   list-style: none;
 }
 
-.wikiContent li {
+.wikiContent ol {
+  padding-left: 1.5rem;
+  list-style: decimal;
+}
+
+.wikiContent ul:not(.taskList) > li {
   position: relative;
   padding-left: var(--space-lg);
 }
 
-.wikiContent li::before {
+.wikiContent ul:not(.taskList) > li::before {
   position: absolute;
   top: 0.75em;
   left: 0;
   width: 0.45rem;
   height: 0.45rem;
-  background: var(--wiki-accent-strong);
+  background: var(--wiki-accent-strong, var(--primary));
   content: "";
+}
+
+.wikiContent ol > li {
+  padding-left: var(--space-xs);
+}
+
+.wikiContent ol > li::marker {
+  color: var(--wiki-accent-strong, var(--primary));
+  font-family: var(--font-mono);
+  font-size: 0.82em;
+}
+
+.wikiContent blockquote {
+  margin: var(--space-xl) 0;
+  padding: var(--space-md) var(--space-lg);
+  border-left: 3px solid var(--wiki-accent-strong, var(--primary));
+  color: var(--wiki-sheet-ink, var(--foreground));
+  background: var(--wiki-sheet-muted, var(--muted));
 }
 
 .contentEmpty {

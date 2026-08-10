@@ -10,21 +10,21 @@ const tracks = [
     name: "기획 · 디자인",
     description: "사용자의 문제를 발견하고 제품의 방향을 세운 뒤, 관찰과 프로토타이핑을 통해 사용하기 좋은 경험으로 구체화합니다.",
     skills: ["Research", "Strategy", "UX/UI", "Figma"],
-    href: "/docs/pm",
+    href: "/docs/product-strategy",
   },
   {
     code: "FE",
     name: "프론트엔드",
     description: "디자인과 데이터를 연결해 빠르고 안정적인 사용자 인터페이스를 구현합니다.",
     skills: ["React", "Next.js", "TypeScript"],
-    href: "/docs/frontend",
+    href: "/docs/html-css",
   },
   {
     code: "BE",
     name: "백엔드",
     description: "서비스의 데이터와 비즈니스 로직을 안전하게 지탱하는 서버 구조를 설계합니다.",
     skills: ["API", "Database", "Cloud"],
-    href: "/docs/backend",
+    href: "/docs/django",
   },
 ];
 

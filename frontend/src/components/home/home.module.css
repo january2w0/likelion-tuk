@@ -1494,6 +1494,19 @@
   border-color: var(--color-accent-soft);
 }
 
+.projectStoryLink {
+  position: absolute;
+  inset: 0;
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.projectStoryLink:focus-visible {
+  outline: var(--rule-strong) solid var(--color-accent-soft);
+  outline-offset: calc(var(--rule-strong) * -1);
+}
+
 .projectStoryMedia {
   position: absolute;
   inset: 0;
@@ -2069,7 +2082,7 @@
   visibility: visible;
 }
 
-.orgEmbeddedMemberDetail blockquote {
+.orgEmbeddedMemberDetail p {
   min-height: 0;
   align-self: stretch;
   margin: 0;

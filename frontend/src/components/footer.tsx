@@ -71,9 +71,9 @@ export function Footer() {
           </nav>
         </div>
 
-        <div className="mt-8 flex flex-col gap-2 border-t border-border pt-4 font-mono text-[10px] text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-8 flex flex-col gap-2 border-t border-border pt-4 [font-size:var(--sys-type-meta-size)] [line-height:var(--sys-type-meta-leading)] text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
           <p>한국공학대학교 · 멋쟁이사자처럼</p>
-          <p>Copyright &copy; {new Date().getFullYear()} LIKELION TUK</p>
+          <p>Copyright &copy; 2026 LIKELION TUK</p>
         </div>
       </div>
     </footer>

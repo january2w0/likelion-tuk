@@ -1,4 +1,11 @@
-import { getMemberBySlug, getPageMarkdown, getAllMembers } from "@/lib/notion";
+import { Suspense } from "react";
+
+import { auth } from "@/auth";
+import {
+  getCachedMemberBySlug,
+  getCachedMemberMarkdown,
+  getCachedMembers,
+} from "@/lib/notion-cache";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import {
@@ -7,7 +14,6 @@ import {
   Crown,
   Database,
   GraduationCap,
-  Hash,
   Layers3,
 } from "lucide-react";
 import { WikiEditor } from "@/components/wiki/wiki-editor";
@@ -17,11 +23,9 @@ type Props = {
   params: Promise<{ slug: string }>;
 };
 
-export const revalidate = 3600;
-
 export async function generateStaticParams() {
   try {
-    const members = await getAllMembers();
+    const members = await getCachedMembers();
     return members.map((member) => ({ slug: member.slug }));
   } catch {
     return [];
@@ -30,10 +34,10 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props) {
   const { slug } = await params;
-  let member: Awaited<ReturnType<typeof getMemberBySlug>>;
+  let member: Awaited<ReturnType<typeof getCachedMemberBySlug>>;
 
   try {
-    member = await getMemberBySlug(slug);
+    member = await getCachedMemberBySlug(slug);
   } catch {
     return {
       title: "구성원 기록 | 멋사 TUK 위키",
@@ -47,28 +51,42 @@ export async function generateMetadata({ params }: Props) {
   };
 }
 
-export default async function WikiMemberPage({ params }: Props) {
+export default function WikiMemberPage(props: Props) {
+  return (
+    <Suspense fallback={<main data-surface="sheet" className={styles.wikiRoot} />}>
+      <WikiMemberPageContent {...props} />
+    </Suspense>
+  );
+}
+
+async function WikiMemberPageContent({ params }: Props) {
   const { slug } = await params;
-  let member: Awaited<ReturnType<typeof getMemberBySlug>>;
+  const login = await auth();
+  let member: Awaited<ReturnType<typeof getCachedMemberBySlug>>;
 
   try {
-    member = await getMemberBySlug(slug);
+    member = await getCachedMemberBySlug(slug);
   } catch {
     return <WikiConnectionFallback slug={slug} />;
   }
 
   if (!member) notFound();
 
+  const canEdit = Boolean(
+    member.isActive
+      && login?.user?.email
+      && login.user.email.trim().toLowerCase() === member.email.trim().toLowerCase(),
+  );
+
   let markdown: string | null = null;
 
   try {
-    markdown = await getPageMarkdown(member.notionPageId);
+    markdown = await getCachedMemberMarkdown(member.notionPageId);
   } catch {
     markdown = null;
   }
 
   const infoRows = [
-    { icon: Hash, label: "학번", value: member.studentId },
     { icon: GraduationCap, label: "학과", value: member.department },
     { icon: Layers3, label: "파트", value: member.part },
     { icon: BookOpen, label: "기수", value: `${member.cohort}기` },
@@ -98,7 +116,13 @@ export default async function WikiMemberPage({ params }: Props) {
                 <p>데이터 연결을 확인한 뒤 다시 시도해주세요.</p>
               </div>
             ) : (
-              <WikiEditor pageId={member.notionPageId} initialMarkdown={markdown} />
+              <WikiEditor
+                pageId={member.notionPageId}
+                initialMarkdown={markdown}
+                canEdit={canEdit}
+                isAuthenticated={Boolean(login?.user)}
+                editorName={canEdit ? member.name : undefined}
+              />
             )}
           </article>
 

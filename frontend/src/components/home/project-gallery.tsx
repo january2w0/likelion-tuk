@@ -1,11 +1,13 @@
 "use client"
 
 import Image from "next/image"
+import Link from "next/link"
 import { useEffect, useMemo, useRef, useState } from "react"
 
 import homeStyles from "./home.module.css"
 
 export type ProjectGalleryItem = {
+  id: string
   title: string
   description: string
   image: string
@@ -202,7 +204,8 @@ export function ProjectGallery({ projects }: { projects: readonly ProjectGallery
                 aria-pressed={activeFilter === filter}
                 onClick={() => selectFilter(filter)}
               >
-                {filter} <span>{String(count).padStart(2, "0")}</span>
+                {filter === "ALL" ? "전체" : filter}{" "}
+                <span>{String(count).padStart(2, "0")}</span>
               </button>
             )
           })}
@@ -238,12 +241,17 @@ export function ProjectGallery({ projects }: { projects: readonly ProjectGallery
       >
         {visibleProjects.map((project, index) => (
           <article
-            key={project.title}
+            key={project.id}
             ref={(node) => { cardRefs.current[index] = node }}
             className={homeStyles.projectStory}
             data-project-index={index}
             aria-current={activeIndex === index ? "true" : undefined}
           >
+            <Link
+              href={`/projects/${project.id}`}
+              className={homeStyles.projectStoryLink}
+              aria-label={`${project.title} 프로젝트 상세 보기`}
+            >
             <figure className={homeStyles.projectStoryMedia}>
               <Image
                 src={project.image}
@@ -264,6 +272,7 @@ export function ProjectGallery({ projects }: { projects: readonly ProjectGallery
                 </ul>
               </div>
             </div>
+            </Link>
           </article>
         ))}
       </div>

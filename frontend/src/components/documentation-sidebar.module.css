@@ -7,30 +7,6 @@
   padding: 1.25rem .85rem 2.5rem;
 }
 
-.searchButton {
-  display: flex;
-  width: 100%;
-  height: 2.5rem;
-  align-items: center;
-  gap: .6rem;
-  margin-bottom: 1rem;
-  padding: 0 .7rem;
-  border: 1px solid var(--documentation-line-strong);
-  border-radius: .45rem;
-  color: var(--documentation-muted);
-  background: rgba(255, 255, 255, .025);
-  cursor: pointer;
-  font-size: .75rem;
-  transition: border-color 160ms ease, background-color 160ms ease, color 160ms ease;
-}
-
-.searchButton:hover {
-  border-color: color-mix(in oklab, var(--documentation-accent) 36%, transparent);
-  color: var(--documentation-text);
-  background: color-mix(in oklab, var(--documentation-accent) 4.5%, transparent);
-}
-
-.searchButton:focus-visible,
 .sectionButton:focus-visible,
 .itemButton:focus-visible {
   outline: 2px solid var(--documentation-accent);
@@ -39,15 +15,6 @@
 
 .itemButton:focus-visible {
   outline-offset: -2px;
-}
-
-.searchButton kbd {
-  margin-left: auto;
-  padding: .15rem .35rem;
-  border: 1px solid var(--documentation-line);
-  border-radius: .25rem;
-  font-family: var(--font-mono);
-  font-size: .62rem;
 }
 
 .sectionButton {

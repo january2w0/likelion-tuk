@@ -827,6 +827,9 @@ function seededRandom(seed: number) {
   return value - Math.floor(value);
 }
 
+const HERO_REFERENCE_WIDTH = 1614;
+const HERO_REFERENCE_HEIGHT = 912 * 1.7;
+
 type Simulation = {
   gpu: GPUComputationRenderer;
   positionVariable: Variable;
@@ -1072,6 +1075,8 @@ export function HeroEffect() {
       const targetData = buildTargetSamples();
       if (!targetData) return;
 
+      const fieldWidth = width < 720 ? width : HERO_REFERENCE_WIDTH;
+      const fieldHeight = width < 720 ? height : HERO_REFERENCE_HEIGHT;
       const capableDevice = (navigator.hardwareConcurrency || 4) >= 8;
       const textureSize = width < 720 ? 34 : capableDevice ? 54 : 49;
       const particleCount = textureSize * textureSize;
@@ -1090,7 +1095,7 @@ export function HeroEffect() {
       }> = [];
       const falloffScale = Math.max(
         targetData.localHeight * 1.92,
-        Math.min(width, height) * 0.1875,
+        Math.min(fieldWidth, fieldHeight) * 0.1875,
       );
       const exchangeRadius = falloffScale * 0.95;
       const glyphSampleX = new Float32Array(
@@ -1127,26 +1132,26 @@ export function HeroEffect() {
         const streamPhase = baseV * Math.PI * 5.0;
         const streamWarpX = (
           Math.sin(normalizedY * Math.PI * 2.2 + streamPhase * 0.32)
-            * width * 0.014
+            * fieldWidth * 0.014
         );
         const streamWarpY = (
           Math.sin(normalizedX * Math.PI * 2.4 + streamPhase)
-            * height * 0.018
+            * fieldHeight * 0.018
           + Math.sin(
             normalizedX * Math.PI * 5.2 - baseV * Math.PI * 2.0,
-          ) * height * 0.009
+          ) * fieldHeight * 0.009
         );
         const irregularStrength = irregularClassSeed < 0.2 ? 0.48 : 0.16;
         const irregularX = (seedD - 0.5)
-          * (width / textureSize)
+          * (fieldWidth / textureSize)
           * irregularStrength;
         const irregularY = (irregularYSeed - 0.5)
-          * (height / textureSize)
+          * (fieldHeight / textureSize)
           * irregularStrength;
-        const fieldX = normalizedX * width * 1.16
+        const fieldX = normalizedX * fieldWidth * 1.16
           + streamWarpX
           + irregularX;
-        const fieldY = normalizedY * height * 1.08
+        const fieldY = normalizedY * fieldHeight * 1.08
           + streamWarpY
           + irregularY;
         const fieldZ = (layer - 1) * 22 + (seedC - 0.5) * 16;
@@ -1332,7 +1337,7 @@ export function HeroEffect() {
           uFieldPositionTexture: { value: fieldTexture },
           uTargetPositionTexture: { value: targetTexture },
           uPointSize: { value: width < 720 ? 2.31 : 2.17 },
-          uPixelRatio: { value: Math.min(window.devicePixelRatio || 1, 1.5) },
+          uPixelRatio: { value: renderer.getPixelRatio() },
           uCameraZ: { value: cameraZ },
           uMorph: { value: currentMorph },
           uIntro: { value: reducedMotion ? 1 : 0 },
@@ -1403,7 +1408,7 @@ export function HeroEffect() {
           uTime: { value: 0 },
           uExchangeAge: { value: 0 },
           uPixelRatio: {
-            value: Math.min(window.devicePixelRatio || 1, 1.5),
+            value: renderer.getPixelRatio(),
           },
           uMouse: { value: pointerWorld },
           uPointerStrength: { value: 0 },

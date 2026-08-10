@@ -45,21 +45,16 @@
   margin: 0;
   color: var(--directory-ink);
   font-family: var(--font-display);
-  font-size: clamp(2.75rem, 4vw, 4.25rem);
+  font-size: clamp(1.75rem, 2.25vw, 2.25rem);
   font-style: normal;
-  font-weight: 650;
-  letter-spacing: -0.075em;
-  line-height: 0.95;
+  font-weight: var(--sys-type-title-weight);
+  letter-spacing: var(--sys-type-title-tracking);
+  line-height: var(--sys-type-title-leading);
   overflow-wrap: anywhere;
 }
 
-.sidebarHeading > span {
-  display: block;
-  max-width: 17rem;
-  margin-top: var(--space-lg);
-  color: var(--directory-muted);
-  font-size: var(--text-sm);
-  line-height: 1.6;
+.sidebarHeading h1 span {
+  color: var(--directory-accent);
 }
 
 .toolbar {
@@ -217,7 +212,7 @@
   gap: clamp(var(--space-sm), 1.25vw, var(--space-md));
 }
 
-.directoryPage [data-part="기획"] { --portrait-strong: var(--color-signal); --portrait-soft: var(--chart-1); }
+.directoryPage [data-part="기획·디자인"] { --portrait-strong: var(--color-signal); --portrait-soft: var(--chart-1); }
 .directoryPage [data-part="프론트엔드"] { --portrait-strong: var(--chart-2); --portrait-soft: var(--color-sheet-2); }
 .directoryPage [data-part="백엔드"] { --portrait-strong: var(--chart-3); --portrait-soft: var(--chart-1); }
 .directoryPage [data-part="파이썬팀"] { --portrait-strong: var(--chart-4); --portrait-soft: var(--color-sheet-2); }
@@ -446,10 +441,6 @@
     gap: var(--space-xl);
   }
 
-  .sidebarHeading > span {
-    margin-top: var(--space-md);
-  }
-
   .toolbar {
     margin-top: 0;
   }
@@ -478,15 +469,6 @@
     display: block;
     padding: var(--space-lg) var(--space-md);
   }
-
-  .sidebarHeading h1 {
-    font-size: clamp(2.75rem, 14vw, 3.5rem);
-  }
-
-  .sidebarHeading > span {
-    display: none;
-  }
-
 
   .toolbar {
     margin-top: var(--space-xl);

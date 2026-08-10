@@ -11,10 +11,19 @@ globalThis.Prism = Prism
 require("prismjs/components/prism-java")
 
 const languageByExtension: Record<string, string> = {
+  bash: "bash",
+  css: "css",
+  html: "markup",
   java: "java",
+  js: "javascript",
+  json: "json",
+  jsx: "jsx",
   py: "python",
+  python: "python",
+  sh: "bash",
   ts: "typescript",
   tsx: "tsx",
+  txt: "plain",
 }
 
 type DocsCodeBlockProps = {

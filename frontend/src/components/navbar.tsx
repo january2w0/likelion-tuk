@@ -9,11 +9,15 @@ import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 
 const navLinks = [
-  { href: "/projects", label: "프로젝트" },
-  { href: "/archive", label: "아카이브" },
-  { href: "/docs", label: "문서" },
-  { href: "/wiki", label: "위키" },
+  { href: "/projects", activePath: "/projects", label: "프로젝트" },
+  { href: "/archive", activePath: "/archive", label: "아카이브" },
+  { href: "/docs", activePath: "/docs", label: "문서" },
+  { href: "/wiki", activePath: "/wiki", label: "위키" },
 ];
+
+function isActiveRoute(pathname: string, href: string) {
+  return pathname === href || pathname.startsWith(`${href}/`);
+}
 
 export function Navbar() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -23,11 +27,11 @@ export function Navbar() {
   const [isLightSurface, setIsLightSurface] = useState(
     () =>
       pathname.startsWith("/wiki") ||
-      pathname.startsWith("/archive") ||
-      pathname.startsWith("/docs"),
+      pathname.startsWith("/archive"),
   );
   const usesLightSurface =
     !isDesignSystem &&
+    !pathname.startsWith("/docs") &&
     (pathname.startsWith("/wiki") || pathname.startsWith("/archive") || isLightSurface);
 
   useEffect(() => {
@@ -163,9 +167,10 @@ export function Navbar() {
             <Link
               key={link.href}
               href={link.href}
+              aria-current={isActiveRoute(pathname, link.activePath) ? "page" : undefined}
               className={cn(
                 "inline-flex h-16 items-center border-b px-4 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-[-4px]",
-                pathname === link.href
+                isActiveRoute(pathname, link.activePath)
                   ? usesLightSurface
                     ? "border-slate-950 text-slate-950 focus-visible:outline-primary"
                     : "border-white text-white focus-visible:outline-white"
@@ -226,10 +231,11 @@ export function Navbar() {
               <Link
                 key={link.href}
                 href={link.href}
+                aria-current={isActiveRoute(pathname, link.activePath) ? "page" : undefined}
                 onClick={() => setIsMobileMenuOpen(false)}
                 className={cn(
                   "grid min-h-12 grid-cols-[2rem_minmax(0,1fr)_auto] items-center border-b text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-[-4px]",
-                  pathname === link.href
+                  isActiveRoute(pathname, link.activePath)
                     ? usesLightSurface
                       ? "border-slate-900/15 text-slate-950 focus-visible:outline-primary"
                       : "border-white/30 text-white focus-visible:outline-white"

@@ -1,9 +1,11 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import styles from "@/components/home/home.module.css";
+
+const applicationFormUrl =
+  process.env.NEXT_PUBLIC_MEMBER_APPLICATION_FORM_URL ?? "/apply";
 
 export function FloatingCTA() {
   const [isVisible, setIsVisible] = useState(false);
@@ -22,8 +24,10 @@ export function FloatingCTA() {
   }, []);
 
   return (
-    <Link
-      href="/apply"
+    <a
+      href={applicationFormUrl}
+      target="_blank"
+      rel="noreferrer"
       className={styles.floatingCta}
       data-visible={isVisible}
       aria-hidden={!isVisible}
@@ -31,6 +35,6 @@ export function FloatingCTA() {
     >
       <span>14기 지원하기</span>
       <ArrowUpRight aria-hidden="true" />
-    </Link>
+    </a>
   );
 }

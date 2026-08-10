@@ -1,0 +1,192 @@
+.page {
+  min-height: 100svh;
+  background: var(--sys-stage);
+  color: var(--sys-ink-inverse);
+}
+
+.shell {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(24rem, 0.95fr);
+  width: min(100%, 72rem);
+  min-height: 100svh;
+  padding: calc(var(--sys-navigation-height) + var(--sys-space-12)) var(--sys-gutter) var(--sys-space-12);
+  margin: 0 auto;
+}
+
+.brandPanel,
+.authPanel {
+  min-height: 34rem;
+}
+
+.brandPanel {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--sys-space-12);
+  padding: clamp(2.25rem, 5vw, 4.5rem);
+  background: var(--sys-action-soft);
+  color: var(--sys-brand-on-accent);
+}
+
+.brandLabel,
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: var(--sys-type-meta-size);
+  font-weight: var(--sys-type-meta-weight);
+  line-height: var(--sys-type-meta-leading);
+  letter-spacing: var(--sys-type-meta-tracking);
+}
+
+.brandLabel {
+  color: color-mix(in oklab, var(--sys-brand-on-accent) 70%, transparent);
+}
+
+.brandPanel h2 {
+  max-width: 12em;
+  margin-top: var(--sys-space-8);
+  font-size: var(--sys-type-title-size);
+  font-weight: var(--sys-type-title-weight);
+  line-height: var(--sys-type-title-leading);
+  letter-spacing: var(--sys-type-title-tracking);
+  text-wrap: balance;
+  word-break: keep-all;
+}
+
+.brandDescription {
+  max-width: 31rem;
+  margin-top: var(--sys-space-6);
+  color: color-mix(in oklab, var(--sys-brand-on-accent) 78%, transparent);
+  font-size: var(--sys-type-body-lg-size);
+  line-height: var(--sys-type-body-lg-leading);
+  text-wrap: pretty;
+  word-break: keep-all;
+}
+
+.principles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sys-space-8);
+  margin: 0;
+}
+
+.principles div {
+  display: grid;
+  gap: var(--sys-space-2);
+}
+
+.principles dt {
+  color: color-mix(in oklab, var(--sys-brand-on-accent) 62%, transparent);
+  font-size: var(--sys-type-meta-size);
+  font-weight: var(--sys-type-meta-weight);
+  line-height: var(--sys-type-meta-leading);
+}
+
+.principles dd {
+  margin: 0;
+  font-size: var(--sys-type-ui-size);
+  font-weight: var(--sys-type-ui-weight);
+  line-height: var(--sys-type-ui-leading);
+}
+
+.authPanel {
+  display: grid;
+  padding: clamp(2rem, 4vw, 4rem);
+  place-items: center;
+  background: var(--sys-workbench);
+}
+
+.eyebrow {
+  color: var(--sys-ink-inverse-muted);
+}
+
+.authCard {
+  width: min(100%, 26rem);
+  border-radius: var(--sys-radius-surface);
+  box-shadow: none;
+}
+
+.authCard h1 {
+  font-size: var(--sys-type-heading-size);
+  font-weight: var(--sys-type-heading-weight);
+  line-height: var(--sys-type-heading-leading);
+  letter-spacing: var(--sys-type-heading-tracking);
+}
+
+.cardContent {
+  display: grid;
+  gap: var(--sys-space-5);
+}
+
+.primaryAction,
+.logoutForm,
+.logoutForm button {
+  width: 100%;
+}
+
+.account {
+  display: grid;
+  gap: var(--sys-space-1);
+}
+
+.account span {
+  color: var(--sys-ink-inverse-muted);
+  font-size: var(--sys-type-meta-size);
+  line-height: var(--sys-type-meta-leading);
+}
+
+.account strong {
+  overflow-wrap: anywhere;
+  font-size: var(--sys-type-body-size);
+  line-height: var(--sys-type-body-leading);
+}
+
+.cardFooter p {
+  color: var(--sys-ink-inverse-muted);
+  font-size: var(--sys-type-meta-size);
+  line-height: 1.5;
+}
+
+@media (max-width: 50rem) {
+  .shell {
+    grid-template-columns: 1fr;
+  }
+
+  .brandPanel,
+  .authPanel {
+    min-height: auto;
+  }
+
+  .brandPanel {
+    gap: var(--sys-space-8);
+    padding: var(--sys-space-8);
+  }
+
+  .brandPanel h2 {
+    max-width: 12em;
+    margin-top: var(--sys-space-5);
+  }
+
+  .brandDescription {
+    margin-top: var(--sys-space-4);
+  }
+
+  .authPanel {
+    padding: var(--sys-space-8);
+  }
+}
+
+@media (max-width: 36rem) {
+  .shell {
+    padding-inline: 0;
+    padding-bottom: 0;
+  }
+
+  .principles {
+    gap: var(--sys-space-4);
+  }
+
+  .brandPanel,
+  .authPanel {
+    padding-inline: var(--sys-space-5);
+  }
+}

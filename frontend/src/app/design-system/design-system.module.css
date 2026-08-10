@@ -110,7 +110,7 @@
 .rail::after {
   position: absolute;
   z-index: 2;
-  top: 3rem;
+  top: 0;
   right: 0;
   bottom: 0;
   width: 1px;
@@ -375,8 +375,8 @@
 .specimenSurfaceLabel span { flex: 0 0 auto; color: var(--sys-action-soft); font-family: var(--font-mono); font-size: var(--sys-type-meta-size); font-weight: var(--sys-type-meta-weight); line-height: var(--sys-type-meta-leading); letter-spacing: var(--sys-type-meta-tracking); }
 .specimenSurfaceLabel p { min-width: 0; color: var(--sys-ink-inverse-muted); font-size: var(--sys-type-meta-size); line-height: var(--sys-type-meta-leading); text-align: right; text-wrap: pretty; }
 
-.buttonVariantStage { display: flex; min-height: 20rem; flex-wrap: wrap; gap: clamp(1.5rem, 4vw, 3rem); align-items: center; justify-content: center; padding: clamp(2.5rem, 7vw, 6rem) clamp(1.5rem, 4vw, 3rem); }
-.buttonVariantItem { display: grid; min-width: 7rem; justify-items: center; gap: var(--sys-space-2); }
+.buttonVariantStage { display: grid; min-height: 20rem; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--sys-space-3); align-items: center; padding: clamp(2.5rem, 7vw, 6rem) clamp(1.5rem, 4vw, 3rem); }
+.buttonVariantItem { display: grid; min-width: 0; justify-items: center; gap: var(--sys-space-2); }
 .buttonVariantItem > span { color: var(--sys-ink-inverse-muted); font-size: var(--sys-type-meta-size); line-height: var(--sys-type-meta-leading); }
 .buttonVariantItem > code { color: var(--system-reference); font-size: var(--sys-type-code-size); line-height: var(--sys-type-code-leading); }
 
@@ -834,8 +834,8 @@
   .radiusReferenceGrid { grid-template-columns: 1fr; }
   .iconReferenceGrid { grid-template-columns: 1fr; }
   .primitiveSpecimenHeader { grid-template-columns: minmax(0, 1fr); }
-  .buttonVariantStage { min-height: 0; justify-content: flex-start; padding: var(--sys-space-10) var(--sys-space-5); }
-  .buttonVariantItem { min-width: calc(50% - var(--sys-space-4)); justify-items: start; }
+  .buttonVariantStage { min-height: 0; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: var(--sys-space-10) var(--sys-space-5); }
+  .buttonVariantItem { justify-items: start; }
   .controlScaleHeader { align-items: flex-start; flex-direction: column; gap: var(--sys-space-2); }
   .controlScaleHeader p { text-align: left; }
   .controlScaleRows { grid-template-columns: 1fr; }

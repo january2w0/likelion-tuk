@@ -1,21 +1,34 @@
 import { NextRequest, NextResponse } from "next/server";
-import { getMemberByStudentId, updatePageMarkdown } from "@/lib/notion";
+import { revalidatePath, revalidateTag } from "next/cache";
+import { auth } from "@/auth";
+import { getMemberByEmail, updatePageMarkdown } from "@/lib/notion";
 
 export async function PATCH(req: NextRequest) {
   try {
-    const { pageId, content, studentId } = await req.json();
+    const { pageId, content } = await req.json();
 
-    if (!studentId || !pageId || typeof content !== "string") {
+    if (typeof pageId !== "string" || typeof content !== "string") {
       return NextResponse.json({ error: "잘못된 요청입니다." }, { status: 400 });
     }
 
-    // 회원 인증
-    const member = await getMemberByStudentId(studentId.trim());
-    if (!member) {
+    const login = await auth();
+    const email = login?.user?.email;
+    if (!email) {
+      return NextResponse.json({ error: "로그인이 필요합니다." }, { status: 401 });
+    }
+
+    const member = await getMemberByEmail(email);
+    if (!member?.isActive) {
       return NextResponse.json({ error: "인증된 멋사 TUK 회원이 아닙니다." }, { status: 401 });
     }
 
+    if (member.notionPageId !== pageId) {
+      return NextResponse.json({ error: "본인의 위키만 수정할 수 있습니다." }, { status: 403 });
+    }
+
     await updatePageMarkdown(pageId, content);
+    revalidateTag("notion-members", { expire: 0 });
+    revalidatePath(`/wiki/${member.slug}`);
     return NextResponse.json({ success: true });
   } catch (err) {
     console.error("[wiki/content]", err);

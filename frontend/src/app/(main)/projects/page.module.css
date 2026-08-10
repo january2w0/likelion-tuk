@@ -3,6 +3,39 @@
   isolation: isolate;
 }
 
+.projectBackdrop {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+}
+
+.projectParticleBoundary {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+}
+
+.projectParticles {
+  position: sticky;
+  top: var(--sys-navigation-height);
+  width: 100%;
+  height: calc(100svh - var(--sys-navigation-height));
+  overflow: hidden;
+  opacity: 0.72;
+}
+
+.projectParticlesCanvas {
+  display: block;
+  color: var(--sys-brand-accent);
+  outline-color: var(--sys-ink-inverse-muted);
+}
+
+.projectContent {
+  position: relative;
+  z-index: 1;
+}
+
 .projectLayout {
   display: grid;
   align-items: start;
@@ -91,7 +124,7 @@
 
 @media (min-width: 64rem) {
   .projectLayout {
-    grid-template-columns: minmax(0, 1fr) minmax(14rem, 16rem);
+    grid-template-columns: minmax(0, 1fr) minmax(16rem, 18rem);
     column-gap: clamp(2rem, 4vw, 4.5rem);
   }
 
@@ -103,7 +136,7 @@
     --project-rail-start: 0px;
     --project-rail-travel: 0px;
 
-    width: 16rem;
+    width: 18rem;
     transform: translate3d(0, var(--project-rail-start), 0);
     animation-name: project-rail-scroll;
     animation-duration: auto;

@@ -1,9 +1,7 @@
 import type { Metadata } from "next";
 import { MemberDirectory } from "@/components/wiki/member-directory";
-import { getAllMembers } from "@/lib/notion";
+import { getCachedMembers } from "@/lib/notion-cache";
 import styles from "@/components/wiki/member-directory.module.css";
-
-export const revalidate = 3600;
 
 export const metadata: Metadata = {
   title: "사람 위키 | LIKELION TUK",
@@ -16,7 +14,6 @@ export default async function WikiPage() {
     id: member.id,
     slug: member.slug,
     name: member.name,
-    studentId: member.studentId,
     department: member.department,
     part: member.part,
     cohort: member.cohort,
@@ -36,7 +33,7 @@ export default async function WikiPage() {
 async function loadMembers() {
   try {
     return {
-      members: await getAllMembers(),
+      members: await getCachedMembers(),
       isUnavailable: false,
     };
   } catch {

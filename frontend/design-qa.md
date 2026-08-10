@@ -61,8 +61,8 @@ The operating-team source and final rail implementation were opened together at 
 
 ## Verification
 
-- `npm run lint`: passed.
-- `npm run build`: passed.
+- `pnpm lint`: passed.
+- `pnpm build`: passed.
 - Browser console warnings/errors: none.
 - Filter interaction: passed.
 - Horizontal overflow: 0 px.

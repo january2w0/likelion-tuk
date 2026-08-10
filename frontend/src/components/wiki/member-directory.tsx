@@ -9,7 +9,6 @@ type DirectoryMember = {
   id: string;
   slug: string;
   name: string;
-  studentId: string;
   department: string;
   part: string;
   cohort: number;
@@ -22,7 +21,7 @@ type Props = {
   isUnavailable?: boolean;
 };
 
-const PART_ORDER = ["기획", "프론트엔드", "백엔드", "파이썬팀"];
+const PART_ORDER = ["기획·디자인", "프론트엔드", "백엔드", "파이썬팀"];
 
 const koreanCollator = new Intl.Collator("ko");
 
@@ -69,7 +68,7 @@ export function MemberDirectory({ members, isUnavailable = false }: Props) {
       .filter((member) => selectedPart === "all" || member.part === selectedPart)
       .filter((member) => {
         if (!deferredQuery) return true;
-        return [member.name, member.department, member.studentId, member.part]
+        return [member.name, member.department, member.part]
           .join(" ")
           .toLocaleLowerCase("ko")
           .includes(deferredQuery);
@@ -93,8 +92,9 @@ export function MemberDirectory({ members, isUnavailable = false }: Props) {
       <aside className={styles.directorySidebar} aria-label="구성원 탐색">
         <div className={styles.sidebarInner}>
           <div className={styles.sidebarHeading}>
-            <h1>사람 위키</h1>
-            <span>함께 배우고 만든 사람들의 기록.</span>
+            <h1>
+              부원들의 이야기를 <span>위키</span>에서 만나보세요
+            </h1>
           </div>
 
 
@@ -107,7 +107,7 @@ export function MemberDirectory({ members, isUnavailable = false }: Props) {
               type="search"
               value={query}
               onChange={(event) => setQuery(event.target.value)}
-              placeholder="이름, 학과, 학번 검색"
+              placeholder="이름, 학과, 파트 검색"
               autoComplete="off"
             />
             {query ? (

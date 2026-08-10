@@ -1,10 +1,12 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { StorySwitcher } from "@/components/home/story-switcher";
 import styles from "@/components/home/home.module.css";
+
+const applicationFormUrl =
+  process.env.NEXT_PUBLIC_MEMBER_APPLICATION_FORM_URL ?? "/apply";
 
 const stories = [
   {
@@ -111,9 +113,14 @@ export function AboutSection() {
               기술을 배우는 데서 멈추지 않습니다. 기획자, 디자이너, 개발자가
               한 팀이 되어 세상에 필요한 답을 직접 만듭니다.
             </p>
-            <Link className={styles.textLink} href="/apply">
+            <a
+              className={styles.textLink}
+              href={applicationFormUrl}
+              target="_blank"
+              rel="noreferrer"
+            >
               14기 지원하기 <ArrowUpRight aria-hidden="true" />
-            </Link>
+            </a>
           </div>
           </header>
 
