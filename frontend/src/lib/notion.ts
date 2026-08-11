@@ -28,6 +28,7 @@ export type Member = {
   slug: string;
   name: string;
   email: string;
+  github: string;
   studentId: string;
   department: string;
   introduction: string;
@@ -248,7 +249,8 @@ function pageToMember(page: PageObjectResponse): Member {
     id: page.id,
     slug: getRichText(page, "슬러그"),
     name: getTitle(page, "이름"),
-    email: getEmail(page, "이메일"),
+    email: getEmail(page, "노션 계정"),
+    github: getUrl(page, "깃허브 링크"),
     studentId: String(getNumber(page, "학번") || ""),
     department: getRichText(page, "학과"),
     introduction: getRichText(page, "운영진 소개"),
@@ -310,7 +312,7 @@ export async function getMemberByStudentId(studentId: string): Promise<Member | 
   return pageToMember(pages[0]);
 }
 
-// Google OAuth 로그인은 Notion 회원 DB의 이메일을 허용 목록으로 사용합니다.
+// Google OAuth 로그인은 Notion 회원 DB의 노션 계정을 허용 목록으로 사용합니다.
 export async function getMemberByEmail(email: string): Promise<Member | null> {
   const normalizedEmail = email.trim().toLowerCase();
   if (!normalizedEmail) return null;
@@ -320,7 +322,7 @@ export async function getMemberByEmail(email: string): Promise<Member | null> {
     data_source_id: dataSourceId,
     page_size: 1,
     filter: {
-      property: "이메일",
+      property: "노션 계정",
       email: { equals: normalizedEmail },
     },
   });

@@ -28,7 +28,7 @@ type LoginPageProps = {
 function loginErrorMessage(error: string | undefined) {
   if (!error) return null;
   if (error === "AccessDenied") {
-    return "회원 DB에 등록된 활동 회원 이메일과 일치하지 않습니다.";
+    return "회원 DB에 등록된 활동 회원의 노션 계정과 일치하지 않습니다.";
   }
   return "로그인을 완료하지 못했습니다. 잠시 후 다시 시도해 주세요.";
 }
@@ -69,7 +69,7 @@ async function LoginPageContent({ searchParams }: LoginPageProps) {
             <p className={styles.brandLabel}>LIKELION TUK · MEMBER SPACE</p>
             <h2>활동 회원을 위한 하나의 입구.</h2>
             <p className={styles.brandDescription}>
-              별도의 비밀번호 없이, 회원 DB에 등록된 Google 이메일로
+              별도의 비밀번호 없이, 회원 DB의 노션 계정에 등록된 Google 이메일로
               본인 여부를 확인합니다.
             </p>
           </div>
@@ -98,7 +98,7 @@ async function LoginPageContent({ searchParams }: LoginPageProps) {
               <CardDescription>
                 {session
                   ? "Google 계정 인증이 완료되었습니다."
-                  : "회원 DB에 등록한 이메일의 Google 계정을 선택해 주세요."}
+                  : "회원 DB의 노션 계정으로 등록한 Google 계정을 선택해 주세요."}
               </CardDescription>
             </CardHeader>
 
@@ -150,7 +150,7 @@ async function LoginPageContent({ searchParams }: LoginPageProps) {
                   </Button>
                 </form>
               ) : (
-                <p>이름과 이메일은 회원 여부 확인에만 사용합니다.</p>
+                <p>이름과 노션 계정 이메일은 회원 여부 확인에만 사용합니다.</p>
               )}
             </CardFooter>
           </Card>

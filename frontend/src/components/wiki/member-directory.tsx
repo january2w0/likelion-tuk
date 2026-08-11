@@ -1,6 +1,7 @@
 "use client";
 
 import { useDeferredValue, useMemo, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, ChevronDown, Crown, Search, X } from "lucide-react";
 import styles from "./member-directory.module.css";
@@ -9,6 +10,7 @@ type DirectoryMember = {
   id: string;
   slug: string;
   name: string;
+  github: string;
   department: string;
   part: string;
   cohort: number;
@@ -201,6 +203,18 @@ export function MemberDirectory({ members, isUnavailable = false }: Props) {
               >
                 <div className={styles.profilePortrait} aria-hidden="true">
                   <span className={styles.profileGlyph}>{member.name.slice(0, 1)}</span>
+                  {member.github ? (
+                    <Image
+                      src={`${member.github.replace(/\/$/, "")}.png?size=460`}
+                      alt=""
+                      fill
+                      sizes="(max-width: 48rem) 50vw, (max-width: 70rem) 25vw, 20vw"
+                      className={styles.profileImage}
+                      onError={(event) => {
+                        event.currentTarget.style.display = "none";
+                      }}
+                    />
+                  ) : null}
                 </div>
 
                 <div className={styles.profileCaption}>

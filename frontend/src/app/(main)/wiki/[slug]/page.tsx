@@ -7,15 +7,18 @@ import {
   getCachedMembers,
 } from "@/lib/notion-cache";
 import { notFound } from "next/navigation";
+import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowLeft,
   BookOpen,
   Crown,
-  Database,
+  ExternalLink,
   GraduationCap,
+  GitFork,
   Layers3,
 } from "lucide-react";
+import { ExternalTextLink } from "@/components/ui/text-link";
 import { WikiEditor } from "@/components/wiki/wiki-editor";
 import styles from "@/components/wiki/wiki.module.css";
 
@@ -97,10 +100,54 @@ async function WikiMemberPageContent({ params }: Props) {
       <main className={styles.profileSheet}>
         <h1 className="sr-only">{member.name} 구성원 기록</h1>
         <div className={`${styles.shell} ${styles.profileLayout}`}>
+          <aside className={styles.profileAside} aria-label={`${member.name} 기본 정보`}>
+            <div className={styles.profileIdentity} data-part={member.part}>
+              <div className={styles.profileIdentityMonogram}>
+                <span aria-hidden="true">{member.name.charAt(0)}</span>
+                {member.github ? (
+                  <Image
+                    src={`${member.github.replace(/\/$/, "")}.png?size=720`}
+                    alt={`${member.name} GitHub 프로필 사진`}
+                    fill
+                    sizes="(max-width: 48rem) calc(100vw - 2rem), 22rem"
+                    className={styles.profileIdentityImage}
+                    preload
+                  />
+                ) : null}
+                {member.isExecutive ? (
+                  <span className={styles.profileIdentityBadge} aria-label="운영진">
+                    <Crown aria-hidden="true" />
+                  </span>
+                ) : null}
+              </div>
+              <div className={styles.profileIdentityCopy}>
+                <h2>{member.name}</h2>
+              </div>
+            </div>
+
+            <dl className={styles.infoList}>
+              {infoRows.map(({ icon: Icon, label, value }) => (
+                <div key={label}>
+                  <dt><Icon aria-hidden="true" /> {label}</dt>
+                  <dd>{value || "미기재"}</dd>
+                </div>
+              ))}
+              {member.github ? (
+                <div>
+                  <dt><GitFork aria-hidden="true" /> GitHub</dt>
+                  <dd>
+                    <ExternalTextLink href={member.github} mode="inline" target="_blank">
+                      프로필 보기 <ExternalLink aria-hidden="true" />
+                    </ExternalTextLink>
+                  </dd>
+                </div>
+              ) : null}
+            </dl>
+          </aside>
+
           <article className={styles.profileArticle}>
             <div className={styles.articleHeading}>
               <div>
-                <p className={styles.paperEyebrow}>Personal record</p>
                 <h2>배우고 만든 것들</h2>
               </div>
               <p>
@@ -125,41 +172,6 @@ async function WikiMemberPageContent({ params }: Props) {
               />
             )}
           </article>
-
-          <aside className={styles.profileAside} aria-label={`${member.name} 기본 정보`}>
-            <div className={styles.profileIdentity} data-part={member.part}>
-              <div className={styles.profileIdentityMonogram}>
-                <span aria-hidden="true">{member.name.charAt(0)}</span>
-                {member.isExecutive ? (
-                  <span className={styles.profileIdentityBadge} aria-label="운영진">
-                    <Crown aria-hidden="true" />
-                  </span>
-                ) : null}
-              </div>
-              <div className={styles.profileIdentityCopy}>
-                <h2>{member.name}</h2>
-              </div>
-            </div>
-
-            <dl className={styles.infoList}>
-              {infoRows.map(({ icon: Icon, label, value }) => (
-                <div key={label}>
-                  <dt><Icon aria-hidden="true" /> {label}</dt>
-                  <dd>{value || "미기재"}</dd>
-                </div>
-              ))}
-              <div>
-                <dt><span className={styles.statusDot} data-active={member.isActive} /> 활동 상태</dt>
-                <dd>{member.isActive ? "활동 중" : "기록 보관"}</dd>
-              </div>
-            </dl>
-
-            <div className={styles.sourceNote}>
-              <Database aria-hidden="true" />
-              <span>Source</span>
-              <strong>Notion DB</strong>
-            </div>
-          </aside>
         </div>
       </main>
     </div>

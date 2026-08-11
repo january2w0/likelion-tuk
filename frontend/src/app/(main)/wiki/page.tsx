@@ -14,6 +14,7 @@ export default async function WikiPage() {
     id: member.id,
     slug: member.slug,
     name: member.name,
+    github: member.github,
     department: member.department,
     part: member.part,
     cohort: member.cohort,

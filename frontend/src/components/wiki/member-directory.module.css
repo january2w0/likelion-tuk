@@ -296,6 +296,12 @@
   transition: transform var(--dur-short) var(--ease-out);
 }
 
+.profileImage {
+  z-index: 2;
+  object-fit: cover;
+  transition: transform var(--dur-short) var(--ease-out);
+}
+
 .profileCaption {
   display: flex;
   align-items: flex-start;
@@ -355,6 +361,10 @@
 
 .memberCard:hover .profileGlyph {
   transform: scale(1.04);
+}
+
+.memberCard:hover .profileImage {
+  transform: scale(1.025);
 }
 
 .memberCard:hover .cardArrow {
@@ -508,11 +518,13 @@
 
 @media (prefers-reduced-motion: reduce) {
   .profileGlyph,
+  .profileImage,
   .cardArrow {
     transition-duration: var(--dur-micro);
   }
 
   .memberCard:hover .profileGlyph,
+  .memberCard:hover .profileImage,
   .memberCard:hover .cardArrow {
     transform: none;
   }
