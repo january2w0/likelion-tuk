@@ -60,6 +60,7 @@ type ContentEntry = {
   title: string
   subtitle: string
   headings: TocHeading[]
+  markdown: string
   content: ReactNode
 }
 
@@ -99,6 +100,7 @@ function notionContent(doc: NotionDoc): ContentEntry {
     title: doc.title,
     subtitle: doc.summary,
     headings,
+    markdown,
     content: <WikiContent text={markdown} className={styles.prose} />,
   }
 }
@@ -127,7 +129,7 @@ export function DocsClient({
   )
   const [mobileOpen, setMobileOpen] = useState(false)
   const [query, setQuery] = useState("")
-  const [pageCopied, setPageCopied] = useState(false)
+  const [pageCopyState, setPageCopyState] = useState<"idle" | "copied" | "error">("idle")
   const programmaticHeadingRef = useRef<string | null>(null)
   const scrollReleaseTimerRef = useRef<number | null>(null)
 
@@ -256,10 +258,14 @@ export function DocsClient({
   }, [activeItem, entry.headings])
 
   const copyPage = useCallback(async () => {
-    await navigator.clipboard.writeText(`${entry.title}\n${window.location.href}`)
-    setPageCopied(true)
-    window.setTimeout(() => setPageCopied(false), 1600)
-  }, [entry.title])
+    try {
+      await navigator.clipboard.writeText(`# ${entry.title}\n\n${entry.markdown}`)
+      setPageCopyState("copied")
+    } catch {
+      setPageCopyState("error")
+    }
+    window.setTimeout(() => setPageCopyState("idle"), 1600)
+  }, [entry.markdown, entry.title])
 
   const scrollToHeading = useCallback((id: string) => {
     const target = document.getElementById(id)
@@ -311,6 +317,7 @@ export function DocsClient({
               onSelect={selectItem}
               searchQuery={query}
               onSearchQueryChange={setQuery}
+              scrollPersistenceKey="docs-mobile"
             />
           </motion.aside>
         )}
@@ -326,19 +333,12 @@ export function DocsClient({
             onSelect={selectItem}
             searchQuery={query}
             onSearchQueryChange={setQuery}
+            scrollPersistenceKey="docs-desktop"
           />
         </aside>
 
         <main className={styles.main}>
-          <AnimatePresence mode="wait">
-            <motion.article
-              key={activeItem}
-              className={styles.article}
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -6 }}
-              transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-            >
+          <article className={styles.article}>
               <Breadcrumb className={styles.breadcrumb}>
                 <BreadcrumbList>
                   <BreadcrumbItem><BreadcrumbLink href="/docs">문서</BreadcrumbLink></BreadcrumbItem>
@@ -353,8 +353,14 @@ export function DocsClient({
                 <p>{entry.subtitle}</p>
                 <div className={styles.headerActions}>
                   <Button type="button" variant="outline" size="sm" onClick={copyPage}>
-                    {pageCopied ? <Check data-icon="inline-start" /> : <Copy data-icon="inline-start" />}
-                    {pageCopied ? "복사됨" : "페이지 복사"}
+                    {pageCopyState === "copied" ? <Check data-icon="inline-start" /> : <Copy data-icon="inline-start" />}
+                    <span aria-live="polite">
+                      {pageCopyState === "copied"
+                        ? "복사됨"
+                        : pageCopyState === "error"
+                          ? "복사 실패"
+                          : "페이지 복사"}
+                    </span>
                   </Button>
                 </div>
               </header>
@@ -363,18 +369,31 @@ export function DocsClient({
 
               <nav className={styles.prevNext} aria-label="이전 및 다음 문서">
                 {previous ? (
-                  <button type="button" className={styles.pageNavButton} onClick={() => selectItem(previous.id)}>
-                    <span>Previous</span><ArrowLeft className="mr-2 inline" size={13} />{previous.title}
-                  </button>
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="default"
+                    className={styles.pageNavButton}
+                    onClick={() => selectItem(previous.id)}
+                  >
+                    <ArrowLeft data-icon="inline-start" />
+                    {previous.title}
+                  </Button>
                 ) : <div />}
                 {next && (
-                  <button type="button" className={styles.pageNavButton} onClick={() => selectItem(next.id)}>
-                    <span>Next</span>{next.title}<ArrowRight className="ml-2 inline" size={13} />
-                  </button>
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="default"
+                    className={styles.pageNavButton}
+                    onClick={() => selectItem(next.id)}
+                  >
+                    {next.title}
+                    <ArrowRight data-icon="inline-end" />
+                  </Button>
                 )}
               </nav>
-            </motion.article>
-          </AnimatePresence>
+          </article>
         </main>
 
         <aside className={styles.toc}>

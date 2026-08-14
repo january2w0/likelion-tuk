@@ -3,7 +3,15 @@
 import { useDeferredValue, useMemo, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, ChevronDown, Crown, Search, X } from "lucide-react";
+import { ArrowUpRight, Crown, Search, X } from "lucide-react";
+import {
+  Select,
+  SelectContent,
+  SelectGroup,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import styles from "./member-directory.module.css";
 
 type DirectoryMember = {
@@ -64,6 +72,28 @@ export function MemberDirectory({ members, isUnavailable = false }: Props) {
     [members],
   );
 
+  const cohortItems = useMemo<Array<{ label: string; value: string }>>(
+    () => [
+      { label: "전체 기수", value: "all" },
+      ...cohorts.map((cohort) => ({
+        label: `${cohort}기 · ${cohortCounts[cohort]}명`,
+        value: String(cohort),
+      })),
+    ],
+    [cohortCounts, cohorts],
+  );
+
+  const partItems = useMemo(
+    () => [
+      { label: "전체 파트", value: "all" },
+      ...parts.map((part) => ({
+        label: `${part} · ${partCounts[part]}명`,
+        value: part,
+      })),
+    ],
+    [partCounts, parts],
+  );
+
   const filteredMembers = useMemo(() => {
     return members
       .filter((member) => selectedCohort === "all" || member.cohort === selectedCohort)
@@ -120,41 +150,55 @@ export function MemberDirectory({ members, isUnavailable = false }: Props) {
           </label>
 
           <div className={styles.filterControls}>
-            <label className={styles.filterSelect}>
-              <span className={styles.visuallyHidden}>기수 선택</span>
-              <select
-                value={selectedCohort}
-                onChange={(event) =>
-                  setSelectedCohort(
-                    event.target.value === "all" ? "all" : Number(event.target.value),
-                  )
-                }
+            <div className={styles.filterSelect}>
+              <Select
+                items={cohortItems}
+                modal={false}
+                value={String(selectedCohort)}
+                onValueChange={(value) => {
+                  if (value !== null) {
+                    setSelectedCohort(value === "all" ? "all" : Number(value));
+                  }
+                }}
               >
-                <option value="all">전체 기수</option>
-                {cohorts.map((cohort) => (
-                  <option key={cohort} value={cohort}>
-                    {cohort}기 · {cohortCounts[cohort]}명
-                  </option>
-                ))}
-              </select>
-              <ChevronDown aria-hidden="true" />
-            </label>
+                <SelectTrigger aria-label="기수 선택">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent data-surface="sheet" align="start">
+                  <SelectGroup>
+                    {cohortItems.map((item) => (
+                      <SelectItem key={item.value} value={item.value}>
+                        {item.label}
+                      </SelectItem>
+                    ))}
+                  </SelectGroup>
+                </SelectContent>
+              </Select>
+            </div>
 
-            <label className={styles.filterSelect}>
-              <span className={styles.visuallyHidden}>파트 선택</span>
-              <select
+            <div className={styles.filterSelect}>
+              <Select
+                items={partItems}
+                modal={false}
                 value={selectedPart}
-                onChange={(event) => setSelectedPart(event.target.value)}
+                onValueChange={(value) => {
+                  if (value !== null) setSelectedPart(value);
+                }}
               >
-                <option value="all">전체 파트</option>
-                {parts.map((part) => (
-                  <option key={part} value={part}>
-                    {part} · {partCounts[part]}명
-                  </option>
-                ))}
-              </select>
-              <ChevronDown aria-hidden="true" />
-            </label>
+                <SelectTrigger aria-label="파트 선택">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent data-surface="sheet" align="start">
+                  <SelectGroup>
+                    {partItems.map((item) => (
+                      <SelectItem key={item.value} value={item.value}>
+                        {item.label}
+                      </SelectItem>
+                    ))}
+                  </SelectGroup>
+                </SelectContent>
+              </Select>
+            </div>
 
             {hasActiveFilter ? (
               <button type="button" className={styles.resetButton} onClick={resetFilters}>

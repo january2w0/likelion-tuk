@@ -96,7 +96,7 @@
 .manifestReference strong { color: var(--sys-ink-inverse); font-size: var(--sys-type-meta-size); line-height: var(--sys-type-meta-leading); }
 .manifestReference small { color: var(--sys-ink-inverse-muted); font-family: var(--font-mono); font-size: var(--sys-type-meta-size); line-height: var(--sys-type-meta-leading); }
 
-.systemShell { display: grid; grid-template-columns: 16rem minmax(0, 1fr); width: 100%; min-height: calc(100vh - var(--sys-navigation-height)); }
+.systemShell { display: grid; grid-template-columns: var(--sys-navigation-rail-width) minmax(0, 1fr); width: 100%; min-height: calc(100vh - var(--sys-navigation-height)); }
 .rail {
   position: sticky;
   grid-column: 1;

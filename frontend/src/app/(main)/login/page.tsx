@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
 import { Suspense } from "react";
-import { AlertCircle, KeyRound, LogOut } from "lucide-react";
+import { AlertCircle, LogOut } from "lucide-react";
 
 import { auth, signIn, signOut } from "@/auth";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
@@ -8,7 +10,6 @@ import { Button } from "@/components/ui/button";
 import {
   Card,
   CardContent,
-  CardDescription,
   CardFooter,
   CardHeader,
   CardTitle,
@@ -45,8 +46,8 @@ async function LoginPageContent({ searchParams }: LoginPageProps) {
   const { error } = await searchParams;
   const authConfigured = Boolean(
     process.env.AUTH_SECRET &&
-      process.env.AUTH_GOOGLE_ID &&
-      process.env.AUTH_GOOGLE_SECRET,
+    process.env.AUTH_GOOGLE_ID &&
+    process.env.AUTH_GOOGLE_SECRET,
   );
   const session = authConfigured ? await auth() : null;
   const errorMessage = loginErrorMessage(error);
@@ -64,42 +65,40 @@ async function LoginPageContent({ searchParams }: LoginPageProps) {
   return (
     <div className={styles.page} data-surface="stage">
       <section className={styles.shell} aria-label="회원 계정 인증">
-        <aside className={styles.brandPanel}>
-          <div>
-            <p className={styles.brandLabel}>LIKELION TUK · MEMBER SPACE</p>
-            <h2>활동 회원을 위한 하나의 입구.</h2>
-            <p className={styles.brandDescription}>
-              별도의 비밀번호 없이, 회원 DB의 노션 계정에 등록된 Google 이메일로
-              본인 여부를 확인합니다.
-            </p>
-          </div>
-
-          <dl className={styles.principles}>
-            <div>
-              <dt>인증 방식</dt>
-              <dd>Google OAuth</dd>
-            </div>
-            <div>
-              <dt>접근 대상</dt>
-              <dd>등록된 활동 회원</dd>
-            </div>
-          </dl>
-        </aside>
-
-        <div className={styles.authPanel}>
+        <div className={styles.loginPanel}>
           <Card className={styles.authCard}>
-            <CardHeader>
-              <p className={styles.eyebrow}>ACCOUNT</p>
+            <CardHeader className={styles.cardHeader}>
+              <Link
+                href="/"
+                className={styles.brand}
+                aria-label="LIKELION TUK 메인으로 이동"
+              >
+                <Image
+                  src="/likelion_logo1.png"
+                  alt=""
+                  width={32}
+                  height={32}
+                  className={styles.brandLogo}
+                />
+                <span className={styles.brandName}>
+                  LIKELION <span>TUK</span>
+                </span>
+              </Link>
               <CardTitle>
                 <h1 id="login-heading">
-                  {session ? `${session.user?.name ?? "회원"}님, 반갑습니다` : "회원 로그인"}
+                  {session ? (
+                    `${session.user?.name ?? "회원"}님, 다시 만나 반갑습니다.`
+                  ) : (
+                    <>
+                      배우고 연결하며 함께 만든 성장,
+                      <br />
+                      <span className={styles.headlineAccent}>
+                        다음 도전으로 이어가세요.
+                      </span>
+                    </>
+                  )}
                 </h1>
               </CardTitle>
-              <CardDescription>
-                {session
-                  ? "Google 계정 인증이 완료되었습니다."
-                  : "회원 DB의 노션 계정으로 등록한 Google 계정을 선택해 주세요."}
-              </CardDescription>
             </CardHeader>
 
             <CardContent className={styles.cardContent}>
@@ -131,11 +130,18 @@ async function LoginPageContent({ searchParams }: LoginPageProps) {
                   <Button
                     type="submit"
                     size="touch"
+                    variant="secondary"
                     className={styles.primaryAction}
                     disabled={!authConfigured}
                   >
-                    <KeyRound data-icon="inline-start" aria-hidden="true" />
-                    Google 계정으로 계속하기
+                    <Image
+                      src="/google-g-logo.png"
+                      alt=""
+                      width={18}
+                      height={18}
+                      className={styles.googleLogo}
+                    />
+                    Google 계정으로 로그인
                   </Button>
                 </form>
               )}
@@ -150,7 +156,19 @@ async function LoginPageContent({ searchParams }: LoginPageProps) {
                   </Button>
                 </form>
               ) : (
-                <p>이름과 노션 계정 이메일은 회원 여부 확인에만 사용합니다.</p>
+                <p className={styles.inquiry}>
+                  <span className={styles.inquiryPrompt}>
+                    로그인에 문제가 있나요?
+                  </span>{" "}
+                  <a
+                    className={styles.inquiryLink}
+                    href="https://occipital-show-f17.notion.site/3bbf6a73e1d280638a47f59111f62014?pvs=105"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    문의하기
+                  </a>
+                </p>
               )}
             </CardFooter>
           </Card>

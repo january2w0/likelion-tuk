@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { HeroSection } from "@/components/home/hero-section";
 import { AboutSection } from "@/components/home/about-section";
 import { RoadmapSection } from "@/components/home/roadmap-section";
@@ -12,7 +13,7 @@ import {
 } from "@/lib/notion";
 import { getCachedMembers, getCachedProjects } from "@/lib/notion-cache";
 
-export default async function Home() {
+async function NotionSections() {
   const [projects, members] = await Promise.all([
     getCachedProjects().catch((error): NotionProject[] => {
       console.error("[home/projects]", error);
@@ -36,10 +37,7 @@ export default async function Home() {
     }));
 
   return (
-    <div className={styles.page} data-page="home">
-      <HeroSection />
-      <AboutSection />
-      <RoadmapSection />
+    <>
       <ProjectsPreviewSection projects={previewProjects} />
       <TracksSection />
       <TeamSection
@@ -55,6 +53,19 @@ export default async function Home() {
             position,
           }))}
       />
+    </>
+  );
+}
+
+export default function Home() {
+  return (
+    <div className={styles.page} data-page="home">
+      <HeroSection />
+      <AboutSection />
+      <RoadmapSection />
+      <Suspense fallback={null}>
+        <NotionSections />
+      </Suspense>
       <FloatingCTA />
     </div>
   );

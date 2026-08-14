@@ -40,20 +40,6 @@ function isTable(lines: string[], index: number) {
   return dividers.length > 0 && dividers.every((cell) => /^:?-{3,}:?$/.test(cell));
 }
 
-function isBlockStart(lines: string[], index: number) {
-  const line = lines[index] ?? "";
-  return /^<table\b/.test(line)
-    || /^(#{1,4})\s+/.test(line)
-    || /^`{3,}/.test(line)
-    || /^\s*[-*+•]\s+/.test(line)
-    || /^\s*\d+\.\s+/.test(line)
-    || /^>/.test(line)
-    || /^\s*(---+|___+|\*\*\*+)\s*$/.test(line)
-    || /^\s*<!--/.test(line)
-    || /^\s*\[\/\/\]:/.test(line)
-    || isTable(lines, index);
-}
-
 export function parseMarkdownBlocks(markdown: string): MarkdownBlock[] {
   const lines = markdown.replaceAll("\r\n", "\n").split("\n");
   const blocks: MarkdownBlock[] = [];
@@ -185,14 +171,7 @@ export function parseMarkdownBlocks(markdown: string): MarkdownBlock[] {
       continue;
     }
 
-    const paragraph = [line.trim()];
-    let cursor = index + 1;
-    while (cursor < lines.length && lines[cursor].trim() && !isBlockStart(lines, cursor)) {
-      paragraph.push(lines[cursor].trim());
-      cursor += 1;
-    }
-    blocks.push({ type: "paragraph", text: paragraph.join(" ") });
-    index = cursor - 1;
+    blocks.push({ type: "paragraph", text: line.trim() });
   }
 
   return blocks;

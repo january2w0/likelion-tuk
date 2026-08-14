@@ -1,14 +1,18 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import {
   Bricolage_Grotesque,
   Geist,
   Geist_Mono,
 } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
+import "lenis/dist/lenis.css";
 import "./globals.css";
 import { Navbar } from "@/components/navbar";
-import { Footer } from "@/components/footer";
+import { SiteFrame } from "@/components/site-frame";
+import { SmoothScroll } from "@/components/smooth-scroll";
 import { ThemeProvider } from "@/components/theme-provider";
+import { auth } from "@/auth";
 
 const geistSans = Geist({
   variable: "--font-geist",
@@ -51,6 +55,11 @@ export const metadata: Metadata = {
   },
 };
 
+async function AuthenticatedNavbar() {
+  const session = await auth();
+  return <Navbar accountName={session?.user?.name} />;
+}
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -60,15 +69,22 @@ export default function RootLayout({
     <html
       lang="ko"
       className={`dark bg-background ${geistSans.variable} ${geistMono.variable} ${bricolage.variable}`}
-      data-scroll-behavior="smooth"
       suppressHydrationWarning
     >
       <body className="font-sans antialiased">
         <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false} disableTransitionOnChange>
-          <Navbar />
-          <main className="min-h-screen flex-grow">{children}</main>
-          <Footer />
-          <Analytics />
+          <SmoothScroll>
+            <SiteFrame
+              navigation={(
+                <Suspense fallback={<Navbar />}>
+                  <AuthenticatedNavbar />
+                </Suspense>
+              )}
+            >
+              {children}
+            </SiteFrame>
+            <Analytics />
+          </SmoothScroll>
         </ThemeProvider>
       </body>
     </html>

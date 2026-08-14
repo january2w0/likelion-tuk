@@ -14,76 +14,91 @@ import {
   getSessionById,
 } from "@/lib/notion";
 
-const notionCacheLife = {
-  revalidate: 300,
-} as const;
+// Keep Notion reads cacheable during prerendering. Fresh Notion changes are
+// pushed through the webhook tags; this five-minute window is only a fallback
+// when a webhook is delayed or unavailable.
+const notionCacheLife = { revalidate: 300 } as const;
 
-export async function getCachedMembers() {
+async function getMembersFromCache() {
   "use cache";
   cacheLife(notionCacheLife);
   cacheTag("notion-members");
   return getAllMembers();
 }
 
-export async function getCachedMemberBySlug(slug: string) {
+async function getMemberBySlugFromCache(slug: string) {
   "use cache";
   cacheLife(notionCacheLife);
   cacheTag("notion-members");
   return getMemberBySlug(slug);
 }
 
-export async function getCachedMemberMarkdown(pageId: string) {
+async function getMemberMarkdownFromCache(pageId: string) {
   "use cache";
   cacheLife(notionCacheLife);
   cacheTag("notion-members");
   return getPageMarkdown(pageId);
 }
 
-export async function getCachedDocs() {
+async function getDocsFromCache() {
   "use cache";
   cacheLife(notionCacheLife);
   cacheTag("notion-docs");
   return getAllDocs();
 }
 
-export async function getCachedDocMarkdown(pageId: string) {
+async function getDocMarkdownFromCache(pageId: string) {
   "use cache";
   cacheLife(notionCacheLife);
   cacheTag("notion-docs");
   return getPageMarkdown(pageId);
 }
 
-export async function getCachedSessions() {
+async function getSessionsFromCache() {
   "use cache";
   cacheLife(notionCacheLife);
   cacheTag("notion-sessions");
   return getAllSessions();
 }
 
-export async function getCachedSessionById(pageId: string) {
+async function getSessionByIdFromCache(pageId: string) {
   "use cache";
   cacheLife(notionCacheLife);
   cacheTag("notion-sessions");
   return getSessionById(pageId);
 }
 
-export async function getCachedActivities() {
+async function getActivitiesFromCache() {
   "use cache";
   cacheLife(notionCacheLife);
   cacheTag("notion-activities");
   return getAllActivities();
 }
 
-export async function getCachedProjects() {
+async function getProjectsFromCache() {
   "use cache";
   cacheLife(notionCacheLife);
   cacheTag("notion-projects");
   return getAllProjects();
 }
 
-export async function getCachedProjectById(pageId: string) {
+async function getProjectByIdFromCache(
+  pageId: string,
+  schemaVersion = "project-detail-v2",
+) {
   "use cache";
   cacheLife(notionCacheLife);
-  cacheTag("notion-projects");
+  cacheTag("notion-projects", schemaVersion);
   return getProjectById(pageId);
 }
+
+export const getCachedMembers = getMembersFromCache;
+export const getCachedMemberBySlug = getMemberBySlugFromCache;
+export const getCachedMemberMarkdown = getMemberMarkdownFromCache;
+export const getCachedDocs = getDocsFromCache;
+export const getCachedDocMarkdown = getDocMarkdownFromCache;
+export const getCachedSessions = getSessionsFromCache;
+export const getCachedSessionById = getSessionByIdFromCache;
+export const getCachedActivities = getActivitiesFromCache;
+export const getCachedProjects = getProjectsFromCache;
+export const getCachedProjectById = getProjectByIdFromCache;

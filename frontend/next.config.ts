@@ -1,6 +1,9 @@
 import type { NextConfig } from "next";
+import { hostname } from "node:os";
 
 const nextConfig: NextConfig = {
+  // Permit the local machine hostname used by preview browsers in development.
+  allowedDevOrigins: [hostname()],
   cacheComponents: true,
   // Keep the development server available while CI or local checks build elsewhere.
   distDir: process.env.NEXT_BUILD_DIR ?? ".next",

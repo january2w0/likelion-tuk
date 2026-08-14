@@ -3,11 +3,11 @@ export const colorPaletteStandards = [
     family: "Surface",
     description: "페이지와 컴포넌트가 놓이는 다섯 단계의 기본 재질",
     colors: [
-      { name: "Stage", token: "--sys-stage", value: "oklch(0.135 0.023 236)" },
+      { name: "Stage", token: "--sys-stage", value: "oklch(0.125 0.023 236)" },
       { name: "Workbench", token: "--sys-workbench", value: "oklch(0.17 0.028 236)" },
       { name: "Raised", token: "--sys-workbench-strong", value: "oklch(0.205 0.032 236)" },
-      { name: "Sheet", token: "--sys-sheet", value: "oklch(0.965 0.014 218)" },
-      { name: "Sheet muted", token: "--sys-sheet-muted", value: "oklch(0.925 0.022 218)" },
+      { name: "Sheet", token: "--sys-sheet", value: "oklch(0.975 0.014 218)" },
+      { name: "Sheet muted", token: "--sys-sheet-muted", value: "oklch(0.935 0.022 218)" },
     ],
   },
   {
@@ -17,7 +17,7 @@ export const colorPaletteStandards = [
       { name: "Ink", token: "--sys-ink", value: "oklch(0.17 0.025 236)" },
       { name: "Ink muted", token: "--sys-ink-muted", value: "oklch(0.35 0.032 232)" },
       { name: "Inverse", token: "--sys-ink-inverse", value: "oklch(0.955 0.012 218)" },
-      { name: "Inverse muted", token: "--sys-ink-inverse-muted", value: "oklch(0.72 0.026 220)" },
+      { name: "Inverse muted", token: "--sys-ink-inverse-muted", value: "oklch(0.75 0.026 220)" },
       { name: "Rule", token: "--sys-rule", value: "oklch(0.79 0.025 220)" },
       { name: "Rule inverse", token: "--sys-rule-inverse", value: "oklch(0.31 0.035 234)" },
     ],
@@ -100,12 +100,12 @@ export const surfaceColorStandards = [
 
 export const typeStandards = [
   { key: "display", role: "Display", token: "--sys-type-display-*", size: "clamp(4rem, 10vw, 10rem)", weight: "700", leading: "0.82", tracking: "−0.08em", use: "Home hero와 signature scene 전용", sample: "상상력." },
-  { key: "section", role: "Section", token: "--sys-type-section-*", size: "clamp(2.7rem, 5.8vw, 5.6rem)", weight: "700", leading: "1.03", tracking: "−0.06em", use: "에디토리얼 route의 주요 section", sample: "작동하는 결과까지." },
+  { key: "section", role: "Section", token: "--sys-type-section-*", size: "clamp(2.3rem, 4.8vw, 4.6rem)", weight: "700", leading: "1.10", tracking: "−0.06em", use: "에디토리얼 route의 주요 section", sample: "작동하는 결과까지." },
   { key: "title", role: "Title", token: "--sys-type-title-*", size: "clamp(1.75rem, 3vw, 3rem)", weight: "700", leading: "1.10", tracking: "−0.04em", use: "feature·route·large panel 제목", sample: "만들면서 배우는 기록" },
   { key: "heading", role: "Heading", token: "--sys-type-heading-*", size: "1.25rem / 20px", weight: "600", leading: "1.40", tracking: "−0.025em", use: "component·dialog·panel 제목", sample: "프로젝트 공개 상태" },
   { key: "body-lg", role: "Body L", token: "--sys-type-body-lg-*", size: "1rem / 16px", weight: "400", leading: "1.75rem / 28px", tracking: "0", use: "긴 본문과 읽기 중심 화면", sample: "설명은 읽는 속도를 방해하지 않는 폭과 행간을 유지합니다." },
   { key: "body", role: "Body M", token: "--sys-type-body-*", size: "0.875rem / 14px", weight: "400", leading: "1.5rem / 24px", tracking: "0", use: "짧은 설명·목록·component body", sample: "현재 상태와 다음 행동을 짧고 분명하게 설명합니다." },
-  { key: "ui", role: "UI", token: "--sys-type-ui-*", size: "0.875rem / 14px", weight: "600", leading: "1.25rem / 20px", tracking: "0", use: "button·tab·field label", sample: "프로젝트 저장" },
+  { key: "ui", role: "UI", token: "--sys-type-ui-*", size: "0.875rem / 14px", weight: "500", leading: "1.25rem / 20px", tracking: "0", use: "button·tab·field label", sample: "프로젝트 저장" },
   { key: "meta", role: "Meta", token: "--sys-type-meta-*", size: "0.75rem / 12px", weight: "600", leading: "1rem / 16px", tracking: "+0.06em", use: "짧은 분류·상태·기술 label", sample: "CORE · UPDATED 07.27" },
   { key: "code", role: "Code", token: "--sys-type-code-*", size: "0.75rem / 12px", weight: "400", leading: "1.25rem / 20px", tracking: "0", use: "token·경로·코드·식별자", sample: "--sys-action" },
 ] as const

@@ -19,7 +19,7 @@ function isActiveRoute(pathname: string, href: string) {
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 
-export function Navbar() {
+export function Navbar({ accountName }: { accountName?: string | null }) {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const pathname = usePathname();
   const isDesignSystem = pathname.startsWith("/design-system");
@@ -140,23 +140,23 @@ export function Navbar() {
     >
       <nav
         className={cn(
-          "container mx-auto grid h-16 grid-cols-[minmax(0,1fr)_auto] items-center px-4 md:grid-cols-[minmax(12rem,1fr)_auto_minmax(12rem,1fr)]",
+          "mx-auto grid h-16 w-full max-w-[var(--sys-container-max)] grid-cols-[minmax(0,1fr)_auto] items-center px-[var(--sys-gutter)] md:grid-cols-[minmax(12rem,1fr)_auto_minmax(12rem,1fr)]",
           usesLightSurface ? "text-slate-950" : "text-white",
         )}
       >
         <Link
           href="/"
-          className="group flex items-center gap-3 justify-self-start whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+          className="group flex items-center gap-2 justify-self-start whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
           onClick={() => setIsMobileMenuOpen(false)}
         >
           <Image
             src="/likelion_logo1.png"
             alt="멋쟁이사자처럼 로고"
-            width={28}
-            height={28}
-            className="inline-block object-contain size-6 sm:size-7"
+            width={32}
+            height={32}
+            className="inline-block size-7 object-contain sm:size-8"
           />
-          <span className="font-semibold text-lg tracking-tight">
+          <span className="text-[22px] font-semibold tracking-tight">
             LIKELION{" "}
             <span className={cn("font-normal", usesLightSurface ? "text-slate-600" : "text-white/65")}>TUK</span>
           </span>
@@ -169,14 +169,14 @@ export function Navbar() {
               href={link.href}
               aria-current={isActiveRoute(pathname, link.activePath) ? "page" : undefined}
               className={cn(
-                "inline-flex h-16 items-center border-b px-4 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-[-4px]",
+                "inline-flex h-16 items-center px-4 text-sm font-normal transition-colors focus-visible:outline-2 focus-visible:outline-offset-[-4px]",
                 isActiveRoute(pathname, link.activePath)
                   ? usesLightSurface
-                    ? "border-slate-950 text-slate-950 focus-visible:outline-primary"
-                    : "border-white text-white focus-visible:outline-white"
+                    ? "font-semibold text-slate-950 focus-visible:outline-primary"
+                    : "font-semibold text-white focus-visible:outline-white"
                   : usesLightSurface
-                    ? "border-transparent text-slate-600 hover:text-slate-950 focus-visible:outline-primary active:text-slate-950"
-                    : "border-transparent text-white/60 hover:text-white focus-visible:outline-white active:text-white",
+                    ? "text-slate-600 hover:text-slate-950 focus-visible:outline-primary active:text-slate-950"
+                    : "text-white/60 hover:text-white focus-visible:outline-white active:text-white",
               )}
             >
               {link.label}
@@ -189,11 +189,11 @@ export function Navbar() {
           className={cn(
             "hidden h-9 items-center justify-self-end pl-6 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 md:inline-flex",
             usesLightSurface
-              ? "text-slate-950 hover:text-primary focus-visible:outline-primary active:text-slate-600"
-              : "text-white hover:text-white/70 focus-visible:outline-white active:text-white/60",
+              ? "text-slate-950 hover:text-[var(--sys-brand-bold)] focus-visible:outline-primary active:text-slate-600"
+              : "text-white hover:text-[var(--sys-brand-accent)] focus-visible:outline-white active:text-white/60",
           )}
         >
-          계정 / 로그인
+          {accountName ? `${accountName} 님` : "계정 / 로그인"}
         </Link>
 
         <Button
@@ -218,7 +218,7 @@ export function Navbar() {
         <div
           id="mobile-navigation"
           className={cn(
-            "border-t px-4 pb-4 backdrop-blur-xl md:hidden",
+            "border-t px-[var(--sys-gutter)] pb-4 backdrop-blur-xl md:hidden",
             isDesignSystem
               ? "border-white/20 bg-[color:var(--sys-stage)]/95"
               : usesLightSurface
@@ -261,7 +261,7 @@ export function Navbar() {
               )}
               onClick={() => setIsMobileMenuOpen(false)}
             >
-              계정 / 로그인
+              {accountName ? `${accountName} 님` : "계정 / 로그인"}
             </Link>
           </div>
         </div>

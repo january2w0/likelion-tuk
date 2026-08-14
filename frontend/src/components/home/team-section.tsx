@@ -47,6 +47,11 @@ export function TeamSection({ members }: Props) {
   const years = [...new Set(members.map((member) => member.year))]
     .filter(Boolean)
     .sort((a, b) => b - a);
+  const latestYear = years[0] ?? new Date().getFullYear();
+  const displayedYears = Array.from(
+    { length: 3 },
+    (_, index) => latestYear - index,
+  );
   const [activeYear, setActiveYear] = useState(years[0] ?? 0);
   const [expandedGroupKey, setExpandedGroupKey] =
     useState<DepartmentKey | null>("DIRECTORS");
@@ -95,13 +100,14 @@ export function TeamSection({ members }: Props) {
             <span>앞을 여는 사람들</span>
           </h2>
           <div className={styles.yearTabs} role="tablist" aria-label="운영진 연도 선택">
-            {years.map((year) => (
+            {displayedYears.map((year) => (
               <button
                 key={year}
                 type="button"
                 role="tab"
                 aria-selected={activeYear === year}
                 aria-controls="team-members-panel"
+                disabled={!years.includes(year)}
                 onClick={() => selectYear(year)}
               >
                 {year}

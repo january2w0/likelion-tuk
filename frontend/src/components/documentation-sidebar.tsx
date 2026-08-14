@@ -1,6 +1,6 @@
 "use client"
 
-import type { ElementType, MouseEvent } from "react"
+import { useLayoutEffect, useRef, type ElementType, type MouseEvent } from "react"
 import { ChevronDown } from "lucide-react"
 
 import {
@@ -12,6 +12,8 @@ import { SearchField } from "@/components/ui/search-field"
 import { cn } from "@/lib/utils"
 
 import styles from "./documentation-sidebar.module.css"
+
+const sidebarScrollPositions = new Map<string, number>()
 
 type DocumentationSidebarItem = {
   id: string
@@ -36,6 +38,7 @@ export function DocumentationSidebar({
   onSearchQueryChange,
   searchLabel = "문서 검색",
   searchShortcut = "⌘ K",
+  scrollPersistenceKey,
   className,
 }: {
   sections: ReadonlyArray<DocumentationSidebarSection>
@@ -47,10 +50,31 @@ export function DocumentationSidebar({
   onSearchQueryChange?: (value: string) => void
   searchLabel?: string
   searchShortcut?: string
+  scrollPersistenceKey?: string
   className?: string
 }) {
+  const sidebarRef = useRef<HTMLDivElement>(null)
+
+  useLayoutEffect(() => {
+    if (!scrollPersistenceKey) return
+
+    const sidebar = sidebarRef.current
+    if (!sidebar) return
+
+    sidebar.scrollTop = sidebarScrollPositions.get(scrollPersistenceKey) ?? 0
+
+    return () => {
+      sidebarScrollPositions.set(scrollPersistenceKey, sidebar.scrollTop)
+    }
+  }, [scrollPersistenceKey])
+
   return (
-    <div className={cn(styles.sidebarInner, className)} data-documentation-sidebar>
+    <div
+      ref={sidebarRef}
+      className={cn(styles.sidebarInner, className)}
+      data-documentation-sidebar
+      data-lenis-prevent
+    >
       {onSearchQueryChange ? (
         <SearchField
           data-documentation-search

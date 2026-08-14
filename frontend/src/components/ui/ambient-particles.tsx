@@ -15,6 +15,7 @@ type Particle = {
 type AmbientParticlesProps = {
   className?: string
   canvasClassName?: string
+  density?: number
 }
 
 const seededValue = (seed: number) => {
@@ -22,11 +23,16 @@ const seededValue = (seed: number) => {
   return value - Math.floor(value)
 }
 
-const createParticles = (width: number, height: number): Particle[] => {
-  const count = Math.max(
+const createParticles = (
+  width: number,
+  height: number,
+  density: number,
+): Particle[] => {
+  const baseCount = Math.max(
     24,
     Math.min(120, Math.floor((width * height) / 9000)),
   )
+  const count = Math.max(1, Math.round(baseCount * density))
 
   return Array.from({ length: count }, (_, index) => ({
     x: seededValue(index + 1) * width,
@@ -42,6 +48,7 @@ const createParticles = (width: number, height: number): Particle[] => {
 export function AmbientParticles({
   className,
   canvasClassName,
+  density = 1,
 }: AmbientParticlesProps) {
   const rootRef = useRef<HTMLDivElement>(null)
   const canvasRef = useRef<HTMLCanvasElement>(null)
@@ -79,11 +86,14 @@ export function AmbientParticles({
       canvas.style.width = `${width}px`
       canvas.style.height = `${height}px`
       context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0)
-      particles = createParticles(width, height)
+      particles = createParticles(width, height, density)
     }
 
     const draw = (time: number, delta: number) => {
-      context.clearRect(0, 0, width, height)
+      context.save()
+      context.setTransform(1, 0, 0, 1, 0, 0)
+      context.clearRect(0, 0, canvas.width, canvas.height)
+      context.restore()
 
       for (let index = 0; index < particles.length; index += 1) {
         const particle = particles[index]
@@ -183,7 +193,7 @@ export function AmbientParticles({
       visibilityObserver.disconnect()
       motionQuery.removeEventListener("change", syncMotionPreference)
     }
-  }, [])
+  }, [density])
 
   return (
     <div ref={rootRef} className={className} aria-hidden="true">

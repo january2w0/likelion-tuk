@@ -190,10 +190,6 @@
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
   }
-  /* 스무스 스크롤 — 앵커 네비 체험 향상 */
-  html {
-    scroll-behavior: smooth;
-  }
   /* scroll-margin-top on anchor headings (web-design-guidelines) */
   [id] {
     scroll-margin-top: 6rem;
@@ -238,30 +234,6 @@
   .dark ::selection {
     background: oklch(0.72 0.16 232 / 0.32);
     color: oklch(0.96 0.008 220);
-  }
-
-  /* ══ 스크롤바 미니멀 — 다크 테마 전용 ══ */
-  ::-webkit-scrollbar {
-    width: 6px;
-    height: 6px;
-  }
-  ::-webkit-scrollbar-track {
-    background: transparent;
-  }
-  ::-webkit-scrollbar-thumb {
-    background: oklch(0.80 0.025 220);
-    border-radius: 3px;
-  }
-  ::-webkit-scrollbar-thumb:hover {
-    background: oklch(0.68 0.04 225);
-  }
-
-  .dark ::-webkit-scrollbar-thumb {
-    background: oklch(0.30 0.036 230);
-  }
-
-  .dark ::-webkit-scrollbar-thumb:hover {
-    background: oklch(0.72 0.16 232 / 0.58);
   }
 
 }

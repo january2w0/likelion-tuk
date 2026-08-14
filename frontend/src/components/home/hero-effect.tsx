@@ -1075,10 +1075,18 @@ export function HeroEffect() {
       const targetData = buildTargetSamples();
       if (!targetData) return;
 
-      const fieldWidth = width < 720 ? width : HERO_REFERENCE_WIDTH;
+      const fieldWidth = width < 720
+        ? width
+        : Math.max(width, HERO_REFERENCE_WIDTH);
       const fieldHeight = width < 720 ? height : HERO_REFERENCE_HEIGHT;
       const capableDevice = (navigator.hardwareConcurrency || 4) >= 8;
-      const textureSize = width < 720 ? 34 : capableDevice ? 54 : 49;
+      const desktopTextureSize = capableDevice ? 54 : 49;
+      const textureSize = width < 720
+        ? 34
+        : Math.round(
+            desktopTextureSize
+              * Math.sqrt(fieldWidth / HERO_REFERENCE_WIDTH),
+          );
       const particleCount = textureSize * textureSize;
       const gpu = new GPUComputationRenderer(textureSize, textureSize, renderer);
       const initialPositionTexture = gpu.createTexture();

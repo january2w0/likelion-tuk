@@ -6,6 +6,7 @@
   --home-shared-foreground: var(--sys-ink);
   --home-shared-muted: var(--sys-ink-muted);
   --home-shared-accent: var(--sys-brand-bold);
+  --home-link-hover: var(--sys-brand-bold);
   --home-shared-rule: var(--sys-rule);
   --home-panel-surface: var(--sys-sheet-muted);
   --home-panel-surface-raised: var(--sys-sheet);
@@ -15,6 +16,10 @@
   --home-panel-rule: var(--sys-rule);
   --home-theme-fade: 1000ms;
   --home-hero-duration: 760ms;
+  --home-page-inset: max(
+    var(--sys-gutter),
+    calc((100vw - var(--sys-container-max)) / 2 + var(--sys-gutter))
+  );
 
   min-height: 100vh;
   overflow-x: clip;
@@ -28,6 +33,7 @@
   --home-shared-foreground: var(--sys-ink-inverse);
   --home-shared-muted: var(--sys-ink-inverse-muted);
   --home-shared-accent: var(--sys-brand-accent);
+  --home-link-hover: var(--sys-brand-accent);
   --home-shared-rule: var(--sys-rule-inverse);
   --home-panel-surface: var(--sys-workbench);
   --home-panel-surface-raised: var(--sys-workbench-strong);
@@ -38,14 +44,18 @@
 }
 
 .sectionFrame {
-  width: min(100% - clamp(2rem, 6vw, 7.5rem), 100rem);
+  --home-frame-edge-inset: var(--home-page-inset);
+
+  width: 100%;
+  max-width: var(--sys-container-max);
   margin-inline: auto;
+  padding-inline: var(--sys-gutter);
 }
 
 .heroStage {
   position: relative;
-  height: 145svh;
-  min-height: 64rem;
+  height: calc(145svh - 4.5rem);
+  min-height: calc(64rem - 4.5rem);
   background: var(--color-paper);
 }
 
@@ -57,7 +67,7 @@
   min-height: max(46rem, 100svh);
   grid-template-rows: auto minmax(0, 1fr) auto;
   overflow: visible;
-  padding: clamp(4.5rem, 6vw, 5rem) clamp(1rem, 4vw, 4.5rem) clamp(4.75rem, 6.5vw, 5.25rem);
+  padding: clamp(4.5rem, 6vw, 5rem) var(--home-page-inset) clamp(4.75rem, 6.5vw, 5.25rem);
   background: var(--color-paper);
   isolation: isolate;
 }
@@ -236,10 +246,10 @@
 
 .scrollCue {
   display: inline-flex;
-  min-height: 2.75rem;
+  min-height: 2.5rem;
   align-items: center;
-  gap: var(--space-md);
-  padding-inline: var(--space-md);
+  gap: var(--space-sm);
+  padding-inline: var(--space-sm);
   border: var(--rule-hair) solid var(--color-rule-dark);
   color: var(--color-ink-on-dark);
   line-height: 1;
@@ -251,6 +261,16 @@
 .scrollCue:hover {
   border-color: var(--color-accent-soft);
   color: var(--color-accent-soft);
+}
+
+.scrollCue svg {
+  width: 0.875rem;
+  height: 0.875rem;
+  transition: transform var(--dur-short) var(--ease-out);
+}
+
+.scrollCue:hover svg {
+  transform: translate(0.12rem, -0.12rem);
 }
 
 .about,
@@ -292,7 +312,7 @@
   grid-template-columns: repeat(12, minmax(0, 1fr));
   gap: var(--space-lg);
   align-items: end;
-  padding-bottom: clamp(3rem, 7vw, 6.5rem);
+  padding-bottom: clamp(3rem, 6vw, 5rem);
 }
 
 .editorialHeader h2,
@@ -305,10 +325,10 @@
   min-width: 0;
   overflow-wrap: anywhere;
   font-family: var(--font-display);
-  font-size: clamp(2.7rem, 5.8vw, 5.6rem);
+  font-size: var(--sys-type-section-size);
   font-weight: 720;
   letter-spacing: -0.065em;
-  line-height: 1.03;
+  line-height: var(--sys-type-section-leading);
   text-wrap: balance;
 }
 
@@ -373,7 +393,7 @@
 }
 
 .textLink:hover {
-  color: var(--color-accent);
+  color: var(--home-link-hover);
 }
 
 .textLink:hover svg {
@@ -473,19 +493,6 @@
 
 .storyPanel:hover .coverImage {
   transform: scale(1.018);
-}
-
-.imageCounter {
-  position: absolute;
-  z-index: 2;
-  right: var(--space-md);
-  bottom: var(--space-md);
-  padding: var(--space-xs) var(--space-sm);
-  background: var(--sys-overlay-scrim);
-  color: var(--color-ink-on-dark);
-  font-family: var(--font-display);
-  font-size: var(--text-xs);
-  letter-spacing: 0.08em;
 }
 
 .storyCopy {
@@ -607,7 +614,7 @@
 
 .trackGrid {
   display: grid;
-  min-height: clamp(32rem, 44vw, 38rem);
+  min-height: clamp(29rem, 40vw, 34rem);
   grid-template-columns: repeat(2, minmax(0, 1fr));
   grid-template-rows: repeat(2, minmax(0, 1fr));
   gap: var(--space-lg);
@@ -644,10 +651,10 @@
 .trackGlyph {
   position: absolute;
   right: -0.05em;
-  bottom: -0.18em;
+  bottom: -0.11em;
   color: transparent;
   font-family: var(--font-display);
-  font-size: clamp(9rem, 23vw, 24rem);
+  font-size: clamp(8rem, 20vw, 20rem);
   font-weight: 800;
   letter-spacing: -0.13em;
   line-height: 0.75;
@@ -674,13 +681,14 @@
   min-width: 0;
   overflow-wrap: anywhere;
   font-family: var(--font-display);
-  font-size: clamp(2rem, 3.4vw, 3.25rem);
-  font-weight: 700;
-  letter-spacing: -0.06em;
+  font-size: var(--sys-type-title-size);
+  font-weight: var(--sys-type-title-weight);
+  letter-spacing: var(--sys-type-title-tracking);
+  line-height: var(--sys-type-title-leading);
 }
 
 .trackCard > p {
-  max-width: 29rem;
+  max-width: none;
   margin: 0;
   color: var(--color-muted-on-dark);
   font-size: var(--text-sm);
@@ -705,6 +713,11 @@
   line-height: 1;
   text-decoration: none;
   white-space: nowrap;
+  transition: color var(--dur-short) var(--ease-out);
+}
+
+.trackCard > a:hover {
+  color: var(--color-accent-soft);
 }
 
 .trackCard > a svg {
@@ -723,11 +736,44 @@
 }
 
 .yearTabs {
+  --year-tabs-left-shift: clamp(1.5rem, 3vw, 3rem);
+  --year-tabs-fade-width: min(
+    15rem,
+    14vw,
+    calc(var(--home-frame-edge-inset) + 2rem)
+  );
+
+  position: relative;
   display: flex;
-  grid-column: 9 / -1;
+  grid-column: 10 / -1;
   align-self: end;
+  width: max-content;
   border-top: var(--rule-hair) solid var(--color-rule);
   border-bottom: var(--rule-hair) solid var(--color-rule);
+  transform: translateX(calc(-1 * var(--year-tabs-left-shift)));
+}
+
+.yearTabs::after {
+  position: absolute;
+  top: calc(-1 * var(--rule-hair));
+  left: 100%;
+  width: calc(
+    var(--year-tabs-left-shift) + var(--year-tabs-fade-width)
+  );
+  height: calc(100% + var(--rule-hair) + var(--rule-hair));
+  background:
+    linear-gradient(
+      90deg,
+      var(--color-rule) 0 var(--year-tabs-left-shift),
+      transparent 100%
+    ) top / 100% var(--rule-hair) no-repeat,
+    linear-gradient(
+      90deg,
+      var(--color-rule) 0 var(--year-tabs-left-shift),
+      transparent 100%
+    ) bottom / 100% var(--rule-hair) no-repeat;
+  content: "";
+  pointer-events: none;
 }
 
 .yearTabs button {
@@ -753,6 +799,13 @@
 .yearTabs button[aria-selected="true"] {
   background: var(--color-ink);
   color: var(--color-ink-on-dark);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .yearTabs button:not(:disabled):not([aria-selected="true"]):hover {
+    background: var(--color-sheet-2);
+    color: var(--color-ink);
+  }
 }
 
 .floatingCta {
@@ -802,20 +855,22 @@
 }
 
 .storyTab:active,
-.yearTabs button:active {
+.yearTabs button:not(:disabled):active {
   transform: scale(0.985);
 }
 
 .storyTab:active,
-.yearTabs button:active {
+.yearTabs button:not(:disabled):not([aria-selected="true"]):active {
   background: var(--color-sheet-2);
 }
 
 .storyTab:disabled,
 .yearTabs button:disabled {
+  background: transparent;
   color: var(--color-muted);
   cursor: not-allowed;
   opacity: 0.55;
+  transform: none;
 }
 
 .scrollCue[aria-disabled="true"],
@@ -894,8 +949,8 @@
 
 @media (max-width: 48rem) {
   .heroStage {
-    height: 150svh;
-    min-height: 58rem;
+    height: calc(150svh - 4.5rem);
+    min-height: calc(58rem - 4.5rem);
   }
 
   .hero {
@@ -945,12 +1000,22 @@
     grid-column: 1;
   }
 
+  .yearTabs {
+    --year-tabs-left-shift: 0rem;
+
+    width: auto;
+  }
+
+  .yearTabs::after {
+    display: none;
+  }
+
   .editorialHeader h2,
   .projectHeader h2,
   .teamHeader h2,
   .darkHeader h2,
   .trackHeader h2 {
-    font-size: clamp(2.5rem, 12vw, 4.5rem);
+    font-size: var(--sys-type-section-size);
   }
 
   .storyLayout {
@@ -1006,10 +1071,6 @@
 }
 
 @media (max-width: 24rem) {
-  .sectionFrame {
-    width: calc(100% - 2rem);
-  }
-
   .heroTitle {
     font-size: clamp(2.75rem, 14.5vw, 3.5rem);
   }
@@ -1060,6 +1121,7 @@
   .coverImage,
   .trackGlyph,
   .floatingCta,
+  .scrollCue svg,
   .textLink svg,
   .trackCard > a svg,
   .floatingCta svg {
@@ -1092,8 +1154,10 @@
 }
 
 .projectGalleryTopbar {
-  width: min(100% - clamp(2rem, 6vw, 7.5rem), 100rem);
+  width: 100%;
+  max-width: var(--sys-container-max);
   margin-inline: auto;
+  padding-inline: var(--sys-gutter);
 }
 
 .projectGalleryTopbar {
@@ -1101,7 +1165,7 @@
   align-items: flex-start;
   flex-direction: column;
   gap: var(--space-md);
-  padding: var(--space-lg) 0 var(--space-md);
+  padding-block: var(--space-lg) var(--space-md);
 }
 
 .projectFilters {
@@ -1479,10 +1543,11 @@
 .projectStory {
   position: relative;
   display: block;
-  min-height: 29.5rem;
+  min-height: 0;
   min-width: 0;
-  flex: 0 0 80%;
-  align-self: stretch;
+  aspect-ratio: 3 / 2;
+  flex: 0 0 min(38rem, 80vw);
+  align-self: auto;
   overflow: hidden;
   border: var(--rule-hair) solid var(--color-rule-dark);
   background: var(--color-paper-3);
@@ -1579,10 +1644,10 @@
   overflow-wrap: anywhere;
   color: var(--color-ink-on-dark);
   font-family: var(--font-display);
-  font-size: clamp(1.9rem, 4.8vw, 3.5rem);
-  font-weight: 650;
-  letter-spacing: -0.055em;
-  line-height: 0.96;
+  font-size: var(--sys-type-title-size);
+  font-weight: var(--sys-type-title-weight);
+  letter-spacing: var(--sys-type-title-tracking);
+  line-height: var(--sys-type-title-leading);
 }
 
 .projectStoryNarrative p {
@@ -1625,7 +1690,7 @@
 
 .projectStoryStack li::before {
   margin-right: var(--space-xs);
-  color: var(--color-accent);
+  color: var(--home-shared-accent);
   content: "/";
 }
 
@@ -1640,7 +1705,7 @@
   }
 
   .projectStory {
-    flex-basis: 72%;
+    flex-basis: min(38rem, 72vw);
   }
 }
 
@@ -1687,8 +1752,7 @@
   }
 
   .projectStory {
-    min-height: 28rem;
-    flex-basis: min(56rem, 58%);
+    flex-basis: min(36rem, 48vw);
   }
 
   .projectStoryCopy {
@@ -2293,7 +2357,7 @@
 }
 
 .activityAccordion .activityPanel[aria-pressed="true"] {
-  flex-grow: 5.4;
+  flex-grow: 4.6;
 }
 
 .activityAccordion .activityPanel::before {
@@ -2447,9 +2511,10 @@
 .activityAccordion .activityPanel[aria-pressed="true"] .activityPanelCopy strong {
   max-width: 10ch;
   margin-top: 0;
-  font-size: clamp(3rem, 9vw, 4.75rem);
-  letter-spacing: -0.07em;
-  line-height: 0.92;
+  font-size: var(--sys-type-title-size);
+  font-weight: var(--sys-type-title-weight);
+  letter-spacing: var(--sys-type-title-tracking);
+  line-height: var(--sys-type-title-leading);
 }
 
 .activityAccordion .activityPanel[aria-pressed="true"] .activityPanelCopy > span {
@@ -2485,7 +2550,7 @@
 
 @media (min-width: 60rem) {
   .activityAccordion {
-    height: 31.5rem;
+    height: 27rem;
     flex-direction: row;
   }
 
@@ -2495,7 +2560,7 @@
   }
 
   .activityAccordion .activityPanel[aria-pressed="true"] .activityPanelCopy strong {
-    font-size: clamp(3.25rem, 5vw, 4.75rem);
+    font-size: var(--sys-type-title-size);
   }
 }
 

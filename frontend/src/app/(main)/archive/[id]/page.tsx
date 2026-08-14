@@ -1,7 +1,13 @@
 import { Suspense } from "react";
+
 import {
   ArrowLeft,
   BookOpen,
+  CalendarDays,
+  CalendarRange,
+  Clock3,
+  UserRound,
+  UsersRound,
 } from "lucide-react";
 
 import { auth } from "@/auth";
@@ -38,6 +44,7 @@ import { cn } from "@/lib/utils";
 import {
   canEditSession,
   getMemberByEmail,
+  type NotionSession,
 } from "@/lib/notion";
 import { getCachedSessionById, getCachedSessions } from "@/lib/notion-cache";
 
@@ -70,53 +77,89 @@ type SessionDetailPageProps = {
   searchParams: Promise<{ edit?: string }>;
 };
 
-export default function SessionDetailPage(props: SessionDetailPageProps) {
-  return (
-    <Suspense fallback={<main data-surface="sheet" className="min-h-screen bg-background" />}>
-      <SessionDetailPageContent {...props} />
-    </Suspense>
-  );
-}
+type SessionDetail = NonNullable<Awaited<ReturnType<typeof getCachedSessionById>>>;
 
-async function SessionDetailPageContent({
+export default async function SessionDetailPage({
   params,
   searchParams,
 }: SessionDetailPageProps) {
   const { id } = await params;
-  const [{ edit }, session, login, sessions] = await Promise.all([
-    searchParams,
+  const [session, sessions] = await Promise.all([
     getCachedSessionById(id),
-    auth(),
     getCachedSessions(),
+  ]);
+
+  if (!session) return <SessionNotFound />;
+
+  return (
+    <Suspense
+      fallback={session.status === "공개"
+        ? (
+            <SessionDetailContent
+              session={session}
+              sessions={sessions}
+              canEdit={false}
+              isAuthenticated={false}
+              initialEditing={false}
+            />
+          )
+        : <SessionDetailLoading />}
+    >
+      <PersonalizedSessionDetail
+        session={session}
+        sessions={sessions}
+        searchParams={searchParams}
+      />
+    </Suspense>
+  );
+}
+
+async function PersonalizedSessionDetail({
+  session,
+  sessions,
+  searchParams,
+}: {
+  session: SessionDetail;
+  sessions: NotionSession[];
+  searchParams: SessionDetailPageProps["searchParams"];
+}) {
+  const [{ edit }, login] = await Promise.all([
+    searchParams,
+    auth(),
   ]);
   const email = login?.user?.email;
   const member = email ? await getMemberByEmail(email).catch(() => null) : null;
-  const canEdit = Boolean(session && canEditSession(member, session));
+  const canEdit = canEditSession(member, session);
 
-  if (!session || (session.status !== "공개" && !canEdit)) {
-    return (
-      <main
-        data-surface="sheet"
-        className="flex min-h-screen items-center justify-center bg-background px-[var(--sys-gutter)] py-28 text-foreground"
-      >
-        <Empty className="max-w-lg border border-border bg-muted">
-          <EmptyHeader>
-            <EmptyMedia variant="icon" tone="neutral">
-              <BookOpen aria-hidden="true" />
-            </EmptyMedia>
-            <EmptyTitle>세션을 찾을 수 없습니다</EmptyTitle>
-            <EmptyDescription>
-              존재하지 않거나 삭제된 세션 번호입니다.
-            </EmptyDescription>
-          </EmptyHeader>
-          <TextLink href="/archive">
-            <ArrowLeft aria-hidden="true" />
-            목록으로 돌아가기
-          </TextLink>
-        </Empty>
-      </main>
-    );
-  }
+  if (session.status !== "공개" && !canEdit) return <SessionNotFound />;
+
+  return (
+    <SessionDetailContent
+      session={session}
+      sessions={sessions}
+      canEdit={canEdit}
+      isAuthenticated={Boolean(login?.user)}
+      editorName={canEdit ? member?.name : undefined}
+      initialEditing={edit === "1"}
+    />
+  );
+}
+
+function SessionDetailContent({
+  session,
+  sessions,
+  canEdit,
+  isAuthenticated,
+  editorName,
+  initialEditing,
+}: {
+  session: SessionDetail;
+  sessions: NotionSession[];
+  canEdit: boolean;
+  isAuthenticated: boolean;
+  editorName?: string;
+  initialEditing: boolean;
+}) {
 
   const applyTone: StatusTone =
     session.applyStatus === "open"
@@ -145,44 +188,33 @@ async function SessionDetailPageContent({
   return (
     <main
       data-surface="sheet"
-      className="min-h-screen bg-background pb-[var(--sys-section-space)] pt-20 text-foreground"
+      className="min-h-screen bg-[linear-gradient(to_bottom,var(--background)_0%,var(--background)_8rem,var(--muted)_16rem,var(--muted)_calc(100%_-_12rem),var(--background)_100%)] pb-[var(--sys-section-space)] pt-20 text-foreground"
     >
       <div className="mx-auto w-full max-w-[var(--sys-container-max)] px-[var(--sys-gutter)]">
-        <TextLink href="/archive" emphasis="muted" className="mb-8">
+        <TextLink href="/archive" emphasis="muted">
           <ArrowLeft aria-hidden="true" />
           아카이브 목록
         </TextLink>
 
-        <header className="border-b border-border pb-10 sm:pb-12">
-          <div className="flex min-w-0 flex-col gap-5">
-            <div className="flex flex-wrap items-center gap-2">
-              <Badge>{session.tags[0]}</Badge>
-              <Badge variant="neutral">
-                {session.year} · {session.semester}
-              </Badge>
-              {session.status !== "공개" ? (
-                <StatusBadge tone="neutral">{session.status}</StatusBadge>
-              ) : null}
-            </div>
-            <h1 className="max-w-5xl text-balance [font-family:var(--font-display)] [font-size:clamp(1.75rem,2.25vw,2.25rem)] [font-weight:var(--sys-type-title-weight)] [letter-spacing:var(--sys-type-title-tracking)] [line-height:var(--sys-type-title-leading)]">
-              {session.title}
-            </h1>
-          </div>
-        </header>
-
-        <div className="mt-10 grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_20rem] xl:gap-12">
+        <div className="mt-5 grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_22rem] xl:gap-12">
           <article
             data-surface="sheet"
             className="order-last border border-border bg-background text-foreground lg:order-first"
           >
             <section className="p-6 sm:p-10 xl:p-12">
+              <header className="mb-6 border-b border-border pb-5 sm:mb-8 sm:pb-6">
+                <h1 className="max-w-5xl text-balance [font-family:var(--font-display)] [font-size:clamp(1.75rem,2.25vw,2.25rem)] [font-weight:var(--sys-type-title-weight)] [letter-spacing:var(--sys-type-title-tracking)] [line-height:var(--sys-type-title-leading)]">
+                  {session.title}
+                </h1>
+              </header>
+
               <WikiEditor
                 pageId={session.id}
                 initialMarkdown={session.markdown.replace(/^# .+\r?\n+/, "")}
                 canEdit={canEdit}
-                isAuthenticated={Boolean(login?.user)}
-                editorName={canEdit ? member?.name : undefined}
-                initialEditing={edit === "1"}
+                isAuthenticated={isAuthenticated}
+                editorName={editorName}
+                initialEditing={initialEditing}
                 publishable={session.status !== "공개"}
                 showEditHint={false}
                 textareaPlaceholder="세션 내용을 작성하세요..."
@@ -301,33 +333,48 @@ async function SessionDetailPageContent({
           </article>
 
           <aside
-            className="order-first border border-border bg-muted p-6 lg:order-last lg:sticky lg:top-20"
+            className="order-first border border-border bg-background p-6 lg:order-last lg:sticky lg:top-20"
           >
-            <div className="flex items-center justify-between gap-4">
-              <p className="[font-size:var(--sys-type-ui-size)] [font-weight:var(--sys-type-ui-weight)]">
+            <div className="flex items-center justify-between gap-4 border-b border-border pb-2">
+              <h2 className="text-base font-semibold">
                 세션 정보
-              </p>
-              <StatusBadge tone={applyTone}>{applyLabel}</StatusBadge>
+              </h2>
+              <StatusBadge
+                tone={applyTone}
+                className="h-auto rounded-none border-0 bg-transparent p-0"
+              >
+                {applyLabel}
+              </StatusBadge>
             </div>
 
-            <Separator className="my-6" />
-
-            <dl className="flex flex-col gap-5 [font-size:var(--sys-type-body-size)]">
+            <dl className="mt-6 flex flex-col gap-5 [font-size:var(--sys-type-body-size)]">
               <div className="grid grid-cols-[6rem_1fr] gap-3">
-                <dt className="text-muted-foreground">담당 팀장</dt>
-                <dd>{session.mentor}</dd>
+                <dt className="flex items-center gap-2 [font-size:var(--sys-type-meta-size)] text-muted-foreground">
+                  <UserRound className="size-3.5 shrink-0" aria-hidden="true" />
+                  담당 팀장
+                </dt>
+                <dd className="[font-weight:var(--sys-type-ui-weight)]">{session.mentor}</dd>
               </div>
               <div className="grid grid-cols-[6rem_1fr] gap-3">
-                <dt className="text-muted-foreground">진행 기수</dt>
-                <dd>{session.year}년 {session.semester}</dd>
+                <dt className="flex items-center gap-2 [font-size:var(--sys-type-meta-size)] text-muted-foreground">
+                  <CalendarRange className="size-3.5 shrink-0" aria-hidden="true" />
+                  진행 기수
+                </dt>
+                <dd className="[font-weight:var(--sys-type-ui-weight)]">{session.year}년 {session.semester}</dd>
               </div>
               <div className="grid grid-cols-[6rem_1fr] gap-3">
-                <dt className="text-muted-foreground">세션 일정</dt>
-                <dd>{session.schedule}</dd>
+                <dt className="flex items-center gap-2 [font-size:var(--sys-type-meta-size)] text-muted-foreground">
+                  <CalendarDays className="size-3.5 shrink-0" aria-hidden="true" />
+                  세션 일정
+                </dt>
+                <dd className="[font-weight:var(--sys-type-ui-weight)]">{session.schedule}</dd>
               </div>
               <div className="grid grid-cols-[6rem_1fr] gap-3">
-                <dt className="text-muted-foreground">학습 시간</dt>
-                <dd className="flex items-center gap-3">
+                <dt className="flex items-center gap-2 [font-size:var(--sys-type-meta-size)] text-muted-foreground">
+                  <Clock3 className="size-3.5 shrink-0" aria-hidden="true" />
+                  학습 시간
+                </dt>
+                <dd className="flex items-center gap-3 [font-weight:var(--sys-type-ui-weight)]">
                   <span
                     role="img"
                     aria-label={`${session.studyTime || "미정"}, 5단계 중 ${session.studyTimeLevel}단계`}
@@ -349,17 +396,15 @@ async function SessionDetailPageContent({
                 </dd>
               </div>
               <div className="grid grid-cols-[6rem_1fr] gap-3">
-                <dt className="text-muted-foreground">정원</dt>
-                <dd>{session.capacity ? `${session.capacity}명` : "미정"}</dd>
+                <dt className="flex items-center gap-2 [font-size:var(--sys-type-meta-size)] text-muted-foreground">
+                  <UsersRound className="size-3.5 shrink-0" aria-hidden="true" />
+                  정원
+                </dt>
+                <dd className="[font-weight:var(--sys-type-ui-weight)]">{session.capacity ? `${session.capacity}명` : "미정"}</dd>
               </div>
             </dl>
 
-            <Separator className="my-6" />
-
-            <div>
-              <p className="mb-3 [font-size:var(--sys-type-meta-size)] [font-weight:var(--sys-type-meta-weight)] text-muted-foreground">
-                분야
-              </p>
+            <div className="mt-5">
               <div className="flex flex-wrap gap-2">
                 {session.tags.map((tag) => (
                   <Badge key={tag} variant="neutral">{tag}</Badge>
@@ -384,6 +429,45 @@ async function SessionDetailPageContent({
             )}
           </aside>
         </div>
+      </div>
+    </main>
+  );
+}
+
+function SessionNotFound() {
+  return (
+    <main
+      data-surface="sheet"
+      className="flex min-h-screen items-center justify-center bg-background px-[var(--sys-gutter)] py-28 text-foreground"
+    >
+      <Empty className="max-w-lg border border-border bg-muted">
+        <EmptyHeader>
+          <EmptyMedia variant="icon" tone="neutral">
+            <BookOpen aria-hidden="true" />
+          </EmptyMedia>
+          <EmptyTitle>세션을 찾을 수 없습니다</EmptyTitle>
+          <EmptyDescription>
+            존재하지 않거나 삭제된 세션 번호입니다.
+          </EmptyDescription>
+        </EmptyHeader>
+        <TextLink href="/archive">
+          <ArrowLeft aria-hidden="true" />
+          목록으로 돌아가기
+        </TextLink>
+      </Empty>
+    </main>
+  );
+}
+
+function SessionDetailLoading() {
+  return (
+    <main
+      data-surface="sheet"
+      className="min-h-screen bg-background pb-[var(--sys-section-space)] pt-20 text-foreground"
+    >
+      <div className="mx-auto grid w-full max-w-[var(--sys-container-max)] animate-pulse gap-8 px-[var(--sys-gutter)] lg:grid-cols-[minmax(0,1fr)_22rem] xl:gap-12">
+        <div className="min-h-[36rem] border border-border bg-background" />
+        <div className="h-96 border border-border bg-muted" />
       </div>
     </main>
   );

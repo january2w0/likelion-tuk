@@ -14,11 +14,10 @@ import {
   BookOpen,
   Crown,
   ExternalLink,
-  GraduationCap,
   GitFork,
   Layers3,
 } from "lucide-react";
-import { ExternalTextLink } from "@/components/ui/text-link";
+import { ExternalTextLink, TextLink } from "@/components/ui/text-link";
 import { WikiEditor } from "@/components/wiki/wiki-editor";
 import styles from "@/components/wiki/wiki.module.css";
 
@@ -55,16 +54,11 @@ export async function generateMetadata({ params }: Props) {
 }
 
 export default function WikiMemberPage(props: Props) {
-  return (
-    <Suspense fallback={<main data-surface="sheet" className={styles.wikiRoot} />}>
-      <WikiMemberPageContent {...props} />
-    </Suspense>
-  );
+  return <WikiMemberPageContent {...props} />;
 }
 
 async function WikiMemberPageContent({ params }: Props) {
   const { slug } = await params;
-  const login = await auth();
   let member: Awaited<ReturnType<typeof getCachedMemberBySlug>>;
 
   try {
@@ -75,87 +69,117 @@ async function WikiMemberPageContent({ params }: Props) {
 
   if (!member) notFound();
 
-  const canEdit = Boolean(
-    member.isActive
-      && login?.user?.email
-      && login.user.email.trim().toLowerCase() === member.email.trim().toLowerCase(),
-  );
-
-  let markdown: string | null = null;
-
-  try {
-    markdown = await getCachedMemberMarkdown(member.notionPageId);
-  } catch {
-    markdown = null;
-  }
+  const [markdownResult, membersResult] = await Promise.allSettled([
+    getCachedMemberMarkdown(member.notionPageId),
+    getCachedMembers(),
+  ]);
+  const markdown = markdownResult.status === "fulfilled" ? markdownResult.value : null;
+  const otherMembers = membersResult.status === "fulfilled"
+    ? membersResult.value
+      .filter((candidate) => (
+        candidate.slug !== member.slug
+        && candidate.isActive
+        && candidate.cohort === member.cohort
+      ))
+      .sort((first, second) => (
+        getStableMemberOrder(`${member.slug}:${first.slug}`)
+        - getStableMemberOrder(`${member.slug}:${second.slug}`)
+      ))
+      .slice(0, 5)
+    : [];
 
   const infoRows = [
-    { icon: GraduationCap, label: "학과", value: member.department },
-    { icon: Layers3, label: "파트", value: member.part },
     { icon: BookOpen, label: "기수", value: `${member.cohort}기` },
+    { icon: Layers3, label: "파트", value: member.part },
   ];
 
   return (
     <div className={`${styles.wikiRoot} ${styles.profileRoot}`}>
       <main className={styles.profileSheet}>
         <h1 className="sr-only">{member.name} 구성원 기록</h1>
+        <div className={`${styles.shell} ${styles.profileBackRow}`}>
+          <TextLink
+            href="/wiki"
+            mode="standalone"
+            emphasis="muted"
+            className={styles.profileBackLink}
+          >
+            <ArrowLeft aria-hidden="true" />
+            위키 목록
+          </TextLink>
+        </div>
         <div className={`${styles.shell} ${styles.profileLayout}`}>
           <aside className={styles.profileAside} aria-label={`${member.name} 기본 정보`}>
-            <div className={styles.profileIdentity} data-part={member.part}>
-              <div className={styles.profileIdentityMonogram}>
-                <span aria-hidden="true">{member.name.charAt(0)}</span>
-                {member.github ? (
-                  <Image
-                    src={`${member.github.replace(/\/$/, "")}.png?size=720`}
-                    alt={`${member.name} GitHub 프로필 사진`}
-                    fill
-                    sizes="(max-width: 48rem) calc(100vw - 2rem), 22rem"
-                    className={styles.profileIdentityImage}
-                    preload
-                  />
-                ) : null}
-                {member.isExecutive ? (
-                  <span className={styles.profileIdentityBadge} aria-label="운영진">
-                    <Crown aria-hidden="true" />
-                  </span>
-                ) : null}
+            <section className={styles.profileCard}>
+              <div className={styles.profileIdentity} data-part={member.part}>
+                <div className={styles.profileIdentityMonogram}>
+                  <span aria-hidden="true">{member.name.charAt(0)}</span>
+                  {member.github ? (
+                    <Image
+                      src={`${member.github.replace(/\/$/, "")}.png?size=720`}
+                      alt={`${member.name} GitHub 프로필 사진`}
+                      fill
+                      sizes="(max-width: 48rem) calc(100vw - 2rem), 22rem"
+                      className={styles.profileIdentityImage}
+                      preload
+                    />
+                  ) : null}
+                  {member.isExecutive ? (
+                    <span className={styles.profileIdentityBadge} aria-label="운영진">
+                      <Crown aria-hidden="true" />
+                    </span>
+                  ) : null}
+                </div>
+                <div className={styles.profileIdentityCopy}>
+                  <h2>{member.name}</h2>
+                </div>
               </div>
-              <div className={styles.profileIdentityCopy}>
-                <h2>{member.name}</h2>
-              </div>
-            </div>
 
-            <dl className={styles.infoList}>
-              {infoRows.map(({ icon: Icon, label, value }) => (
-                <div key={label}>
-                  <dt><Icon aria-hidden="true" /> {label}</dt>
-                  <dd>{value || "미기재"}</dd>
+              <dl className={styles.infoList}>
+                {infoRows.map(({ icon: Icon, label, value }) => (
+                  <div key={label}>
+                    <dt><Icon aria-hidden="true" /> {label}</dt>
+                    <dd>{value || "미기재"}</dd>
+                  </div>
+                ))}
+                {member.github ? (
+                  <div>
+                    <dt><GitFork aria-hidden="true" /> GitHub</dt>
+                    <dd>
+                      <ExternalTextLink
+                        href={member.github}
+                        mode="inline"
+                        target="_blank"
+                        className={styles.profileGithubLink}
+                      >
+                        프로필 보기 <ExternalLink aria-hidden="true" />
+                      </ExternalTextLink>
+                    </dd>
+                  </div>
+                ) : null}
+              </dl>
+            </section>
+
+            {otherMembers.length > 0 ? (
+              <nav className={styles.profileMemberDirectory} aria-labelledby="other-members-title">
+                <div className={styles.profileMemberDirectoryHeader}>
+                  <h2 id="other-members-title">다른 구성원</h2>
                 </div>
-              ))}
-              {member.github ? (
-                <div>
-                  <dt><GitFork aria-hidden="true" /> GitHub</dt>
-                  <dd>
-                    <ExternalTextLink href={member.github} mode="inline" target="_blank">
-                      프로필 보기 <ExternalLink aria-hidden="true" />
-                    </ExternalTextLink>
-                  </dd>
-                </div>
-              ) : null}
-            </dl>
+                <ul>
+                  {otherMembers.map((otherMember) => (
+                    <li key={otherMember.id}>
+                      <Link href={`/wiki/${otherMember.slug}`}>
+                        <span>{otherMember.name}</span>
+                        <small>{otherMember.part}</small>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            ) : null}
           </aside>
 
           <article className={styles.profileArticle}>
-            <div className={styles.articleHeading}>
-              <div>
-                <h2>배우고 만든 것들</h2>
-              </div>
-              <p>
-                구성원이 직접 남긴 소개와 활동 기록입니다. 기록은 인증 후 수정할
-                수 있으며 Notion에 함께 반영됩니다.
-              </p>
-            </div>
-
             {markdown === null ? (
               <div className={styles.contentUnavailable} role="status">
                 <span>CONTENT CONNECTION</span>
@@ -163,18 +187,52 @@ async function WikiMemberPageContent({ params }: Props) {
                 <p>데이터 연결을 확인한 뒤 다시 시도해주세요.</p>
               </div>
             ) : (
-              <WikiEditor
-                pageId={member.notionPageId}
-                initialMarkdown={markdown}
-                canEdit={canEdit}
-                isAuthenticated={Boolean(login?.user)}
-                editorName={canEdit ? member.name : undefined}
-              />
+              <div className={styles.profileContentPanel}>
+                <Suspense
+                  fallback={(
+                    <WikiEditor
+                      pageId={member.notionPageId}
+                      initialMarkdown={markdown}
+                      canEdit={false}
+                      isAuthenticated={false}
+                      showEditHint={false}
+                    />
+                  )}
+                >
+                  <PersonalizedWikiEditor member={member} markdown={markdown} />
+                </Suspense>
+              </div>
             )}
           </article>
         </div>
       </main>
     </div>
+  );
+}
+
+async function PersonalizedWikiEditor({
+  member,
+  markdown,
+}: {
+  member: NonNullable<Awaited<ReturnType<typeof getCachedMemberBySlug>>>;
+  markdown: string;
+}) {
+  const login = await auth();
+  const canEdit = Boolean(
+    member.isActive
+      && login?.user?.email
+      && login.user.email.trim().toLowerCase() === member.email.trim().toLowerCase(),
+  );
+
+  return (
+    <WikiEditor
+      pageId={member.notionPageId}
+      initialMarkdown={markdown}
+      canEdit={canEdit}
+      isAuthenticated={Boolean(login?.user)}
+      editorName={canEdit ? member.name : undefined}
+      showEditHint={false}
+    />
   );
 }
 
@@ -208,4 +266,15 @@ function WikiConnectionFallback({ slug }: { slug: string }) {
       </header>
     </div>
   );
+}
+
+function getStableMemberOrder(value: string) {
+  let hash = 2166136261;
+
+  for (const character of value) {
+    hash ^= character.codePointAt(0) ?? 0;
+    hash = Math.imul(hash, 16777619);
+  }
+
+  return hash >>> 0;
 }

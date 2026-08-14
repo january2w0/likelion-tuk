@@ -66,7 +66,6 @@ export async function DocsPageContent({ slug }: { slug?: string }) {
 
   return (
     <DocsClient
-      key={selectedSlug}
       initialDocs={docs as [NotionDocMeta, ...NotionDocMeta[]]}
       initialDoc={{ ...selectedDoc, markdown }}
       initialSlug={selectedSlug}

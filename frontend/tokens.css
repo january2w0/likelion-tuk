@@ -4,16 +4,16 @@
  */
 
 :root {
-  --color-paper: oklch(0.135 0.023 236);
+  --color-paper: oklch(0.125 0.023 236);
   --color-paper-2: oklch(0.17 0.028 236);
   --color-paper-3: oklch(0.205 0.032 236);
-  --color-sheet: oklch(0.965 0.014 218);
-  --color-sheet-2: oklch(0.925 0.022 218);
+  --color-sheet: oklch(0.975 0.014 218);
+  --color-sheet-2: oklch(0.935 0.022 218);
   --color-ink: oklch(0.17 0.025 236);
   --color-ink-2: oklch(0.35 0.032 232);
   --color-ink-on-dark: oklch(0.955 0.012 218);
   --color-muted: oklch(0.46 0.025 228);
-  --color-muted-on-dark: oklch(0.72 0.026 220);
+  --color-muted-on-dark: oklch(0.75 0.026 220);
   --color-rule: oklch(0.79 0.025 220);
   --color-rule-dark: oklch(0.31 0.035 234);
   --color-accent: oklch(0.49 0.17 234);
@@ -147,6 +147,7 @@
   --sys-section-space: clamp(6rem, 11vw, 10rem);
   --sys-grid-columns: 12;
   --sys-navigation-height: 4rem;
+  --sys-navigation-rail-width: 17.28rem;
 
   --sys-space-0-5: 0.125rem;
   --sys-space-1: 0.25rem;
@@ -173,9 +174,9 @@
   --sys-type-display-leading: 0.82;
   --sys-type-display-tracking: -0.08em;
 
-  --sys-type-section-size: clamp(2.7rem, 5.8vw, 5.6rem);
+  --sys-type-section-size: clamp(2.3rem, 4.8vw, 4.6rem);
   --sys-type-section-weight: 700;
-  --sys-type-section-leading: 1.03;
+  --sys-type-section-leading: 1.1;
   --sys-type-section-tracking: -0.06em;
 
   --sys-type-title-size: clamp(1.75rem, 3vw, 3rem);
@@ -199,7 +200,7 @@
   --sys-type-body-tracking: 0;
 
   --sys-type-ui-size: 0.875rem;
-  --sys-type-ui-weight: 600;
+  --sys-type-ui-weight: 500;
   --sys-type-ui-leading: 1.25rem;
   --sys-type-ui-tracking: 0;
 

@@ -261,7 +261,7 @@ export function ArchiveClient({
                   </h2>
                   <p
                     aria-live="polite"
-                    className="ml-auto font-mono tabular-nums [font-size:var(--sys-type-meta-size)] text-primary"
+                    className="ml-auto tabular-nums [font-size:var(--sys-type-meta-size)] text-primary"
                   >
                     {filteredSessions.length}개
                   </p>
@@ -283,6 +283,7 @@ export function ArchiveClient({
                     <FieldLabel htmlFor="archive-year">진행 연도</FieldLabel>
                     <Select
                       items={yearItems}
+                      modal={false}
                       value={selectedYear}
                       onValueChange={(value) => {
                         if (!value) return;
@@ -311,6 +312,7 @@ export function ArchiveClient({
                     <FieldLabel htmlFor="archive-semester">진행 학기</FieldLabel>
                     <Select
                       items={semesterItems}
+                      modal={false}
                       value={selectedSemester}
                       onValueChange={(value) => {
                         if (!value) return;
@@ -341,6 +343,7 @@ export function ArchiveClient({
                     <FieldLabel htmlFor="archive-study-time">학습 시간</FieldLabel>
                     <Select
                       items={studyTimeItems}
+                      modal={false}
                       value={selectedStudyTime}
                       onValueChange={(value) => {
                         if (!value) return;
@@ -492,7 +495,11 @@ export function ArchiveClient({
                       </DialogContent>
                     </Dialog>
                   ) : (
-                    <Button render={<Link href="/login" />} className="w-full">
+                    <Button
+                      nativeButton={false}
+                      render={<Link href="/login" />}
+                      className="w-full"
+                    >
                       <BookOpen data-icon="inline-start" aria-hidden="true" />
                       로그인 후 세션 개설
                     </Button>
@@ -512,8 +519,8 @@ export function ArchiveClient({
                           : "상세 내용을 작성 중인 초안입니다.";
 
                         const card = (
-                          <article className="grid gap-6 p-5 sm:p-6 xl:grid-cols-[minmax(0,1fr)_minmax(18rem,0.72fr)] xl:gap-8">
-                              <div className="min-w-0 self-center">
+                          <article className="grid gap-6 p-5 sm:p-6 xl:grid-cols-[minmax(0,1fr)_minmax(16rem,0.56fr)] xl:gap-8">
+                              <div className="min-w-0">
                                 <div className="mb-4 flex flex-wrap gap-2">
                                   {session.status === "공개" ? (
                                     <Badge
@@ -550,13 +557,13 @@ export function ArchiveClient({
                                 </p>
                               </div>
 
-                              <div className="min-w-0 rounded-[var(--sys-radius-workbench)] bg-muted p-5 transition-colors duration-[var(--sys-motion-fast)] group-hover:bg-accent sm:p-6">
-                                <dl className="grid grid-cols-[4rem_minmax(0,1fr)] gap-x-3 gap-y-3 [font-size:var(--sys-type-body-size)]">
+                              <div className="flex min-w-0 items-center rounded-[var(--sys-radius-workbench)] bg-muted p-4 transition-colors duration-[var(--sys-motion-fast)] group-hover:bg-accent sm:p-5">
+                                <dl className="grid w-full grid-cols-[3rem_minmax(0,1fr)] items-center gap-x-2 gap-y-4 [font-size:var(--sys-type-body-size)] leading-none">
                                   <dt className="[font-size:var(--sys-type-meta-size)] text-muted-foreground">팀장</dt>
                                   <dd>{session.mentor}</dd>
                                   <dt className="[font-size:var(--sys-type-meta-size)] text-muted-foreground">일정</dt>
                                   <dd>{session.schedule}</dd>
-                                  <dt className="[font-size:var(--sys-type-meta-size)] text-muted-foreground">학습 시간</dt>
+                                  <dt className="[font-size:var(--sys-type-meta-size)] text-muted-foreground">학습</dt>
                                   <dd className="flex min-w-0 items-center gap-3">
                                     <span
                                       role="img"
@@ -758,7 +765,7 @@ export function ArchiveClient({
                               data-surface="sheet"
                               className="h-full border border-border bg-background transition-colors duration-[var(--sys-motion-fast)] group-hover:border-primary"
                             >
-                              <div className="relative aspect-[16/10] overflow-hidden border-b border-border bg-muted">
+                              <div className="relative aspect-[16/10] overflow-hidden border-b border-border bg-[var(--sys-workbench-strong)]">
                                 {activity.images?.[0] ? (
                                   <Image
                                     src={activity.images[0]}
@@ -771,7 +778,7 @@ export function ArchiveClient({
                                         : "lazy"
                                     }
                                     sizes="(max-width: 639px) calc(100vw - 2.5rem), (max-width: 1279px) 50vw, 28vw"
-                                    className="object-cover transition-[opacity,transform] duration-[var(--sys-motion-state)] group-hover:scale-[1.02] group-hover:opacity-90 motion-reduce:transform-none"
+                                    className="object-contain transition-opacity duration-[var(--sys-motion-state)] group-hover:opacity-90"
                                   />
                                 ) : (
                                   <span className="absolute inset-0 flex items-center justify-center text-sm text-muted-foreground">
@@ -814,7 +821,7 @@ export function ArchiveClient({
           <DialogContent
             data-surface="sheet"
             showCloseButton={false}
-            className="gap-0 overflow-y-auto bg-background p-0 text-foreground sm:max-w-3xl"
+            className="gap-0 overflow-y-auto border-0 bg-background p-0 text-foreground sm:max-w-3xl"
           >
             <DialogClose
               render={
@@ -822,7 +829,7 @@ export function ArchiveClient({
                   type="button"
                   variant="secondary"
                   size="icon"
-                  className="absolute right-3 top-3 z-30 border border-foreground/30 bg-background text-foreground shadow-[var(--sys-shadow-raised)] hover:bg-accent"
+                  className="absolute right-3 top-3 z-30 border border-[var(--sys-rule)] bg-[var(--sys-sheet)]! text-[var(--sys-ink)] shadow-[var(--sys-shadow-raised)] hover:bg-[var(--sys-sheet-muted)]!"
                 />
               }
             >
@@ -835,7 +842,7 @@ export function ArchiveClient({
                 key={selectedActivity.id}
                 opts={{ loop: true }}
                 setApi={setCarouselApi}
-                className="border-b border-border bg-muted"
+                className="border-b border-border bg-[var(--sys-workbench-strong)]"
                 aria-label={`${selectedActivity.title} 이미지`}
               >
                 <CarouselContent className="ml-0">
@@ -847,7 +854,7 @@ export function ArchiveClient({
                           alt={`${selectedActivity.title} 이미지 ${index + 1}`}
                           fill
                           sizes="(max-width: 640px) calc(100vw - 2rem), 768px"
-                          className="object-cover"
+                          className="object-contain"
                         />
                         {selectedActivityImages.length > 1 && (
                           <button

@@ -4,6 +4,7 @@ import Image from "next/image"
 import Link from "next/link"
 import { useEffect, useRef, useState } from "react"
 import { ArrowUpRight } from "lucide-react"
+import { useLenis } from "lenis/react"
 
 import { AmbientParticles } from "@/components/ui/ambient-particles"
 import type { NotionProject } from "@/lib/notion"
@@ -19,11 +20,19 @@ export function ProjectsClient({ projects }: { projects: NotionProject[] }) {
   ]
   const [activeYear, setActiveYear] = useState(years[0])
   const galleryRef = useRef<HTMLUListElement>(null)
+  const layoutRef = useRef<HTMLDivElement>(null)
   const railRef = useRef<HTMLElement>(null)
+  const scrollPositionRef = useRef(0)
+  const renderFrameRef = useRef<() => void>(() => undefined)
   const visibleProjects =
     activeYear === years[0]
       ? projects
       : projects.filter((project) => project.year === activeYear)
+
+  useLenis((lenis) => {
+    scrollPositionRef.current = lenis.animatedScroll
+    renderFrameRef.current()
+  })
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
@@ -33,40 +42,13 @@ export function ProjectsClient({ projects }: { projects: NotionProject[] }) {
         "[data-project-card]",
       ) ?? []),
     ]
+    const projectLayout = layoutRef.current
     const projectRail = railRef.current
-    const projectLayout = projectRail?.parentElement
     let frame = 0
-
-    const syncRailMotion = () => {
-      if (!projectRail || !projectLayout || window.innerWidth < 1024) {
-        projectRail?.style.removeProperty("--project-rail-start")
-        projectRail?.style.removeProperty("--project-rail-travel")
-        return
-      }
-
-      const layoutTop =
-        projectLayout.getBoundingClientRect().top + window.scrollY
-      const centeredOffset = Math.max(
-        0,
-        window.innerHeight / 2 - projectRail.offsetHeight / 2 - layoutTop,
-      )
-      const scrollRange = Math.max(
-        0,
-        document.body.offsetHeight - window.innerHeight,
-      )
-
-      projectRail.style.setProperty(
-        "--project-rail-start",
-        `${centeredOffset.toFixed(2)}px`,
-      )
-      projectRail.style.setProperty(
-        "--project-rail-travel",
-        `${(scrollRange * railScrollCompensation).toFixed(2)}px`,
-      )
-    }
 
     const update = () => {
       frame = 0
+      const scrollPosition = scrollPositionRef.current
       const viewportCenter = window.innerHeight / 2
       const galleryWidth = galleryRef.current?.clientWidth ?? window.innerWidth
       const isCompact = window.innerWidth < 1024
@@ -90,25 +72,50 @@ export function ProjectsClient({ projects }: { projects: NotionProject[] }) {
           `${(progress * depth).toFixed(2)}px`,
         )
       })
+
+      if (!projectLayout || !projectRail || window.innerWidth < 1024) {
+        projectRail?.style.removeProperty("--project-rail-offset")
+        return
+      }
+
+      const layoutTop =
+        projectLayout.getBoundingClientRect().top + scrollPosition
+      const centeredOffset = Math.max(
+        0,
+        viewportCenter - projectRail.offsetHeight / 2 - layoutTop,
+      )
+      const availableTravel = Math.max(
+        0,
+        projectLayout.offsetHeight - projectRail.offsetHeight - centeredOffset,
+      )
+      const compensatedTravel = Math.min(
+        scrollPosition * railScrollCompensation,
+        availableTravel,
+      )
+
+      projectRail.style.setProperty(
+        "--project-rail-offset",
+        `${(centeredOffset + compensatedTravel).toFixed(2)}px`,
+      )
     }
 
     const schedule = () => {
       if (!frame) frame = window.requestAnimationFrame(update)
     }
 
-    const handleResize = () => {
-      syncRailMotion()
-      schedule()
-    }
-
-    syncRailMotion()
+    scrollPositionRef.current = window.scrollY
+    renderFrameRef.current = update
+    const resizeObserver = new ResizeObserver(schedule)
+    if (projectLayout) resizeObserver.observe(projectLayout)
+    if (projectRail) resizeObserver.observe(projectRail)
     update()
-    window.addEventListener("scroll", schedule, { passive: true })
-    window.addEventListener("resize", handleResize)
+    window.addEventListener("resize", schedule)
 
     return () => {
-      window.removeEventListener("scroll", schedule)
-      window.removeEventListener("resize", handleResize)
+      window.removeEventListener("resize", schedule)
+      resizeObserver.disconnect()
+      renderFrameRef.current = () => undefined
+      projectRail?.style.removeProperty("--project-rail-offset")
       if (frame) window.cancelAnimationFrame(frame)
     }
   }, [activeYear])
@@ -120,16 +127,20 @@ export function ProjectsClient({ projects }: { projects: NotionProject[] }) {
     >
       <div
         id="project-list"
-        className={`${styles.projectBackdrop} mx-auto w-full max-w-[var(--sys-container-max)] px-[var(--sys-gutter)] py-[clamp(4rem,8vw,7rem)]`}
+        className={`${styles.projectBackdrop} mx-auto w-full max-w-[var(--sys-container-max)] px-[var(--sys-gutter)] pt-[clamp(3.5rem,6vw,5.5rem)] pb-[clamp(10rem,11vw,12rem)]`}
       >
         <div className={styles.projectParticleBoundary} aria-hidden="true">
           <AmbientParticles
             className={styles.projectParticles}
             canvasClassName={styles.projectParticlesCanvas}
+            density={0.7}
           />
         </div>
 
-        <div className={`${styles.projectLayout} ${styles.projectContent}`}>
+        <div
+          ref={layoutRef}
+          className={`${styles.projectLayout} ${styles.projectContent}`}
+        >
           <aside ref={railRef} className={styles.projectRail}>
             <h1 className="text-balance [font-family:var(--font-display)] [font-size:clamp(1.75rem,2.25vw,2.25rem)] [font-weight:var(--sys-type-title-weight)] [letter-spacing:var(--sys-type-title-tracking)] [line-height:var(--sys-type-title-leading)]">
               함께 고민하고 완성한 <span className="text-primary">프로젝트</span>를
@@ -182,15 +193,22 @@ export function ProjectsClient({ projects }: { projects: NotionProject[] }) {
                     aria-label={`${project.title} 프로젝트 상세 보기`}
                     className="group block min-w-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
                   >
-                    <figure className="relative overflow-hidden bg-card">
+                    <figure
+                      className={
+                        project.image
+                          ? styles.projectMedia
+                          : styles.projectMediaFallback
+                      }
+                    >
                       {project.image ? (
                         <Image
                           src={project.image}
                           alt={`${project.title} 프로젝트 화면`}
-                          fill
+                          width={1600}
+                          height={900}
                           priority={activeYear === years[0] && projectIndex < 3}
                           sizes="(max-width: 767px) calc(100vw - 2.5rem), (max-width: 1023px) 50vw, 25vw"
-                          className="object-cover transition-transform duration-[var(--sys-motion-layout)] ease-[var(--sys-ease-standard)] group-hover:scale-[1.01] motion-reduce:transform-none"
+                          className={styles.projectMediaImage}
                         />
                       ) : (
                         <div

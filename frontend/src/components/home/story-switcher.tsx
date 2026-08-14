@@ -91,9 +91,6 @@ export function StorySwitcher({ stories }: { stories: readonly StorySwitcherItem
               data-active={activeIndex === index}
             />
           ) : null)}
-          <span className={homeStyles.imageCounter}>
-            {String(activeIndex + 1).padStart(2, "0")} / {String(stories.length).padStart(2, "0")}
-          </span>
         </div>
         <div className={homeStyles.storyCopy} key={activeStory.title}>
           <h3>{activeStory.title}</h3>

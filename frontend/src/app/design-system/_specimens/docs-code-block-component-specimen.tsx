@@ -17,7 +17,7 @@ export function DocsCodeBlockComponentSpecimen() {
         </header>
         <div className="ds-showcase-frame">
           <div className="ds-showcase-preview" data-surface="workbench">
-            <DocsCodeBlock filename="project.ts" code={exampleCode} className="w-full max-w-3xl" />
+            <DocsCodeBlock language="typescript" code={exampleCode} className="w-full max-w-3xl" />
           </div>
           <details className="ds-showcase-disclosure" data-surface="stage">
             <summary>
@@ -27,8 +27,8 @@ export function DocsCodeBlockComponentSpecimen() {
             </summary>
             <div className="ds-showcase-code">
               <DocsCodeBlock
-                filename="usage.tsx"
-                code={'import { DocsCodeBlock } from "@/components/ui/docs-code-block"\n\n<DocsCodeBlock filename="project.ts" code={code} />'}
+                language="tsx"
+                code={'import { DocsCodeBlock } from "@/components/ui/docs-code-block"\n\n<DocsCodeBlock language="typescript" code={code} />'}
               />
             </div>
           </details>

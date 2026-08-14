@@ -19,4 +19,10 @@ assert.equal(table.type, "table");
 assert.deepEqual(table.type === "table" ? table.headers : [], ["주차", "주제", "내용"]);
 assert.equal(normalizeNotionMarkdown("## 제목\n\n본문"), "## 제목\n\n본문");
 
+const paragraphs = parseMarkdownBlocks("첫 번째 노션 문단\n두 번째 노션 문단");
+assert.deepEqual(paragraphs, [
+  { type: "paragraph", text: "첫 번째 노션 문단" },
+  { type: "paragraph", text: "두 번째 노션 문단" },
+]);
+
 console.log("Markdown renderer checks passed.");

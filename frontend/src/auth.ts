@@ -10,7 +10,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
     error: "/login",
   },
   callbacks: {
-    async signIn({ account, profile }) {
+    async signIn({ account, profile, user }) {
       if (account?.provider !== "google") return false;
 
       const email = profile?.email?.trim().toLowerCase();
@@ -18,7 +18,10 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
 
       try {
         const member = await getMemberByEmail(email);
-        return Boolean(member?.isActive);
+        if (!member?.isActive) return false;
+
+        user.name = member.name;
+        return true;
       } catch {
         return false;
       }

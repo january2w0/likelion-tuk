@@ -7,10 +7,8 @@ import { Button } from "@/components/ui/button"
 
 export function DocsCodeCopyButton({
   code,
-  filename,
 }: {
   code: string
-  filename: string
 }) {
   const [copyState, setCopyState] = useState<"idle" | "copied" | "error">("idle")
   const resetTimerRef = useRef<number | null>(null)
@@ -52,7 +50,7 @@ export function DocsCodeCopyButton({
       size="sm"
       className="min-h-11 sm:min-h-8"
       onClick={copy}
-      aria-label={`${filename} 코드 ${copyLabel}`}
+      aria-label={`코드 ${copyLabel}`}
     >
       {copyState === "copied"
         ? <Check data-icon="inline-start" aria-hidden="true" />

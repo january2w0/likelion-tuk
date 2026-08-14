@@ -15,7 +15,7 @@
 
 .shell {
   display: grid;
-  grid-template-columns: 16rem minmax(0, 1fr) 15.5rem;
+  grid-template-columns: var(--sys-navigation-rail-width) minmax(0, 1fr) 15.5rem;
   align-items: start;
   width: 100%;
   min-height: calc(100vh - var(--sys-navigation-height));
@@ -74,7 +74,7 @@
   width: min(100%, 58rem);
   min-height: calc(100vh - 4rem);
   margin: 0 auto;
-  padding: 3rem clamp(1.25rem, 3vw, 3rem) 6rem;
+  padding: 3rem clamp(1.75rem, 3.75vw, 3.75rem) 6rem;
 }
 
 .breadcrumb {
@@ -314,105 +314,9 @@
 }
 
 .prose {
-  color: var(--docs-muted);
-  font-size: 0.9rem;
-  line-height: 1.85;
-}
-
-.prose section + section {
-  margin-top: 3.7rem;
-}
-
-.prose section {
-  scroll-margin-top: 6.5rem;
-}
-
-.prose h2 {
-  margin: 2.5rem 0 1rem;
-  color: var(--docs-text);
-  font-size: 1.45rem;
-  font-weight: 620;
-  letter-spacing: -0.035em;
-  line-height: var(--sys-type-heading-leading);
-  text-wrap: balance;
-}
-
-.prose h3 {
-  margin: 1.75rem 0 0.65rem;
-  color: var(--docs-text);
-  font-size: 0.98rem;
-  font-weight: 600;
-  line-height: var(--sys-type-heading-leading);
-  text-wrap: balance;
-}
-
-.prose h4 {
-  margin: 1.35rem 0 0.45rem;
-  color: var(--docs-text);
-  font-size: 0.84rem;
-  font-weight: 650;
-  letter-spacing: -0.01em;
-}
-
-.prose a {
-  color: var(--docs-text);
-  text-decoration: underline;
-  text-decoration-color: color-mix(in oklab, var(--docs-accent) 45%, transparent);
-  text-underline-offset: 0.22em;
-}
-
-.prose a:hover { text-decoration-color: var(--docs-accent); }
-
-.prose em { color: var(--docs-text); }
-.prose del { color: var(--docs-muted); }
-
-.prose p {
-  text-wrap: pretty;
-}
-
-.prose p + p,
-.prose p + ul,
-.prose p + ol {
-  margin-top: 0.9rem;
-}
-
-.prose strong {
-  color: var(--docs-text);
-  font-weight: 620;
-}
-
-.prose :not(pre) > code {
-  padding: 0.12rem 0.32rem;
-  border: 1px solid var(--docs-line);
-  border-radius: 0.22rem;
-  color: var(--docs-accent);
-  background: color-mix(in oklab, var(--docs-accent) 4.5%, transparent);
-  font-family: var(--font-mono);
-  font-size: 0.78em;
-}
-
-.prose ul,
-.prose ol {
-  display: grid;
-  gap: 0.55rem;
-  padding-left: 1.25rem;
-}
-
-.prose ul { list-style: square; }
-.prose ol { list-style: decimal; }
-
-.prose li::marker {
-  color: var(--docs-accent);
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-}
-
-.prose blockquote {
-  margin: 2rem 0;
-  padding: 1.25rem 1.35rem;
-  border-left: 2px solid var(--docs-accent);
-  color: var(--docs-text);
-  background: color-mix(in oklab, var(--docs-accent) 3.5%, transparent);
+  --wiki-sheet-subtle: var(--docs-muted);
+  --wiki-sheet-ink: var(--docs-text);
+  --wiki-accent-strong: var(--docs-accent);
 }
 
 .callout {
@@ -498,39 +402,20 @@
 }
 
 .prevNext {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   gap: 0.75rem;
   margin-top: 4rem;
 }
 
 .pageNavButton {
-  min-height: 5.2rem;
-  padding: 1rem;
-  border: 1px solid var(--docs-line);
+  width: auto;
+  max-width: 100%;
   color: var(--docs-muted);
-  text-align: left;
-  background: rgba(255, 255, 255, 0.012);
-  transition: border-color 180ms ease, background-color 180ms ease, transform 180ms ease;
 }
 
-.pageNavButton:hover {
-  border-color: color-mix(in oklab, var(--docs-accent) 30%, transparent);
-  background: color-mix(in oklab, var(--docs-accent) 3%, transparent);
-  transform: translateY(-1px);
-}
-
-.pageNavButton:last-child { text-align: right; }
-
-.pageNavButton span {
-  display: block;
-  margin-bottom: 0.45rem;
-  color: var(--docs-muted);
-  font-family: var(--font-mono);
-  font-size: 0.58rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
+.pageNavButton:last-child { margin-left: auto; }
 
 .mobileMenuButton { display: none; }
 
@@ -575,9 +460,12 @@
 }
 
 @media (max-width: 560px) {
-  .trackGrid,
-  .prevNext { grid-template-columns: 1fr; }
-  .pageNavButton:last-child { text-align: left; }
+  .trackGrid { grid-template-columns: 1fr; }
+  .prevNext {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .pageNavButton:last-child { align-self: flex-end; }
   .headerActions { align-items: stretch; }
   .primaryAction { justify-content: center; }
 }

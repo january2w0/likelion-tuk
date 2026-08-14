@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { unstable_rethrow } from "next/navigation";
 import { MemberDirectory } from "@/components/wiki/member-directory";
 import { getCachedMembers } from "@/lib/notion-cache";
 import styles from "@/components/wiki/member-directory.module.css";
@@ -37,7 +38,8 @@ async function loadMembers() {
       members: await getCachedMembers(),
       isUnavailable: false,
     };
-  } catch {
+  } catch (error) {
+    unstable_rethrow(error);
     return {
       members: [],
       isUnavailable: true,

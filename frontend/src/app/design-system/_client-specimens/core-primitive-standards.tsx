@@ -307,7 +307,7 @@ function SpecimenCodeDisclosure({
         <span className={styles.specimenCodeLabelOpen}>코드 닫기</span>
       </summary>
       <div className={styles.specimenDisclosureContent}>
-        <DocsCodeBlock filename={filename} code={code} />
+        <DocsCodeBlock language={filename.split(".").pop() ?? "plain text"} code={code} />
       </div>
     </details>
   );

@@ -26,21 +26,21 @@ export function Footer() {
       className="border-t border-border bg-background text-foreground"
       style={usesLightTheme ? lightFooterTheme : undefined}
     >
-      <div className="container mx-auto px-4 py-10">
+      <div className="mx-auto w-full max-w-[var(--sys-container-max)] px-[var(--sys-gutter)] pb-10 pt-9">
         <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
           <div>
             <Link
               href="/"
-              className="inline-flex items-center gap-3 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+              className="inline-flex items-center gap-2 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
             >
               <Image
                 src="/likelion_logo1.png"
                 alt="멋쟁이사자처럼 로고"
-                width={28}
-                height={28}
-                className="inline-block object-contain size-6 sm:size-7"
+                width={32}
+                height={32}
+                className="inline-block size-7 object-contain sm:size-8"
               />
-              <span className="text-xl font-semibold tracking-tight">
+              <span className="text-[22px] font-semibold tracking-tight">
                 LIKELION{" "}
                 <span className="font-normal text-muted-foreground">TUK</span>
               </span>
@@ -55,10 +55,12 @@ export function Footer() {
             aria-label="푸터 이동"
           >
             <Link
-              href="/projects"
+              href="https://occipital-show-f17.notion.site/3bbf6a73e1d280638a47f59111f62014?pvs=105"
+              target="_blank"
+              rel="noopener noreferrer"
               className="whitespace-nowrap text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary active:text-secondary"
             >
-              카카오톡
+              문의하기
             </Link>
             <a
               href="https://instagram.com/likelion_tuk"
