@@ -569,6 +569,7 @@
   line-height: 1.85;
 }
 
+.wikiContent h1,
 .wikiContent h2,
 .wikiContent h3,
 .wikiContent h4 {
@@ -578,6 +579,7 @@
   overflow-wrap: anywhere;
 }
 
+.wikiContent h1,
 .wikiContent h2 {
   margin: var(--space-2xl) 0 var(--space-lg);
   padding-top: var(--space-md);
@@ -588,6 +590,11 @@
   line-height: 1.1;
 }
 
+.wikiContent h1 {
+  font-size: clamp(var(--text-2xl), 4vw, var(--text-3xl));
+}
+
+.wikiContent h1:first-child,
 .wikiContent h2:first-child {
   margin-top: 0;
 }
@@ -610,6 +617,167 @@
   font-size: var(--sys-type-body-size);
 }
 
+.richTextEditor {
+  border: var(--rule-hair) solid var(--wiki-sheet-rule, var(--border));
+  background: transparent;
+  color: var(--wiki-sheet-ink, var(--foreground));
+  transition:
+    border-color var(--dur-short) var(--ease-out),
+    box-shadow var(--dur-short) var(--ease-out);
+}
+
+.richTextEditor:focus-within {
+  border-color: var(--wiki-accent-strong, var(--primary));
+  box-shadow: 0 0 0 2px color-mix(in oklab, var(--wiki-accent-strong, var(--primary)) 18%, transparent);
+}
+
+.richTextToolbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2xs);
+  min-height: 2.5rem;
+  padding: var(--space-2xs);
+  border-bottom: var(--rule-hair) solid var(--wiki-sheet-rule, var(--border));
+}
+
+.richTextToolbarDivider {
+  width: var(--rule-hair);
+  height: 1.25rem;
+  margin-inline: var(--space-2xs);
+  background: var(--wiki-sheet-rule, var(--border));
+}
+
+.richTextBlockSelectContent {
+  --popover: var(--sys-sheet);
+  --popover-foreground: var(--sys-ink);
+  --accent: var(--sys-sheet-muted);
+  --accent-foreground: var(--sys-ink);
+  --border: var(--sys-rule);
+  --muted-foreground: var(--sys-ink-muted);
+
+  box-shadow: none;
+}
+
+.richTextEditor > div:last-child {
+  cursor: text;
+}
+
+.richTextContent {
+  min-height: 25rem;
+  padding: var(--space-lg);
+  outline: none;
+  cursor: text;
+}
+
+.richTextContent p.is-editor-empty:first-child::before {
+  float: left;
+  height: 0;
+  color: var(--wiki-sheet-subtle, var(--muted-foreground));
+  content: attr(data-placeholder);
+  pointer-events: none;
+}
+
+.richTextContent :global(.tableWrapper) {
+  max-width: 100%;
+  margin: 1em 0;
+  overflow-x: auto;
+}
+
+.richTextContent table {
+  width: fit-content;
+  min-width: min(100%, 32rem);
+  border: var(--rule-hair) solid var(--docs-line, var(--wiki-sheet-rule, var(--border)));
+  border-collapse: collapse;
+  table-layout: auto;
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
+.richTextContent th,
+.richTextContent td {
+  position: relative;
+  min-width: 5rem;
+  height: 2.25rem;
+  padding: 0.5rem 0.75rem;
+  border-right: var(--rule-hair) solid var(--docs-line, var(--wiki-sheet-rule, var(--border)));
+  border-bottom: var(--rule-hair) solid var(--docs-line, var(--wiki-sheet-rule, var(--border)));
+  vertical-align: top;
+}
+
+.richTextContent th > p,
+.richTextContent td > p {
+  margin: 0;
+}
+
+.richTextContent th {
+  background: var(--docs-panel, var(--wiki-sheet-muted, var(--muted)));
+  color: var(--docs-text, var(--wiki-sheet-ink, var(--foreground)));
+  font-weight: 650;
+}
+
+.richTextContent ul:not([data-type="taskList"]),
+.richTextContent ol {
+  margin: 1em 0;
+  padding-left: 1.5rem;
+}
+
+.richTextContent ul:not([data-type="taskList"]) {
+  list-style: disc;
+}
+
+.richTextContent ol {
+  list-style: decimal;
+}
+
+.richTextContent ul:not([data-type="taskList"]) li > p,
+.richTextContent ol li > p {
+  margin: 0;
+}
+
+.richTextContent tr:last-child td { border-bottom: 0; }
+.richTextContent th:last-child,
+.richTextContent td:last-child { border-right: 0; }
+
+.richTextContent :global(.selectedCell)::after {
+  position: absolute;
+  inset: 0;
+  background: color-mix(in oklab, var(--wiki-accent-strong, var(--primary)) 10%, transparent);
+  content: "";
+  pointer-events: none;
+}
+
+.richTextContent ul[data-type="taskList"] {
+  padding: 0;
+  list-style: none;
+}
+
+.richTextContent ul[data-type="taskList"] li {
+  display: flex;
+  gap: var(--space-sm);
+}
+
+.richTextContent ul[data-type="taskList"] li > label {
+  flex: 0 0 auto;
+}
+
+.richTextContent ul[data-type="taskList"] input[type="checkbox"] {
+  color-scheme: light;
+  accent-color: var(--wiki-accent-strong, var(--primary));
+}
+
+.richTextContent ul[data-type="taskList"] li > div {
+  min-width: 0;
+  flex: 1;
+}
+
+.editorWithHeader .editorToolbar {
+  min-height: 0;
+  margin-top: 0;
+  padding-block: 0;
+}
+
+.compactContent h1,
 .compactContent h2 {
   margin: 1.6em 0 0.75em;
   padding-top: 0;
@@ -620,6 +788,11 @@
   line-height: var(--sys-type-heading-leading);
 }
 
+.compactContent h1 {
+  font-size: 1.75rem;
+}
+
+.compactContent h1:first-child,
 .compactContent h2:first-child {
   margin-top: 0;
 }
@@ -673,6 +846,7 @@
 
 .markdownTableWrap th,
 .markdownTableWrap td {
+  height: 2.25rem;
   min-width: 5rem;
   max-width: 28rem;
   padding: 0.5rem 0.75rem;

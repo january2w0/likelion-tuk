@@ -584,18 +584,20 @@ export async function createSessionDraft({
   cycle,
   semester,
   mentorId,
-  tag,
+  tags,
   schedule,
   studyTime,
+  capacity,
   markdown,
 }: {
   title: string;
   cycle: string;
   semester: string;
   mentorId: string;
-  tag: string;
+  tags: string[];
   schedule: string;
   studyTime: string;
+  capacity: number;
   markdown: string;
 }): Promise<string> {
   const dataSourceId = await getDataSourceId(
@@ -614,12 +616,16 @@ export async function createSessionDraft({
       "운영 회차": { type: "select", select: { name: cycle } },
       학기: { type: "select", select: { name: semester } },
       팀장: { type: "relation", relation: [{ id: mentorId }] },
-      태그: { type: "multi_select", multi_select: [{ name: tag }] },
+      태그: {
+        type: "multi_select",
+        multi_select: tags.map((name) => ({ name })),
+      },
       일정: {
         type: "rich_text",
         rich_text: [{ type: "text", text: { content: schedule } }],
       },
       "학습 시간": { type: "select", select: { name: studyTime } },
+      정원: { type: "number", number: capacity },
       상태: { type: "status", status: { name: "초안" } },
     },
   });

@@ -36,6 +36,8 @@ import {
   Field,
   FieldGroup,
   FieldLabel,
+  FieldLegend,
+  FieldSet,
 } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import {
@@ -54,6 +56,8 @@ import {
 } from "@/components/ui/select";
 import { SearchField } from "@/components/ui/search-field";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { CapacityStepper } from "@/components/capacity-stepper";
+import { TagMultiCombobox } from "@/components/tag-multi-combobox";
 import { cn } from "@/lib/utils";
 import type { NotionActivity, NotionSession } from "@/lib/notion";
 import { createSessionDraft } from "./actions";
@@ -77,6 +81,18 @@ const sessionStudyTimeOptions = studyTimeOptions.slice(1);
 const sessionStudyTimeItems = Object.fromEntries(
   sessionStudyTimeOptions.map((value) => [value, value]),
 );
+const weekdayOptions = [
+  "월요일",
+  "화요일",
+  "수요일",
+  "목요일",
+  "금요일",
+  "토요일",
+  "일요일",
+];
+const weekdayItems = Object.fromEntries(
+  weekdayOptions.map((value) => [value, value]),
+);
 const SESSION_PAGE_SIZE = 6;
 
 export function ArchiveClient({
@@ -96,6 +112,7 @@ export function ArchiveClient({
   const [selectedYear, setSelectedYear] = useState("전체");
   const [selectedSemester, setSelectedSemester] = useState("전체");
   const [selectedStudyTime, setSelectedStudyTime] = useState("전체");
+  const [selectedCreateTags, setSelectedCreateTags] = useState<string[]>([]);
   const [sessionPage, setSessionPage] = useState(1);
   const [selectedSemesterFilter, setSelectedSemesterFilter] = useState(initialActivities[0]?.yearSemester ?? "");
   const [selectedActivity, setSelectedActivity] = useState<NotionActivity | null>(null);
@@ -128,7 +145,6 @@ export function ArchiveClient({
   const tagOptions = [...new Set(sourceSessions.flatMap((session) => session.tags))].sort((a, b) =>
     a.localeCompare(b, "ko"),
   );
-  const tagItems = Object.fromEntries(tagOptions.map((tag) => [tag, tag]));
   const semestersWithActivities = [...new Set(sourceActivities.map((activity) => activity.yearSemester))]
     .sort((a, b) => b.localeCompare(a));
   const filteredSessions = sourceSessions.filter((session) => {
@@ -294,7 +310,6 @@ export function ArchiveClient({
                       <SelectTrigger
                         id="archive-year"
                         className="w-full"
-                        style={{ backgroundColor: "var(--muted)" }}
                       >
                         <SelectValue />
                       </SelectTrigger>
@@ -323,7 +338,6 @@ export function ArchiveClient({
                       <SelectTrigger
                         id="archive-semester"
                         className="w-full"
-                        style={{ backgroundColor: "var(--muted)" }}
                       >
                         <SelectValue />
                       </SelectTrigger>
@@ -354,7 +368,6 @@ export function ArchiveClient({
                       <SelectTrigger
                         id="archive-study-time"
                         className="w-full"
-                        style={{ backgroundColor: "var(--muted)" }}
                       >
                         <SelectValue />
                       </SelectTrigger>
@@ -379,7 +392,7 @@ export function ArchiveClient({
                         <BookOpen data-icon="inline-start" aria-hidden="true" />
                         세션 개설
                       </DialogTrigger>
-                      <DialogContent data-surface="sheet" className="sm:max-w-lg">
+                      <DialogContent data-surface="sheet" className="p-4 sm:max-w-lg sm:p-6">
                         <DialogHeader>
                           <DialogTitle>세션 초안 만들기</DialogTitle>
                           <DialogDescription>
@@ -400,40 +413,92 @@ export function ArchiveClient({
                               />
                             </Field>
 
-                            <Field>
-                              <FieldLabel htmlFor="create-session-cycle">운영 기수</FieldLabel>
-                              <Select
-                                name="cycleSemester"
-                                defaultValue={cycleSemesterOptions[0]?.value}
-                                items={cycleSemesterItems}
-                                required
-                              >
-                                <SelectTrigger id="create-session-cycle" className="w-full">
-                                  <SelectValue placeholder="운영 기수 선택" />
-                                </SelectTrigger>
-                                <SelectContent data-surface="sheet" align="start">
-                                  <SelectGroup>
-                                    {cycleSemesterOptions.map((option) => (
-                                      <SelectItem key={option.value} value={option.value}>
-                                        {option.label}
-                                      </SelectItem>
-                                    ))}
-                                  </SelectGroup>
-                                </SelectContent>
-                              </Select>
-                            </Field>
-
                             <FieldGroup className="grid gap-4 sm:grid-cols-2">
                               <Field>
-                                <FieldLabel htmlFor="create-session-schedule">세션 일정</FieldLabel>
-                                <Input
-                                  id="create-session-schedule"
-                                  name="schedule"
-                                  placeholder="예: 수요일 19:00 - 20:30"
-                                  maxLength={100}
+                                <FieldLabel htmlFor="create-session-cycle">운영 기수</FieldLabel>
+                                <Select
+                                  name="cycleSemester"
+                                  defaultValue={cycleSemesterOptions[0]?.value}
+                                  items={cycleSemesterItems}
                                   required
-                                />
+                                >
+                                  <SelectTrigger id="create-session-cycle" className="w-full">
+                                    <SelectValue placeholder="운영 기수 선택" />
+                                  </SelectTrigger>
+                                  <SelectContent data-surface="sheet" align="start">
+                                    <SelectGroup>
+                                      {cycleSemesterOptions.map((option) => (
+                                        <SelectItem key={option.value} value={option.value}>
+                                          {option.label}
+                                        </SelectItem>
+                                      ))}
+                                    </SelectGroup>
+                                  </SelectContent>
+                                </Select>
                               </Field>
+
+                              <Field>
+                                <FieldLabel htmlFor="create-session-mentor">담당 멘토</FieldLabel>
+                                <Input id="create-session-mentor" value={currentMember.name} disabled />
+                              </Field>
+                            </FieldGroup>
+
+                            <FieldSet className="gap-3">
+                              <FieldLegend variant="label" className="mb-2">세션 일정</FieldLegend>
+                              <FieldGroup className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-x-1 gap-y-2 sm:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)_auto_minmax(0,1fr)] sm:gap-x-2">
+                                <Field className="col-span-3 gap-1.5 sm:col-span-1">
+                                  <FieldLabel htmlFor="create-session-schedule-day" className="sr-only">
+                                    요일
+                                  </FieldLabel>
+                                  <Select
+                                    name="scheduleDay"
+                                    defaultValue={weekdayOptions[0]}
+                                    items={weekdayItems}
+                                    required
+                                  >
+                                    <SelectTrigger id="create-session-schedule-day" className="w-full">
+                                      <SelectValue placeholder="요일" />
+                                    </SelectTrigger>
+                                    <SelectContent data-surface="sheet" align="start">
+                                      <SelectGroup>
+                                        {weekdayOptions.map((option) => (
+                                          <SelectItem key={option} value={option}>{option}</SelectItem>
+                                        ))}
+                                      </SelectGroup>
+                                    </SelectContent>
+                                  </Select>
+                                </Field>
+                                <Field className="gap-1.5">
+                                  <FieldLabel htmlFor="create-session-start-time" className="sr-only">
+                                    시작 시간
+                                  </FieldLabel>
+                                  <Input
+                                    id="create-session-start-time"
+                                    name="scheduleStartTime"
+                                    type="time"
+                                    className="min-w-0 [&::-webkit-calendar-picker-indicator]:cursor-pointer [&::-webkit-calendar-picker-indicator]:brightness-0"
+                                    required
+                                  />
+                                </Field>
+                                <span aria-hidden="true" className="text-center text-muted-foreground">
+                                  –
+                                </span>
+                                <Field className="gap-1.5">
+                                  <FieldLabel htmlFor="create-session-end-time" className="sr-only">
+                                    종료 시간
+                                  </FieldLabel>
+                                  <Input
+                                    id="create-session-end-time"
+                                    name="scheduleEndTime"
+                                    type="time"
+                                    className="min-w-0 [&::-webkit-calendar-picker-indicator]:cursor-pointer [&::-webkit-calendar-picker-indicator]:brightness-0"
+                                    required
+                                  />
+                                </Field>
+                              </FieldGroup>
+                            </FieldSet>
+
+                            <FieldGroup className="grid gap-4 sm:grid-cols-2">
                               <Field>
                                 <FieldLabel htmlFor="create-session-study-time">학습 시간</FieldLabel>
                                 <Select
@@ -454,29 +519,24 @@ export function ArchiveClient({
                                   </SelectContent>
                                 </Select>
                               </Field>
+                              <Field>
+                                <FieldLabel htmlFor="create-session-capacity">정원</FieldLabel>
+                                <CapacityStepper
+                                  id="create-session-capacity"
+                                  name="capacity"
+                                />
+                              </Field>
                             </FieldGroup>
 
-                            <FieldGroup className="grid gap-4 sm:grid-cols-2">
-                              <Field>
-                                <FieldLabel htmlFor="create-session-mentor">담당 멘토</FieldLabel>
-                                <Input id="create-session-mentor" value={currentMember.name} disabled />
-                              </Field>
-                              <Field>
-                                <FieldLabel htmlFor="create-session-tag">분야</FieldLabel>
-                                <Select name="tag" items={tagItems} required>
-                                  <SelectTrigger id="create-session-tag" className="w-full">
-                                    <SelectValue placeholder="분야 선택" />
-                                  </SelectTrigger>
-                                  <SelectContent data-surface="sheet" align="start">
-                                    <SelectGroup>
-                                      {tagOptions.map((tag) => (
-                                        <SelectItem key={tag} value={tag}>{tag}</SelectItem>
-                                      ))}
-                                    </SelectGroup>
-                                  </SelectContent>
-                                </Select>
-                              </Field>
-                            </FieldGroup>
+                            <Field>
+                              <FieldLabel htmlFor="create-session-tags">분야</FieldLabel>
+                              <TagMultiCombobox
+                                id="create-session-tags"
+                                options={tagOptions}
+                                value={selectedCreateTags}
+                                onValueChange={setSelectedCreateTags}
+                              />
+                            </Field>
                           </FieldGroup>
 
                           {createState.error ? (
@@ -487,7 +547,15 @@ export function ArchiveClient({
                             <DialogClose render={<Button type="button" variant="secondary" />}>
                               취소
                             </DialogClose>
-                            <Button type="submit" disabled={isCreating || !cycleSemesterOptions.length || !tagOptions.length}>
+                            <Button
+                              type="submit"
+                              disabled={
+                                isCreating
+                                || !cycleSemesterOptions.length
+                                || !tagOptions.length
+                                || !selectedCreateTags.length
+                              }
+                            >
                               {isCreating ? "만드는 중..." : "초안 만들기"}
                             </Button>
                           </DialogFooter>

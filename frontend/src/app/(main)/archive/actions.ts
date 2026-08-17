@@ -16,6 +16,17 @@ const STUDY_TIME_OPTIONS = [
   "주 4시간 이상",
 ] as const;
 
+const WEEKDAY_OPTIONS = [
+  "월요일",
+  "화요일",
+  "수요일",
+  "목요일",
+  "금요일",
+  "토요일",
+  "일요일",
+] as const;
+const TIME_PATTERN = /^(?:[01]\d|2[0-3]):[0-5]\d$/;
+
 const SESSION_TEMPLATE = `## 세션 소개
 
 세션의 목표와 다루는 내용을 작성해 주세요.
@@ -47,9 +58,16 @@ export async function createSessionDraft(
 
   const title = String(formData.get("title") ?? "").trim();
   const cycleSemester = String(formData.get("cycleSemester") ?? "").trim();
-  const tag = String(formData.get("tag") ?? "").trim();
-  const schedule = String(formData.get("schedule") ?? "").trim();
+  const tags = formData
+    .getAll("tags")
+    .map(String)
+    .map((tag) => tag.trim())
+    .filter(Boolean);
+  const scheduleDay = String(formData.get("scheduleDay") ?? "").trim();
+  const scheduleStartTime = String(formData.get("scheduleStartTime") ?? "").trim();
+  const scheduleEndTime = String(formData.get("scheduleEndTime") ?? "").trim();
   const studyTime = String(formData.get("studyTime") ?? "").trim();
+  const capacity = Number(formData.get("capacity"));
   const separatorIndex = cycleSemester.lastIndexOf("|");
   const cycle = cycleSemester.slice(0, separatorIndex).trim();
   const semester = cycleSemester.slice(separatorIndex + 1).trim();
@@ -59,13 +77,23 @@ export async function createSessionDraft(
     || title.length > 100
     || !cycle
     || !["1학기", "2학기"].includes(semester)
-    || !tag
-    || !schedule
-    || schedule.length > 100
+    || !tags.length
+    || !WEEKDAY_OPTIONS.includes(scheduleDay as (typeof WEEKDAY_OPTIONS)[number])
+    || !TIME_PATTERN.test(scheduleStartTime)
+    || !TIME_PATTERN.test(scheduleEndTime)
+    || !Number.isInteger(capacity)
+    || capacity < 1
+    || capacity > 100
     || !STUDY_TIME_OPTIONS.includes(studyTime as (typeof STUDY_TIME_OPTIONS)[number])
   ) {
     return { error: "입력한 세션 정보를 확인해 주세요." };
   }
+
+  if (scheduleStartTime >= scheduleEndTime) {
+    return { error: "종료 시간은 시작 시간보다 늦어야 합니다." };
+  }
+
+  const schedule = `${scheduleDay} ${scheduleStartTime} - ${scheduleEndTime}`;
 
   let pageId: string;
   try {
@@ -74,9 +102,10 @@ export async function createSessionDraft(
       cycle,
       semester,
       mentorId: member.notionPageId,
-      tag,
+      tags,
       schedule,
       studyTime,
+      capacity,
       markdown: SESSION_TEMPLATE,
     });
   } catch (error) {

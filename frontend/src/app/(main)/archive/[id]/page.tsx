@@ -13,6 +13,7 @@ import {
 import { auth } from "@/auth";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { SessionSidebarEditor } from "@/components/session-sidebar-editor";
 import {
   Empty,
   EmptyDescription,
@@ -22,19 +23,9 @@ import {
 } from "@/components/ui/empty";
 import {
   Field,
-  FieldDescription,
   FieldGroup,
   FieldLabel,
 } from "@/components/ui/field";
-import { Input } from "@/components/ui/input";
-import {
-  Select,
-  SelectContent,
-  SelectGroup,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
 import { Separator } from "@/components/ui/separator";
 import { StatusBadge, type StatusTone } from "@/components/ui/status-badge";
 import { TextLink } from "@/components/ui/text-link";
@@ -59,9 +50,17 @@ const studyTimeOptions = [
   "주 3~4시간",
   "주 4시간 이상",
 ];
-const studyTimeItems = Object.fromEntries(
-  studyTimeOptions.map((value) => [value, value]),
-);
+const weekdayOptions = [
+  "월요일",
+  "화요일",
+  "수요일",
+  "목요일",
+  "금요일",
+  "토요일",
+  "일요일",
+];
+const EDIT_SESSION_FORM_ID = "edit-session-details-form";
+const SCHEDULE_PATTERN = /^(월요일|화요일|수요일|목요일|금요일|토요일|일요일)\s+(\d{2}:\d{2})\s*-\s*(\d{2}:\d{2})$/;
 
 export async function generateStaticParams() {
   try {
@@ -181,9 +180,12 @@ function SessionDetailContent({
       label: `${cycle} · ${semester}`,
     })),
   );
-  const cycleSemesterItems = Object.fromEntries(
-    cycleSemesterOptions.map((option) => [option.value, option.label]),
-  );
+  const tagOptions = [...new Set(sessions.flatMap((item) => item.tags))]
+    .sort((a, b) => a.localeCompare(b, "ko"));
+  const scheduleParts = session.schedule.match(SCHEDULE_PATTERN);
+  const initialScheduleDay = scheduleParts?.[1] ?? weekdayOptions[0];
+  const initialScheduleStartTime = scheduleParts?.[2] ?? "19:00";
+  const initialScheduleEndTime = scheduleParts?.[3] ?? "20:00";
 
   return (
     <main
@@ -196,18 +198,12 @@ function SessionDetailContent({
           아카이브 목록
         </TextLink>
 
-        <div className="mt-5 grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_22rem] xl:gap-12">
+        <div className="mt-5 grid min-w-0 items-start gap-8 [&_[data-session-editor]]:hidden [&:has([data-wiki-editor-state=editing])_[data-session-editor]]:block [&:has([data-wiki-editor-state=editing])_[data-session-static]]:hidden lg:grid-cols-[minmax(0,1fr)_22rem] xl:gap-12">
           <article
             data-surface="sheet"
-            className="order-last border border-border bg-background text-foreground lg:order-first"
+            className="order-last min-w-0 border border-border bg-background text-foreground lg:order-first"
           >
             <section className="p-6 sm:p-10 xl:p-12">
-              <header className="mb-6 border-b border-border pb-5 sm:mb-8 sm:pb-6">
-                <h1 className="max-w-5xl text-balance [font-family:var(--font-display)] [font-size:clamp(1.75rem,2.25vw,2.25rem)] [font-weight:var(--sys-type-title-weight)] [letter-spacing:var(--sys-type-title-tracking)] [line-height:var(--sys-type-title-leading)]">
-                  {session.title}
-                </h1>
-              </header>
-
               <WikiEditor
                 pageId={session.id}
                 initialMarkdown={session.markdown.replace(/^# .+\r?\n+/, "")}
@@ -217,103 +213,34 @@ function SessionDetailContent({
                 initialEditing={initialEditing}
                 publishable={session.status !== "공개"}
                 showEditHint={false}
+                editorFormId={EDIT_SESSION_FORM_ID}
+                visualEditing
                 textareaPlaceholder="세션 내용을 작성하세요..."
                 saveAction={updateSessionContent.bind(null, session.id)}
                 deleteAction={deleteSession.bind(null, session.id)}
                 deleteRedirect="/archive"
-                editorFields={(
+                editorHeader={(
+                  <header className="mb-6 mt-6 border-b border-border pb-5 sm:mb-8 sm:pb-6">
+                    <h1 className="max-w-5xl text-balance [font-family:var(--font-display)] [font-size:clamp(1.75rem,2.25vw,2.25rem)] [font-weight:var(--sys-type-title-weight)] [letter-spacing:var(--sys-type-title-tracking)] [line-height:var(--sys-type-title-leading)]">
+                      {session.title}
+                    </h1>
+                  </header>
+                )}
+                editorHeaderFields={(
                   <FieldGroup className="gap-4">
                     <Field>
-                      <FieldLabel htmlFor="edit-session-title">세션명</FieldLabel>
-                      <Input
+                      <FieldLabel htmlFor="edit-session-title" className="sr-only">
+                        세션명
+                      </FieldLabel>
+                      <input
                         id="edit-session-title"
                         name="title"
                         defaultValue={session.title}
                         maxLength={100}
+                        aria-label="세션명"
+                        className="block w-full max-w-5xl bg-transparent p-0 text-foreground outline-none [font-family:var(--font-display)] [font-size:clamp(1.75rem,2.25vw,2.25rem)] [font-weight:var(--sys-type-title-weight)] [letter-spacing:var(--sys-type-title-tracking)] [line-height:var(--sys-type-title-leading)]"
                         required
                       />
-                    </Field>
-
-                    <FieldGroup className="grid gap-4 sm:grid-cols-2">
-                      <Field>
-                        <FieldLabel htmlFor="edit-session-cycle">운영 기수</FieldLabel>
-                        <Select
-                          name="cycleSemester"
-                          defaultValue={`${session.cycle}|${session.semester}`}
-                          items={cycleSemesterItems}
-                          required
-                        >
-                          <SelectTrigger id="edit-session-cycle" className="w-full">
-                            <SelectValue />
-                          </SelectTrigger>
-                          <SelectContent data-surface="sheet" align="start">
-                            <SelectGroup>
-                              {cycleSemesterOptions.map((option) => (
-                                <SelectItem key={option.value} value={option.value}>
-                                  {option.label}
-                                </SelectItem>
-                              ))}
-                            </SelectGroup>
-                          </SelectContent>
-                        </Select>
-                      </Field>
-                      <Field>
-                        <FieldLabel htmlFor="edit-session-schedule">세션 일정</FieldLabel>
-                        <Input
-                          id="edit-session-schedule"
-                          name="schedule"
-                          defaultValue={session.schedule}
-                          maxLength={100}
-                          required
-                        />
-                      </Field>
-                    </FieldGroup>
-
-                    <FieldGroup className="grid gap-4 sm:grid-cols-2">
-                      <Field>
-                        <FieldLabel htmlFor="edit-session-study-time">학습 시간</FieldLabel>
-                        <Select
-                          name="studyTime"
-                          defaultValue={session.studyTime || studyTimeOptions[0]}
-                          items={studyTimeItems}
-                          required
-                        >
-                          <SelectTrigger id="edit-session-study-time" className="w-full">
-                            <SelectValue />
-                          </SelectTrigger>
-                          <SelectContent data-surface="sheet" align="start">
-                            <SelectGroup>
-                              {studyTimeOptions.map((option) => (
-                                <SelectItem key={option} value={option}>{option}</SelectItem>
-                              ))}
-                            </SelectGroup>
-                          </SelectContent>
-                        </Select>
-                      </Field>
-                      <Field>
-                        <FieldLabel htmlFor="edit-session-capacity">정원</FieldLabel>
-                        <Input
-                          id="edit-session-capacity"
-                          name="capacity"
-                          type="number"
-                          defaultValue={session.capacity}
-                          min={0}
-                          max={100}
-                          required
-                        />
-                      </Field>
-                    </FieldGroup>
-
-                    <Field>
-                      <FieldLabel htmlFor="edit-session-tags">분야</FieldLabel>
-                      <Input
-                        id="edit-session-tags"
-                        name="tags"
-                        defaultValue={session.tags.join(", ")}
-                        maxLength={300}
-                        required
-                      />
-                      <FieldDescription>여러 분야는 쉼표로 구분합니다.</FieldDescription>
                     </Field>
 
                     <Field>
@@ -333,7 +260,7 @@ function SessionDetailContent({
           </article>
 
           <aside
-            className="order-first border border-border bg-background p-6 lg:order-last lg:sticky lg:top-20"
+            className="order-first min-w-0 border border-border bg-background p-6 lg:order-last lg:sticky lg:top-20"
           >
             <div className="flex items-center justify-between gap-4 border-b border-border pb-2">
               <h2 className="text-base font-semibold">
@@ -355,13 +282,33 @@ function SessionDetailContent({
                 </dt>
                 <dd className="[font-weight:var(--sys-type-ui-weight)]">{session.mentor}</dd>
               </div>
-              <div className="grid grid-cols-[6rem_1fr] gap-3">
-                <dt className="flex items-center gap-2 [font-size:var(--sys-type-meta-size)] text-muted-foreground">
-                  <CalendarRange className="size-3.5 shrink-0" aria-hidden="true" />
-                  진행 기수
-                </dt>
-                <dd className="[font-weight:var(--sys-type-ui-weight)]">{session.year}년 {session.semester}</dd>
-              </div>
+            </dl>
+
+            <div data-session-editor className="mt-5">
+              <SessionSidebarEditor
+                formId={EDIT_SESSION_FORM_ID}
+                cycleSemesterOptions={cycleSemesterOptions}
+                studyTimeOptions={studyTimeOptions}
+                tagOptions={tagOptions}
+                initialCycleSemester={`${session.cycle}|${session.semester}`}
+                initialScheduleDay={initialScheduleDay}
+                initialScheduleStartTime={initialScheduleStartTime}
+                initialScheduleEndTime={initialScheduleEndTime}
+                initialStudyTime={session.studyTime || studyTimeOptions[0]}
+                initialCapacity={session.capacity}
+                initialTags={session.tags}
+              />
+            </div>
+
+            <div data-session-static>
+              <dl className="mt-5 flex flex-col gap-5 [font-size:var(--sys-type-body-size)]">
+                <div className="grid grid-cols-[6rem_1fr] gap-3">
+                  <dt className="flex items-center gap-2 [font-size:var(--sys-type-meta-size)] text-muted-foreground">
+                    <CalendarRange className="size-3.5 shrink-0" aria-hidden="true" />
+                    진행 기수
+                  </dt>
+                  <dd className="[font-weight:var(--sys-type-ui-weight)]">{session.year}년 {session.semester}</dd>
+                </div>
               <div className="grid grid-cols-[6rem_1fr] gap-3">
                 <dt className="flex items-center gap-2 [font-size:var(--sys-type-meta-size)] text-muted-foreground">
                   <CalendarDays className="size-3.5 shrink-0" aria-hidden="true" />
@@ -402,13 +349,14 @@ function SessionDetailContent({
                 </dt>
                 <dd className="[font-weight:var(--sys-type-ui-weight)]">{session.capacity ? `${session.capacity}명` : "미정"}</dd>
               </div>
-            </dl>
+              </dl>
 
-            <div className="mt-5">
-              <div className="flex flex-wrap gap-2">
-                {session.tags.map((tag) => (
-                  <Badge key={tag} variant="neutral">{tag}</Badge>
-                ))}
+              <div className="mt-5">
+                <div className="flex flex-wrap gap-2">
+                  {session.tags.map((tag) => (
+                    <Badge key={tag} variant="neutral">{tag}</Badge>
+                  ))}
+                </div>
               </div>
             </div>
 

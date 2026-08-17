@@ -1,6 +1,12 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { AlertCircle, Eye, Pencil, Save, Send, Trash2, X } from "lucide-react";
@@ -20,6 +26,7 @@ import { DocsCodeBlock } from "@/components/ui/docs-code-block";
 import { Textarea } from "@/components/ui/textarea";
 import { cn } from "@/lib/utils";
 import { parseMarkdownBlocks } from "./markdown-blocks";
+import { RichTextEditor } from "./rich-text-editor";
 import styles from "./wiki.module.css";
 
 type Props = {
@@ -32,6 +39,10 @@ type Props = {
   publishable?: boolean;
   showEditHint?: boolean;
   editorFields?: ReactNode;
+  editorHeader?: ReactNode;
+  editorHeaderFields?: ReactNode;
+  editorFormId?: string;
+  visualEditing?: boolean;
   textareaPlaceholder?: string;
   saveAction?: (content: string, publish: boolean, fields?: FormData) => Promise<{
     ok: boolean;
@@ -51,6 +62,10 @@ export function WikiEditor({
   publishable = false,
   showEditHint = true,
   editorFields,
+  editorHeader,
+  editorHeaderFields,
+  editorFormId,
+  visualEditing = false,
   textareaPlaceholder = "위키 내용을 작성하세요...",
   saveAction,
   deleteAction,
@@ -68,6 +83,10 @@ export function WikiEditor({
   const [error, setError] = useState("");
   const [message, setMessage] = useState("");
   const dirty = editing && (content !== savedContent || fieldsDirty);
+  const handleVisualContentChange = useCallback((markdown: string) => {
+    setContent(markdown);
+    setMessage("");
+  }, []);
 
   useEffect(() => {
     if (!dirty) return;
@@ -86,6 +105,15 @@ export function WikiEditor({
       document.removeEventListener("click", warnBeforeLink, true);
     };
   }, [dirty]);
+
+  useEffect(() => {
+    const form = editorFieldsRef.current;
+    if (!editing || !form) return;
+    const markFieldsDirty = () => setFieldsDirty(true);
+
+    form.addEventListener("wiki-editor-fields-dirty", markFieldsDirty);
+    return () => form.removeEventListener("wiki-editor-fields-dirty", markFieldsDirty);
+  }, [editing]);
 
   async function handleSave(publish = false) {
     if (!canEdit) return;
@@ -133,6 +161,7 @@ export function WikiEditor({
 
   function handleCancel() {
     if (dirty && !window.confirm("저장하지 않은 내용을 버릴까요?")) return;
+    editorFieldsRef.current?.reset();
     setContent(savedContent);
     setEditing(false);
     setPreviewing(false);
@@ -164,7 +193,10 @@ export function WikiEditor({
   }
 
   return (
-    <>
+    <div
+      data-wiki-editor-state={editing && !previewing ? "editing" : "viewing"}
+      className={editorHeader ? styles.editorWithHeader : undefined}
+    >
       {(canEdit || showEditHint || message) ? <div className={styles.editorToolbar}>
         <div>
           {canEdit && editorName && (
@@ -222,16 +254,18 @@ export function WikiEditor({
                   </AlertDialogContent>
                 </AlertDialog>
               ) : null}
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={() => setPreviewing((value) => !value)}
-                disabled={saving || deleting}
-                className={styles.editorButton}
-              >
-                <Eye className="size-3" />
-                {previewing ? "계속 편집" : "미리보기"}
-              </Button>
+              {!visualEditing ? (
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={() => setPreviewing((value) => !value)}
+                  disabled={saving || deleting}
+                  className={styles.editorButton}
+                >
+                  <Eye className="size-3" />
+                  {previewing ? "계속 편집" : "미리보기"}
+                </Button>
+              ) : null}
               <Button
                 variant="outline"
                 size="sm"
@@ -277,6 +311,8 @@ export function WikiEditor({
         </div>
       </div> : null}
 
+      {(!editing || previewing || !editorHeaderFields) ? editorHeader : null}
+
       {error && (
         <div className={styles.editorError} role="alert">
           <AlertCircle className="size-3.5 shrink-0" />
@@ -286,9 +322,10 @@ export function WikiEditor({
 
       {editing && !previewing ? (
         <div className={styles.editorForm}>
-          {editorFields ? (
+          {(editorHeaderFields || editorFields) ? (
             <form
               ref={editorFieldsRef}
+              id={editorFormId}
               className="mb-6 border-b border-border pb-6"
               onChangeCapture={() => setFieldsDirty(true)}
               onSubmit={(event) => {
@@ -296,35 +333,52 @@ export function WikiEditor({
                 void handleSave(false);
               }}
             >
+              {editorHeaderFields}
               {editorFields}
             </form>
           ) : null}
-          <p>
-            마크다운 사용 가능:{" "}
-            <code># 제목</code>{" "}
-            <code>## 소제목</code>{" "}
-            <code>- 목록</code>{" "}
-            <code>| 표 |</code>{" "}
-            <code>- [ ] 체크</code>
-          </p>
-          <Textarea
-            value={content}
-            onChange={(e) => {
-              setContent(e.target.value);
-              setMessage("");
-            }}
-            className={styles.editorTextarea}
-            placeholder={textareaPlaceholder}
-          />
+          {visualEditing ? (
+            <RichTextEditor
+              initialMarkdown={savedContent}
+              onChange={handleVisualContentChange}
+              placeholder={textareaPlaceholder}
+            />
+          ) : (
+            <>
+              <p>
+                마크다운 사용 가능:{" "}
+                <code># 제목</code>{" "}
+                <code>## 소제목</code>{" "}
+                <code>- 목록</code>{" "}
+                <code>| 표 |</code>{" "}
+                <code>- [ ] 체크</code>
+              </p>
+              <Textarea
+                value={content}
+                onChange={(e) => {
+                  setContent(e.target.value);
+                  setMessage("");
+                }}
+                className={styles.editorTextarea}
+                placeholder={textareaPlaceholder}
+              />
+            </>
+          )}
         </div>
       ) : (
         <WikiContent text={content} />
       )}
-    </>
+    </div>
   );
 }
 
-export function WikiContent({ text, className }: { text: string; className?: string }) {
+export function WikiContent({
+  text,
+  className,
+}: {
+  text: string;
+  className?: string;
+}) {
   if (!text.trim()) {
     return (
       <div className={styles.contentEmpty}>
@@ -335,7 +389,9 @@ export function WikiContent({ text, className }: { text: string; className?: str
   }
 
   return (
-    <div className={cn(styles.wikiContent, styles.compactContent, className)}>
+    <div
+      className={cn(styles.wikiContent, styles.compactContent, className)}
+    >
       {parseMarkdownBlocks(text).map((block, index) => {
         if (block.type === "code") return <DocsCodeBlock key={index} code={block.code} language={block.language || "plain text"} className="my-6" />;
         if (block.type === "heading") {

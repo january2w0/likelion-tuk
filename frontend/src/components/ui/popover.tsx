@@ -35,6 +35,7 @@ function PopoverContent({
   align = 'center',
   alignOffset = 0,
   anchor: positionerAnchor,
+  portalContainer,
   side = 'bottom',
   sideOffset = 4,
   ...props
@@ -42,11 +43,13 @@ function PopoverContent({
   Pick<
     PopoverPrimitive.Positioner.Props,
     'align' | 'alignOffset' | 'anchor' | 'side' | 'sideOffset'
-  >) {
+  > & {
+    portalContainer?: React.ComponentProps<typeof PopoverPrimitive.Portal>['container']
+  }) {
   const anchorContext = React.useContext(PopoverAnchorContext)
 
   return (
-    <PopoverPrimitive.Portal>
+    <PopoverPrimitive.Portal container={portalContainer}>
       <PopoverPrimitive.Positioner
         align={align}
         alignOffset={alignOffset}
@@ -57,7 +60,7 @@ function PopoverContent({
         }
         side={side}
         sideOffset={sideOffset}
-        className="isolate z-50"
+        className="isolate z-[calc(var(--sys-z-overlay)+1)]"
       >
         <PopoverPrimitive.Popup
           data-slot="popover-content"
