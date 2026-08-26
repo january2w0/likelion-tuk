@@ -151,7 +151,7 @@ export function ArchiveClient({
     const normalizedQuery = sessionQuery.trim().toLocaleLowerCase("ko-KR");
     const matchesQuery =
       !normalizedQuery ||
-      [session.title, session.mentor, session.schedule, ...session.tags, ...session.bullets]
+      [session.title, session.schedule, ...session.tags, ...session.bullets]
         .join(" ")
         .toLocaleLowerCase("ko-KR")
         .includes(normalizedQuery);
@@ -287,7 +287,7 @@ export function ArchiveClient({
                   <SearchField
                     label="세션 검색"
                     labelHidden
-                    placeholder="제목, 태그, 팀장 검색"
+                    placeholder="제목, 태그 검색"
                     value={sessionQuery}
                     onValueChange={(value) => {
                       setSessionQuery(value);
@@ -614,7 +614,7 @@ export function ArchiveClient({
                                     <Badge variant="neutral">{session.status}</Badge>
                                   )}
                                   {session.tags.map((tag) => (
-                                    <Badge key={tag} variant="neutral">{tag}</Badge>
+                                    <Badge key={tag} variant="secondary">{tag}</Badge>
                                   ))}
                                 </div>
                                 <h2 className="text-balance text-[28px] [font-weight:var(--sys-type-heading-weight)] [line-height:var(--sys-type-heading-leading)] [letter-spacing:var(--sys-type-heading-tracking)] group-hover:text-primary">
@@ -897,7 +897,7 @@ export function ArchiveClient({
                   type="button"
                   variant="secondary"
                   size="icon"
-                  className="absolute right-3 top-3 z-30 border border-[var(--sys-rule)] bg-[var(--sys-sheet)]! text-[var(--sys-ink)] shadow-[var(--sys-shadow-raised)] hover:bg-[var(--sys-sheet-muted)]!"
+                  className="absolute right-3 top-3 z-30 border border-[var(--sys-rule)] bg-background/90! text-[var(--sys-ink)] shadow-[var(--sys-shadow-raised)] hover:bg-[var(--sys-sheet-muted)]!"
                 />
               }
             >
@@ -916,13 +916,13 @@ export function ArchiveClient({
                 <CarouselContent className="ml-0">
                   {selectedActivityImages.map((image, index) => (
                     <CarouselItem key={image} className="pl-0">
-                      <div className="relative aspect-[2/1]">
+                      <div className="relative aspect-[16/9]">
                         <Image
                           src={image}
                           alt={`${selectedActivity.title} 이미지 ${index + 1}`}
                           fill
                           sizes="(max-width: 640px) calc(100vw - 2rem), 768px"
-                          className="object-contain"
+                          className="object-cover"
                         />
                         {selectedActivityImages.length > 1 && (
                           <button
@@ -956,7 +956,7 @@ export function ArchiveClient({
                 )}
               </Carousel>
             ) : (
-              <div className="flex aspect-[2/1] items-center justify-center border-b border-border bg-muted text-sm text-muted-foreground">
+              <div className="flex aspect-[16/9] items-center justify-center border-b border-border bg-muted text-sm text-muted-foreground">
                 등록된 이미지가 없습니다
               </div>
             )}
@@ -970,7 +970,7 @@ export function ArchiveClient({
                   </Badge>
                 ))}
               </div>
-              <DialogTitle className="[font-size:var(--sys-type-title-size)] [line-height:var(--sys-type-title-leading)] [letter-spacing:var(--sys-type-title-tracking)]">
+              <DialogTitle className="text-[28px] [font-weight:var(--sys-type-title-weight)] [line-height:var(--sys-type-title-leading)] [letter-spacing:var(--sys-type-title-tracking)]">
                 {selectedActivity.title}
               </DialogTitle>
               <DialogDescription>{selectedActivity.description}</DialogDescription>

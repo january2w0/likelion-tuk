@@ -203,7 +203,7 @@ function SessionDetailContent({
             data-surface="sheet"
             className="order-last min-w-0 border border-border bg-background text-foreground lg:order-first"
           >
-            <section className="p-6 sm:p-10 xl:p-12">
+            <section className="p-6 sm:p-10 xl:px-12 xl:pb-12 xl:pt-10">
               <WikiEditor
                 pageId={session.id}
                 initialMarkdown={session.markdown.replace(/^# .+\r?\n+/, "")}
@@ -220,7 +220,7 @@ function SessionDetailContent({
                 deleteAction={deleteSession.bind(null, session.id)}
                 deleteRedirect="/archive"
                 editorHeader={(
-                  <header className="mb-6 mt-6 border-b border-border pb-5 sm:mb-8 sm:pb-6">
+                  <header className="mb-6 mt-4 border-b border-border pb-5 sm:mb-8 sm:pb-6">
                     <h1 className="max-w-5xl text-balance [font-family:var(--font-display)] [font-size:clamp(1.75rem,2.25vw,2.25rem)] [font-weight:var(--sys-type-title-weight)] [letter-spacing:var(--sys-type-title-tracking)] [line-height:var(--sys-type-title-leading)]">
                       {session.title}
                     </h1>
@@ -354,7 +354,7 @@ function SessionDetailContent({
               <div className="mt-5">
                 <div className="flex flex-wrap gap-2">
                   {session.tags.map((tag) => (
-                    <Badge key={tag} variant="neutral">{tag}</Badge>
+                    <Badge key={tag} variant="secondary">{tag}</Badge>
                   ))}
                 </div>
               </div>

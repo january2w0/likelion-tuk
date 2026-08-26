@@ -6,6 +6,8 @@ import type {
   PageObjectResponse,
   RichTextItemResponse,
 } from "@notionhq/client/build/src/api-endpoints";
+
+import { getYouTubeVideoId } from "@/lib/youtube";
 import { normalizeNotionMarkdown } from "@/lib/notion-markdown";
 
 // 1. 커스텀 Notion SDK 클라이언트 초기화
@@ -103,6 +105,7 @@ export type NotionProject = {
   image?: string;
   github?: string;
   demo?: string;
+  youtube?: string;
 };
 
 export type NotionProjectDetail = NotionProject & {
@@ -839,7 +842,12 @@ function projectFromPage(
     getMultiSelect(page, "유형")[0] ||
     "";
   const leaderIds = new Set(getRelationIds(page, "팀장"));
-  const images = getFiles(page, "대표 이미지");
+  const mediaFiles = getFiles(page, "대표 이미지");
+  const youtubeUrl =
+    getUrl(page, "유튜브 링크") ||
+    getFiles(page, "유튜브 링크").find((url) => getYouTubeVideoId(url)) ||
+    mediaFiles.find((url) => getYouTubeVideoId(url));
+  const images = mediaFiles.filter((url) => !getYouTubeVideoId(url));
   return {
     id: page.id,
     title: getTitle(page, "프로젝트명"),
@@ -866,6 +874,7 @@ function projectFromPage(
     image: images[0],
     github: getUrl(page, "GitHub") || undefined,
     demo: getUrl(page, "데모") || undefined,
+    youtube: youtubeUrl || undefined,
   };
 }
 

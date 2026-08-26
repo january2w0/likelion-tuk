@@ -60,7 +60,7 @@ export function Footer() {
               rel="noopener noreferrer"
               className="whitespace-nowrap text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary active:text-secondary"
             >
-              문의하기
+              문의하기 ↗
             </Link>
             <a
               href="https://instagram.com/likelion_tuk"

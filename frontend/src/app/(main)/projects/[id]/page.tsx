@@ -27,6 +27,8 @@ import { ProjectGallery } from "./project-gallery"
 import { ProjectToc } from "./project-toc"
 import styles from "./page.module.css"
 
+const PROJECT_DETAIL_SCHEMA_VERSION = "project-detail-v7"
+
 export async function generateStaticParams() {
   try {
     return (await getCachedProjects()).map((project) => ({ id: project.id }))
@@ -42,7 +44,7 @@ type ProjectDetailPageProps = {
 
 export async function generateMetadata({ params }: ProjectDetailPageProps): Promise<Metadata> {
   const { id } = await params
-  const project = await getCachedProjectById(id, "project-detail-v2")
+  const project = await getCachedProjectById(id, PROJECT_DETAIL_SCHEMA_VERSION)
 
   if (!project) {
     return { title: "프로젝트 | LIKELION TUK" }
@@ -56,7 +58,7 @@ export async function generateMetadata({ params }: ProjectDetailPageProps): Prom
 
 export default async function ProjectDetailPage({ params }: ProjectDetailPageProps) {
   const { id } = await params
-  const project = await getCachedProjectById(id, "project-detail-v2")
+  const project = await getCachedProjectById(id, PROJECT_DETAIL_SCHEMA_VERSION)
 
   if (!project) {
     return (
@@ -201,7 +203,11 @@ export default async function ProjectDetailPage({ params }: ProjectDetailPagePro
           </aside>
 
           <div className={styles.projectMain}>
-            <ProjectGallery images={projectImages} title={project.title} />
+            <ProjectGallery
+              images={projectImages}
+              title={project.title}
+              youtubeUrl={project.youtube}
+            />
 
             <article id="project-story" className={styles.storyArticle}>
               <WikiContent
