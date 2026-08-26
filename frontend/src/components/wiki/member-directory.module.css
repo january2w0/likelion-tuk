@@ -21,14 +21,15 @@
 .directoryLayout {
   display: grid;
   grid-template-columns: minmax(16rem, 21rem) minmax(0, 1fr);
-  width: min(100%, 100rem);
-  margin-inline: auto;
+  width: 100%;
   padding-top: 4rem;
+  background: var(--directory-paper-2);
 }
 
 .directorySidebar {
   min-width: 0;
   border-right: var(--rule-hair) solid var(--directory-rule);
+  background: var(--directory-paper);
 }
 
 .sidebarInner {
@@ -216,6 +217,9 @@
 .memberGrid {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
+  width: 100%;
+  max-width: 74rem;
+  margin-inline: auto;
   gap: clamp(var(--space-sm), 1.25vw, var(--space-md));
 }
 
@@ -428,6 +432,12 @@
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
   border: 0;
+}
+
+@media (min-width: 100rem) {
+  .memberGrid {
+    gap: 1.25rem;
+  }
 }
 
 @media (max-width: 70rem) {

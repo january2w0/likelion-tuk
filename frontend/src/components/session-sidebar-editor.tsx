@@ -208,6 +208,7 @@ export function SessionSidebarEditor({
           form={formId}
           defaultValue={initialStudyTime}
           items={studyTimeItems}
+          modal={false}
           onValueChange={markDirty}
           required
         >

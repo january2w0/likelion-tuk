@@ -244,7 +244,7 @@ function SessionDetailContent({
                     </Field>
 
                     <Field>
-                      <FieldLabel htmlFor="edit-session-summary">목록 요약</FieldLabel>
+                      <FieldLabel htmlFor="edit-session-summary">한 줄 소개</FieldLabel>
                       <Textarea
                         id="edit-session-summary"
                         name="summary"

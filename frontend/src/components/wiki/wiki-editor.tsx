@@ -233,7 +233,7 @@ export function WikiEditor({
                     <Trash2 data-icon="inline-start" aria-hidden="true" />
                     삭제
                   </AlertDialogTrigger>
-                  <AlertDialogContent>
+                  <AlertDialogContent data-surface="sheet">
                     <AlertDialogHeader>
                       <AlertDialogTitle>세션을 삭제할까요?</AlertDialogTitle>
                       <AlertDialogDescription>
@@ -271,26 +271,25 @@ export function WikiEditor({
                 size="sm"
                 onClick={handleCancel}
                 disabled={saving || deleting}
-                className={styles.editorButton}
               >
                 <X className="size-3" />
                 취소
               </Button>
               <Button
+                variant="outline"
                 size="sm"
                 onClick={() => handleSave(false)}
                 disabled={saving || deleting}
-                className={`${styles.editorButton} ${styles.editorButtonPrimary}`}
               >
                 <Save className="size-3" />
                 {saving ? "저장 중..." : publishable ? "임시 저장" : "저장"}
               </Button>
               {publishable ? (
                 <Button
+                  variant="outline"
                   size="sm"
                   onClick={() => handleSave(true)}
                   disabled={saving || deleting}
-                  className={`${styles.editorButton} ${styles.editorButtonPrimary}`}
                 >
                   <Send className="size-3" />
                   공개
@@ -302,7 +301,6 @@ export function WikiEditor({
               variant="outline"
               size="sm"
               onClick={() => setEditing(true)}
-              className={styles.editorButton}
             >
               <Pencil className="size-3" />
               편집

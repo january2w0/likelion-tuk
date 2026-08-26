@@ -857,7 +857,7 @@ export function ArchiveClient({
                               <div className="flex flex-col gap-2 p-4">
                                 <div className="flex flex-wrap gap-1">
                                   {activity.categories.map((category) => (
-                                    <Badge key={category} variant="neutral">
+                                    <Badge key={category} variant="secondary">
                                       {category}
                                     </Badge>
                                   ))}
@@ -965,7 +965,7 @@ export function ArchiveClient({
               <div className="flex flex-wrap gap-2">
                 <Badge>{selectedActivity.yearSemester}</Badge>
                 {selectedActivity.categories.map((category) => (
-                  <Badge key={category} variant="neutral">
+                  <Badge key={category} variant="secondary">
                     {category}
                   </Badge>
                 ))}

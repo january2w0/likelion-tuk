@@ -183,6 +183,11 @@
 }
 
 
+/* Keep the viewport width stable while portaled overlays open. */
+html {
+  scrollbar-gutter: stable;
+}
+
 @layer base {
   body {
     @apply bg-background text-foreground;

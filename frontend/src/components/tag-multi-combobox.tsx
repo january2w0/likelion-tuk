@@ -70,11 +70,11 @@ export function TagMultiCombobox({
               variant="outline"
               role="combobox"
               aria-label={value.length ? `선택된 분야: ${value.join(", ")}` : "분야 선택"}
-              className="h-auto min-h-9 w-full justify-between px-3 py-1.5 font-normal"
+              className="h-9 w-full justify-between px-3 py-0 font-normal"
             />
           }
         >
-          <span className="flex min-w-0 flex-1 flex-wrap gap-1.5">
+          <span className="flex min-w-0 flex-1 flex-nowrap gap-1.5 overflow-hidden">
             {visibleTags.length ? (
               <>
                 {visibleTags.map((tag) => (
