@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import dynamic from "next/dynamic";
-import { ArrowDownRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { HeroTitle } from "@/components/home/hero-title";
 import styles from "@/components/home/home.module.css";
 
@@ -20,15 +20,10 @@ export function HeroSection() {
         aria-labelledby="hero-title"
       >
         <HeroEffect />
-        <div className={styles.heroTopSpacer}>
-          <span>LIKELION TUK</span>
-          <span>14TH · 2026</span>
-          <span>DESIGN · FRONTEND · BACKEND</span>
+        <div className={styles.heroTopSpacer} aria-hidden="true">
+          &nbsp;
         </div>
 
-        <div className={styles.heroOrbit} aria-hidden="true">
-          <span>BUILD TOGETHER · SHIP TO THE WORLD · </span>
-        </div>
         <HeroTitle />
 
         <div className={styles.heroBottom}>
@@ -42,18 +37,14 @@ export function HeroSection() {
               priority
             />
             <p>
-              배우는 사람에서
-              <br />만드는 사람으로
+              멋쟁이사자처럼
+              <br />
+              한국공학대학교
             </p>
           </div>
-          <ul className={styles.heroStats} aria-label="멋쟁이사자처럼 한국공학대학교 핵심 구성">
-            <li><strong>03</strong><span>Tracks</span></li>
-            <li><strong>01</strong><span>Team</span></li>
-            <li><strong>12</strong><span>Months</span></li>
-          </ul>
-          <a className={styles.scrollCue} href="#about">
-            <span>둘러보기</span>
-            <ArrowDownRight aria-hidden="true" />
+          <a className={styles.scrollCue} href="/design-system">
+            <span>Design System</span>
+            <ArrowUpRight aria-hidden="true" />
           </a>
         </div>
       </section>

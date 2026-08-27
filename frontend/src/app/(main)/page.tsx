@@ -13,11 +13,17 @@ import {
 } from "@/lib/notion";
 import { getCachedMembers, getCachedProjects } from "@/lib/notion-cache";
 
-async function ProjectSection() {
-  const projects = await getCachedProjects().catch((error): NotionProject[] => {
-    console.error("[home/projects]", error);
-    return [];
-  });
+async function NotionSections() {
+  const [projects, members] = await Promise.all([
+    getCachedProjects().catch((error): NotionProject[] => {
+      console.error("[home/projects]", error);
+      return [];
+    }),
+    getCachedMembers().catch((error): Member[] => {
+      console.error("[home/members]", error);
+      return [];
+    }),
+  ]);
   const previewProjects = projects
     .filter((project) => project.image)
     .slice(0, 6)
@@ -30,29 +36,24 @@ async function ProjectSection() {
       cohort: project.year,
     }));
 
-  return <ProjectsPreviewSection projects={previewProjects} />;
-}
-
-async function TeamDirectory() {
-  const members = await getCachedMembers().catch((error): Member[] => {
-    console.error("[home/members]", error);
-    return [];
-  });
-
   return (
-    <TeamSection
-      members={members
-        .filter((member) => member.isActive && member.position !== "부원")
-        .map(({ id, name, introduction, part, year, cohort, position }) => ({
-          id,
-          name,
-          introduction,
-          part,
-          year,
-          cohort,
-          position,
-        }))}
-    />
+    <>
+      <ProjectsPreviewSection projects={previewProjects} />
+      <TracksSection />
+      <TeamSection
+        members={members
+          .filter((member) => member.isActive && member.position !== "부원")
+          .map(({ id, name, introduction, part, year, cohort, position }) => ({
+            id,
+            name,
+            introduction,
+            part,
+            year,
+            cohort,
+            position,
+          }))}
+      />
+    </>
   );
 }
 
@@ -61,13 +62,9 @@ export default function Home() {
     <div className={styles.page} data-page="home">
       <HeroSection />
       <AboutSection />
-      <Suspense fallback={null}>
-        <ProjectSection />
-      </Suspense>
       <RoadmapSection />
-      <TracksSection />
       <Suspense fallback={null}>
-        <TeamDirectory />
+        <NotionSections />
       </Suspense>
       <FloatingCTA />
     </div>
