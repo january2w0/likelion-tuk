@@ -2432,6 +2432,688 @@
   }
 }
 
+/* ──────────────────────────────────────────────────────────────────────────
+   2026 HOME REDESIGN · DIGITAL STUDIO POSTER
+   A project-first exhibition rhythm inspired by contemporary Korean product
+   communities and independent digital studios, expressed in LIKELION TUK's
+   own midnight/cyan visual language.
+   ────────────────────────────────────────────────────────────────────────── */
+
+.page {
+  --home-redesign-ink: #061116;
+  --home-redesign-ink-soft: #102630;
+  --home-redesign-paper: #f2f6f3;
+  --home-redesign-ice: #dff7fb;
+  --home-redesign-cyan: #79e5ff;
+  --home-redesign-cyan-strong: #20c8ee;
+  --home-redesign-rule-dark: rgb(6 17 22 / 18%);
+  --home-redesign-rule-light: rgb(255 255 255 / 22%);
+  --home-redesign-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  background: var(--home-redesign-ink);
+}
+
+.sectionFrame {
+  max-width: 96rem;
+}
+
+.heroStage {
+  height: calc(138svh - 4rem);
+  min-height: 58rem;
+  background: var(--home-redesign-ink);
+}
+
+.hero {
+  min-height: max(44rem, 100svh);
+  padding: clamp(5.25rem, 7vw, 6.5rem) var(--home-page-inset) clamp(2rem, 3.5vw, 3.25rem);
+  background:
+    radial-gradient(circle at 50% 47%, rgb(48 208 237 / 12%), transparent 27%),
+    linear-gradient(145deg, #061116 0%, #081b24 48%, #041015 100%);
+  color: white;
+}
+
+.hero::before {
+  height: 0.2rem;
+  background: var(--home-redesign-cyan);
+}
+
+.hero::after {
+  position: absolute;
+  z-index: 0;
+  top: 15%;
+  right: -13vw;
+  width: clamp(20rem, 42vw, 44rem);
+  aspect-ratio: 1;
+  border: 1px solid rgb(121 229 255 / 22%);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 clamp(3rem, 6vw, 7rem) rgb(121 229 255 / 3%),
+    0 0 9rem rgb(32 200 238 / 10%);
+  content: "";
+  pointer-events: none;
+}
+
+.heroEffect {
+  height: 145svh;
+  opacity: 0.52;
+  filter: saturate(0.72) contrast(1.08);
+  mask-image: linear-gradient(to bottom, black 0 72%, transparent 96%);
+}
+
+.heroTopSpacer {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: var(--space-lg);
+  align-items: center;
+  padding-bottom: clamp(0.75rem, 1.4vw, 1.2rem);
+  border-bottom-color: var(--home-redesign-rule-light);
+  color: rgb(255 255 255 / 62%);
+  font-size: clamp(0.62rem, 0.72vw, 0.75rem);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.08em;
+}
+
+.heroTopSpacer span:nth-child(2) {
+  color: var(--home-redesign-cyan);
+}
+
+.heroTopSpacer span:last-child {
+  justify-self: end;
+}
+
+.heroOrbit {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  width: clamp(17rem, 38vw, 38rem);
+  aspect-ratio: 1;
+  place-items: start center;
+  border: 1px solid rgb(121 229 255 / 34%);
+  border-radius: 50%;
+  color: var(--home-redesign-cyan);
+  pointer-events: none;
+  transform: translate(-50%, -50%) rotate(-10deg);
+  animation: home-orbit-drift 12s ease-in-out infinite alternate;
+}
+
+.heroOrbit::before,
+.heroOrbit::after {
+  position: absolute;
+  border-radius: 50%;
+  content: "";
+}
+
+.heroOrbit::before {
+  top: 12%;
+  right: 4%;
+  width: clamp(0.7rem, 1.2vw, 1.1rem);
+  aspect-ratio: 1;
+  background: var(--home-redesign-cyan);
+  box-shadow: 0 0 2rem rgb(121 229 255 / 84%);
+}
+
+.heroOrbit::after {
+  inset: 16%;
+  border: 1px dashed rgb(121 229 255 / 16%);
+}
+
+.heroOrbit span {
+  padding: 0.35rem 0.65rem;
+  background: var(--home-redesign-ink);
+  font-family: var(--font-display);
+  font-size: 0.62rem;
+  letter-spacing: 0.13em;
+  transform: translateY(-50%);
+}
+
+.heroTitle {
+  --hero-spread-x: clamp(0.5rem, 1.5vw, 1.75rem);
+  --hero-spread-y: 0.2rem;
+
+  width: 100%;
+  margin: clamp(1.25rem, 3vw, 2.5rem) 0;
+  color: #f8fbfa;
+  font-size: clamp(4.25rem, 11.4vw, 11.5rem);
+  font-weight: 760;
+  letter-spacing: -0.09em;
+  line-height: 0.78;
+  text-transform: uppercase;
+}
+
+.heroTitleAccent {
+  color: var(--home-redesign-cyan);
+  -webkit-text-stroke: 0;
+}
+
+.heroTitleTyped {
+  color: var(--home-redesign-cyan);
+  -webkit-text-stroke: 0;
+}
+
+.heroBottom {
+  display: grid;
+  grid-template-columns: minmax(11rem, 1fr) auto minmax(11rem, 1fr);
+  align-items: end;
+  gap: clamp(1rem, 3vw, 3rem);
+  padding-top: clamp(1rem, 2vw, 1.6rem);
+  border-top-color: var(--home-redesign-rule-light);
+}
+
+.heroBrand p {
+  color: rgb(255 255 255 / 68%);
+}
+
+.heroStats {
+  display: flex;
+  gap: clamp(1.25rem, 3vw, 3rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.heroStats li {
+  display: grid;
+  gap: 0.15rem;
+}
+
+.heroStats strong {
+  color: #f8fbfa;
+  font-family: var(--font-display);
+  font-size: clamp(1.15rem, 1.8vw, 1.75rem);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  letter-spacing: -0.05em;
+}
+
+.heroStats span {
+  color: rgb(255 255 255 / 45%);
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.scrollCue {
+  min-height: 3rem;
+  justify-self: end;
+  padding-inline: 1.15rem;
+  border-color: rgb(255 255 255 / 35%);
+  border-radius: 999px;
+  color: white;
+}
+
+.scrollCue:hover {
+  border-color: var(--home-redesign-cyan);
+  background: var(--home-redesign-cyan);
+  color: var(--home-redesign-ink);
+}
+
+.about {
+  padding-top: clamp(2rem, 5vw, 5rem);
+  background: var(--home-redesign-ink);
+}
+
+.aboutReveal {
+  padding-block: clamp(7rem, 12vw, 12rem);
+  background:
+    linear-gradient(120deg, rgb(255 255 255 / 38%), transparent 35%),
+    var(--home-redesign-ice);
+  color: var(--home-redesign-ink);
+}
+
+.editorialHeader,
+.projectHeader,
+.teamHeader,
+.darkHeader,
+.trackHeader {
+  gap: clamp(1.25rem, 3vw, 3.5rem);
+  align-items: start;
+  padding-bottom: clamp(3.5rem, 7vw, 7rem);
+}
+
+.editorialHeader h2,
+.projectHeader h2,
+.teamHeader h2,
+.darkHeader h2,
+.trackHeader h2 {
+  grid-column: 1 / 10;
+  font-size: clamp(3.5rem, 7.4vw, 8.2rem);
+  font-weight: 690;
+  letter-spacing: -0.078em;
+  line-height: 0.87;
+}
+
+.aboutReveal .editorialHeader h2 span,
+.projects .projectHeader h2 span,
+.roadmap .darkHeader h2 span,
+.trackHeader h2 span,
+.teamHeader h2 span {
+  color: var(--home-redesign-cyan-strong);
+}
+
+.headerAside,
+.projectHeaderAside,
+.roadmapHeaderAside,
+.trackHeader > p:last-child {
+  grid-column: 10 / -1;
+  padding-top: 0.4rem;
+}
+
+.storyLayout {
+  gap: 0;
+  border-top: 1px solid var(--home-redesign-rule-dark);
+}
+
+.storyTabs {
+  grid-column: 1 / -1;
+  flex-direction: row;
+  border-top: 0;
+}
+
+.storyTab {
+  min-height: 5rem;
+  flex: 1;
+  border-right: 1px solid var(--home-redesign-rule-dark);
+  border-bottom-color: var(--home-redesign-rule-dark);
+  color: rgb(6 17 22 / 48%);
+}
+
+.storyTab:last-child {
+  border-right: 0;
+}
+
+.storyTab[aria-selected="true"] {
+  background: var(--home-redesign-ink);
+  color: white;
+}
+
+.storyTab[aria-selected="true"] strong {
+  color: var(--home-redesign-cyan);
+}
+
+.storyPanel {
+  grid-column: 1 / -1;
+  grid-template-columns: minmax(0, 1.7fr) minmax(19rem, 0.7fr);
+  gap: 0;
+  border-bottom: 1px solid var(--home-redesign-rule-dark);
+}
+
+.storyImage {
+  min-height: clamp(25rem, 43vw, 40rem);
+}
+
+.storyCopy {
+  justify-content: space-between;
+  padding: clamp(1.75rem, 4vw, 4rem);
+  border-left: 1px solid var(--home-redesign-rule-dark);
+}
+
+.storyCopy h3 {
+  font-size: clamp(2.2rem, 3.8vw, 4.5rem);
+  letter-spacing: -0.06em;
+  line-height: 0.98;
+}
+
+.storyCopy p {
+  max-width: 34ch;
+  color: rgb(6 17 22 / 64%);
+}
+
+.projects {
+  padding-block: clamp(7rem, 11vw, 11rem) clamp(5rem, 8vw, 8rem);
+  background: var(--home-redesign-ink);
+  color: #f8fbfa;
+}
+
+.projects .projectHeader h2,
+.projects .projectHeaderAside,
+.projects .projectHeaderAside > p {
+  color: inherit;
+}
+
+.projects .projectHeaderAside > p {
+  color: rgb(255 255 255 / 55%);
+}
+
+.projectGallery {
+  border-color: var(--home-redesign-rule-light);
+  background: #091820;
+}
+
+.projectStory {
+  border-color: rgb(255 255 255 / 18%);
+  box-shadow: 0 2rem 5rem rgb(0 0 0 / 24%);
+}
+
+.projectSlide[aria-current="true"] .projectStory {
+  border-color: var(--home-redesign-cyan);
+  box-shadow: 0 2.5rem 6rem rgb(0 0 0 / 42%);
+}
+
+.projectStoryCopy {
+  padding: clamp(1.1rem, 2vw, 2rem);
+}
+
+.projectStoryNarrative h3 {
+  font-size: clamp(2rem, 3.2vw, 4rem);
+}
+
+.roadmap {
+  padding-block: clamp(7rem, 11vw, 11rem);
+  background: var(--home-redesign-paper);
+  color: var(--home-redesign-ink);
+}
+
+.roadmap .darkHeader,
+.roadmap .roadmapHeaderAside > p {
+  color: inherit;
+}
+
+.roadmap .roadmapHeaderAside > p {
+  color: rgb(6 17 22 / 62%);
+}
+
+.activityAccordion {
+  height: 32rem;
+  border: 1px solid var(--home-redesign-rule-dark);
+  background: var(--home-redesign-ink);
+}
+
+.activityAccordion .activityPanel {
+  border-right: 1px solid rgb(255 255 255 / 18%);
+}
+
+.activityAccordion .activityPanel:last-child {
+  border-right: 0;
+}
+
+.yearFlowFrame {
+  border-color: var(--home-redesign-rule-dark);
+  background: var(--home-redesign-ice);
+  color: var(--home-redesign-ink);
+}
+
+.tracks {
+  padding-bottom: clamp(2rem, 4vw, 4rem);
+  background: var(--home-redesign-paper);
+}
+
+.tracksReveal {
+  padding-block: clamp(7rem, 11vw, 11rem);
+  background:
+    radial-gradient(circle at 82% 18%, rgb(121 229 255 / 13%), transparent 24%),
+    var(--home-redesign-ink-soft);
+  color: #f8fbfa;
+}
+
+.trackHeader > p:last-child {
+  color: rgb(255 255 255 / 55%);
+}
+
+.trackGrid {
+  min-height: clamp(34rem, 48vw, 43rem);
+  gap: 1px;
+  background: var(--home-redesign-rule-light);
+}
+
+.trackCard {
+  padding: clamp(1.5rem, 3vw, 3.25rem);
+  border: 0;
+  background: #0b2029;
+}
+
+.trackCard:nth-child(1) {
+  background: var(--home-redesign-cyan);
+  color: var(--home-redesign-ink);
+}
+
+.trackCard:nth-child(1) > p,
+.trackCard:nth-child(1) .trackSkills,
+.trackCard:nth-child(1) > a {
+  color: rgb(6 17 22 / 68%);
+}
+
+.trackCard:nth-child(1) .trackSkills li::before {
+  color: var(--home-redesign-ink);
+}
+
+.trackCard:nth-child(1) .trackGlyph {
+  -webkit-text-stroke-color: rgb(6 17 22 / 22%);
+}
+
+.trackCard:nth-child(1):hover .trackGlyph {
+  color: rgb(6 17 22 / 8%);
+}
+
+.trackGlyph {
+  -webkit-text-stroke-color: rgb(255 255 255 / 22%);
+}
+
+.team {
+  padding-block: clamp(7rem, 11vw, 11rem) clamp(4rem, 7vw, 7rem);
+  background: var(--home-redesign-paper);
+  color: var(--home-redesign-ink);
+}
+
+.yearTabs {
+  grid-column: 10 / -1;
+  border: 1px solid var(--home-redesign-rule-dark);
+  border-radius: 999px;
+  transform: none;
+}
+
+.yearTabs::after {
+  display: none;
+}
+
+.yearTabs button {
+  min-width: 4.75rem;
+  border-right-color: var(--home-redesign-rule-dark);
+  color: rgb(6 17 22 / 48%);
+}
+
+.yearTabs button:first-child {
+  border-left: 0;
+}
+
+.yearTabs button:last-child {
+  border-right: 0;
+}
+
+.yearTabs button[aria-selected="true"] {
+  border-radius: 999px;
+  background: var(--home-redesign-ink);
+  color: white;
+}
+
+.orgGroupTabs {
+  width: 100%;
+  max-width: 76rem;
+}
+
+.orgGroupHeader {
+  border-radius: 1rem;
+}
+
+.orgGroupNode[data-level="root"] .orgGroupHeader {
+  background: var(--home-redesign-cyan);
+}
+
+.floatingCta {
+  min-height: 3.5rem;
+  padding-inline: 1.35rem;
+  border: 1px solid rgb(255 255 255 / 28%);
+  border-radius: 999px;
+  background: var(--home-redesign-ink);
+  box-shadow: 0 1rem 3rem rgb(0 0 0 / 20%);
+  color: white;
+}
+
+.floatingCta:hover {
+  background: var(--home-redesign-cyan);
+  color: var(--home-redesign-ink);
+}
+
+@keyframes home-orbit-drift {
+  from {
+    transform: translate(-50%, -50%) rotate(-10deg) scale(0.98);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(2deg) scale(1.03);
+  }
+}
+
+@media (max-width: 60rem) {
+  .heroTitle {
+    font-size: clamp(4rem, 12.4vw, 8rem);
+  }
+
+  .heroBottom {
+    grid-template-columns: 1fr auto;
+  }
+
+  .heroStats {
+    display: none;
+  }
+
+  .editorialHeader h2,
+  .projectHeader h2,
+  .teamHeader h2,
+  .darkHeader h2,
+  .trackHeader h2 {
+    grid-column: 1 / 9;
+  }
+
+  .headerAside,
+  .projectHeaderAside,
+  .roadmapHeaderAside,
+  .trackHeader > p:last-child {
+    grid-column: 9 / -1;
+  }
+
+  .storyPanel {
+    grid-template-columns: minmax(0, 1.35fr) minmax(17rem, 0.65fr);
+  }
+}
+
+@media (max-width: 48rem) {
+  .heroStage {
+    height: calc(125svh - 4rem);
+    min-height: 48rem;
+  }
+
+  .hero {
+    padding-inline: var(--sys-gutter);
+  }
+
+  .heroTopSpacer {
+    grid-template-columns: 1fr auto;
+  }
+
+  .heroTopSpacer span:last-child {
+    display: none;
+  }
+
+  .heroOrbit {
+    top: 48%;
+    width: min(72vw, 23rem);
+  }
+
+  .heroTitle {
+    --hero-spread-x: 0px;
+
+    font-size: clamp(3.6rem, 17vw, 6rem);
+    line-height: 0.82;
+  }
+
+  .heroBottom {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .heroBrand p {
+    display: none;
+  }
+
+  .editorialHeader,
+  .projectHeader,
+  .teamHeader,
+  .darkHeader,
+  .trackHeader {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .editorialHeader h2,
+  .projectHeader h2,
+  .teamHeader h2,
+  .darkHeader h2,
+  .trackHeader h2,
+  .headerAside,
+  .projectHeaderAside,
+  .roadmapHeaderAside,
+  .trackHeader > p:last-child,
+  .yearTabs {
+    grid-column: 1;
+  }
+
+  .storyTabs {
+    overflow-x: auto;
+  }
+
+  .storyTab {
+    min-width: 8.5rem;
+  }
+
+  .storyPanel {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .storyImage {
+    min-height: min(78vw, 28rem);
+  }
+
+  .storyCopy {
+    min-height: 19rem;
+    border-top: 1px solid var(--home-redesign-rule-dark);
+    border-left: 0;
+  }
+
+  .activityAccordion {
+    height: 40rem;
+  }
+
+  .activityAccordion .activityPanel {
+    border-right: 0;
+    border-bottom: 1px solid rgb(255 255 255 / 18%);
+  }
+
+  .trackGrid {
+    min-height: 0;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+  }
+
+  .trackCard,
+  .trackCard:nth-child(1),
+  .trackCard:nth-child(2),
+  .trackCard:nth-child(3) {
+    min-height: 27rem;
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .yearTabs {
+    margin-top: 1.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .heroOrbit {
+    animation: none;
+  }
+}
+
 /* Annual journey · a four-act narrative instead of a conventional calendar. */
 .yearFlowFrame {
   --timeline-edge-fade: clamp(6rem, 12vw, 8rem);
@@ -2606,4 +3288,20 @@
     min-width: 68rem;
     padding-inline: var(--space-md);
   }
+}
+
+/* Redesign palette lock: the programme remains light after the project theme handoff. */
+.roadmap {
+  --home-panel-surface: var(--home-redesign-ice);
+  --home-panel-surface-raised: #f8fbfa;
+  --home-panel-foreground: var(--home-redesign-ink);
+  --home-panel-muted: rgb(6 17 22 / 58%);
+  --home-panel-accent: var(--home-redesign-cyan-strong);
+  --home-panel-rule: var(--home-redesign-rule-dark);
+}
+
+.roadmap .yearFlowFrame {
+  border-color: var(--home-redesign-rule-dark);
+  background: var(--home-redesign-ice);
+  color: var(--home-redesign-ink);
 }
