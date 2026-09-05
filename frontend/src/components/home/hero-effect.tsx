@@ -25,6 +25,47 @@ const positionFragmentShader = /* glsl */ `
   }
 `;
 
+const pointerFieldShader = /* glsl */ `
+  float pointerContourOffset(vec2 pointerDelta, float time) {
+    vec2 safePointerDelta = pointerDelta + vec2(0.0001, -0.0001);
+    float pointerAngle = atan(safePointerDelta.y, safePointerDelta.x);
+    return sin(pointerAngle * 3.0 + time * 0.24) * 14.0
+      + sin(pointerAngle * 5.0 - time * 0.17) * 8.0
+      + sin(pointerAngle * 7.0 + time * 0.11 + 1.2) * 4.0;
+  }
+
+  float pointerFieldInfluence(
+    vec2 pointerDelta,
+    float time,
+    float strength
+  ) {
+    float pointerDistance = length(pointerDelta);
+    float contourOffset = pointerContourOffset(pointerDelta, time);
+    float organicDistance = pointerDistance - contourOffset;
+    return (
+      1.0 - smoothstep(54.0, 335.0, organicDistance)
+    ) * strength;
+  }
+
+  vec3 pointerVolumeWave(vec2 localPoint, float time) {
+    float radius = length(localPoint);
+    vec2 safeLocalPoint = localPoint + vec2(0.0001, -0.0001);
+    float organicRadius = max(
+      0.0,
+      radius - pointerContourOffset(localPoint, time)
+    );
+    float normalizedRadius = clamp(organicRadius / 335.0, 0.0, 1.0);
+    float phase = normalizedRadius * 6.2831853 - time * 0.72;
+    float height = sin(phase);
+    float slope = cos(phase);
+    vec2 radialDirection = normalize(safeLocalPoint);
+    float centerEase = smoothstep(0.0, 0.14, normalizedRadius);
+    vec2 lateral = radialDirection * slope * centerEase * 0.58;
+    return vec3(lateral, height);
+  }
+
+`;
+
 const velocityFragmentShader = /* glsl */ `
   uniform sampler2D uFieldPosition;
   uniform sampler2D uTargetPosition;
@@ -34,6 +75,8 @@ const velocityFragmentShader = /* glsl */ `
   uniform float uReturnStrength;
   uniform float uTime;
   uniform float uDelta;
+
+  ${pointerFieldShader}
 
   float hash21(vec2 point) {
     point = fract(point * vec2(123.34, 456.21));
@@ -168,6 +211,18 @@ const velocityFragmentShader = /* glsl */ `
       * individualStrength
       * 0.72;
     vec3 ambientOffset = animatedField - fieldPosition;
+    vec3 mouseDelta = position - uMouse;
+    float mouseInfluence = pointerFieldInfluence(
+      mouseDelta.xy,
+      uTime,
+      uPointerStrength
+    );
+    float backgroundPointerInfluence = mouseInfluence * (1.0 - localMorph);
+    vec3 pointerVolume = pointerVolumeWave(mouseDelta.xy, uTime);
+    animatedField += vec3(
+      pointerVolume.xy * 3.6,
+      pointerVolume.z * 10.0
+    ) * backgroundPointerInfluence;
     vec3 animatedTarget = targetPosition
       + ambientOffset * mix(0.14, 0.18, localMorph);
     float bridgeMorph = 0.0;
@@ -206,21 +261,6 @@ const velocityFragmentShader = /* glsl */ `
       ambientArrivalVelocity,
       ambientRelaxation
     );
-
-    vec3 mouseDelta = position - uMouse;
-    float mouseDistance = length(mouseDelta.xy);
-    float mouseInfluence = (
-      1.0 - smoothstep(28.0, 185.0, mouseDistance)
-    ) * uPointerStrength;
-    float backgroundPointerInfluence = mouseInfluence * (1.0 - localMorph);
-    vec2 tangent = normalize(vec2(-mouseDelta.y, mouseDelta.x) + vec2(0.0001));
-    velocity.xy += (
-      normalize(mouseDelta.xy + vec2(0.0001)) * 1.42
-      + tangent * sin(uTime * 1.15 + flowPhase * 6.2831) * 0.42
-    ) * backgroundPointerInfluence * uDelta;
-    velocity.z += backgroundPointerInfluence
-      * (0.34 + flowPhase * 0.32)
-      * uDelta;
 
     float damping = mix(0.885, 0.72, localMorph);
     damping = mix(damping, 0.79, gatheringBoost);
@@ -276,12 +316,15 @@ const particleVertexShader = /* glsl */ `
   varying float vAlpha;
   varying float vPointerGlow;
   varying float vPointerShape;
+  varying float vPointerWave;
   varying float vShapeSeed;
   varying float vOrientation;
   varying float vWave;
   varying float vWaveCross;
   varying float vLocalPhase;
   varying float vLocalActivity;
+
+  ${pointerFieldShader}
 
   float hash21(vec2 point) {
     point = fract(point * vec2(123.34, 456.21));
@@ -367,6 +410,14 @@ const particleVertexShader = /* glsl */ `
     float waveC = sin(phaseC);
     float wave = waveA * 0.4 + waveB * 0.34 + waveC * 0.26;
     float waveScale = smoothstep(-0.7, 0.7, wave);
+    vec2 waveGradient = vec2(
+      cos(phaseA) * 0.0048 * 0.4
+        - cos(phaseB) * 0.0025 * 0.34
+        + cos(phaseC) * 0.0032 * 0.26,
+      cos(phaseA) * 0.0024 * 0.4
+        + cos(phaseB) * 0.0045 * 0.34
+        - cos(phaseC) * 0.0036 * 0.26
+    );
     float evolvingNoise = valueNoise(
       fieldSample.xy * 0.0045
         + vec2(uTime * 0.035, -uTime * 0.027)
@@ -464,24 +515,20 @@ const particleVertexShader = /* glsl */ `
     );
     float textBlend = max(particleMorph, incomingEase);
     vec2 renderedPointerDelta = particlePosition.xy - uMouse.xy;
-    float renderedPointerDistance = length(renderedPointerDelta);
-    float renderedPointerInfluence = (
-      1.0 - smoothstep(28.0, 185.0, renderedPointerDistance)
-    ) * uPointerStrength;
+    float renderedPointerInfluence = pointerFieldInfluence(
+      renderedPointerDelta,
+      uTime,
+      uPointerStrength
+    );
     float backgroundPointerInfluence = renderedPointerInfluence
       * (1.0 - textBlend);
-    vec2 renderedPointerDirection = normalize(
-      renderedPointerDelta + vec2(0.0001)
+    vec3 pointerVolume = pointerVolumeWave(
+      renderedPointerDelta,
+      uTime
     );
-    vec2 renderedPointerTangent = vec2(
-      -renderedPointerDirection.y,
-      renderedPointerDirection.x
-    );
-    particlePosition.xy += (
-      renderedPointerDirection * 12.0
-      + renderedPointerTangent
-        * sin(uTime * 1.1 + shapeSeed * 9.0)
-        * 3.2
+    particlePosition += vec3(
+      pointerVolume.xy * 5.1,
+      pointerVolume.z * 21.0
     ) * backgroundPointerInfluence;
 
     vec4 mvPosition = modelViewMatrix * vec4(particlePosition, 1.0);
@@ -512,38 +559,39 @@ const particleVertexShader = /* glsl */ `
     );
 
     vShapeSeed = shapeSeed;
-    vec2 waveGradient = vec2(
-      cos(phaseA) * 0.0048 * 0.4
-        - cos(phaseB) * 0.0025 * 0.34
-        + cos(phaseC) * 0.0032 * 0.26,
-      cos(phaseA) * 0.0024 * 0.4
-        + cos(phaseB) * 0.0045 * 0.34
-        - cos(phaseC) * 0.0036 * 0.26
-    );
     vec2 waveTangent = normalize(
       vec2(-waveGradient.y, waveGradient.x) + vec2(0.0001)
     );
+    vec2 pointerWaveTangent = normalize(
+      vec2(-renderedPointerDelta.y, renderedPointerDelta.x)
+        + vec2(0.0001)
+    );
     vec2 travelDirection = normalize(velocity.xy + vec2(0.0001));
     float travelWeight = smoothstep(0.08, 0.8, length(velocity.xy));
-    vec2 structuralDirection = normalize(
+    vec2 ambientDirection = normalize(
       mix(waveTangent, travelDirection, travelWeight * 0.28)
     );
+    vec2 structuralDirection = normalize(mix(
+      ambientDirection,
+      pointerWaveTangent,
+      backgroundPointerInfluence * 0.58
+    ));
     vOrientation = atan(structuralDirection.y, structuralDirection.x)
       + (shapeSeed - 0.5) * 0.055
       + (localActivity - 0.5) * 0.16
       + (evolvingNoise - 0.5) * 0.08;
-    float pointerDistance = length(particlePosition.xy - uMouse.xy);
-    vPointerGlow = max(
-      (1.0 - smoothstep(28.0, 185.0, pointerDistance))
-        * uPointerStrength,
-      renderedPointerInfluence
-    );
-    vPointerShape = vPointerGlow * (1.0 - textBlend);
+    float pointerVolumeLight = smoothstep(-0.68, 0.72, pointerVolume.z);
+    vPointerGlow = renderedPointerInfluence
+      * mix(0.16, 1.0, pointerVolumeLight);
+    vPointerShape = backgroundPointerInfluence;
+    vPointerWave = pointerVolume.z * backgroundPointerInfluence;
     vWave = wave;
     vWaveCross = waveB - waveC;
     vLocalPhase = fieldSample.x * 0.0042 + fieldSample.y * 0.0026;
     vLocalActivity = localActivity;
-    gl_PointSize *= 1.0 + vPointerShape * 0.78;
+    gl_PointSize *= 1.0
+      + vPointerShape * 0.07
+      + vPointerWave * 0.22;
     gl_PointSize = max(gl_PointSize, 1.68 * uPixelRatio);
     float incomingFadeIn = smoothstep(0.005, 0.035, exchangePhase);
     float incomingFadeOut = 1.0 - smoothstep(0.76, 0.86, exchangePhase);
@@ -599,6 +647,7 @@ const particleFragmentShader = /* glsl */ `
   varying float vAlpha;
   varying float vPointerGlow;
   varying float vPointerShape;
+  varying float vPointerWave;
   varying float vShapeSeed;
   varying float vOrientation;
   varying float vWave;
@@ -616,7 +665,7 @@ const particleFragmentShader = /* glsl */ `
     float response = vPointerShape;
     float rotation = vOrientation
       + vWaveCross * 0.1
-      + idlePulse * (0.02 + response * 0.18);
+      + idlePulse * (0.02 + response * 0.04);
     mat2 shapeRotation = mat2(
       cos(rotation), -sin(rotation),
       sin(rotation), cos(rotation)
@@ -634,15 +683,12 @@ const particleFragmentShader = /* glsl */ `
     );
     float halfLength = pow(fract(vShapeSeed * 7.31), 1.65) * 0.23
       + vWave * 0.055
-      + lengthPulse * (
-        mix(0.004, 0.019, vLocalActivity) + response * 0.04
-      );
+      + vPointerWave * 0.075
+      + lengthPulse * mix(0.004, 0.019, vLocalActivity);
     float radius = mix(0.14, 0.27, fract(vShapeSeed * 13.73))
       + vWaveCross * 0.022
-      + thicknessPulse * (
-        mix(0.003, 0.017, 1.0 - vLocalActivity)
-          + response * 0.045
-      );
+      - vPointerWave * 0.012
+      + thicknessPulse * mix(0.003, 0.017, 1.0 - vLocalActivity);
     halfLength *= mix(0.82, 1.18, vLocalActivity);
     radius *= mix(1.12, 0.88, vLocalActivity);
     radius = clamp(radius, 0.1, 0.3);
@@ -676,7 +722,10 @@ const particleFragmentShader = /* glsl */ `
     );
     gl_FragColor = vec4(
       color,
-      particleAlpha * vAlpha * (1.0 + hoverGlow * 0.18)
+      particleAlpha
+        * vAlpha
+        * (1.0 + hoverGlow * 0.18)
+        * (1.0 + vPointerWave * 0.16)
     );
   }
 `;
@@ -694,6 +743,8 @@ const outlineParticleVertexShader = /* glsl */ `
   varying float vAlpha;
   varying float vGlow;
   varying float vPointerGlow;
+
+  ${pointerFieldShader}
 
   void main() {
     float reveal = smoothstep(0.32, 0.88, uMorph);
@@ -734,11 +785,19 @@ const outlineParticleVertexShader = /* glsl */ `
       * mix(0.65, 1.25, localActivity)
       * reveal;
     vec2 pointerDelta = pointPosition.xy - uMouse.xy;
-    float pointerDistance = length(pointerDelta);
-    float pointerInfluence = (
-      1.0 - smoothstep(28.0, 185.0, pointerDistance)
-    ) * uPointerStrength * reveal;
-    vPointerGlow = pointerInfluence;
+    float pointerInfluence = pointerFieldInfluence(
+      pointerDelta,
+      uTime,
+      uPointerStrength
+    ) * reveal;
+    vec3 pointerVolume = pointerVolumeWave(pointerDelta, uTime);
+    pointPosition += vec3(
+      pointerVolume.xy * 3.7,
+      pointerVolume.z * 15.0
+    ) * pointerInfluence;
+    float pointerVolumeLight = smoothstep(-0.68, 0.72, pointerVolume.z);
+    vPointerGlow = pointerInfluence
+      * mix(0.2, 1.0, pointerVolumeLight);
 
     float glowCycle = 0.5 + 0.5 * sin(
       uTime * mix(0.72, 1.08, aSeed)
@@ -748,7 +807,7 @@ const outlineParticleVertexShader = /* glsl */ `
     float idleGlow = pow(smoothstep(0.58, 1.0, glowCycle), 2.2);
     vGlow = max(
       idleGlow,
-      pointerInfluence * 0.86
+      vPointerGlow * 0.86
     ) * reveal;
     float exchangeRate = mix(
       0.105,
@@ -784,7 +843,12 @@ const outlineParticleVertexShader = /* glsl */ `
     gl_PointSize = mix(1.05, 1.6, aSeed)
       * uPixelRatio
       * reveal
-      * (1.0 + idleGlow * reveal * 1.35);
+      * (1.0 + idleGlow * reveal * 1.35)
+      * (
+        1.0
+          + pointerInfluence * 0.06
+          + pointerVolume.z * pointerInfluence * 0.18
+      );
     vAlpha = reveal
       * mix(0.55, 0.78, aSeed)
       * (1.0 + vGlow * 0.24)
@@ -912,6 +976,10 @@ export function HeroEffect() {
     let exchangeStartedAt: number | null = null;
     const startedAt = performance.now();
     const pointerWorld = new THREE.Vector3(10000, 10000, 0);
+    const pointerTargetWorld = pointerWorld.clone();
+    const pointerFollowPerFrame = 0.065;
+    const pointerStrengthPerFrame = 0.08;
+    let pointerInitialized = false;
 
     const disposeSimulation = () => {
       if (!simulation) return;
@@ -1081,11 +1149,13 @@ export function HeroEffect() {
       const fieldHeight = width < 720 ? height : HERO_REFERENCE_HEIGHT;
       const capableDevice = (navigator.hardwareConcurrency || 4) >= 8;
       const desktopTextureSize = capableDevice ? 54 : 49;
+      const particleCountScale = Math.sqrt(1.2);
       const textureSize = width < 720
-        ? 34
+        ? Math.round(34 * particleCountScale)
         : Math.round(
             desktopTextureSize
-              * Math.sqrt(fieldWidth / HERO_REFERENCE_WIDTH),
+              * Math.sqrt(fieldWidth / HERO_REFERENCE_WIDTH)
+              * particleCountScale,
           );
       const particleCount = textureSize * textureSize;
       const gpu = new GPUComputationRenderer(textureSize, textureSize, renderer);
@@ -1118,15 +1188,15 @@ export function HeroEffect() {
         glyphSampleY[index] = targetData.localTop
           + sample.y / targetData.scale;
       });
+      const fieldRotation = -30 * Math.PI / 180;
+      const fieldRotationCos = Math.cos(fieldRotation);
+      const fieldRotationSin = Math.sin(fieldRotation);
 
       for (let index = 0; index < particleCount; index += 1) {
         const dataIndex = index * 4;
         const seedA = seededRandom(index + 17);
         const seedB = seededRandom(index + 97);
         const seedC = seededRandom(index + 211);
-        const seedD = seededRandom(index + 389);
-        const irregularClassSeed = seededRandom(index + 503);
-        const irregularYSeed = seededRandom(index + 617);
         const gatherSeed = seededRandom(index + 733);
         const gridX = index % textureSize;
         const gridY = Math.floor(index / textureSize);
@@ -1134,7 +1204,6 @@ export function HeroEffect() {
         const baseV = (gridY + 0.5) / textureSize;
         const gridU = baseU + (seedA - 0.5) * 0.24 / textureSize;
         const gridV = baseV + (seedB - 0.5) * 0.24 / textureSize;
-        const layer = Math.min(2, Math.floor(seedC * 3));
         const normalizedX = gridU - 0.5;
         const normalizedY = 0.5 - gridV;
         const streamPhase = baseV * Math.PI * 5.0;
@@ -1149,20 +1218,15 @@ export function HeroEffect() {
             normalizedX * Math.PI * 5.2 - baseV * Math.PI * 2.0,
           ) * fieldHeight * 0.009
         );
-        const irregularStrength = irregularClassSeed < 0.2 ? 0.48 : 0.16;
-        const irregularX = (seedD - 0.5)
-          * (fieldWidth / textureSize)
-          * irregularStrength;
-        const irregularY = (irregularYSeed - 0.5)
-          * (fieldHeight / textureSize)
-          * irregularStrength;
-        const fieldX = normalizedX * fieldWidth * 1.16
-          + streamWarpX
-          + irregularX;
-        const fieldY = normalizedY * fieldHeight * 1.08
-          + streamWarpY
-          + irregularY;
-        const fieldZ = (layer - 1) * 22 + (seedC - 0.5) * 16;
+        const unrotatedFieldX = normalizedX * fieldWidth * 1.16
+          + streamWarpX;
+        const unrotatedFieldY = normalizedY * fieldHeight * 1.08
+          + streamWarpY;
+        const fieldX = unrotatedFieldX * fieldRotationCos
+          - unrotatedFieldY * fieldRotationSin;
+        const fieldY = unrotatedFieldX * fieldRotationSin
+          + unrotatedFieldY * fieldRotationCos;
+        const fieldZ = 0;
         const fieldScreenX = fieldX + width / 2;
         const fieldScreenY = height / 2 - fieldY;
 
@@ -1366,7 +1430,9 @@ export function HeroEffect() {
       points.frustumCulled = false;
       scene.add(points);
 
-      const maximumOutlineParticles = width < 720 ? 420 : 720;
+      const maximumOutlineParticles = Math.round(
+        (width < 720 ? 420 : 720) * 1.2,
+      );
       const outlineParticleCount = Math.min(
         maximumOutlineParticles,
         targetData.outlineSamples.length,
@@ -1534,11 +1600,15 @@ export function HeroEffect() {
       const inside = event.clientX >= bounds.left && event.clientX <= bounds.right && event.clientY >= bounds.top && event.clientY <= bounds.bottom;
       pointerTargetStrength = inside ? 1 : 0;
       if (!inside) return;
-      pointerWorld.set(
+      pointerTargetWorld.set(
         event.clientX - bounds.left - width / 2,
         height / 2 - (event.clientY - bounds.top),
         0,
       );
+      if (!pointerInitialized) {
+        pointerWorld.copy(pointerTargetWorld);
+        pointerInitialized = true;
+      }
     };
 
     const handlePointerOut = (event: PointerEvent) => {
@@ -1612,7 +1682,20 @@ export function HeroEffect() {
         "--hero-accent-opacity",
         `${1 - accentFadeEase}`,
       );
-      pointerStrength += (pointerTargetStrength - pointerStrength) * 0.08;
+      if (pointerInitialized) {
+        const pointerFollowEase = 1 - Math.pow(
+          1 - pointerFollowPerFrame,
+          frameSeconds * 60,
+        );
+        pointerWorld.lerp(pointerTargetWorld, pointerFollowEase);
+      }
+      const pointerStrengthEase = 1 - Math.pow(
+        1 - pointerStrengthPerFrame,
+        frameSeconds * 60,
+      );
+      pointerStrength += (
+        pointerTargetStrength - pointerStrength
+      ) * pointerStrengthEase;
 
       if (simulation) {
         const positionUniforms = simulation.positionVariable.material.uniforms;

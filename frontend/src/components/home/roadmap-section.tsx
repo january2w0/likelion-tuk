@@ -12,35 +12,35 @@ const activities = [
     englishTitle: "Weekly Session",
     label: "매주 배우고 실습하기",
     description:
-      "개발 기초부터 트랙별 실습까지, 정기 세션에서 직접 코드를 작성하며 배운 내용을 자기 것으로 만듭니다.",
-    image: "/images/weekly_session.png",
+      "각 학교의 트랙별 스터디에서 기초부터 실습까지 배우고, 매주 직접 코드를 작성하며 서비스 구현 역량을 쌓습니다.",
+    image: "/images/likelion-official/weekly-session.jpg",
   },
   {
     number: "02",
-    title: "멘토링",
-    englishTitle: "Mentoring",
-    label: "막힌 지점을 함께 풀기",
+    title: "아이디어톤",
+    englishTitle: "Ideathon",
+    label: "아이디어를 기획으로 발전시키기",
     description:
-      "현업 선배와 전문가의 피드백을 통해 기술적인 한계를 넘고, 진로와 다음 성장 방향을 구체적으로 점검합니다.",
-    image: "/images/mentoring.png",
+      "사용자 문제를 발견하고 해결 아이디어를 구체화해 프로토타입으로 만들며, 서비스의 실현 가능성을 검증합니다.",
+    image: "/images/likelion-official/ideathon-awards.jpg",
   },
   {
     number: "03",
-    title: "프로젝트",
-    englishTitle: "Team Project",
-    label: "아이디어를 서비스로 만들기",
+    title: "중앙 해커톤",
+    englishTitle: "Central Hackathon",
+    label: "아이디어를 서비스로 완성하기",
     description:
-      "기획자, 디자이너, 개발자가 역할을 나누고 사용자에게 실제로 작동하는 디지털 서비스를 끝까지 구현합니다.",
-    image: "/images/project.png",
+      "전국 아기사자들이 한자리에 모여 한 달간 준비한 서비스를 직접 구현하고 배포해 완성된 결과를 선보입니다.",
+    image: "/images/likelion-official/story-make-hackathon.png",
   },
   {
     number: "04",
-    title: "컨퍼런스",
-    englishTitle: "Conference",
-    label: "학교 밖 동료와 연결되기",
+    title: "연합 해커톤",
+    englishTitle: "Joint Hackathon",
+    label: "학교의 경계를 넘어 협업하기",
     description:
-      "전국 대학 네트워킹과 기술 컨퍼런스, 연합 행사에서 프로젝트를 공유하고 새로운 협업의 접점을 만듭니다.",
-    image: "/images/conference.png",
+      "권역과 대학의 경계를 넘어 팀을 이루고, 연합·기업 연계 주제에 맞는 새로운 서비스를 함께 만듭니다.",
+    image: "/images/likelion-official/joint-hackathon.jpg",
   },
 ];
 

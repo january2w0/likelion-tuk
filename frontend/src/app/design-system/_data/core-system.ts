@@ -7,7 +7,7 @@ export const colorPaletteStandards = [
       { name: "Workbench", token: "--sys-workbench", value: "oklch(0.17 0.028 236)" },
       { name: "Raised", token: "--sys-workbench-strong", value: "oklch(0.205 0.032 236)" },
       { name: "Sheet", token: "--sys-sheet", value: "oklch(0.975 0.014 218)" },
-      { name: "Sheet muted", token: "--sys-sheet-muted", value: "oklch(0.935 0.022 218)" },
+      { name: "Sheet muted", token: "--sys-sheet-muted", value: "oklch(0.94 0.024 218)" },
     ],
   },
   {

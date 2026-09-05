@@ -10,25 +10,25 @@ const applicationFormUrl =
 
 const stories = [
   {
-    kicker: "MAKE",
-    title: "국내 최대 규모 IT 창업 동아리에서 경험하는, 초대형 해커톤",
+    kicker: "LEARN",
+    title: "배운 만큼, 직접 만들 수 있도록",
     description:
-      "전국의 아기사자들이 한자리에 모여 2박 3일 동안 아이디어를 실제 서비스로 구현합니다. 짧고 강한 몰입 속에서 기획부터 배포까지 전 과정을 경험합니다.",
-    image: "/massive_hackathon.webp",
+      "TUK 운영진이 이끄는 주간 세션과 트랙별 스터디에서 기초부터 차근차근 익힙니다. 질문하고 피드백을 나누며 배운 기술을 내 것으로 만듭니다.",
+    image: "/images/likelion-official/story-connect-global.png",
+  },
+  {
+    kicker: "BUILD",
+    title: "아이디어를, 작동하는 서비스로",
+    description:
+      "기획·디자인·개발이 한 팀이 되어 문제를 정의하고 해결책을 구현합니다. 아이디어톤과 프로젝트를 거치며 기획부터 배포까지의 흐름을 경험합니다.",
+    image: "/images/likelion-official/central-hackathon.png",
   },
   {
     kicker: "CONNECT",
-    title: "세계를 잇는, 멋대 글로벌 네트워크",
+    title: "학교의 경계를 넘어, 더 큰 팀으로",
     description:
-      "국내를 넘어 다양한 대학의 아기사자들과 교류하며 시야를 확장합니다. 서로 다른 배경과 기술을 연결해 더 큰 프로젝트를 시작합니다.",
-    image: "/global_network.webp",
-  },
-  {
-    kicker: "GROW",
-    title: "연합 행사로 더 넓은 네트워킹, 더 큰 성장까지",
-    description:
-      "연합 해커톤과 네트워킹에서 다른 시선을 만나고, 팀으로 문제를 풀어냅니다. 함께 만든 결과가 다음 도전의 기준이 됩니다.",
-    image: "/hackathon_event.webp",
+      "중앙·연합 해커톤에서 다른 대학의 아기사자들과 만나 새로운 방식으로 협업합니다. 더 넓은 무대의 도전과 피드백이 다음 성장을 이끕니다.",
+    image: "/images/likelion-official/lion-partners-day.png",
   },
 ];
 

@@ -402,7 +402,7 @@
 
 .storyLayout {
   display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-template-columns: repeat(14, minmax(0, 1fr));
   gap: var(--space-xl);
 }
 
@@ -458,7 +458,7 @@
 .storyPanel {
   display: grid;
   grid-column: 4 / -1;
-  grid-template-columns: minmax(0, 1.45fr) minmax(15rem, 0.9fr);
+  grid-template-columns: minmax(0, 1.55fr) minmax(14rem, 0.85fr);
   gap: var(--space-lg);
 }
 
@@ -518,6 +518,21 @@
   font-size: var(--text-sm);
   line-height: 1.8;
   transition: color var(--home-theme-fade) var(--ease-out);
+}
+
+@media (min-width: 64.0625rem) {
+  .storyLayout {
+    grid-template-columns: minmax(10rem, 1.1fr) minmax(0, 2fr) minmax(10rem, 1.1fr);
+  }
+
+  .storyTabs {
+    grid-column: 1;
+  }
+
+  .storyPanel {
+    grid-column: 2 / -1;
+    grid-template-columns: minmax(0, 2fr) minmax(10rem, 1.1fr);
+  }
 }
 
 .roadmap {
@@ -2569,7 +2584,7 @@
   align-items: center;
   justify-content: center;
   margin-inline: 0.22rem;
-  padding: 0.72rem 0.65rem;
+  padding: 0.5rem 0.65rem;
   border: var(--rule-hair) solid color-mix(in oklab, var(--home-panel-accent) 38%, var(--home-panel-rule));
   background: color-mix(in oklab, var(--home-panel-surface-raised) 92%, var(--home-panel-accent));
   color: var(--home-panel-foreground);

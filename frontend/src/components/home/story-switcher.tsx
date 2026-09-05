@@ -86,7 +86,8 @@ export function StorySwitcher({ stories }: { stories: readonly StorySwitcherItem
               alt={activeIndex === index ? story.title : ""}
               aria-hidden={activeIndex !== index}
               fill
-              sizes="(max-width: 768px) 100vw, 64vw"
+              quality={90}
+              sizes="(max-width: 768px) 100vw, (max-width: 1024px) 66vw, 48vw"
               className={`${homeStyles.coverImage} ${homeStyles.storyImageLayer}`}
               data-active={activeIndex === index}
             />
