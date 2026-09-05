@@ -14,6 +14,13 @@
   --home-panel-muted: var(--sys-ink-muted);
   --home-panel-accent: var(--sys-brand-bold);
   --home-panel-rule: var(--sys-rule);
+  --home-card-vignette: linear-gradient(
+    to top,
+    color-mix(in oklab, var(--color-paper-3) 88%, transparent) 0%,
+    color-mix(in oklab, var(--sys-overlay-scrim) 72%, transparent) 34%,
+    color-mix(in oklab, var(--sys-overlay-scrim) 22%, transparent) 58%,
+    transparent 82%
+  );
   --home-theme-fade: 1000ms;
   --home-hero-duration: 760ms;
   --home-page-inset: max(
@@ -1279,33 +1286,6 @@
   pointer-events: none;
 }
 
-.activityPanelMeta {
-  position: absolute;
-  z-index: var(--z-raised);
-  top: 0;
-  right: 0;
-  left: 0;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-md);
-  padding: var(--space-md);
-  color: var(--color-ink-on-dark);
-  font-family: var(--font-display);
-  font-size: 0.6875rem;
-  font-variant-numeric: tabular-nums;
-  letter-spacing: 0.06em;
-}
-
-.activityPanelMeta > span:first-child {
-  display: grid;
-  width: 2.75rem;
-  height: 2.75rem;
-  place-items: center;
-  border: var(--rule-hair) solid currentColor;
-  border-radius: 50%;
-}
-
 .activityPanelCopy {
   position: relative;
   z-index: var(--z-raised);
@@ -1451,13 +1431,10 @@
   position: absolute;
   z-index: var(--z-base);
   inset: 0;
-  background: linear-gradient(180deg, color-mix(in oklab, var(--sys-overlay-scrim) 52%, transparent), transparent 34%, color-mix(in oklab, var(--sys-overlay-scrim) 82%, transparent));
+  background: var(--home-card-vignette);
   content: "";
   pointer-events: none;
-}
-
-.projectStoryMedia .coverImage {
-  transition: transform var(--dur-long) var(--ease-out);
+  transition: opacity 420ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .projectStoryMedia figcaption {
@@ -1491,7 +1468,6 @@
   flex-direction: column;
   justify-content: flex-end;
   padding: clamp(var(--space-md), 1.6vw, var(--space-lg));
-  background: linear-gradient(180deg, transparent 48%, color-mix(in oklab, var(--color-paper-3) 72%, transparent));
   color: var(--color-ink-on-dark);
 }
 
@@ -1518,42 +1494,6 @@
   color: var(--color-muted-on-dark);
   font-size: var(--text-sm);
   line-height: 1.7;
-}
-
-.projectStoryStack {
-  display: block;
-  max-width: 42rem;
-  align-items: start;
-  margin-top: var(--space-md);
-  padding-top: var(--space-md);
-  border-top: var(--rule-hair) solid var(--color-rule-dark);
-}
-
-.projectStoryStack > span {
-  color: var(--color-muted);
-  font-family: var(--font-display);
-  font-size: var(--text-xs);
-  letter-spacing: 0.06em;
-  white-space: nowrap;
-}
-
-.projectStoryStack ul {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-start;
-  gap: var(--space-xs) var(--space-md);
-  margin: 0;
-  padding: 0;
-  color: var(--color-ink-on-dark);
-  font-family: var(--font-display);
-  font-size: var(--text-xs);
-  list-style: none;
-}
-
-.projectStoryStack li::before {
-  margin-right: var(--space-xs);
-  color: var(--home-shared-accent);
-  content: "/";
 }
 
 @media (min-width: 40rem) {
@@ -1616,8 +1556,44 @@
     transform: scale(1.018);
   }
 
-  .projectStory:hover .projectStoryMedia .coverImage {
-    transform: scale(1.018);
+  .projectStoryMedia::after,
+  .projectStoryNarrative h3,
+  .projectStoryNarrative p {
+    opacity: 0;
+  }
+
+  .projectStoryNarrative h3,
+  .projectStoryNarrative p {
+    transform: translateY(0.9rem);
+    transition:
+      opacity 320ms var(--ease-out),
+      transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .projectStory:hover .projectStoryMedia::after,
+  .projectStoryLink:focus-visible .projectStoryMedia::after,
+  .projectStory:hover .projectStoryNarrative h3,
+  .projectStory:hover .projectStoryNarrative p,
+  .projectStoryLink:focus-visible .projectStoryNarrative h3,
+  .projectStoryLink:focus-visible .projectStoryNarrative p {
+    opacity: 1;
+  }
+
+  .projectStory:hover .projectStoryNarrative h3,
+  .projectStory:hover .projectStoryNarrative p,
+  .projectStoryLink:focus-visible .projectStoryNarrative h3,
+  .projectStoryLink:focus-visible .projectStoryNarrative p {
+    transform: none;
+  }
+
+  .projectStory:hover .projectStoryNarrative h3,
+  .projectStoryLink:focus-visible .projectStoryNarrative h3 {
+    transition-delay: 70ms;
+  }
+
+  .projectStory:hover .projectStoryNarrative p,
+  .projectStoryLink:focus-visible .projectStoryNarrative p {
+    transition-delay: 120ms;
   }
 }
 
@@ -1628,7 +1604,10 @@
   .activityPanel .coverImage,
   .activityPanelCopy,
   .projectStory,
-  .projectStoryMedia .coverImage {
+  .projectStoryMedia .coverImage,
+  .projectStoryMedia::after,
+  .projectStoryNarrative h3,
+  .projectStoryNarrative p {
     transition-duration: 0.01ms;
   }
 
@@ -2246,31 +2225,9 @@
 }
 
 .activityAccordion .activityPanelShade {
-  background: linear-gradient(180deg, var(--sys-overlay-scrim), transparent 38%, var(--sys-overlay-scrim));
-  opacity: 0.9;
-  transition: opacity var(--activity-motion) var(--activity-ease);
-}
-
-.activityAccordion .activityPanelMeta {
-  padding: var(--space-sm) var(--space-md);
-  color: var(--color-muted-on-dark);
-}
-
-.activityAccordion .activityPanelMeta > span:first-child {
-  display: inline;
-  width: auto;
-  height: auto;
-  border: 0;
-  border-radius: 0;
-  color: var(--color-accent-soft);
-}
-
-.activityAccordion .activityPanelMeta > span:last-child {
-  opacity: 0;
-  transform: translateY(-0.35rem);
-  transition:
-    opacity var(--activity-motion) var(--activity-ease),
-    transform var(--activity-motion) var(--activity-ease);
+  background: var(--home-card-vignette);
+  opacity: 1;
+  transition: opacity 420ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .activityAccordion .activityPanelCopy {
@@ -2333,13 +2290,7 @@
 }
 
 .activityAccordion .activityPanel[aria-pressed="true"] .activityPanelShade {
-  opacity: 0.72;
-}
-
-.activityAccordion .activityPanel[aria-pressed="true"] .activityPanelMeta > span:last-child {
   opacity: 1;
-  transform: none;
-  transition-delay: 240ms;
 }
 
 .activityAccordion .activityPanel[aria-pressed="true"] .activityPanelCopy {
@@ -2427,7 +2378,6 @@
   .activityAccordion .activityPanel,
   .activityAccordion .activityPanel .coverImage,
   .activityAccordion .activityPanelShade,
-  .activityAccordion .activityPanelMeta > span:last-child,
   .activityAccordion .activityPanelCopy,
   .activityAccordion .activityPanelCopy small,
   .activityAccordion .activityPanelCopy > span,
@@ -2435,7 +2385,6 @@
     transition-duration: 0.01ms;
   }
 
-  .activityAccordion .activityPanelMeta > span:last-child,
   .activityAccordion .activityPanelCopy,
   .activityAccordion .activityPanelCopy > span {
     transition-delay: 0s !important;

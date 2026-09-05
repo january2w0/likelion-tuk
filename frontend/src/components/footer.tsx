@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
+import { Mail } from "lucide-react";
 import { usePathname } from "next/navigation";
 import type { CSSProperties } from "react";
 
@@ -13,6 +14,25 @@ const lightFooterTheme = {
   "--primary": "oklch(0.63 0.18 235)",
   "--secondary": "oklch(0.94 0.045 205)",
 } as CSSProperties;
+
+function InstagramIcon({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      aria-hidden="true"
+    >
+      <rect width="18" height="18" x="3" y="3" rx="5" />
+      <circle cx="12" cy="12" r="4" />
+      <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+    </svg>
+  );
+}
 
 export function Footer() {
   const pathname = usePathname();
@@ -27,7 +47,7 @@ export function Footer() {
       style={usesLightTheme ? lightFooterTheme : undefined}
     >
       <div className="mx-auto w-full max-w-[var(--sys-container-max)] px-[var(--sys-gutter)] pb-10 pt-9">
-        <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
+        <div className="flex flex-col gap-8 md:flex-row md:items-start md:justify-between">
           <div>
             <Link
               href="/"
@@ -51,24 +71,26 @@ export function Footer() {
           </div>
 
           <nav
-            className="flex flex-wrap items-center gap-x-6 gap-y-3 text-sm"
+            className="flex items-center gap-3"
             aria-label="푸터 이동"
           >
             <Link
               href="https://occipital-show-f17.notion.site/3bbf6a73e1d280638a47f59111f62014?pvs=105"
               target="_blank"
               rel="noopener noreferrer"
-              className="whitespace-nowrap text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary active:text-secondary"
+              aria-label="문의하기"
+              className="inline-flex size-8 items-center justify-center text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary active:text-secondary"
             >
-              문의하기 ↗
+              <Mail className="size-5" aria-hidden="true" />
             </Link>
             <a
               href="https://instagram.com/likelion_tuk"
               target="_blank"
               rel="noopener noreferrer"
-              className="whitespace-nowrap text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary active:text-secondary"
+              aria-label="Instagram"
+              className="inline-flex size-8 items-center justify-center text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary active:text-secondary"
             >
-              Instagram ↗
+              <InstagramIcon className="size-5" />
             </a>
           </nav>
         </div>

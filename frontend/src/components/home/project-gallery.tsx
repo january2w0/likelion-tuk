@@ -132,13 +132,6 @@ export function ProjectGallery({ projects }: { projects: readonly ProjectGallery
                       <h3>{project.title}</h3>
                       <p>{project.description}</p>
                     </div>
-                    <div className={homeStyles.projectStoryStack}>
-                      <ul aria-label={`${project.title} 기술 스택`}>
-                        {project.tech.map((technology) => (
-                          <li key={technology}>{technology}</li>
-                        ))}
-                      </ul>
-                    </div>
                   </div>
                 </Link>
               </article>

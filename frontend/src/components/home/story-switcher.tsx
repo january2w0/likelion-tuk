@@ -1,7 +1,7 @@
 "use client"
 
 import Image from "next/image"
-import { type KeyboardEvent, useId, useRef, useState } from "react"
+import { type KeyboardEvent, useEffect, useId, useRef, useState } from "react"
 
 import homeStyles from "./home.module.css"
 
@@ -12,12 +12,30 @@ export type StorySwitcherItem = {
   image: string
 }
 
+const AUTOPLAY_INTERVAL = 3_000
+
 export function StorySwitcher({ stories }: { stories: readonly StorySwitcherItem[] }) {
   const [activeIndex, setActiveIndex] = useState(0)
   const [mountedIndexes, setMountedIndexes] = useState<Set<number>>(() => new Set([0]))
   const panelId = `story-${useId().replaceAll(":", "")}`
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([])
   const activeStory = stories[activeIndex]
+
+  useEffect(() => {
+    if (stories.length < 2) return
+
+    const timeout = window.setTimeout(() => {
+      const nextIndex = (activeIndex + 1) % stories.length
+
+      setMountedIndexes((current) => {
+        if (current.has(nextIndex)) return current
+        return new Set(current).add(nextIndex)
+      })
+      setActiveIndex(nextIndex)
+    }, AUTOPLAY_INTERVAL)
+
+    return () => window.clearTimeout(timeout)
+  }, [activeIndex, stories.length])
 
   if (!activeStory) return null
 

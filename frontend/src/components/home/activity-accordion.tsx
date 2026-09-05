@@ -49,9 +49,6 @@ export function ActivityAccordion({
             className={homeStyles.coverImage}
           />
           <span className={homeStyles.activityPanelShade} aria-hidden="true" />
-          <span className={homeStyles.activityPanelMeta}>
-            <span>{activity.englishTitle}</span>
-          </span>
           <span className={homeStyles.activityPanelCopy}>
             <strong>{activity.title}</strong>
             <span>{activity.description}</span>
