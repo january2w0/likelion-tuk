@@ -1,135 +1,55 @@
-# 로컬 개발 환경 세팅
+# 로컬 개발
 
-## 사전 요구 사항
+## 실행 환경
 
-| 도구           | 최소 버전 | 설치 확인          |
-| -------------- | --------- | ------------------ |
-| **Node.js**    | 18+       | `node -v`          |
-| **pnpm**       | 9+        | `pnpm -v`          |
-| **Python**     | 3.12+     | `python --version` |
-| **uv**         | 최신      | `uv --version`     |
-| **PostgreSQL** | 16+       | `psql --version`   |
-| **Make**       | —         | `make --version`   |
+이 저장소에서 확인한 환경은 Node.js 24.15.0과 pnpm 11.1.1입니다. pnpm 버전은 `frontend/package.json`의 `packageManager`에 고정되어 있습니다. 검사 스크립트는 Node의 TypeScript 실행 기능을 사용합니다.
 
-> 💡 PostgreSQL은 Docker로 대체 가능합니다 (`docker compose`로 DB만 띄우기).
+## 시작하기
 
----
+저장소 루트에서 실행합니다.
 
-## 1단계: 저장소 클론
-
-```bash
-git clone <repository-url>
-cd trading-dashboard
-```
-
-## 2단계: 백엔드 세팅
-
-```bash
-cd backend
-
-# Python 의존성 설치
-uv sync
-
-# 환경 변수 설정
-cp .env.example .env
-# .env 파일을 열어 DB 접속 정보, SECRET_KEY 등을 수정
-# 이 프로젝트는 `.env.development`/`.env.production` 대신 단일 `.env`를 표준으로 사용
-
-# DB 마이그레이션
-uv run alembic upgrade head
-
-# 초기 관리자 계정 생성
-uv run python -m app.cli.create_admin --update
-
-# 개발 서버 실행
-uv run uvicorn "app.bootstrap.app:create_app" --factory --host 0.0.0.0 --port 8000 --reload
-```
-
-
-
-## 3단계: 프론트엔드 세팅
-
-```bash
+~~~powershell
 cd frontend
-
-# Node 패키지 설치
-pnpm install
-
-# 개발 서버 실행
+pnpm install --frozen-lockfile
+Copy-Item .env.example .env.local
 pnpm dev
-```
+~~~
 
-## 4단계: 전체 스택 동시 실행 (선택)
+`.env.local`이 이미 있으면 복사 단계를 건너뜁니다. 서버 실행 전에 실제 Notion·Google OAuth 설정을 입력합니다. 개발 주소는 [localhost:3000](http://localhost:3000)입니다.
 
-프로젝트 루트에서 Makefile을 사용할 수 있습니다.
+## 환경 변수
 
-```bash
-# 백엔드 + 프론트엔드 동시 실행
-make dev
+| 변수 | 용도 |
+| --- | --- |
+| `NOTION_API_KEY` | Notion API 인증 |
+| `NOTION_DATABASE_ID` | 회원 DB |
+| `NOTION_DOCS_DATABASE_ID` | 학습 문서 DB |
+| `NOTION_SESSIONS_DATABASE_ID` | 세션 DB |
+| `NOTION_ACTIVITIES_DATABASE_ID` | 활동 기록 DB |
+| `NOTION_APPLICATIONS_DATABASE_ID` | 세션 신청 DB |
+| `NOTION_PROJECTS_DATABASE_ID` | 프로젝트 DB |
+| `AUTH_SECRET`, `AUTH_GOOGLE_ID`, `AUTH_GOOGLE_SECRET` | Auth.js와 Google OAuth |
+| `NOTION_WEBHOOK_VERIFICATION_TOKEN` | 선택 사항. Notion 변경 이벤트 검증 |
+| `NEXT_PUBLIC_MEMBER_APPLICATION_FORM_URL` | 선택 사항. 외부 동아리 지원 폼 |
+| `NEXT_BUILD_DIR` | 선택 사항. Next.js 빌드 디렉터리 지정, 기본값 `.next` |
 
-# 또는 개별 실행
-make dev-backend
-make dev-frontend
-```
+각 DB를 Notion 연결에 공유하고 `src/lib/notion.ts`가 읽는 속성 이름·타입과 맞춰야 합니다. DB ID를 입력하면 서버가 data source ID를 조회합니다.
 
----
+Google OAuth의 로컬 리디렉션 URI는 `http://localhost:3000/api/auth/callback/google`입니다. 로그인에는 Google에서 검증된 이메일, 회원 DB의 동일한 `노션 계정`, 활성화된 `활동여부`가 필요합니다.
 
-## Makefile 명령어 레퍼런스
+## 검사와 프로덕션 실행
 
-| 명령어                      | 설명                                     |
-| --------------------------- | ---------------------------------------- |
-| `make dev`                  | 백엔드 + 프론트엔드 동시 실행            |
-| `make dev-backend`          | 백엔드만 실행 (`0.0.0.0:8000`)           |
-| `make dev-frontend`         | 프론트엔드만 실행 (`:3000`)              |
-| `make lint`                 | ruff (백엔드) + tsc (프론트엔드) 린트    |
-| `make format`               | ruff 포맷 + 자동 수정                    |
-| `make typecheck`            | ty (백엔드) + tsc (프론트엔드) 타입 체크 |
-| `make test`                 | pytest 실행                              |
-| `make test-cov`             | pytest + 커버리지 리포트                 |
-| `make migrate`              | Alembic 마이그레이션 적용                |
-| `make migration msg="설명"` | 새 마이그레이션 생성                     |
-| `make build`                | Docker Compose 빌드                      |
-| `make up`                   | Docker Compose 시작                      |
-| `make down`                 | Docker Compose 중지                      |
-| `make clean`                | 캐시 정리 (`__pycache__`, `.next` 등)    |
+`frontend`에서 실행합니다.
 
----
+~~~sh
+pnpm lint
+pnpm exec tsc --noEmit --incremental false
+pnpm check:markdown
+pnpm check:hero-motion
+pnpm build
+pnpm start
+~~~
 
-## 트러블슈팅
+빌드의 정적 페이지 생성 과정에서도 Notion을 조회하므로 접근 가능한 DB 설정이 필요합니다. 폰트 다운로드와 Notion API에 연결할 수 있는 환경에서 빌드합니다.
 
-### DB 연결 실패
-
-```
-sqlalchemy.exc.OperationalError: could not connect to server
-```
-
-- PostgreSQL이 실행 중인지 확인: `pg_isready`
-- `.env`의 `DATABASE_URL` 값 확인
-- Docker DB 사용 시: `docker compose -f docker/docker-compose.yml up db -d`
-
-### Module not found 에러
-
-```
-ModuleNotFoundError: No module named 'app'
-```
-
-- `uv sync`로 의존성 재설치
-- `backend/app/` 폴더가 올바른 위치에 있는지 확인
-
-### pnpm install 실패
-
-```
-ERR_PNPM_PEER_DEP_ISSUES
-```
-
-- `node -v`로 Node.js 18+ 확인
-- `pnpm install --force`로 재시도
-
-### Alembic 마이그레이션 오류
-
-- 새 ORM 모델을 추가했다면 `app/db/models/__init__.py`에서 import 등록 필요
-- `make migration msg="설명"`으로 마이그레이션 생성 후 `make migrate` 적용
-
----
-
-📌 **관련 문서:** [Docker 배포](docker-deployment.md) · [환경 변수 레퍼런스](environment-variables.md)
+[아키텍처](architecture.md) · [Notion webhook 및 이미지 업로드](../frontend/README.md)

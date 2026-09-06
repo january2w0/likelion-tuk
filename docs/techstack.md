@@ -1,68 +1,21 @@
 # 기술 스택
 
-## 전체 요약
+현재 구현과 의존성은 `frontend/package.json` 및 `frontend/pnpm-lock.yaml`을 기준으로 합니다.
 
-| 레이어 | 기술 |
+| 영역 | 사용 기술 |
 | --- | --- |
-| Frontend | Next.js 16 (App Router), TypeScript, Tailwind CSS 4, **Zustand 5**, shadcn/ui, Framer Motion |
-| Backend | Spring Boot 3.4+, Java 21 (LTS), Spring Security, JWT, JDBC Template, Swagger (OpenAPI 3.0) |
-| Database | PostgreSQL 16+ |
-| Storage | Cloudflare R2 (S3 Compatible) |
-| Infrastructure | Vercel, Railway, GitHub Actions |
-| Dev Tools | pnpm, Git, GitHub, IntelliJ IDEA, VS Code |
+| 애플리케이션 | Next.js 16.2.6 App Router, React 19.2.4, TypeScript |
+| 서버 기능 | Server Component, Server Action, Route Handler, Cache Components |
+| 콘텐츠 저장·연동 | Notion SDK 5, Notion 데이터베이스·페이지 Markdown API |
+| 인증 | Auth.js / next-auth 5 beta, Google OAuth |
+| UI | Tailwind CSS 4, shadcn/ui 소스 컴포넌트, Base UI, Lucide |
+| 상태 관리 | React 상태·컨텍스트와 Server Action |
+| 편집·코드 표시 | Tiptap 3, prism-react-renderer, PrismJS |
+| 모션·스크롤 | Framer Motion, Three.js, Lenis, Embla Carousel |
+| 폰트 | next/font의 Geist·Geist Mono·Bricolage Grotesque, Fontsource Pretendard |
+| 분석 | Vercel Analytics |
+| 개발·검사 | pnpm 11.1.1, ESLint 9, TypeScript 검사, Node 회귀 검사 스크립트 |
 
----
+디자인 기준은 `frontend/tokens.css`와 `/design-system`에서 확인합니다.
 
-## Frontend
-
-### 프레임워크 — Next.js 16 (App Router)
-- `App Router` 기반의 최첨단 Next.js 환경
-- `TypeScript`를 통한 강력한 타입 안정성 확보
-- **Tailwind CSS 4**: Oxide 엔진 기반의 초고속 스타일링 및 단순화된 설정
-
-### UI 및 상태 관리
-- **Zustand 5**: 가볍고 직관적인 클라이언트 상태 관리
-- **shadcn/ui**: Radix Primitives 기반의 고품질 UI 컴포넌트
-- **Framer Motion**: 선언적 애니메이션 구현
-
----
-
-## Backend
-
-### 프레임워크 — Spring Boot 3.4+
-- **Java 21 (LTS)**: Virtual Threads를 활용한 고성능 비동기 처리
-- **Gradle**: 모던한 빌드 및 의존성 관리
-
-### 보안 및 문서화
-- **Spring Security + JWT**: 무상태(Stateless) 기반의 안전한 보안 체계
-- **Swagger (Springdoc OpenAPI)**: 실시간 API 문서화 및 테스트
-
-### 데이터 접근
-- **JDBC Template**: 데이터베이스에 대한 세밀한 제어와 최적화된 성능 제공
-
----
-
-## Database & Storage
-
-### 데이터베이스 — PostgreSQL 16+
-- 최신 성능 최적화 및 보안 기능이 적용된 PostgreSQL 16 버전 이상 사용
-- Railway 및 GitHub Edu 혜택을 통한 클라우드 DB 운영
-
-### 스토리지 — Cloudflare R2
-- S3 호환 API 지원 및 비용 효율적인(월 10GB 무료) 오브젝트 스토리지
-
----
-
-## Infrastructure & Dev Tools
-
-### 배포 및 CI/CD
-- **Vercel / Railway**: 서버리스 및 클라우드 네이티브 배포 환경
-- **GitHub Actions**: 자동화된 빌드/배포 파이프라인
-
-### 개발 도구
-- **pnpm**: 효율적인 노드 패키지 관리
-- **GitHub Edu**: 엔터프라이즈급 CI/CD 및 도메인 혜택 활용
-
----
-
-📌 **관련 문서:** [아키텍처 개요](오버뷰.md) · [API 엔드포인트](엔드포인트.md)
+[아키텍처](architecture.md) · [로컬 개발](local-development.md) · [API와 Server Action](endpoint.md)

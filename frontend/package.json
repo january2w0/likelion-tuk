@@ -9,14 +9,11 @@
     "start": "next start",
     "lint": "eslint",
     "check:markdown": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --experimental-strip-types scripts/check-markdown-renderer.mjs",
-    "check:design-system": "node scripts/check-design-system-tokens.mjs",
-    "check:notion-webhook": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --experimental-strip-types scripts/check-notion-webhook.mjs",
-    "check:wiki-auth": "node scripts/check-wiki-auth.mjs"
+    "check:hero-motion": "node scripts/check-hero-motion.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.6.0",
     "@fontsource/pretendard": "^5.2.5",
-    "@hookform/resolvers": "^5.2.2",
     "@notionhq/client": "^5.21.0",
     "@tiptap/extension-table": "3.30.1",
     "@tiptap/extension-task-item": "3.30.1",
@@ -31,10 +28,8 @@
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "cmdk": "^1.1.1",
-    "date-fns": "^4.1.0",
     "embla-carousel-react": "^8.6.0",
     "framer-motion": "^12.38.0",
-    "input-otp": "^1.4.2",
     "lenis": "^1.3.26",
     "lucide-react": "^1.14.0",
     "next": "16.2.6",
@@ -43,19 +38,11 @@
     "prism-react-renderer": "^2.4.1",
     "prismjs": "^1.30.0",
     "react": "19.2.4",
-    "react-day-picker": "^10.0.0",
     "react-dom": "19.2.4",
-    "react-hook-form": "^7.75.0",
-    "react-resizable-panels": "^4.11.0",
-    "recharts": "^3.8.1",
     "shadcn": "^4.7.0",
-    "sonner": "^2.0.7",
     "tailwind-merge": "^3.6.0",
     "three": "^0.184.0",
-    "tw-animate-css": "^1.4.0",
-    "vaul": "^1.1.2",
-    "zod": "^4.4.3",
-    "zustand": "^5.0.13"
+    "tw-animate-css": "^1.4.0"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",

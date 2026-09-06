@@ -305,27 +305,6 @@ export const getMemberBySlug = cache(
   },
 );
 
-// 6. 학번으로 멤버 가져오기
-export async function getMemberByStudentId(
-  studentId: string,
-): Promise<Member | null> {
-  const parsedStudentId = Number(studentId);
-  if (!Number.isSafeInteger(parsedStudentId)) return null;
-
-  const dataSourceId = await getDataSourceId(NOTION_DATABASE_ID);
-  const response = await notion.dataSources.query({
-    data_source_id: dataSourceId,
-    filter: {
-      property: "학번",
-      number: { equals: parsedStudentId },
-    },
-  });
-
-  const pages = response.results as PageObjectResponse[];
-  if (pages.length === 0) return null;
-  return pageToMember(pages[0]);
-}
-
 // Google OAuth 로그인은 Notion 회원 DB의 노션 계정을 허용 목록으로 사용합니다.
 export async function getMemberByEmail(email: string): Promise<Member | null> {
   const normalizedEmail = email.trim().toLowerCase();

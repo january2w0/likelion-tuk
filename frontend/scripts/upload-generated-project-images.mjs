@@ -1,13 +1,13 @@
-const fs = require("node:fs");
-const path = require("node:path");
-const { Client } = require("@notionhq/client");
+import fs from "node:fs";
+import path from "node:path";
+import { Client } from "@notionhq/client";
+import projectFolders from "./generated-project-image-manifest.json" with { type: "json" };
 
-process.loadEnvFile(path.join(__dirname, "..", ".env.local"));
+process.loadEnvFile(path.join(import.meta.dirname, "..", ".env.local"));
 
 const notion = new Client({ auth: process.env.NOTION_API_KEY });
 const databaseId = process.env.NOTION_PROJECTS_DATABASE_ID;
-const imageRoot = path.join(__dirname, "..", "public", "generated-project-images-v2");
-const projectFolders = require("./generated-project-image-manifest.json");
+const imageRoot = path.join(import.meta.dirname, "..", "public", "generated-project-images-v2");
 
 function plainText(items) {
   return (items || []).map((item) => item.plain_text).join("");
