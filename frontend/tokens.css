@@ -5,7 +5,7 @@
 
 :root {
   --color-paper: oklch(0.125 0.023 236);
-  --color-paper-2: oklch(0.17 0.028 236);
+  --color-paper-2: oklch(0.16 0.028 236);
   --color-paper-3: oklch(0.205 0.032 236);
   --color-sheet: oklch(0.975 0.014 218);
   --color-sheet-2: oklch(0.94 0.024 218);

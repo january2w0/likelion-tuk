@@ -2,7 +2,7 @@
 
 import Image from "next/image"
 import Link from "next/link"
-import { useCallback, useEffect, useState } from "react"
+import { useCallback, useEffect, useRef, useState } from "react"
 
 import {
   Carousel,
@@ -37,6 +37,9 @@ export function ProjectGallery({ projects }: { projects: readonly ProjectGallery
   const [api, setApi] = useState<CarouselApi>()
   const [activeIndex, setActiveIndex] = useState(0)
   const [isPaused, setIsPaused] = useState(false)
+  const autoplayTimerRef = useRef<number | null>(null)
+  const autoplayDeadlineRef = useRef(0)
+  const autoplayRemainingRef = useRef(AUTOPLAY_INTERVAL)
 
   const updateActiveIndex = useCallback((carouselApi: CarouselApi) => {
     if (!carouselApi) return
@@ -61,22 +64,48 @@ export function ProjectGallery({ projects }: { projects: readonly ProjectGallery
   }, [api, updateActiveIndex])
 
   useEffect(() => {
-    if (!api || isPaused || projects.length < 2) return
+    if (!api || projects.length < 2) return
 
     const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)")
-    let interval = 0
+
+    const stopAutoplay = () => {
+      if (autoplayTimerRef.current === null) return
+
+      autoplayRemainingRef.current = Math.max(
+        0,
+        autoplayDeadlineRef.current - performance.now(),
+      )
+      window.clearTimeout(autoplayTimerRef.current)
+      autoplayTimerRef.current = null
+    }
+
+    const scheduleAutoplay = (delay = autoplayRemainingRef.current) => {
+      if (isPaused || reducedMotionQuery.matches || autoplayTimerRef.current !== null) return
+
+      autoplayRemainingRef.current = delay
+      autoplayDeadlineRef.current = performance.now() + delay
+      autoplayTimerRef.current = window.setTimeout(() => {
+        autoplayTimerRef.current = null
+        api.scrollNext()
+        autoplayRemainingRef.current = AUTOPLAY_INTERVAL
+        scheduleAutoplay(AUTOPLAY_INTERVAL)
+      }, delay)
+    }
 
     const syncAutoplay = () => {
-      window.clearInterval(interval)
-      if (reducedMotionQuery.matches) return
-      interval = window.setInterval(() => api.scrollNext(), AUTOPLAY_INTERVAL)
+      if (isPaused || reducedMotionQuery.matches) {
+        stopAutoplay()
+        return
+      }
+
+      scheduleAutoplay()
     }
 
     syncAutoplay()
     reducedMotionQuery.addEventListener("change", syncAutoplay)
 
     return () => {
-      window.clearInterval(interval)
+      stopAutoplay()
       reducedMotionQuery.removeEventListener("change", syncAutoplay)
     }
   }, [api, isPaused, projects.length])

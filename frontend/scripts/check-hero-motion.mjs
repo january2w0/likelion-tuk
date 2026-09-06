@@ -79,32 +79,42 @@ const smoothstep = (a, b, value) => {
 const energyMapping = source.slice(source.indexOf("    float ambientEnergy ="), source.indexOf("    float pointerLight ="));
 assert.ok(energyMapping, "Ambient crest mapping must exist");
 const crest = new Script(`{ ${energyMapping.replace(/\bfloat\b/g, "let")} ({ambientEnergy, energy}); }`);
-const crestContext = createContext({mix, smoothstep, waveScale: 0.5, localActivity: 0.5, evolvingNoise: 0.5});
+const crestContext = createContext({mix, smoothstep, sqrt: Math.sqrt, pow: Math.pow, wave: 0, waveScale: 0.5, localActivity: 0.5, evolvingNoise: 0.5});
 const ordinary = crest.runInContext(crestContext);
-assert.ok(Math.abs(ordinary.energy - ordinary.ambientEnergy * 0.85) < 1e-9, "Ambient appearance should be reduced by 15 percent");
+assert.ok(ordinary.energy > 0.27 && ordinary.energy < 0.30, "Ordinary ambient strength should shift lower without disappearing");
+crestContext.wave = 1;
 crestContext.waveScale = 1;
 crestContext.localActivity = 1;
 const peak = crest.runInContext(crestContext);
 assert.ok(peak.energy < peak.ambientEnergy, "Ambient peaks should also be restrained");
-let previousEnergy = 0;
-for (let step = 0; step <= 100; step++) {
+crestContext.wave = -1;
+let previousEnergy = crest.runInContext(crestContext).energy;
+let previousSlope = null;
+for (let step = 1; step <= 100; step++) {
+  crestContext.wave = step / 50 - 1;
   crestContext.waveScale = step / 100;
   const {energy} = crest.runInContext(crestContext);
+  assert.ok(energy > 0 && energy <= 0.85, "Ambient strength should retain a nonzero floor and its existing ceiling");
   assert.ok(energy >= previousEnergy, "Ambient attenuation must not invert the wave");
+  const slope = (energy - previousEnergy) * 100;
+  assert.ok(slope > 0 && slope < 2.3, "Ambient response must not have flat bands or steep ramps");
+  if (step === 50) assert.ok(slope > 1.8, "Midrange wave contrast should be more visible");
+  if (previousSlope !== null) assert.ok(Math.abs(slope - previousSlope) < 0.11, "Ambient slope must change gradually");
+  previousSlope = slope;
   previousEnergy = energy;
 }
 const pointerMapping = source.slice(source.indexOf("    float ambientEnergy ="), source.indexOf("    energy = clamp(energy, 0.0, 1.0);"));
 const pointerAppearance = new Script(`{ ${pointerMapping.replace(/\bfloat\b/g, "let")} ({ambientEnergy, energy, pointerEnergy}); }`);
-const pointerContext = createContext({mix, smoothstep, waveScale: 0.65, localActivity: 0.6, evolvingNoise: 0.5, renderedPointerInfluence: 0, pointerVolume: {z: 1}});
+const pointerContext = createContext({mix, smoothstep, sqrt: Math.sqrt, pow: Math.pow, wave: 0, waveScale: 0.65, localActivity: 0.6, evolvingNoise: 0.5, renderedPointerInfluence: 0, pointerVolume: {z: 1}});
 const ambientOnly = pointerAppearance.runInContext(pointerContext);
-assert.ok(Math.abs(ambientOnly.energy - ambientOnly.ambientEnergy * 0.85) < 1e-9, "Ambient response should remain attenuated away from the pointer");
+assert.ok(Math.abs(ambientOnly.energy - ordinary.energy) < 1e-9, "Ambient appearance should follow the wave without local plateaus");
 pointerContext.renderedPointerInfluence = 1;
 const pointerActive = pointerAppearance.runInContext(pointerContext);
 assert.ok(Math.abs(pointerActive.energy - pointerActive.pointerEnergy) < 1e-9, "Full pointer response should remain unchanged");
 for (const seed of [0, 0.5, 1]) {
   const context = createContext({mix, smoothstep, pow: Math.pow, randomShapeSeed: seed, shapeSeed: seed, energy: 0, textBlend: 0, renderedPointerInfluence: 0});
   const quiet = appearance.runInContext(context);
-  assert.equal(quiet.alpha, 0, "Quiet background troughs must disappear");
+  assert.ok(quiet.alpha > 0 && quiet.alpha < 0.07, "Quiet background troughs should retain only a faint trace");
   let previous = quiet;
   for (let step = 1; step <= 100; step++) {
     context.energy = step / 100;
@@ -116,6 +126,15 @@ for (const seed of [0, 0.5, 1]) {
   assert.ok(quiet.length / quiet.width < 1.1, "Quiet particles should remain round dots");
   assert.ok(previous.length > quiet.length * 4, "Active particles should grow visibly");
   assert.ok(previous.length / previous.width >= 2.3 && previous.length / previous.width <= 2.7, "Active particles should be full capsules, not thin strokes");
+  context.energy = 0.85;
+  const ambientPeak = appearance.runInContext(context);
+  context.renderedPointerInfluence = 1;
+  const pointerPeak = appearance.runInContext(context);
+  for (const dimension of ["length", "width"]) {
+    assert.ok(Math.abs(ambientPeak[dimension] / pointerPeak[dimension] - 0.85 * 0.9) < 1e-9, "Ambient peak dimensions should shrink another 10 percent while pointer dimensions stay unchanged");
+  }
+  const originalLength = mix(0.7, 3.78, Math.pow(0.85, 1.45)) * mix(0.82, 1.18, seed);
+  assert.ok(Math.abs(pointerPeak.length - originalLength) < 1e-9, "Pointer dimensions must retain their previous response");
   for (const influence of [0.2, 0.5, 1]) {
     context.renderedPointerInfluence = influence;
     for (const energy of [0, 0.06, 0.15, 0.28, 0.5, 1]) {

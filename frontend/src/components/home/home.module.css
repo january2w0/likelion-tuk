@@ -16,9 +16,9 @@
   --home-panel-rule: var(--sys-rule);
   --home-card-vignette: linear-gradient(
     to top,
-    color-mix(in oklab, var(--color-paper-3) 88%, transparent) 0%,
-    color-mix(in oklab, var(--sys-overlay-scrim) 72%, transparent) 34%,
-    color-mix(in oklab, var(--sys-overlay-scrim) 22%, transparent) 58%,
+    color-mix(in oklab, var(--color-paper-3) 79%, transparent) 0%,
+    color-mix(in oklab, var(--sys-overlay-scrim) 65%, transparent) 34%,
+    color-mix(in oklab, var(--sys-overlay-scrim) 20%, transparent) 58%,
     transparent 82%
   );
   --home-theme-fade: 1000ms;
@@ -602,154 +602,384 @@
 }
 
 
-.trackSkills {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-xs) var(--space-md);
-  margin: var(--space-md) 0 0;
-  padding: 0;
-  color: var(--color-muted);
-  font-family: var(--font-display);
-  font-size: var(--text-xs);
-  letter-spacing: 0.04em;
-  list-style: none;
-}
-
-
-.trackSkills li::before {
-  margin-right: var(--space-xs);
-  color: var(--color-accent);
-  content: "/";
-}
-
-.trackSkills li::before {
-  color: var(--color-accent-soft);
-}
-
-.tracks {
-  position: relative;
-}
-
 .trackHeader > p:last-child {
   align-self: end;
 }
 
 .trackGrid {
   display: grid;
-  min-height: clamp(29rem, 40vw, 34rem);
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  grid-template-rows: repeat(2, minmax(0, 1fr));
-  gap: var(--space-lg);
+  grid-template-rows: repeat(2, minmax(17.5rem, auto));
+  gap: var(--space-md);
 }
-
-/* 12-month editorial schedule */
 
 .trackCard {
   position: relative;
+  isolation: isolate;
   display: flex;
-  min-height: 0;
   flex-direction: column;
-  overflow: hidden;
-  padding: clamp(1.25rem, 2.4vw, 2.5rem);
-  border: var(--rule-hair) solid var(--color-rule-dark);
-  background: var(--color-paper-2);
-}
-
-.trackCard:nth-child(1) {
-  grid-column: 1;
-  grid-row: 1 / -1;
-}
-
-.trackCard:nth-child(2) {
-  grid-column: 2;
-  grid-row: 1;
-}
-
-.trackCard:nth-child(3) {
-  grid-column: 2;
-  grid-row: 2;
-}
-
-.trackGlyph {
-  position: absolute;
-  right: -0.05em;
-  bottom: -0.11em;
-  color: transparent;
-  font-family: var(--font-display);
-  font-size: clamp(8rem, 20vw, 20rem);
-  font-weight: 800;
-  letter-spacing: -0.13em;
-  line-height: 0.75;
-  -webkit-text-stroke: var(--rule-hair) var(--color-rule-dark);
-  pointer-events: none;
-  transition: color var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
-}
-
-.trackCard:hover .trackGlyph {
-  color: var(--color-paper-3);
-  transform: translateY(-0.03em);
-}
-
-.trackCard h3,
-.trackCard > p,
-.trackSkills,
-.trackCard > a {
-  position: relative;
-  z-index: var(--z-base);
-}
-
-.trackCard h3 {
-  margin: 0 0 var(--space-sm);
+  justify-content: center;
   min-width: 0;
-  overflow-wrap: anywhere;
+  overflow: hidden;
+  padding: clamp(1.5rem, 2.5vw, 2.5rem);
+  border: var(--rule-hair) solid var(--color-rule-dark);
+  border-radius: var(--sys-radius-surface);
+  background: var(--sys-stage);
+  color: var(--sys-ink-inverse);
+  transition: border-color var(--dur-long) var(--ease-out);
+}
+
+.trackCard:is(:hover, :focus-within) {
+  border-color: var(--color-accent-soft);
+}
+
+.trackCard:first-child {
+  grid-row: 1 / 3;
+  justify-content: flex-end;
+}
+
+.trackArtwork {
+  position: absolute;
+  z-index: -1;
+  top: 2.5rem;
+  right: -4rem;
+  width: 54%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+  mask-image: linear-gradient(to bottom, black 50%, transparent 95%);
+  user-select: none;
+}
+
+/* A design canvas and a text-free, responsive landing-page preview. */
+.trackPreview {
+  position: absolute;
+  overflow: hidden;
+  border: var(--sys-rule-hair) solid var(--sys-rule-inverse);
+  border-radius: var(--sys-radius-workbench);
+  background: var(--sys-stage);
+  box-shadow: 0 16px 40px color-mix(in oklab, var(--sys-stage) 80%, transparent);
+}
+
+.trackPreview::before {
+  position: absolute;
+  inset: 0 10% auto;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, color-mix(in oklab, var(--sys-ink-inverse) 45%, transparent), transparent);
+  content: "";
+}
+
+.trackPreviewNav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 34px;
+  padding: 12px 18px;
+  border-bottom: 1px solid var(--sys-rule-inverse);
+}
+
+.trackPreviewNav > .trackDesignMark { width: 18px; height: 9px; }
+.trackPreviewNav > svg { width: 12px; height: 12px; color: var(--sys-ink-inverse-muted); stroke-width: 1.5; }
+
+.trackPreviewBody {
+  position: relative;
+  height: calc(100% - 34px);
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 65%, color-mix(in oklab, var(--sys-brand-bold) 16%, transparent), transparent 70%);
+}
+
+.trackPreviewHorizon {
+  position: absolute;
+  top: 37%;
+  left: -22%;
+  width: 144%;
+  height: 150%;
+  border-radius: 50%;
+  background: var(--sys-stage);
+  box-shadow:
+    0 -1px 0 color-mix(in oklab, var(--sys-brand-accent) 65%, transparent),
+    0 -5px 18px color-mix(in oklab, var(--sys-brand-accent) 24%, transparent),
+    0 -16px 48px color-mix(in oklab, var(--sys-brand-bold) 38%, transparent);
+  transform: rotate(-16deg);
+}
+.trackPreviewAction {
+  position: absolute;
+  top: 65%;
+  left: calc(50% - 12px);
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border: 1px solid color-mix(in oklab, var(--sys-brand-accent) 35%, var(--sys-rule-inverse));
+  border-radius: 50%;
+  color: var(--sys-brand-accent);
+}
+.trackPreviewAction > svg { width: 10px; height: 10px; }
+
+.trackCard[data-track="PD"] .trackArtwork {
+  top: 1.5rem;
+  right: 0;
+  width: 100%;
+  height: 70%;
+  mask-image: linear-gradient(to bottom, black 72%, transparent);
+}
+
+.trackDesignScene {
+  position: relative;
+  height: 100%;
+  margin-inline: 5%;
+}
+
+.trackDesignGuides {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(var(--sys-rule-inverse) 0.6px, transparent 0.6px);
+  background-size: 16px 16px;
+  mask-image: radial-gradient(ellipse, black, transparent 75%);
+}
+
+.trackDesignBoard {
+  position: absolute;
+  inset: 22px 6% auto;
+  height: 350px;
+  overflow: hidden;
+  border: 1px solid var(--sys-rule-inverse);
+  border-radius: var(--sys-radius-workbench);
+  background: var(--sys-workbench);
+  transition: transform 700ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.trackDesignSelection {
+  position: absolute;
+  z-index: 1;
+  top: 96px;
+  left: 90px;
+  width: clamp(140px, 12vw, 180px);
+  aspect-ratio: 2;
+  outline: 1px solid color-mix(in oklab, var(--sys-brand-accent) 60%, transparent);
+  outline-offset: 9px;
+}
+
+.trackDesignOutline { display: block; width: 100%; height: 100%; overflow: visible; }
+.trackDesignOutline > path { stroke: var(--sys-brand-accent); stroke-width: 1.25px; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+
+/* Use the existing brand silhouette, with the PNG's transparent padding cropped. */
+.trackDesignMark {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, var(--sys-brand-accent) 20%, var(--sys-brand-bold));
+  mask: url("/likelion_logo1.png") center / 116.3% 229.7% no-repeat;
+}
+
+.trackDesignTools {
+  position: absolute;
+  top: 18px;
+  left: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  color: var(--sys-ink-inverse-muted);
+}
+.trackDesignTools > svg { width: 13px; height: 13px; opacity: 0.5; }
+.trackDesignTools > svg:nth-child(3) { color: var(--sys-brand-accent); opacity: 1; }
+.trackDesignRulers {
+  position: absolute;
+  inset: 44px 30px 60px 64px;
+  border-block: 1px solid color-mix(in oklab, var(--sys-rule-inverse) 65%, transparent);
+  border-inline: 1px dashed color-mix(in oklab, var(--sys-rule-inverse) 65%, transparent);
+}
+
+.trackDesignSelection > i {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border: 1px solid var(--sys-brand-accent);
+  background: var(--sys-stage);
+}
+.trackDesignSelection > i:nth-of-type(1) { top: -12px; left: -12px; }
+.trackDesignSelection > i:nth-of-type(2) { top: -12px; right: -12px; }
+.trackDesignSelection > i:nth-of-type(3) { bottom: -12px; left: -12px; }
+.trackDesignSelection > i:nth-of-type(4) { bottom: -12px; right: -12px; }
+
+.trackDesignCursor {
+  position: absolute;
+  top: 170px;
+  right: 18%;
+  width: 24px;
+  height: 24px;
+  fill: var(--sys-ink-inverse);
+  stroke: var(--sys-stage);
+  stroke-width: 1.5;
+  transition: transform 700ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.trackDesignSwatches {
+  position: absolute;
+  top: 248px;
+  right: 10%;
+  display: flex;
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid var(--sys-rule-inverse);
+  border-radius: var(--sys-radius-workbench);
+  background: var(--sys-workbench);
+  box-shadow: 0 8px 24px var(--sys-stage);
+}
+.trackDesignSwatches > span { width: 24px; height: 24px; border: 1px solid var(--sys-rule-inverse); background: var(--sys-stage); }
+.trackDesignSwatches > span:nth-child(2) { background: var(--sys-brand-bold); }
+.trackDesignSwatches > span:nth-child(3) { background: var(--sys-brand-accent); }
+.trackDesignSwatches > span:nth-child(4) { background: var(--sys-ink-inverse); }
+.trackCard:is(:hover, :focus-within) .trackDesignCursor { transform: translate(-12px, -8px); }
+.trackCard:is(:hover, :focus-within) .trackDesignBoard { transform: translateY(-3px); }
+
+/* Keep light outside masked surfaces so blur fades without rectangular clipping. */
+.trackEdgeLight {
+  position: absolute;
+  z-index: -1;
+  top: 32px;
+  left: 52%;
+  width: 40px;
+  height: 110px;
+  pointer-events: none;
+  border-radius: 50%;
+  background: linear-gradient(transparent, var(--sys-brand-accent) 35%, var(--sys-brand-bold) 70%, transparent);
+  filter: blur(18px);
+  opacity: 0.16;
+  transition: opacity 200ms ease-out, transform 1000ms ease-out;
+}
+.trackCard[data-track="PD"] > .trackEdgeLight {
+  top: 38px;
+  left: 23%;
+  width: 54%;
+  height: 24px;
+  background: linear-gradient(90deg, transparent, var(--sys-brand-accent), var(--sys-brand-bold), transparent);
+}
+.trackCard:is(:hover, :focus-within) .trackEdgeLight {
+  opacity: 0.65;
+  transform: translateY(-3px);
+  transition-duration: 1000ms;
+}
+
+.trackCard[data-track="FE"] .trackArtwork { top: 2.5rem; right: -6rem; width: 64%; overflow: visible; mask-image: none; }
+.trackResponsiveScene { position: relative; height: 100%; margin-top: 1px; }
+.trackResponsiveScene > .trackPreview {
+  top: 0;
+  left: 52px;
+  width: 330px;
+  height: 280px;
+  mask-image: linear-gradient(to bottom, black 60%, transparent);
+}
+.trackMobilePreview { position: absolute; top: 56px; left: 4px; width: 112px; height: 240px; transition: transform 700ms cubic-bezier(0.32, 0.72, 0, 1); }
+.trackMobilePreview > .trackPreview { inset: 0; mask-image: linear-gradient(to bottom, black 65%, transparent); }
+/* Like Vercel's Passport cover: light follows the front surface's outer edge. */
+.trackMobilePreview > .trackEdgeLight { z-index: auto; top: 10%; left: auto; right: -9px; width: 25px; height: 80%; filter: blur(16px); }
+.trackPreview[data-mobile] .trackPreviewNav { height: 24px; padding: 8px; }
+.trackPreview[data-mobile] .trackPreviewNav > .trackDesignMark { width: 11px; height: 5.5px; }
+.trackPreview[data-mobile] .trackPreviewNav > svg { width: 8px; height: 8px; }
+.trackPreview[data-mobile] .trackPreviewBody { height: calc(100% - 24px); }
+.trackPreview[data-mobile] .trackPreviewHorizon { left: -70%; width: 240%; transform: rotate(-25deg); }
+.trackPreview[data-mobile] .trackPreviewAction { left: calc(50% - 8px); width: 16px; height: 16px; }
+.trackPreview[data-mobile] .trackPreviewAction > svg { width: 7px; height: 7px; }
+.trackCard:is(:hover, :focus-within) .trackMobilePreview { transform: translateY(-8px); }
+
+/* Supabase Data APIs: fixed endpoints over moving connection lines. */
+.trackCard[data-track="BE"] .trackArtwork { top: 2.75rem; width: 54%; right: -2rem; }
+.trackDataScene { padding-block: 5px; }
+.trackDataRow { display: flex; align-items: center; height: 52px; white-space: nowrap; font: 11px var(--font-mono); }
+.trackDataTable, .trackDataEndpoint {
+  position: relative;
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 8px;
+  height: 32px;
+  padding: 0 10px;
+  border: 1px solid var(--sys-rule-inverse);
+  color: var(--sys-ink-inverse-muted);
+  background: var(--sys-stage);
+}
+.trackDataTable { width: 104px; border-radius: var(--sys-radius-workbench); }
+.trackDataTable > svg { width: 12px; height: 12px; color: var(--sys-ink-inverse-muted); opacity: 0.65; }
+.trackDataEndpoint { background: var(--sys-workbench); border-radius: 999px; }
+.trackDataConnection { position: relative; flex: 1 0 30px; overflow: hidden; height: 1px; background: repeating-linear-gradient(90deg, var(--sys-rule-inverse) 0 2px, transparent 2px 5px); }
+.trackDataConnection > i { position: absolute; inset: 0 auto 0 0; width: 20px; background: linear-gradient(90deg, transparent, var(--sys-brand-accent)); opacity: 0; }
+.trackCard:is(:hover, :focus-within) .trackDataConnection > i { opacity: 1; animation: trackDataFlow 2s linear var(--data-delay, 0s) infinite; }
+.trackDataRow:nth-child(2) { --data-delay: -0.5s; }
+.trackDataRow:nth-child(3) { --data-delay: -1s; }
+.trackDataRow:nth-child(4) { --data-delay: -1.5s; }
+@keyframes trackDataFlow { from { left: -20px; } to { left: 100%; } }
+.trackCopy {
+  width: 48%;
+}
+
+.trackCard[data-track="PD"] .trackCopy {
+  width: 100%;
+  padding-top: 24rem;
+}
+
+.trackCopy h3 {
+  margin: 0 0 var(--space-sm);
   font-family: var(--font-display);
-  font-size: var(--sys-type-title-size);
+  font-size: var(--text-xl);
   font-weight: var(--sys-type-title-weight);
   letter-spacing: var(--sys-type-title-tracking);
   line-height: var(--sys-type-title-leading);
+  word-break: keep-all;
 }
-
-.trackCard > p {
-  max-width: none;
+.trackCopy p {
+  max-width: 45ch;
   margin: 0;
-  color: var(--color-muted-on-dark);
+  color: var(--sys-ink-inverse-muted);
   font-size: var(--text-sm);
   line-height: 1.75;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
 }
 
 .trackSkills {
-  color: var(--color-muted-on-dark);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2xs) var(--space-sm);
+  margin: var(--space-lg) 0 0;
+  padding: 0;
+  color: var(--sys-ink-inverse-muted);
+  font-family: var(--font-display);
+  font-size: var(--text-xs);
+  list-style: none;
 }
 
-.trackCard > a {
-  display: inline-flex;
-  min-height: 2.75rem;
-  align-items: center;
-  align-self: flex-start;
-  gap: var(--space-xs);
-  margin-top: auto;
-  border-bottom: var(--rule-hair) solid currentColor;
-  color: var(--color-ink-on-dark);
-  font-size: var(--text-sm);
-  font-weight: 650;
-  line-height: 1;
-  text-decoration: none;
-  white-space: nowrap;
-  transition: color var(--dur-short) var(--ease-out);
+.trackSkills li + li::before {
+  display: inline-block;
+  width: 2px;
+  height: 2px;
+  margin: 0 var(--space-sm) 0.2em 0;
+  background: var(--sys-brand-accent);
+  content: "";
 }
 
-.trackCard > a:hover {
-  color: var(--color-accent-soft);
+.trackCardLink {
+  position: absolute;
+  inset: 0;
+  cursor: pointer;
+  border-radius: var(--sys-radius-surface);
 }
 
-.trackCard > a svg {
-  width: 1rem;
-  height: 1rem;
-  transition: transform var(--dur-short) var(--ease-out);
+.trackCardLink:focus-visible {
+  outline: var(--rule-strong) solid var(--color-accent-soft);
+  outline-offset: calc(var(--rule-strong) * -1);
 }
 
-.trackCard > a:hover svg {
-  transform: translate(0.18rem, -0.18rem);
+@media (min-width: 48.001rem) and (max-width: 64rem) {
+  .trackCard[data-track="PD"] > .trackEdgeLight { top: 29px; left: 60%; width: 32%; }
+  .trackGrid { grid-template-columns: 1fr; grid-template-rows: auto; }
+  .trackCard, .trackCard:first-child { grid-row: auto; min-height: 19rem; justify-content: center; }
+  .trackCard[data-track="PD"] .trackArtwork { top: 1rem; right: -2rem; width: 56%; height: 110%; }
+  .trackCard[data-track="PD"] .trackCopy { width: 48%; padding-top: 0; }
+  .trackDesignSelection { top: 76px; left: 68px; width: 140px; }
+  .trackDesignBoard { inset-inline: 0; }
+  .trackDesignSwatches { top: 215px; right: 4%; }
+  .trackDesignCursor { top: 118px; }
 }
 
 .team {
@@ -945,6 +1175,10 @@
 }
 
 @media (max-width: 64rem) {
+  .trackCopy h3 {
+    font-size: var(--text-lg);
+  }
+
   .editorialHeader h2,
   .projectHeader h2,
   .teamHeader h2,
@@ -1059,28 +1293,49 @@
     margin-bottom: var(--space-md);
   }
 
-  .trackCard,
-  .trackCard:nth-child(1),
-  .trackCard:nth-child(2),
-  .trackCard:nth-child(3),
-  .trackCard:nth-child(4) {
-    grid-column: 1 / -1;
-    grid-row: auto;
-    padding-top: 0;
-  }
-
   .trackGrid {
-    min-height: 0;
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: none;
   }
 
-  .trackCard {
-    min-height: 28rem;
+  .trackCard,
+  .trackCard:first-child {
+    grid-row: auto;
+    min-height: 21rem;
   }
 
-  .trackGlyph {
-    font-size: clamp(10rem, 58vw, 18rem);
+  .trackArtwork,
+  .trackCard[data-track] .trackArtwork {
+    top: 1rem;
+    right: -10%;
+    width: 94%;
+    height: 14rem;
+    mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
+  }
+
+  .trackCard[data-track="PD"] .trackArtwork {
+    top: 0;
+    right: 0;
+    width: 100%;
+  }
+
+  .trackCard[data-track="PD"] > .trackEdgeLight { top: 12px; left: 20%; width: 60%; }
+  .trackCard[data-track="FE"] .trackArtwork { mask-image: none; }
+
+  .trackDesignSelection { top: 66px; left: 62px; width: 130px; }
+  .trackDesignBoard { inset-inline: 0; }
+  .trackDesignSwatches { top: 175px; right: 5%; padding: 8px; }
+  .trackDesignSwatches > span { width: 16px; height: 16px; }
+  .trackDesignCursor { top: 118px; right: 12%; width: 18px; height: 18px; }
+  .trackResponsiveScene > .trackPreview { width: 280px; height: 210px; }
+  .trackMobilePreview { width: 94px; height: 170px; top: 48px; }
+  .trackDataRow { height: 46px; font-size: 10px; }
+  .trackDataTable { width: 94px; }
+
+  .trackCopy,
+  .trackCard[data-track="PD"] .trackCopy {
+    width: 100%;
+    padding-top: 12rem;
   }
 
   .yearTabs {
@@ -1141,13 +1396,25 @@
   }
 
   .coverImage,
-  .trackGlyph,
+  .trackArtwork,
   .floatingCta,
   .scrollCue svg,
   .textLink svg,
-  .trackCard > a svg,
+  .trackDesignBoard,
+  .trackEdgeLight,
+  .trackMobilePreview,
+  .trackDesignCursor,
   .floatingCta svg {
     transition-duration: 0.01ms;
+  }
+
+  .trackCard:is(:hover, :focus-within) .trackDataConnection > i {
+    animation: none;
+  }
+
+  .trackCard:is(:hover, :focus-within) .trackEdgeLight {
+    transition: none;
+    transform: none;
   }
 }
 

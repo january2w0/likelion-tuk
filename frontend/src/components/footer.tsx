@@ -81,7 +81,7 @@ export function Footer() {
               aria-label="문의하기"
               className="inline-flex size-8 items-center justify-center text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary active:text-secondary"
             >
-              <Mail className="size-5" aria-hidden="true" />
+              <Mail className="size-6" aria-hidden="true" />
             </Link>
             <a
               href="https://instagram.com/likelion_tuk"
@@ -90,7 +90,7 @@ export function Footer() {
               aria-label="Instagram"
               className="inline-flex size-8 items-center justify-center text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary active:text-secondary"
             >
-              <InstagramIcon className="size-5" />
+              <InstagramIcon className="size-6" />
             </a>
           </nav>
         </div>

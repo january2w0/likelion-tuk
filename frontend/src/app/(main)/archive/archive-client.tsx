@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useEffect, useState } from "react";
+import { type CSSProperties, useActionState, useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -94,6 +94,7 @@ const weekdayItems = Object.fromEntries(
   weekdayOptions.map((value) => [value, value]),
 );
 const SESSION_PAGE_SIZE = 6;
+const ACTIVITY_SCROLL_OFFSET_PX = 96;
 
 export function ArchiveClient({
   initialSessions,
@@ -183,12 +184,17 @@ export function ArchiveClient({
   };
 
   const handleSemesterClick = (semester: string) => {
-    setSelectedSemesterFilter(semester);
-    document.getElementById(`semester-${semester}`)?.scrollIntoView({
+    const section = document.getElementById(`semester-${semester}`);
+    if (!section) return;
+
+    window.scrollTo({
+      top:
+        section.getBoundingClientRect().top +
+        window.scrollY -
+        ACTIVITY_SCROLL_OFFSET_PX,
       behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
         ? "auto"
         : "smooth",
-      block: "start",
     });
   };
 
@@ -199,18 +205,40 @@ export function ArchiveClient({
   };
 
   useEffect(() => {
-    const sections = document.querySelectorAll<HTMLElement>(".semester-section");
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const activeSection = entries.find((entry) => entry.isIntersecting);
-        const semester = activeSection?.target.getAttribute("data-semester");
-        if (semester) setSelectedSemesterFilter(semester);
-      },
-      { rootMargin: "-20% 0px -65% 0px", threshold: 0 },
+    if (archiveType !== "activities") return;
+
+    const sections = Array.from(
+      document.querySelectorAll<HTMLElement>(".semester-section"),
     );
-    sections.forEach((section) => observer.observe(section));
-    return () => observer.disconnect();
-  }, []);
+    if (sections.length === 0) return;
+
+    let animationFrameId: number | null = null;
+    const updateSelectedSemester = () => {
+      animationFrameId = null;
+      const activeSection = sections.reduce((active, section) => {
+        return section.getBoundingClientRect().top <= ACTIVITY_SCROLL_OFFSET_PX + 1
+          ? section
+          : active;
+      }, sections[0]);
+      const semester = activeSection.dataset.semester;
+      if (semester) setSelectedSemesterFilter(semester);
+    };
+    const scheduleUpdate = () => {
+      if (animationFrameId !== null) return;
+      animationFrameId = window.requestAnimationFrame(updateSelectedSemester);
+    };
+
+    updateSelectedSemester();
+    window.addEventListener("scroll", scheduleUpdate, { passive: true });
+    window.addEventListener("resize", scheduleUpdate);
+    return () => {
+      window.removeEventListener("scroll", scheduleUpdate);
+      window.removeEventListener("resize", scheduleUpdate);
+      if (animationFrameId !== null) {
+        window.cancelAnimationFrame(animationFrameId);
+      }
+    };
+  }, [archiveType]);
 
   const selectedActivityImages = selectedActivity?.images ?? [];
   return (
@@ -766,10 +794,17 @@ export function ArchiveClient({
           </TabsContent>
 
           <TabsContent value="activities" className="pt-0">
-            <div className="grid items-start gap-10 pt-8 lg:grid-cols-[10rem_minmax(0,1fr)]">
+            <div
+              className="grid items-start gap-10 pt-8 lg:grid-cols-[10rem_minmax(0,1fr)]"
+              style={
+                {
+                  "--activity-scroll-offset": `${ACTIVITY_SCROLL_OFFSET_PX}px`,
+                } as CSSProperties
+              }
+            >
               <aside
                 aria-label="활동 기록 기수"
-                className="order-first min-w-0 border-b border-border pb-3 lg:sticky lg:top-24 lg:border-b-0 lg:pr-4 lg:pb-0"
+                className="order-first min-w-0 border-b border-border pb-3 lg:sticky lg:top-[var(--activity-scroll-offset)] lg:border-b-0 lg:pr-4 lg:pb-0"
               >
                 <div className="flex flex-wrap gap-1 lg:flex-col lg:flex-nowrap">
                   {semestersWithActivities.map((semester) => (
@@ -812,7 +847,7 @@ export function ArchiveClient({
                       key={semester}
                       id={`semester-${semester}`}
                       data-semester={semester}
-                      className="semester-section mb-16 scroll-mt-28 lg:mb-20"
+                      className="semester-section mb-16 scroll-mt-[var(--activity-scroll-offset)] lg:mb-20"
                     >
                       <header className="pb-5">
                         <h2 className="text-[28px] [font-weight:var(--sys-type-heading-weight)] [line-height:var(--sys-type-heading-leading)] [letter-spacing:var(--sys-type-heading-tracking)]">

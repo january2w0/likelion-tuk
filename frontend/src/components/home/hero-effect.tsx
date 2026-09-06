@@ -193,7 +193,7 @@ const velocityFragmentShader = /* glsl */ `
       min(0.84, captureStart + 0.14),
       uMorph
     ) * gatherMask;
-    vec3 animatedField = flowingSurface(fieldPosition, flowPhase, uTime);
+    vec3 animatedField = flowingSurface(fieldPosition, flowPhase, uTime * (1.2 / 0.85));
     float individualSeed = fract(
       sin(dot(uv, vec2(41.7, 289.1))) * 43758.5453
     );
@@ -324,6 +324,7 @@ const particleVertexShader = /* glsl */ `
   varying float vAlpha;
   varying float vLuminance;
   varying float vPointerTint;
+  varying float vPixelWidth;
   varying float vOrientation;
   varying vec2 vCapsule;
 
@@ -398,16 +399,17 @@ const particleVertexShader = /* glsl */ `
       targetPosition,
       contourLock * 0.74
     );
+    float backgroundTime = uTime * (1.2 / 0.85);
     float phaseA = fieldSample.x * 0.0048
       + fieldSample.y * 0.0024
-      + sin(uTime * 0.81 + fieldSample.y * 0.0008) * 1.15;
+      + sin(backgroundTime * 0.81 + fieldSample.y * 0.0008) * 1.15;
     float phaseB = -fieldSample.x * 0.0025
       + fieldSample.y * 0.0045
-      + cos(uTime * 0.666 + fieldSample.x * 0.0007) * 1.05
+      + cos(backgroundTime * 0.666 + fieldSample.x * 0.0007) * 1.05
       + 1.7;
     float phaseC = fieldSample.x * 0.0032
       - fieldSample.y * 0.0036
-      + sin(uTime * 0.522 + 1.3) * 0.92
+      + sin(backgroundTime * 0.522 + 1.3) * 0.92
       + 3.1;
     float waveA = sin(phaseA);
     float waveB = sin(phaseB);
@@ -424,9 +426,9 @@ const particleVertexShader = /* glsl */ `
     );
     float evolvingNoise = valueNoise(
       fieldSample.xy * 0.0045
-        + vec2(uTime * 0.035, -uTime * 0.027)
+        + vec2(backgroundTime * 0.035, -backgroundTime * 0.027)
     );
-    float localActivity = movingLocalField(fieldSample.xy, uTime);
+    float localActivity = movingLocalField(fieldSample.xy, backgroundTime);
     float localNoise = (evolvingNoise - 0.5)
       * 0.18
       * smoothstep(0.18, 0.62, localActivity);
@@ -546,7 +548,14 @@ const particleVertexShader = /* glsl */ `
       * mix(0.55, 1.0, smoothstep(0.2, 0.9, localActivity));
     // Balance the broad wave and the localized crest without changing their motion.
     ambientEnergy = mix(ambientEnergy, focusedEnergy, 0.5);
-    float energy = ambientEnergy * 0.85;
+    // Increase contrast smoothly around the midpoint while preserving both endpoints.
+    float waveContrast = 2.4;
+    float contrastedWave = wave * waveContrast
+      / sqrt(1.0 + (waveContrast * waveContrast - 1.0) * wave * wave);
+    float normalizedWave = contrastedWave * 0.5 + 0.5;
+    // Bias ordinary waves downward without changing the floor or peak.
+    float waveResponse = normalizedWave * (0.8 + 0.2 * normalizedWave);
+    float energy = mix(0.03, 1.0, pow(waveResponse, 1.45)) * 0.85;
     float pointerLight = smoothstep(-0.68, 0.72, pointerVolume.z);
     float pointerEnergy = ambientEnergy
       + (1.0 - ambientEnergy) * renderedPointerInfluence
@@ -559,6 +568,15 @@ const particleVertexShader = /* glsl */ `
     energy = clamp(energy, 0.0, 1.0);
     float sizeVariation = mix(0.82, 1.18, randomShapeSeed);
     float fieldLength = mix(0.7, 3.78, pow(energy, 1.45)) * sizeVariation;
+    // Reduce ambient peaks by 15%, restoring the original dimensions under the pointer.
+    fieldLength *= mix(1.0, 0.85,
+      smoothstep(0.0, 0.85, energy)
+        * (1.0 - smoothstep(0.0, 0.72, renderedPointerInfluence))
+    );
+    // Lower ambient dimensions (including their peak) by 10%; preserve pointer sizing.
+    fieldLength *= mix(1.0, 0.9,
+      1.0 - smoothstep(0.0, 0.72, renderedPointerInfluence)
+    );
     // Antigravity's rounded body is about 2.5:1; keep the ends visibly round.
     float aspectRatio = mix(1.05, 2.5, smoothstep(0.08, 0.9, energy));
     float fieldWidth = fieldLength / aspectRatio;
@@ -574,6 +592,7 @@ const particleVertexShader = /* glsl */ `
     particleWidth *= projectedScale;
     // Pad the raster, not the visible dot: subpixel particles keep smooth edges.
     gl_PointSize = max(4.0, particleLength + 2.0) * uPixelRatio;
+    vPixelWidth = 1.0 / gl_PointSize;
     vCapsule = vec2(
       max(0.0, particleLength - particleWidth) * 0.5,
       particleWidth * 0.5
@@ -625,13 +644,12 @@ const particleVertexShader = /* glsl */ `
     float activeIncomingMask = incomingMask * exchangeOnset;
     float presence = mix(1.0, incomingPresence, activeIncomingMask)
       * mix(1.0, departurePresence, departureMask);
-    // Fade quiet wave troughs out; restore the existing alpha under the pointer.
-    float fieldAlpha = mix(0.24, 0.92, smoothstep(0.02, 0.88, energy))
-      * mix(
-        smoothstep(0.06, 0.28, energy),
-        1.0,
-        smoothstep(0.0, 0.2, renderedPointerInfluence)
-      );
+    // Ambient opacity follows energy directly; keep the existing pointer response.
+    float fieldAlpha = mix(
+      mix(0.06, 0.92, energy),
+      mix(0.24, 0.92, smoothstep(0.02, 0.88, energy)),
+      smoothstep(0.0, 0.2, renderedPointerInfluence)
+    );
     float alphaResponse = mix(fieldAlpha, 0.82, textBlend);
     vAlpha = clamp(
       introAlpha * presence * alphaResponse,
@@ -645,6 +663,7 @@ const particleFragmentShader = /* glsl */ `
   varying float vAlpha;
   varying float vLuminance;
   varying float vPointerTint;
+  varying float vPixelWidth;
   varying float vOrientation;
   varying vec2 vCapsule;
 
@@ -656,11 +675,16 @@ const particleFragmentShader = /* glsl */ `
     );
     vec2 localPoint = rotation * point;
     float nearestX = clamp(localPoint.x, -vCapsule.x, vCapsule.x);
-    float distanceToEdge = length(localPoint - vec2(nearestX, 0.0)) - vCapsule.y;
-    float edgeWidth = max(fwidth(distanceToEdge) * 0.5, 0.001);
+    // Spread subpixel bodies over a stable footprint, conserving capsule area.
+    float filteredRadius = max(vCapsule.y, vPixelWidth * 0.5);
+    float bodyArea = vCapsule.y * (3.14159265 * vCapsule.y + 4.0 * vCapsule.x);
+    float filteredArea = filteredRadius * (3.14159265 * filteredRadius + 4.0 * vCapsule.x);
+    float distanceToEdge = length(localPoint - vec2(nearestX, 0.0)) - filteredRadius;
+    // A fixed screen-pixel filter avoids derivative collapse on subpixel dots.
+    float edgeWidth = vPixelWidth * 0.75;
     float coverage = 1.0 - smoothstep(-edgeWidth, edgeWidth, distanceToEdge);
-    float alpha = coverage * vAlpha;
-    if (alpha < 0.003) discard;
+    float alpha = coverage * (bodyArea / filteredArea) * vAlpha;
+    if (alpha <= 0.0) discard;
 
     // A restrained cyan highlight grows with the body, without a separate halo.
     vec3 color = mix(
@@ -1096,7 +1120,7 @@ export function HeroEffect() {
       const fieldHeight = width < 720 ? height : HERO_REFERENCE_HEIGHT;
       const capableDevice = (navigator.hardwareConcurrency || 4) >= 8;
       const desktopTextureSize = capableDevice ? 54 : 49;
-      const particleCountScale = Math.sqrt(1.08 * 0.9);
+      const particleCountScale = Math.sqrt(1.08 * 0.9 * 0.9);
       const textureSize = width < 720
         ? Math.round(34 * particleCountScale)
         : Math.round(
