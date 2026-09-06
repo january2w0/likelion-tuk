@@ -64,7 +64,7 @@ const SCHEDULE_PATTERN = /^(월요일|화요일|수요일|목요일|금요일|�
 
 export async function generateStaticParams() {
   try {
-    return (await getCachedSessions()).map((session) => ({ id: session.id }));
+    return (await getCachedSessions()).slice(0, 1).map((session) => ({ id: session.id }));
   } catch (error) {
     console.error("[archive/generateStaticParams]", error);
     return [];

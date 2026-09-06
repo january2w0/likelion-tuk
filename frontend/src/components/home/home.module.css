@@ -1106,12 +1106,10 @@
   opacity: 0.72;
 }
 
-.storyTab:active,
 .yearTabs button:not(:disabled):active {
   transform: scale(0.985);
 }
 
-.storyTab:active,
 .yearTabs button:not(:disabled):not([aria-selected="true"]):active {
   background: var(--color-sheet-2);
 }
@@ -1594,10 +1592,6 @@
 
 .activityPanel[aria-pressed="true"] .activityPanelCopy {
   transform: translateY(calc(var(--space-xs) * -1));
-}
-
-.activityPanel:active {
-  opacity: 0.96;
 }
 
 .activityPanel:disabled {
@@ -2588,10 +2582,6 @@
   color: var(--color-muted-on-dark);
   font-size: var(--text-sm);
   line-height: 1.7;
-}
-
-.activityAccordion .activityPanel:active {
-  opacity: 0.94;
 }
 
 .activityAccordion .activityPanel:disabled {

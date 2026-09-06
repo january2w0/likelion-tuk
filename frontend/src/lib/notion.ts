@@ -22,7 +22,7 @@ const NOTION_ACTIVITIES_DATABASE_ID = process.env.NOTION_ACTIVITIES_DATABASE_ID;
 const NOTION_APPLICATIONS_DATABASE_ID =
   process.env.NOTION_APPLICATIONS_DATABASE_ID;
 const NOTION_PROJECTS_DATABASE_ID = process.env.NOTION_PROJECTS_DATABASE_ID;
-const cachedDataSourceIds = new Map<string, string>();
+const cachedDataSourceIds = new Map<string, Promise<string>>();
 
 export const MEMBER_POSITIONS = ["회장", "부회장", "운영진", "부원"] as const;
 export type MemberPosition = (typeof MEMBER_POSITIONS)[number];
@@ -222,33 +222,32 @@ function getFiles(page: PageObjectResponse, key: string): string[] {
   });
 }
 
-async function getDataSourceId(databaseId: string): Promise<string> {
+function getDataSourceId(databaseId: string): Promise<string> {
   const cached = cachedDataSourceIds.get(databaseId);
   if (cached) return cached;
 
-  try {
-    const database = await notion.databases.retrieve({
-      database_id: databaseId,
+  const request = notion.databases.retrieve({ database_id: databaseId })
+    .then((database) => {
+      if ("data_sources" in database && database.data_sources.length > 0) {
+        return database.data_sources[0].id;
+      }
+      throw new Error(`Notion database ${databaseId} has no data sources.`);
+    })
+    .catch(async (error) => {
+      try {
+        await notion.dataSources.retrieve({ data_source_id: databaseId });
+        return databaseId;
+      } catch {
+        throw error;
+      }
+    })
+    .catch((error) => {
+      cachedDataSourceIds.delete(databaseId);
+      throw error;
     });
 
-    if ("data_sources" in database && database.data_sources.length > 0) {
-      const dataSourceId = database.data_sources[0].id;
-      cachedDataSourceIds.set(databaseId, dataSourceId);
-      return dataSourceId;
-    }
-
-    throw new Error(`Notion database ${databaseId} has no data sources.`);
-  } catch (error) {
-    try {
-      await notion.dataSources.retrieve({
-        data_source_id: databaseId,
-      });
-      cachedDataSourceIds.set(databaseId, databaseId);
-      return databaseId;
-    } catch {
-      throw error;
-    }
-  }
+  cachedDataSourceIds.set(databaseId, request);
+  return request;
 }
 
 // 3. 노션 데이터소스 Row -> 서비스 Member 객체 매핑
@@ -286,24 +285,6 @@ export async function getAllMembers(): Promise<Member[]> {
     .filter((p) => p.object === "page")
     .map(pageToMember);
 }
-
-// 5. 슬러그로 멤버 가져오기
-export const getMemberBySlug = cache(
-  async (slug: string): Promise<Member | null> => {
-    const dataSourceId = await getDataSourceId(NOTION_DATABASE_ID);
-    const response = await notion.dataSources.query({
-      data_source_id: dataSourceId,
-      filter: {
-        property: "슬러그",
-        rich_text: { equals: slug },
-      },
-    });
-
-    const pages = response.results as PageObjectResponse[];
-    if (pages.length === 0) return null;
-    return pageToMember(pages[0]);
-  },
-);
 
 // Google OAuth 로그인은 Notion 회원 DB의 노션 계정을 허용 목록으로 사용합니다.
 export async function getMemberByEmail(email: string): Promise<Member | null> {
@@ -864,43 +845,22 @@ export async function getAllProjects(): Promise<NotionProject[]> {
       "NOTION_PROJECTS_DATABASE_ID",
     ),
   );
-  const response = await notion.dataSources.query({
-    data_source_id: dataSourceId,
-    page_size: 100,
-    filter: { property: "상태", status: { equals: "공개" } },
-  });
+  const [response, members] = await Promise.all([
+    notion.dataSources.query({
+      data_source_id: dataSourceId,
+      page_size: 100,
+      filter: { property: "상태", status: { equals: "공개" } },
+    }),
+    getAllMembers(),
+  ]);
   const pages = response.results
     .map(asPage)
     .filter(
       (page): page is PageObjectResponse =>
         page !== null && Boolean(getTitle(page, "프로젝트명")),
     );
-  const memberIds = new Set(
-    pages.flatMap((page) => [
-      ...getRelationIds(page, "팀장"),
-      ...getRelationIds(page, "참여 멤버"),
-    ]),
-  );
-  const memberPages = await Promise.all(
-    [...memberIds].map(async (id) =>
-      asPage(await notion.pages.retrieve({ page_id: id })),
-    ),
-  );
   const memberMap = new Map(
-    memberPages.flatMap((member) =>
-      member
-        ? [
-            [
-              member.id,
-              {
-                id: member.id,
-                slug: getRichText(member, "슬러그"),
-                name: getTitle(member, "이름"),
-              },
-            ] as const,
-          ]
-        : [],
-    ),
+    members.map(({ id, slug, name }) => [id, { id, slug, name }] as const),
   );
   return pages
     .map((page) => projectFromPage(page, memberMap))
@@ -922,34 +882,17 @@ export const getProjectById = cache(
       return null;
     }
 
-    const memberPages = await Promise.all(
-      [
-        ...new Set([
-          ...getRelationIds(page, "팀장"),
-          ...getRelationIds(page, "참여 멤버"),
-        ]),
-      ].map(async (id) => asPage(await notion.pages.retrieve({ page_id: id }))),
-    );
+    const [memberPages, markdown] = await Promise.all([
+      getAllMembers(),
+      getPageMarkdown(page.id),
+    ]);
     const members = new Map(
-      memberPages.flatMap((member) =>
-        member
-          ? [
-              [
-                member.id,
-                {
-                  id: member.id,
-                  slug: getRichText(member, "슬러그"),
-                  name: getTitle(member, "이름"),
-                },
-              ] as const,
-            ]
-          : [],
-      ),
+      memberPages.map(({ id, slug, name }) => [id, { id, slug, name }] as const),
     );
 
     return {
       ...projectFromPage(page, members),
-      markdown: await getPageMarkdown(page.id),
+      markdown,
     };
   },
 );

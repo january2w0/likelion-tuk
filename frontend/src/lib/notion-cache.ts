@@ -8,7 +8,6 @@ import {
   getAllMembers,
   getAllProjects,
   getAllSessions,
-  getMemberBySlug,
   getPageMarkdown,
   getProjectById,
   getSessionById,
@@ -30,7 +29,7 @@ async function getMemberBySlugFromCache(slug: string) {
   "use cache";
   cacheLife(notionCacheLife);
   cacheTag("notion-members");
-  return getMemberBySlug(slug);
+  return (await getMembersFromCache()).find((member) => member.slug === slug) ?? null;
 }
 
 async function getMemberMarkdownFromCache(pageId: string) {

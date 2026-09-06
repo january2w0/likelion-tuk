@@ -4,7 +4,7 @@ import { DocsPageContent } from "../docs-page";
 
 export async function generateStaticParams() {
   try {
-    return (await getCachedDocs()).map((doc) => ({ slug: doc.slug }));
+    return (await getCachedDocs()).slice(0, 1).map((doc) => ({ slug: doc.slug }));
   } catch (error) {
     console.error("[docs/generateStaticParams]", error);
     return [];

@@ -31,7 +31,7 @@ const PROJECT_DETAIL_SCHEMA_VERSION = "project-detail-v7"
 
 export async function generateStaticParams() {
   try {
-    return (await getCachedProjects()).map((project) => ({ id: project.id }))
+    return (await getCachedProjects()).slice(0, 1).map((project) => ({ id: project.id }))
   } catch (error) {
     console.error("[projects/generateStaticParams]", error)
     return []

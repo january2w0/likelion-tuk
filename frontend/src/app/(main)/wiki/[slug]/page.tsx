@@ -28,7 +28,7 @@ type Props = {
 export async function generateStaticParams() {
   try {
     const members = await getCachedMembers();
-    return members.map((member) => ({ slug: member.slug }));
+    return members.slice(0, 1).map((member) => ({ slug: member.slug }));
   } catch {
     return [];
   }
