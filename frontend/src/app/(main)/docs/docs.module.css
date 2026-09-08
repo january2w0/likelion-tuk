@@ -427,34 +427,49 @@
 @media (max-width: 820px) {
   .shell { display: block; }
   .sidebar { display: none; }
-  .article { padding: 4.75rem 1.25rem 5rem; }
+  .article { padding: var(--space-xl) var(--sys-gutter) 6rem; }
+  .articleHeader h1 { word-break: keep-all; overflow-wrap: anywhere; }
+  .headerActions > button,
+  .headerActions > a,
+  .pageNavButton { min-height: 2.75rem; }
+  .pageNavButton { white-space: normal; text-align: start; }
   .mobileMenuButton {
     position: fixed;
-    top: 4.75rem;
-    left: 0.85rem;
-    z-index: 70;
-    display: grid;
-    width: 2.25rem;
-    height: 2.25rem;
-    place-items: center;
-    border: 1px solid var(--docs-line-strong);
-    border-radius: 0.45rem;
-    color: var(--docs-muted);
-    background: color-mix(in oklab, var(--docs-panel) 94%, transparent);
-    backdrop-filter: blur(12px);
+    right: var(--sys-gutter);
+    bottom: max(var(--space-md), env(safe-area-inset-bottom));
+    z-index: var(--sys-z-raised);
+    display: inline-flex;
+    box-shadow: var(--sys-shadow-raised);
+    --secondary: var(--sys-workbench-strong);
+    background: var(--sys-workbench-strong);
   }
   .mobileSidebar {
-    position: fixed;
-    inset: 4rem 0 0 0;
-    z-index: 60;
-    overflow-y: auto;
-    scrollbar-width: none;
-    -ms-overflow-style: none;
-    border-top: 1px solid var(--docs-line);
-    background: color-mix(in oklab, var(--docs-bg) 98%, transparent);
-    backdrop-filter: blur(18px);
+    height: min(80dvh, calc(100dvh - var(--sys-navigation-height) - var(--space-md)));
+    gap: 0;
+    overflow: hidden;
+    padding-bottom: env(safe-area-inset-bottom);
+    border-top: var(--rule-hair) solid var(--sys-rule-inverse);
+    background: var(--sys-stage);
   }
-  .mobileSidebar [data-documentation-sidebar] { padding-top: 4.75rem; }
+  .mobileSidebarHeader {
+    min-height: 3.75rem;
+    flex-shrink: 0;
+    justify-content: center;
+    padding-left: var(--sys-gutter);
+    border-bottom: var(--rule-hair) solid var(--sys-rule-inverse-subtle);
+  }
+  .mobileSidebar [data-documentation-sidebar] {
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: var(--space-md) var(--sys-gutter) var(--space-lg);
+  }
+  .mobileSidebar [data-documentation-search] { font-size: 1rem; }
+  .mobileSidebar [data-documentation-sidebar] button:not([aria-label]),
+  .mobileSidebar [data-documentation-sidebar] a {
+    min-height: 2.75rem;
+    font-size: var(--text-sm);
+  }
   .heroPanel { grid-template-columns: 1fr; }
   .orbit { min-height: 13rem; border-top: 1px solid var(--docs-line); border-left: 0; }
 }

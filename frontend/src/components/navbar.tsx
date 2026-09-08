@@ -7,6 +7,8 @@ import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
+import { Sheet, SheetClose, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
+import styles from "./navbar.module.css";
 
 const navLinks = [
   { href: "/projects", activePath: "/projects", label: "프로젝트" },
@@ -33,6 +35,15 @@ export function Navbar({ accountName }: { accountName?: string | null }) {
     !isDesignSystem &&
     !pathname.startsWith("/docs") &&
     (pathname.startsWith("/wiki") || pathname.startsWith("/archive") || isLightSurface);
+
+  useEffect(() => {
+    const desktop = window.matchMedia("(min-width: 768px)");
+    const closeOnDesktop = () => {
+      if (desktop.matches) setIsMobileMenuOpen(false);
+    };
+    desktop.addEventListener("change", closeOnDesktop);
+    return () => desktop.removeEventListener("change", closeOnDesktop);
+  }, []);
 
   useEffect(() => {
     const header = headerRef.current;
@@ -129,7 +140,9 @@ export function Navbar({ accountName }: { accountName?: string | null }) {
     <header
       ref={headerRef}
       data-tone={usesLightSurface ? "dark-text" : "light-text"}
+      data-mobile-open={isMobileMenuOpen}
       className={cn(
+        styles.header,
         "fixed inset-x-0 top-0 z-50 border-b backdrop-blur-xl backdrop-saturate-150",
         isDesignSystem
           ? "border-white/20 bg-[color:var(--sys-stage)]/95"
@@ -196,76 +209,44 @@ export function Navbar({ accountName }: { accountName?: string | null }) {
           {accountName ? `${accountName} 님` : "계정 / 로그인"}
         </Link>
 
-        <Button
-          variant="ghost"
-          size="icon-touch"
-          className={cn(
-            "justify-self-end md:hidden",
-            usesLightSurface
-              ? "text-slate-950 hover:bg-slate-950/5 hover:text-slate-950"
-              : "text-white hover:bg-white/10 hover:text-white",
-          )}
-          onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-          aria-label={isMobileMenuOpen ? "메뉴 닫기" : "메뉴 열기"}
-          aria-expanded={isMobileMenuOpen}
-          aria-controls="mobile-navigation"
-        >
-          {isMobileMenuOpen ? <X /> : <Menu />}
-        </Button>
-      </nav>
-
-      {isMobileMenuOpen && (
-        <div
-          id="mobile-navigation"
-          className={cn(
-            "border-t px-[var(--sys-gutter)] pb-4 backdrop-blur-xl md:hidden",
-            isDesignSystem
-              ? "border-white/20 bg-[color:var(--sys-stage)]/95"
-              : usesLightSurface
-              ? "border-slate-900/10 bg-transparent"
-              : "border-white/20 bg-transparent",
-          )}
-        >
-          <div className={cn("flex flex-col", usesLightSurface ? "text-slate-950" : "text-white")}>
-            {navLinks.map((link, index) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                aria-current={isActiveRoute(pathname, link.activePath) ? "page" : undefined}
-                onClick={() => setIsMobileMenuOpen(false)}
-                className={cn(
-                  "grid min-h-12 grid-cols-[2rem_minmax(0,1fr)_auto] items-center border-b text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-[-4px]",
-                  isActiveRoute(pathname, link.activePath)
-                    ? usesLightSurface
-                      ? "border-slate-900/15 text-slate-950 focus-visible:outline-primary"
-                      : "border-white/30 text-white focus-visible:outline-white"
-                    : usesLightSurface
-                      ? "border-slate-900/15 text-slate-600 hover:text-slate-950 focus-visible:outline-primary active:text-slate-600"
-                      : "border-white/30 text-white/60 hover:text-white focus-visible:outline-white active:text-white/60",
-                )}
-              >
-                <span className={cn("font-mono text-[10px]", usesLightSurface ? "text-slate-500" : "text-white/55")}>
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                <span>{link.label}</span>
-                <span aria-hidden="true">↘</span>
-              </Link>
-            ))}
-            <Link
-              href="/login"
-              className={cn(
-                "mt-4 inline-flex min-h-11 items-center justify-center border px-4 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2",
-                usesLightSurface
-                  ? "border-slate-900/20 text-slate-950 hover:border-slate-900/45 hover:text-primary focus-visible:outline-primary active:bg-slate-950/5"
-                  : "border-white/35 text-white hover:border-white hover:text-white/70 focus-visible:outline-white active:bg-white/10",
-              )}
-              onClick={() => setIsMobileMenuOpen(false)}
-            >
+        <Sheet open={isMobileMenuOpen} onOpenChange={setIsMobileMenuOpen}>
+          <SheetTrigger
+            render={<Button variant="ghost" size="icon-touch" className="justify-self-end md:hidden" />}
+            data-surface={usesLightSurface ? "sheet" : "stage"}
+            aria-label={isMobileMenuOpen ? "메뉴 닫기" : "메뉴 열기"}
+          >
+            {isMobileMenuOpen ? <X /> : <Menu />}
+          </SheetTrigger>
+          <SheetContent
+            side="top"
+            id="mobile-navigation"
+            data-surface={usesLightSurface ? "sheet" : "stage"}
+              className={styles.mobileNavigation}
+              overlayClassName={styles.mobileOverlay}
+            showCloseButton={false}
+          >
+            <SheetTitle className="sr-only">사이트 메뉴</SheetTitle>
+            <nav aria-label="모바일 메뉴" className={styles.mobileLinks}>
+              {navLinks.map((link) => (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  aria-current={isActiveRoute(pathname, link.activePath) ? "page" : undefined}
+                  onClick={() => setIsMobileMenuOpen(false)}
+                >
+                  <span>{link.label}</span>
+                </Link>
+              ))}
+            </nav>
+            <Link href="/login" className={styles.mobileAccount} onClick={() => setIsMobileMenuOpen(false)}>
               {accountName ? `${accountName} 님` : "계정 / 로그인"}
             </Link>
-          </div>
-        </div>
-      )}
+            <SheetClose className="sr-only focus:not-sr-only focus:mt-4 focus:min-h-11">
+              메뉴 닫기
+            </SheetClose>
+          </SheetContent>
+        </Sheet>
+      </nav>
     </header>
   );
 }

@@ -1,0 +1,81 @@
+@media (max-width: 47.999rem) {
+  .header {
+    transition: background-color var(--sys-motion-state) var(--sys-ease-standard);
+  }
+
+  .header[data-mobile-open="true"] {
+    background: var(--sys-stage);
+  }
+  .header[data-mobile-open="true"][data-tone="dark-text"] {
+    background: var(--sys-sheet);
+  }
+}
+
+.mobileOverlay {
+  /* Closing scrim must never pass over the stationary header. */
+  top: var(--sys-navigation-height);
+}
+
+.mobileNavigation {
+  top: var(--sys-navigation-height);
+  bottom: 0;
+  height: calc(100dvh - var(--sys-navigation-height));
+  max-height: calc(100dvh - var(--sys-navigation-height));
+  gap: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: var(--space-lg) var(--sys-gutter) max(var(--space-lg), env(safe-area-inset-bottom));
+  border: 0;
+  background: var(--background);
+  color: var(--foreground);
+  box-shadow: none;
+}
+.mobileNavigation[data-open] {
+  animation: menu-reveal var(--sys-motion-state) var(--sys-ease-standard);
+}
+.mobileNavigation[data-closed] {
+  animation: menu-hide var(--sys-motion-state) var(--sys-ease-standard);
+}
+.mobileLinks {
+  display: grid;
+  gap: var(--space-xs);
+}
+.mobileLinks a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 22px;
+  font-weight: 400;
+  color: var(--muted-foreground);
+}
+.mobileLinks a:hover,
+.mobileLinks a[aria-current="page"] {
+  color: var(--foreground);
+}
+.mobileAccount {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  margin-top: var(--space-lg);
+  border: var(--rule-hair) solid var(--border);
+  font-size: var(--text-sm);
+  font-weight: 500;
+}
+.mobileNavigation a:focus-visible {
+  outline: var(--rule-strong) solid var(--ring);
+  outline-offset: -2px;
+}
+@keyframes menu-reveal {
+  from { opacity: 0; clip-path: inset(0 0 100%); }
+  to { opacity: 1; clip-path: inset(0); }
+}
+@keyframes menu-hide {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .header { transition: none; }
+  .mobileNavigation[data-open],
+  .mobileNavigation[data-closed] { animation: none; }
+}

@@ -41,6 +41,7 @@ import { getCachedSessionById, getCachedSessions } from "@/lib/notion-cache";
 
 import { SessionApplyButton } from "./session-apply-button";
 import { deleteSession, updateSessionContent } from "./actions";
+import styles from "./session-detail.module.css";
 
 const semesterOptions = ["1학기", "2학기"];
 const studyTimeOptions = [
@@ -190,7 +191,7 @@ function SessionDetailContent({
   return (
     <main
       data-surface="sheet"
-      className="min-h-screen bg-[linear-gradient(to_bottom,var(--background)_0%,var(--background)_8rem,var(--muted)_16rem,var(--muted)_calc(100%_-_12rem),var(--background)_100%)] pb-[var(--sys-section-space)] pt-20 text-foreground"
+      className={cn(styles.page, "min-h-screen bg-[linear-gradient(to_bottom,var(--background)_0%,var(--background)_8rem,var(--muted)_16rem,var(--muted)_calc(100%_-_12rem),var(--background)_100%)] pb-[var(--sys-section-space)] pt-20 text-foreground")}
     >
       <div className="mx-auto w-full max-w-[var(--sys-container-max)] px-[var(--sys-gutter)]">
         <TextLink href="/archive" emphasis="muted">
@@ -198,12 +199,13 @@ function SessionDetailContent({
           아카이브 목록
         </TextLink>
 
-        <div className="mt-5 grid min-w-0 items-start gap-8 [&_[data-session-editor]]:hidden [&:has([data-wiki-editor-state=editing])_[data-session-editor]]:block [&:has([data-wiki-editor-state=editing])_[data-session-static]]:hidden lg:grid-cols-[minmax(0,1fr)_22rem] xl:gap-12">
+        <div className={cn(styles.layout, "mt-5 grid min-w-0 items-start gap-8 [&_[data-session-editor]]:hidden [&:has([data-wiki-editor-state=editing])_[data-session-editor]]:block [&:has([data-wiki-editor-state=editing])_[data-session-static]]:hidden lg:grid-cols-[minmax(0,1fr)_22rem] xl:gap-12")}>
+          <h1 data-session-static className={styles.mobileTitle}>{session.title}</h1>
           <article
             data-surface="sheet"
             className="order-last min-w-0 border border-border bg-background text-foreground lg:order-first"
           >
-            <section className="p-6 sm:p-10 xl:px-12 xl:pb-12 xl:pt-10">
+            <section className={cn(styles.articleBody, "p-6 sm:p-10 xl:px-12 xl:pb-12 xl:pt-10")}>
               <WikiEditor
                 pageId={session.id}
                 initialMarkdown={session.markdown.replace(/^# .+\r?\n+/, "")}
@@ -220,7 +222,7 @@ function SessionDetailContent({
                 deleteAction={deleteSession.bind(null, session.id)}
                 deleteRedirect="/archive"
                 editorHeader={(
-                  <header className="mb-6 mt-4 border-b border-border pb-5 sm:mb-8 sm:pb-6">
+                  <header className={cn(styles.articleHeader, "mb-6 mt-4 border-b border-border pb-5 sm:mb-8 sm:pb-6")}>
                     <h1 className="max-w-5xl text-balance [font-family:var(--font-display)] [font-size:clamp(1.75rem,2.25vw,2.25rem)] [font-weight:var(--sys-type-title-weight)] [letter-spacing:var(--sys-type-title-tracking)] [line-height:var(--sys-type-title-leading)]">
                       {session.title}
                     </h1>
@@ -260,7 +262,7 @@ function SessionDetailContent({
           </article>
 
           <aside
-            className="order-first min-w-0 border border-border bg-background p-6 lg:order-last lg:sticky lg:top-20"
+            className={cn(styles.information, "order-first min-w-0 border border-border bg-background p-6 lg:order-last lg:sticky lg:top-20")}
           >
             <div className="flex items-center justify-between gap-4 border-b border-border pb-2">
               <h2 className="text-base font-semibold">
@@ -362,12 +364,17 @@ function SessionDetailContent({
 
             <Separator className="my-6" />
 
-            {session.applyStatus === "open" ? (
-              <SessionApplyButton sessionId={session.id} />
-            ) : (
-              <Button type="button" variant="secondary" disabled className="w-full">
-                {session.applyStatus === "ready" ? "신청 오픈 대기 중" : "신청이 마감되었습니다"}
-              </Button>
+            {!initialEditing && (
+              <>
+                {session.applyStatus === "open" ? (
+                  <SessionApplyButton sessionId={session.id} />
+                ) : (
+                  <Button type="button" variant="secondary" disabled className="w-full">
+                    {session.applyStatus === "ready" ? "신청 오픈 대기 중" : "신청이 마감되었습니다"}
+                  </Button>
+                )}
+
+              </>
             )}
 
             {session.applyPeriod && (

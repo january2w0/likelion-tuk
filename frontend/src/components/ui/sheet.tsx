@@ -49,14 +49,18 @@ function SheetContent({
   className,
   children,
   side = 'right',
+  showCloseButton = true,
+  overlayClassName,
   ...props
 }: Omit<SheetPrimitive.Popup.Props, 'children'> & {
   children?: React.ReactNode
   side?: 'top' | 'right' | 'bottom' | 'left'
+  showCloseButton?: boolean
+  overlayClassName?: string
 }) {
   return (
     <SheetPortal>
-      <SheetOverlay />
+      <SheetOverlay className={overlayClassName} />
       <SheetPrimitive.Popup
         data-slot="sheet-content"
         className={cn(
@@ -74,13 +78,15 @@ function SheetContent({
         {...props}
       >
         {children}
-        <SheetPrimitive.Close
-          data-slot="sheet-close"
-          render={<Button type="button" variant="ghost" size="icon-touch" className="absolute top-2 right-2" />}
-        >
+        {showCloseButton && (
+          <SheetPrimitive.Close
+            data-slot="sheet-close"
+            render={<Button type="button" variant="ghost" size="icon-touch" className="absolute top-2 right-2" />}
+          >
             <XIcon data-icon="inline-start" aria-hidden="true" />
             <span className="sr-only">닫기</span>
-        </SheetPrimitive.Close>
+          </SheetPrimitive.Close>
+        )}
       </SheetPrimitive.Popup>
     </SheetPortal>
   )

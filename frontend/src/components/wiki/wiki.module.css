@@ -190,7 +190,7 @@
 }
 
 .profileSheet {
-  padding-top: 5rem;
+  padding-top: var(--sys-navigation-height);
   background: var(--wiki-sheet-muted);
   color: var(--wiki-sheet-ink);
 }
@@ -198,13 +198,11 @@
 .profileBackRow {
   position: relative;
   z-index: var(--z-raised);
-  height: 0;
+  padding-top: var(--sys-space-4);
 }
 
 .profileBackLink {
-  position: absolute;
-  top: 0;
-  left: clamp(var(--space-md), 4vw, var(--space-2xl));
+  position: relative;
   color: var(--wiki-sheet-subtle);
 }
 
@@ -217,6 +215,7 @@
   grid-template-columns: minmax(17rem, 0.48fr) minmax(0, 1.52fr);
   gap: var(--sys-space-8);
   padding-block: clamp(var(--space-xl), 5vw, var(--space-2xl));
+  padding-top: var(--sys-space-6);
 }
 
 .profileArticle {
@@ -1047,6 +1046,14 @@
 }
 
 @media (max-width: 48rem) {
+  .profileBackRow {
+    padding-top: var(--sys-space-6);
+  }
+
+  .profileLayout {
+    padding-top: var(--sys-space-4);
+  }
+
   .profileHeroGrid,
   .profileLayout {
     grid-template-columns: minmax(0, 1fr);

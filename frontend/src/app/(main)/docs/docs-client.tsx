@@ -2,7 +2,6 @@
 "use client"
 
 import { useCallback, useEffect, useMemo, useRef, useState, type ElementType, type ReactNode } from "react"
-import { AnimatePresence, motion } from "framer-motion"
 import { useRouter } from "next/navigation"
 import {
   ArrowLeft,
@@ -14,9 +13,7 @@ import {
   Database,
   FileText,
   Leaf,
-  Menu,
   Palette,
-  X,
 } from "lucide-react"
 
 import type { NotionDoc, NotionDocMeta } from "@/lib/notion"
@@ -33,6 +30,7 @@ import {
 } from "@/components/ui/breadcrumb"
 import { Button } from "@/components/ui/button"
 import { OnThisPage } from "@/components/ui/on-this-page"
+import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet"
 
 import styles from "./docs.module.css"
 
@@ -132,6 +130,15 @@ export function DocsClient({
   const [pageCopyState, setPageCopyState] = useState<"idle" | "copied" | "error">("idle")
   const programmaticHeadingRef = useRef<string | null>(null)
   const scrollReleaseTimerRef = useRef<number | null>(null)
+
+  useEffect(() => {
+    const desktop = window.matchMedia("(min-width: 821px)")
+    const closeOnDesktop = () => {
+      if (desktop.matches) setMobileOpen(false)
+    }
+    desktop.addEventListener("change", closeOnDesktop)
+    return () => desktop.removeEventListener("change", closeOnDesktop)
+  }, [])
 
   const selectedMeta = activeFlatItems.find((item) => item.id === activeItem) ?? activeFlatItems[0]!
   const currentIndex = activeFlatItems.findIndex((item) => item.id === activeItem)
@@ -296,19 +303,18 @@ export function DocsClient({
 
   return (
     <div className={styles.page}>
-      <button
-        type="button"
-        className={styles.mobileMenuButton}
-        onClick={() => setMobileOpen((open) => !open)}
-        aria-label={mobileOpen ? "문서 메뉴 닫기" : "문서 메뉴 열기"}
-        aria-expanded={mobileOpen}
-      >
-        {mobileOpen ? <X size={17} /> : <Menu size={17} />}
-      </button>
-
-      <AnimatePresence>
-        {mobileOpen && (
-          <motion.aside className={styles.mobileSidebar} initial={{ opacity: 0, y: -12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }}>
+      <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
+        <SheetTrigger
+          render={<Button type="button" variant="secondary" size="touch" className={styles.mobileMenuButton} />}
+          aria-label="문서 메뉴 열기"
+        >
+          <BookOpen data-icon="inline-start" />
+          문서 메뉴
+        </SheetTrigger>
+        <SheetContent side="bottom" data-surface="stage" className={styles.mobileSidebar}>
+          <SheetHeader className={styles.mobileSidebarHeader}>
+            <SheetTitle>문서 탐색</SheetTitle>
+          </SheetHeader>
             <DocumentationSidebar
               sections={filteredSections}
               expandedSections={visibleExpandedSections}
@@ -318,10 +324,10 @@ export function DocsClient({
               searchQuery={query}
               onSearchQueryChange={setQuery}
               scrollPersistenceKey="docs-mobile"
+              searchShortcut=""
             />
-          </motion.aside>
-        )}
-      </AnimatePresence>
+        </SheetContent>
+      </Sheet>
 
       <div className={styles.shell}>
         <aside className={styles.sidebar}>

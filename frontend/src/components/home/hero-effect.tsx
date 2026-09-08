@@ -555,7 +555,7 @@ const particleVertexShader = /* glsl */ `
     float normalizedWave = contrastedWave * 0.5 + 0.5;
     // Bias ordinary waves downward without changing the floor or peak.
     float waveResponse = normalizedWave * (0.8 + 0.2 * normalizedWave);
-    float energy = mix(0.03, 1.0, pow(waveResponse, 1.45)) * 0.85;
+    float energy = mix(0.03, 0.9, pow(waveResponse, 1.45)) * 0.85;
     float pointerLight = smoothstep(-0.68, 0.72, pointerVolume.z);
     float pointerEnergy = ambientEnergy
       + (1.0 - ambientEnergy) * renderedPointerInfluence
@@ -702,6 +702,7 @@ const particleFragmentShader = /* glsl */ `
 `;
 
 const outlineParticleVertexShader = /* glsl */ `
+  uniform float uPointScale;
   uniform float uMorph;
   uniform float uTime;
   uniform float uExchangeAge;
@@ -812,6 +813,7 @@ const outlineParticleVertexShader = /* glsl */ `
     vec4 mvPosition = modelViewMatrix * vec4(pointPosition, 1.0);
     gl_Position = projectionMatrix * mvPosition;
     gl_PointSize = mix(1.05, 1.6, aSeed)
+      * uPointScale
       * uPixelRatio
       * reveal
       * (1.0 + idleGlow * reveal * 1.35)
@@ -928,7 +930,6 @@ export function HeroEffect() {
     let simulation: Simulation | null = null;
     let width = 1;
     let height = 1;
-    let titleSpreadDistance = 0;
     let titleSpreadDepth = 0;
     let firstGatherOffset = 0;
     let thirdGatherOffset = 0;
@@ -1114,21 +1115,33 @@ export function HeroEffect() {
       const targetData = buildTargetSamples();
       if (!targetData) return;
 
-      const fieldWidth = width < 720
-        ? width
+      const isMobile = width <= 768;
+      // Cover the viewport after rotating the field. Rotating a narrow portrait
+      // rectangle directly leaves large empty wedges at its opposite corners.
+      const rotation = Math.PI / 6;
+      const fieldWidth = isMobile
+        ? width * Math.cos(rotation) + height * Math.sin(rotation)
         : Math.max(width, HERO_REFERENCE_WIDTH);
-      const fieldHeight = width < 720 ? height : HERO_REFERENCE_HEIGHT;
+      const fieldHeight = isMobile
+        ? height * Math.cos(rotation) + width * Math.sin(rotation)
+        : HERO_REFERENCE_HEIGHT;
       const capableDevice = (navigator.hardwareConcurrency || 4) >= 8;
       const desktopTextureSize = capableDevice ? 54 : 49;
       const particleCountScale = Math.sqrt(1.08 * 0.9 * 0.9);
-      const textureSize = width < 720
-        ? Math.round(34 * particleCountScale)
+      const textureSize = isMobile
+        ? Math.min(60, Math.ceil(Math.sqrt(fieldWidth * fieldHeight) / 27))
         : Math.round(
             desktopTextureSize
               * Math.sqrt(fieldWidth / HERO_REFERENCE_WIDTH)
               * particleCountScale,
           );
       const particleCount = textureSize * textureSize;
+      // A square simulation texture need not produce a square grid: keep the
+      // visible spacing even on portrait screens instead of stretching rows.
+      const fieldColumns = isMobile
+        ? Math.round(Math.sqrt(particleCount * fieldWidth / fieldHeight))
+        : textureSize;
+      const fieldRows = isMobile ? Math.ceil(particleCount / fieldColumns) : textureSize;
       const gpu = new GPUComputationRenderer(textureSize, textureSize, renderer);
       const initialPositionTexture = gpu.createTexture();
       const initialVelocityTexture = gpu.createTexture();
@@ -1169,12 +1182,12 @@ export function HeroEffect() {
         const seedB = seededRandom(index + 97);
         const seedC = seededRandom(index + 211);
         const gatherSeed = seededRandom(index + 733);
-        const gridX = index % textureSize;
-        const gridY = Math.floor(index / textureSize);
-        const baseU = (gridX + 0.5) / textureSize;
-        const baseV = (gridY + 0.5) / textureSize;
-        const gridU = baseU + (seedA - 0.5) * 0.24 / textureSize;
-        const gridV = baseV + (seedB - 0.5) * 0.24 / textureSize;
+        const gridX = index % fieldColumns;
+        const gridY = Math.floor(index / fieldColumns);
+        const baseU = (gridX + 0.5) / fieldColumns;
+        const baseV = (gridY + 0.5) / fieldRows;
+        const gridU = baseU + (seedA - 0.5) * 0.24 / fieldColumns;
+        const gridV = baseV + (seedB - 0.5) * 0.24 / fieldRows;
         const normalizedX = gridU - 0.5;
         const normalizedY = 0.5 - gridV;
         const streamPhase = baseV * Math.PI * 5.0;
@@ -1379,7 +1392,8 @@ export function HeroEffect() {
           uVelocityTexture: { value: gpu.getCurrentRenderTarget(velocityVariable).texture },
           uFieldPositionTexture: { value: fieldTexture },
           uTargetPositionTexture: { value: targetTexture },
-          uPointSize: { value: width < 720 ? 2.31 : 2.17 },
+          // Keep the desktop particle shape, with a smaller mobile projection.
+          uPointSize: { value: 2.17 * (isMobile ? 0.72 : 1) },
           uPixelRatio: { value: renderer.getPixelRatio() },
           uCameraZ: { value: cameraZ },
           uMorph: { value: currentMorph },
@@ -1449,6 +1463,7 @@ export function HeroEffect() {
       );
       const outlineMaterial = new THREE.ShaderMaterial({
         uniforms: {
+          uPointScale: { value: isMobile ? 0.72 : 1 },
           uMorph: { value: currentMorph },
           uTime: { value: 0 },
           uExchangeAge: { value: 0 },
@@ -1524,7 +1539,7 @@ export function HeroEffect() {
       const effectBounds = root.getBoundingClientRect();
       width = Math.max(1, sectionBounds.width);
       height = Math.max(1, effectBounds.height);
-      const pixelRatio = Math.min(window.devicePixelRatio || 1, 1.25);
+      const pixelRatio = Math.min(window.devicePixelRatio || 1, width <= 768 ? 2 : 1.25);
       const pinnedDistance = Math.max(
         1,
         stage.offsetHeight - section.offsetHeight,
@@ -1539,7 +1554,7 @@ export function HeroEffect() {
       camera.fov = THREE.MathUtils.radToDeg(2 * Math.atan(height / (2 * cameraZ)));
       camera.updateProjectionMatrix();
       const viewportWidth = window.innerWidth;
-      titleSpreadDistance = reducedMotion
+      const titleSpreadDistance = reducedMotion
         ? 0
         : viewportWidth <= 768
           ? Math.min(24, viewportWidth * 0.04)
@@ -1558,6 +1573,7 @@ export function HeroEffect() {
           + getGlyphCenterOffsetY(thirdLine)
         );
       setupSimulation();
+      title.style.setProperty("--hero-spread-x", `${titleSpreadDistance}px`);
     };
 
     const resize = () => {
@@ -1638,10 +1654,6 @@ export function HeroEffect() {
         * currentMorph
         * (3 - 2 * currentMorph);
       const titleSpread = 1 - titleGatherEase;
-      title.style.setProperty(
-        "--hero-spread-x",
-        `${titleSpreadDistance}px`,
-      );
       title.style.setProperty(
         "--hero-first-y",
         `${-titleSpreadDepth * titleSpread + firstGatherOffset * titleGatherEase}px`,
@@ -1725,9 +1737,11 @@ export function HeroEffect() {
     section.addEventListener("pointerleave", releasePointer, { passive: true });
     window.addEventListener("blur", releasePointer);
     window.addEventListener("scroll", handleScroll, { passive: true });
-    void document.fonts.ready.then(() => {
-      if (!disposed) applySize();
-    });
+    if (document.fonts.status !== "loaded") {
+      void document.fonts.ready.then(() => {
+        if (!disposed) applySize();
+      });
+    }
     render(performance.now());
 
     return () => {

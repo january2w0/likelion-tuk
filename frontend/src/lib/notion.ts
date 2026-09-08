@@ -666,15 +666,17 @@ export const getSessionById = cache(
       return null;
     }
     const memberId = getRelationId(page, "팀장");
-    const memberPage = memberId
-      ? asPage(await notion.pages.retrieve({ page_id: memberId }))
-      : null;
+    const [memberResponse, markdown] = await Promise.all([
+      memberId ? notion.pages.retrieve({ page_id: memberId }) : null,
+      getPageMarkdown(page.id),
+    ]);
+    const memberPage = memberResponse ? asPage(memberResponse) : null;
     const memberNames = new Map(
       memberPage ? [[memberId, getTitle(memberPage, "이름")]] : [],
     );
     return {
       ...sessionFromPage(page, memberNames),
-      markdown: await getPageMarkdown(page.id),
+      markdown,
     };
   },
 );

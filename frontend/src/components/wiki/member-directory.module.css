@@ -465,8 +465,32 @@
     display: grid;
     height: auto;
     min-height: 0;
-    grid-template-columns: minmax(0, 1fr) minmax(14rem, 0.8fr);
-    gap: var(--space-xl);
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-lg);
+    padding: var(--space-xl) var(--sys-gutter) var(--space-lg);
+  }
+
+  .sidebarHeading h1 {
+    max-width: 24rem;
+    font-size: clamp(1.5rem, 5.8vw, 1.875rem);
+    line-height: 1.35;
+    word-break: keep-all;
+    overflow-wrap: normal;
+    text-wrap: balance;
+  }
+
+  .searchField input {
+    font-size: 1rem;
+  }
+
+  .searchField button {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+
+  .filterControls {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-md);
   }
 
   .toolbar {
@@ -477,10 +501,17 @@
   .resultCount {
     align-self: end;
     margin: 0;
+    padding-top: 0;
+    justify-content: flex-start;
+    gap: var(--space-xs);
+  }
+
+  .resultCount strong {
+    font-size: 1rem;
   }
 
   .profileGallery {
-    padding: var(--space-md);
+    padding: var(--space-md) var(--sys-gutter);
   }
 
   .memberGrid {
@@ -490,16 +521,15 @@
 
 @media (max-width: 40rem) {
   .directoryLayout {
-    padding-top: 3rem;
+    padding-top: var(--sys-navigation-height);
   }
 
   .sidebarInner {
-    display: block;
-    padding: var(--space-lg) var(--space-md);
+    display: grid;
   }
 
   .toolbar {
-    margin-top: var(--space-xl);
+    margin-top: 0;
   }
 
   .filterControls {
@@ -512,13 +542,12 @@
   }
 
   .resultCount {
-    margin-top: var(--space-lg);
-    padding-top: var(--space-md);
-    border-top: var(--rule-hair) solid var(--directory-rule);
+    margin-top: 0;
+    padding-top: 0;
   }
 
   .profileCaption {
-    padding: var(--space-sm) var(--space-sm) var(--space-lg);
+    padding: var(--space-sm);
   }
 
   .memberGrid {

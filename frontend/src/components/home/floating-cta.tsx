@@ -9,6 +9,7 @@ const applicationFormUrl =
 
 export function FloatingCTA() {
   const [isVisible, setIsVisible] = useState(false);
+  const [isTeamVisible, setIsTeamVisible] = useState(false);
 
   useEffect(() => {
     const hero = document.querySelector("#home-hero");
@@ -20,7 +21,18 @@ export function FloatingCTA() {
     );
 
     observer.observe(hero);
-    return () => observer.disconnect();
+
+    const team = document.querySelector("#team");
+    const teamObserver = new IntersectionObserver(
+      ([entry]) => setIsTeamVisible(entry.isIntersecting),
+      { rootMargin: "-64px 0px 0px 0px" },
+    );
+    if (team) teamObserver.observe(team);
+
+    return () => {
+      observer.disconnect();
+      teamObserver.disconnect();
+    };
   }, []);
 
   return (
@@ -30,6 +42,7 @@ export function FloatingCTA() {
       rel="noreferrer"
       className={styles.floatingCta}
       data-visible={isVisible}
+      data-team-visible={isTeamVisible}
       aria-hidden={!isVisible}
       tabIndex={isVisible ? 0 : -1}
     >

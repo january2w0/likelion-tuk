@@ -1,6 +1,6 @@
 "use client";
 
-import { type CSSProperties, useActionState, useEffect, useState } from "react";
+import { type CSSProperties, type ElementType, useActionState, useEffect, useState, useSyncExternalStore } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -95,6 +95,16 @@ const weekdayItems = Object.fromEntries(
 );
 const SESSION_PAGE_SIZE = 6;
 const ACTIVITY_SCROLL_OFFSET_PX = 96;
+const COMPACT_ACTIVITIES_QUERY = "(max-width: 1023px)";
+
+function subscribeCompactActivities(onChange: () => void) {
+  const query = window.matchMedia(COMPACT_ACTIVITIES_QUERY);
+  query.addEventListener("change", onChange);
+  return () => query.removeEventListener("change", onChange);
+}
+
+const getCompactActivities = () => window.matchMedia(COMPACT_ACTIVITIES_QUERY).matches;
+const getServerCompactActivities = () => false;
 
 export function ArchiveClient({
   initialSessions,
@@ -117,6 +127,12 @@ export function ArchiveClient({
   const [sessionPage, setSessionPage] = useState(1);
   const [selectedSemesterFilter, setSelectedSemesterFilter] = useState(initialActivities[0]?.yearSemester ?? "");
   const [selectedActivity, setSelectedActivity] = useState<NotionActivity | null>(null);
+  const isCompactActivities = useSyncExternalStore(
+    subscribeCompactActivities,
+    getCompactActivities,
+    getServerCompactActivities,
+  );
+  const ActivityPanel: ElementType = isCompactActivities ? TabsContent : "section";
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const [carouselApi, setCarouselApi] = useState<CarouselApi>();
   const [createState, createAction, isCreating] = useActionState(createSessionDraft, { error: "" });
@@ -205,7 +221,7 @@ export function ArchiveClient({
   };
 
   useEffect(() => {
-    if (archiveType !== "activities") return;
+    if (archiveType !== "activities" || isCompactActivities) return;
 
     const sections = Array.from(
       document.querySelectorAll<HTMLElement>(".semester-section"),
@@ -238,7 +254,7 @@ export function ArchiveClient({
         window.cancelAnimationFrame(animationFrameId);
       }
     };
-  }, [archiveType]);
+  }, [archiveType, isCompactActivities]);
 
   const selectedActivityImages = selectedActivity?.images ?? [];
   return (
@@ -252,9 +268,9 @@ export function ArchiveClient({
           onValueChange={setArchiveType}
           className="relative isolate w-full gap-0 before:absolute before:inset-y-0 before:left-1/2 before:-z-10 before:w-screen before:-translate-x-1/2 before:bg-[linear-gradient(to_bottom,transparent_0%,transparent_8rem,var(--muted)_16rem,var(--muted)_calc(100%_-_12rem),transparent_100%)] before:content-['']"
         >
-          <header className="grid gap-8 py-10 sm:py-12 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
+          <header className="grid gap-8 py-10 sm:py-12 max-md:gap-6 max-md:py-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
             <div className="max-w-[var(--sys-reading-max)]">
-              <h1 className="text-balance [font-family:var(--font-display)] [font-size:clamp(1.75rem,2.25vw,2.25rem)] [font-weight:var(--sys-type-title-weight)] [letter-spacing:var(--sys-type-title-tracking)] [line-height:var(--sys-type-title-leading)]">
+              <h1 className="text-balance [font-family:var(--font-display)] [font-size:clamp(1.75rem,2.25vw,2.25rem)] [font-weight:var(--sys-type-title-weight)] [letter-spacing:var(--sys-type-title-tracking)] [line-height:var(--sys-type-title-leading)] max-md:break-keep max-md:[font-size:1.5rem] max-md:leading-[1.35]">
                 배움과 활동의 순간을 <span className="text-primary">아카이브</span>에서
                 둘러보세요
               </h1>
@@ -290,7 +306,7 @@ export function ArchiveClient({
             </TabsList>
           </header>
 
-          <TabsContent value="sessions" className="pt-6 sm:pt-8">
+          <TabsContent value="sessions" className="pt-6 sm:pt-8 max-md:pt-2">
             <div className="grid items-start gap-8 lg:grid-cols-[18rem_minmax(0,1fr)] xl:gap-10">
               <aside
                 aria-labelledby="session-filter-title"
@@ -311,11 +327,12 @@ export function ArchiveClient({
                   </p>
                 </div>
 
-                <FieldGroup className="gap-4 p-5 sm:p-6">
+                <FieldGroup className="gap-4 p-5 sm:p-6 max-md:grid max-md:grid-cols-2 max-md:[&>div:first-child]:col-span-2 max-md:[&>div:last-child]:col-span-2">
                   <SearchField
                     label="세션 검색"
                     labelHidden
                     placeholder="제목, 태그 검색"
+                    inputClassName="max-md:text-base"
                     value={sessionQuery}
                     onValueChange={(value) => {
                       setSessionQuery(value);
@@ -329,7 +346,7 @@ export function ArchiveClient({
                       items={yearItems}
                       modal={false}
                       value={selectedYear}
-                      onValueChange={(value) => {
+                      onValueChange={(value: string | null) => {
                         if (!value) return;
                         setSelectedYear(value);
                         setSessionPage(1);
@@ -357,7 +374,7 @@ export function ArchiveClient({
                       items={semesterItems}
                       modal={false}
                       value={selectedSemester}
-                      onValueChange={(value) => {
+                      onValueChange={(value: string | null) => {
                         if (!value) return;
                         setSelectedSemester(value);
                         setSessionPage(1);
@@ -387,7 +404,7 @@ export function ArchiveClient({
                       items={studyTimeItems}
                       modal={false}
                       value={selectedStudyTime}
-                      onValueChange={(value) => {
+                      onValueChange={(value: string | null) => {
                         if (!value) return;
                         setSelectedStudyTime(value);
                         setSessionPage(1);
@@ -794,8 +811,10 @@ export function ArchiveClient({
           </TabsContent>
 
           <TabsContent value="activities" className="pt-0">
-            <div
-              className="grid items-start gap-10 pt-8 lg:grid-cols-[10rem_minmax(0,1fr)]"
+            <Tabs
+              value={selectedSemesterFilter}
+              onValueChange={(value: string) => setSelectedSemesterFilter(value)}
+              className="grid items-start gap-6 pt-8 lg:grid-cols-[10rem_minmax(0,1fr)] lg:gap-10"
               style={
                 {
                   "--activity-scroll-offset": `${ACTIVITY_SCROLL_OFFSET_PX}px`,
@@ -804,9 +823,21 @@ export function ArchiveClient({
             >
               <aside
                 aria-label="활동 기록 기수"
-                className="order-first min-w-0 border-b border-border pb-3 lg:sticky lg:top-[var(--activity-scroll-offset)] lg:border-b-0 lg:pr-4 lg:pb-0"
+                className="order-first min-w-0 lg:sticky lg:top-[var(--activity-scroll-offset)] lg:pr-4"
               >
-                <div className="flex flex-wrap gap-1 lg:flex-col lg:flex-nowrap">
+                <TabsList aria-label="활동 기록 학기" className="w-full gap-0 border-0 lg:hidden">
+                  {semestersWithActivities.map((semester) => (
+                    <TabsTrigger
+                      key={semester}
+                      value={semester}
+                      id={`semester-tab-${semester}`}
+                      className="mb-0 h-11 data-active:text-primary"
+                    >
+                      {semester}
+                    </TabsTrigger>
+                  ))}
+                </TabsList>
+                <div className="hidden lg:flex lg:flex-col lg:gap-1">
                   {semestersWithActivities.map((semester) => (
                     <Button
                       key={semester}
@@ -817,7 +848,7 @@ export function ArchiveClient({
                       aria-controls={`semester-${semester}`}
                       onClick={() => handleSemesterClick(semester)}
                       className={cn(
-                        "w-auto flex-none justify-start rounded-none px-3 tabular-nums before:pointer-events-none before:absolute before:inset-y-0 before:left-0 before:w-0.5 before:bg-transparent before:content-[''] lg:w-full",
+                        "w-full flex-none justify-start rounded-none px-3 tabular-nums before:pointer-events-none before:absolute before:inset-y-0 before:left-0 before:w-0.5 before:bg-transparent before:content-['']",
                         selectedSemesterFilter === semester && "text-primary before:bg-primary",
                       )}
                     >
@@ -843,13 +874,17 @@ export function ArchiveClient({
                     (activity) => activity.yearSemester === semester,
                   );
                   return (
-                    <section
+                    <ActivityPanel
                       key={semester}
+                      {...(isCompactActivities ? { value: semester } : {})}
                       id={`semester-${semester}`}
                       data-semester={semester}
-                      className="semester-section mb-16 scroll-mt-[var(--activity-scroll-offset)] lg:mb-20"
+                      className={cn(
+                        "semester-section scroll-mt-[var(--activity-scroll-offset)] lg:mb-20",
+                        semester !== selectedSemesterFilter && "max-lg:hidden",
+                      )}
                     >
-                      <header className="pb-5">
+                      <header className="hidden pb-5 lg:block">
                         <h2 className="text-[28px] [font-weight:var(--sys-type-heading-weight)] [line-height:var(--sys-type-heading-leading)] [letter-spacing:var(--sys-type-heading-tracking)]">
                           {semester}
                         </h2>
@@ -905,18 +940,18 @@ export function ArchiveClient({
                           </button>
                         ))}
                       </div>
-                    </section>
+                    </ActivityPanel>
                   );
                 })}
               </div>
-            </div>
+            </Tabs>
           </TabsContent>
         </Tabs>
       </div>
 
       <Dialog
         open={selectedActivity !== null}
-        onOpenChange={(open) => {
+        onOpenChange={(open: boolean) => {
           if (!open) setSelectedActivity(null);
         }}
       >

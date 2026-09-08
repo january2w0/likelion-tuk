@@ -512,9 +512,19 @@
 
 @media (max-width: 47.999rem) {
   .galleryNavigationButton {
-    width: 2.25rem;
-    height: 2.5rem;
+    width: 2.75rem;
+    height: 2.75rem;
   }
+
+  .memberList a {
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
+  }
+
+  .titleTags { margin-bottom: var(--sys-space-6); }
+  .railSection { margin-top: var(--sys-space-6); }
+  .projectMain { margin-top: 0; }
 
   .galleryNavigationPrevious {
     left: var(--sys-space-2);

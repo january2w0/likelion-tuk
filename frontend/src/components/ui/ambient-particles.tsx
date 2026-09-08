@@ -116,6 +116,7 @@ export function AmbientParticles({
           const neighbor = particles[comparison]
           const distanceX = neighbor.x - particle.x
           const distanceY = neighbor.y - particle.y
+          if (Math.abs(distanceX) > 88 || Math.abs(distanceY) > 88) continue
           const distance = Math.hypot(distanceX, distanceY)
           if (distance > 88) continue
 

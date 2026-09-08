@@ -1208,28 +1208,74 @@
   }
 
   .hero {
-    min-height: max(42rem, 100svh);
+    min-height: max(32rem, 100svh);
     padding-top: 5.5rem;
-    padding-bottom: 7.25rem;
+    padding-bottom: max(2rem, calc(env(safe-area-inset-bottom) + 1rem));
   }
 
   .heroTitle {
     --hero-spread-x: min(1.5rem, 4vw);
     --hero-spread-y: 0.5rem;
 
-    margin-block: var(--space-2xl);
+    margin-block: var(--space-xl);
     font-size: clamp(3rem, 14.2vw, 5.8rem);
-    line-height: 0.88;
+    line-height: 1.06;
   }
 
-  .heroTitle > span:nth-child(2),
+  .heroTitle > span:nth-child(1),
   .heroTitle > span:nth-child(3) {
-    align-self: flex-start;
+    --hero-line-x: 0px;
+  }
+
+  /* Keep the phrase legible while the middle line morphs into particles. */
+  .heroTitle > span:nth-child(1) {
+    --hero-line-y: calc(-1 * var(--hero-spread-y));
+  }
+
+  .heroTitle > span:nth-child(2) {
+    align-self: center;
+  }
+
+  .heroTitleAccent {
+    /* Keep a quiet contour under the moving dots at small text sizes. */
+    filter: opacity(max(0.24, var(--hero-accent-opacity, 1)));
+  }
+
+  .heroTitle > span:nth-child(3) {
+    --hero-line-y: var(--hero-spread-y);
+    align-self: flex-end;
+  }
+
+  .heroTitle[data-intro-started] > span:nth-child(1),
+  .heroTitle[data-intro-started] > span:nth-child(3) {
+    animation-name: soft-copy-in;
   }
 
   .heroBottom {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
+    gap: var(--space-sm);
+    align-items: center;
+  }
+
+  .heroBrand p {
+    font-size: var(--text-xs);
+    white-space: nowrap;
+  }
+
+  .heroLogo {
+    width: 2rem;
+    height: 2rem;
+  }
+
+  .scrollCue {
+    min-height: 2.75rem;
+  }
+
+  .floatingCta[data-team-visible="true"] {
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
   }
 
   .editorialHeader,
@@ -1347,7 +1393,7 @@
 
 @media (max-width: 24rem) {
   .heroTitle {
-    font-size: clamp(2.75rem, 14.5vw, 3.5rem);
+    font-size: clamp(2.5rem, 14.2vw, 3.5rem);
   }
 
   .heroBrand p {
@@ -1355,7 +1401,13 @@
   }
 
   .scrollCue {
-    padding-inline: var(--space-sm);
+    gap: var(--space-xs);
+    padding-inline: var(--space-xs);
+  }
+
+  .heroBottom,
+  .heroBrand {
+    gap: var(--space-xs);
   }
 
   .floatingCta {
@@ -2316,11 +2368,101 @@
 
   .orgGroupTabs {
     width: 100%;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto;
-    gap: var(--space-xs);
+    gap: var(--space-md);
     border: 0;
     background: transparent;
+  }
+
+  .orgGroupNode[data-level="root"],
+  .orgGroupNode[data-level="root"][data-expanded="true"] {
+    width: 100%;
+  }
+
+  .orgGroupHeader {
+    padding: var(--space-md);
+    padding-right: 3.5rem;
+  }
+
+  .orgGroupTitle {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.375rem;
+  }
+
+  .orgGroupTitle > strong {
+    font-size: 1.125rem;
+    line-height: 1.25;
+  }
+
+  .orgGroupTitle > span {
+    font-size: 0.6875rem;
+    line-height: 1.4;
+    white-space: normal;
+  }
+
+  .orgToggleIndicator {
+    top: 50%;
+    width: 1.5rem;
+    height: 1.5rem;
+    transform: translateY(-50%);
+  }
+
+  .orgMemberDrawer {
+    padding: 0 var(--space-md);
+  }
+
+  .orgMemberDrawerInner {
+    gap: 0;
+  }
+
+  .orgGroupNode[data-level="root"] .orgMemberDrawerInner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .orgEmbeddedMemberCard {
+    border: 0;
+    background: transparent;
+  }
+
+  .orgEmbeddedMemberCard + .orgEmbeddedMemberCard {
+    border-top: var(--rule-hair) solid var(--org-connector);
+  }
+
+  .orgEmbeddedMemberTrigger {
+    min-height: 3.5rem;
+    padding: var(--space-sm) 0;
+  }
+
+  .orgEmbeddedMemberHeading > strong {
+    font-size: 1rem;
+  }
+
+  .orgEmbeddedMemberInlineMeta {
+    font-size: 0.75rem;
+    letter-spacing: 0;
+  }
+
+  .orgEmbeddedMemberDetail,
+  .orgEmbeddedMemberCard[data-expanded="true"] .orgEmbeddedMemberDetail {
+    padding-inline: 0;
+    border-top: 0;
+  }
+
+  .orgEmbeddedMemberCard[data-expanded="true"] .orgEmbeddedMemberDetail {
+    padding-top: 0;
+  }
+
+  .orgEmbeddedMemberDetail p {
+    font-size: 0.875rem;
+    line-height: 1.75;
+    overflow-wrap: anywhere;
+  }
+
+  .orgGroupHeader,
+  .orgEmbeddedMemberTrigger {
+    scroll-margin-top: 5rem;
   }
 
   .orgTreeConnector,
@@ -2345,16 +2487,6 @@
 
   .orgGroupNode[data-level="unit"] .orgGroupHeader {
     min-height: 4.5rem;
-  }
-}
-
-@media (max-width: 40rem) and (min-width: 30.001rem) {
-  .orgGroupTabs {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .orgGroupNode[data-group="BACKEND"] {
-    grid-column: 1 / -1;
   }
 }
 

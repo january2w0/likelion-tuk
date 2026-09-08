@@ -9,7 +9,8 @@
     "start": "next start",
     "lint": "eslint",
     "check:markdown": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --experimental-strip-types scripts/check-markdown-renderer.mjs",
-    "check:hero-motion": "node scripts/check-hero-motion.mjs"
+    "check:hero-motion": "node scripts/check-hero-motion.mjs",
+    "check:performance": "node scripts/check-performance.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.6.0",
