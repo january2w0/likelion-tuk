@@ -8,6 +8,7 @@ import {
   type ReactNode,
 } from "react";
 import Link from "next/link";
+import dynamic from "next/dynamic";
 import { useRouter } from "next/navigation";
 import { AlertCircle, Eye, Pencil, Save, Send, Trash2, X } from "lucide-react";
 import {
@@ -26,8 +27,11 @@ import { DocsCodeBlock } from "@/components/ui/docs-code-block";
 import { Textarea } from "@/components/ui/textarea";
 import { cn } from "@/lib/utils";
 import { parseMarkdownBlocks } from "./markdown-blocks";
-import { RichTextEditor } from "./rich-text-editor";
 import styles from "./wiki.module.css";
+
+const RichTextEditor = dynamic(() =>
+  import("./rich-text-editor").then((module) => module.RichTextEditor),
+);
 
 type Props = {
   pageId: string;
@@ -116,7 +120,7 @@ export function WikiEditor({
   }, [editing]);
 
   async function handleSave(publish = false) {
-    if (!canEdit) return;
+    if (!canEdit || saving || deleting) return;
     if (editorFieldsRef.current && !editorFieldsRef.current.reportValidity()) return;
     setSaving(true);
     setError("");
@@ -279,10 +283,12 @@ export function WikiEditor({
                 variant="outline"
                 size="sm"
                 onClick={() => handleSave(false)}
-                disabled={saving || deleting}
+                disabled={deleting}
+                loading={saving}
+                loadingLabel="저장 중..."
               >
                 <Save className="size-3" />
-                {saving ? "저장 중..." : publishable ? "임시 저장" : "저장"}
+                {publishable ? "임시 저장" : "저장"}
               </Button>
               {publishable ? (
                 <Button
@@ -290,6 +296,7 @@ export function WikiEditor({
                   size="sm"
                   onClick={() => handleSave(true)}
                   disabled={saving || deleting}
+                  aria-busy={saving || undefined}
                 >
                   <Send className="size-3" />
                   공개

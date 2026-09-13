@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useState } from "react";
+import { useCallback, useRef, useState } from "react";
 import { CheckIcon, ChevronsUpDownIcon } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
@@ -37,6 +37,7 @@ export function TagMultiCombobox({
 }) {
   const [open, setOpen] = useState(false);
   const [portalContainer, setPortalContainer] = useState<HTMLElement | null>(null);
+  const scrollPositionRef = useRef(0);
   const selectedTags = new Set(value);
   const visibleTags = value.slice(0, VISIBLE_TAG_COUNT);
   const remainingTagCount = value.length - visibleTags.length;
@@ -60,7 +61,18 @@ export function TagMultiCombobox({
         <input key={tag} type="hidden" name="tags" value={tag} form={form} />
       ))}
 
-      <Popover open={open} onOpenChange={setOpen}>
+      <Popover
+        open={open}
+        onOpenChange={(nextOpen) => {
+          setOpen(nextOpen);
+
+          if (nextOpen) {
+            requestAnimationFrame(() => {
+              window.scrollTo({ top: scrollPositionRef.current, behavior: "auto" });
+            });
+          }
+        }}
+      >
         <PopoverTrigger
           ref={handleTriggerRef}
           render={
@@ -69,6 +81,9 @@ export function TagMultiCombobox({
               type="button"
               variant="outline"
               role="combobox"
+              onPointerDown={() => {
+                scrollPositionRef.current = window.scrollY;
+              }}
               aria-label={value.length ? `선택된 분야: ${value.join(", ")}` : "분야 선택"}
               className="h-9 w-full justify-between px-3 py-0 font-normal"
             />
@@ -96,6 +111,7 @@ export function TagMultiCombobox({
         <PopoverContent
           data-surface="sheet"
           align="start"
+          initialFocus={false}
           portalContainer={portalContainer ?? undefined}
           className="w-[var(--anchor-width)] p-0"
         >

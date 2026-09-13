@@ -1,12 +1,5 @@
 .ds-scope {
-  --radius-sm: 2px;
-  --radius-md: 4px;
-  --radius-lg: var(--sys-radius-workbench);
-  --radius-xl: var(--sys-radius-workbench);
-  --radius-2xl: var(--sys-radius-workbench);
-  --radius-3xl: var(--sys-radius-workbench);
   color: var(--foreground);
-  color-scheme: dark;
   font-family: var(--font-sans);
 }
 

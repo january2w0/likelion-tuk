@@ -22,13 +22,18 @@ type NotionWebhookPayload = {
 
 export async function POST(request: Request) {
   const body = await request.text();
-  let payload: NotionWebhookPayload;
+  let parsed: unknown;
 
   try {
-    payload = JSON.parse(body) as NotionWebhookPayload;
+    parsed = JSON.parse(body);
   } catch {
     return Response.json({ error: "Invalid JSON" }, { status: 400 });
   }
+
+  if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+    return Response.json({ error: "Invalid event" }, { status: 400 });
+  }
+  const payload = parsed as NotionWebhookPayload;
 
   const verificationToken = process.env.NOTION_WEBHOOK_VERIFICATION_TOKEN;
 

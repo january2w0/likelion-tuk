@@ -48,6 +48,7 @@
 
 .cohortTabs {
   display: flex;
+  width: 100%;
   overflow-x: auto;
   border-top: var(--sys-rule-hair) solid var(--border);
   border-bottom: var(--sys-rule-hair) solid var(--border);
@@ -81,7 +82,7 @@
   color: var(--foreground);
 }
 
-.cohortTab[aria-selected="true"] {
+.cohortTab[aria-pressed="true"] {
   background: var(--foreground);
   color: var(--background);
 }
@@ -108,11 +109,37 @@
   will-change: transform;
 }
 
+.projectMediaShell {
+  position: relative;
+  isolation: isolate;
+}
+
+.projectMediaGlow {
+  position: absolute;
+  z-index: 0;
+  inset: 2% 0 -4%;
+  border-radius: 48% 52% 46% 54% / 55% 44% 56% 45%;
+  background:
+    radial-gradient(ellipse at 28% 52%, color-mix(in oklab, var(--sys-brand-accent) 68%, transparent), transparent 66%),
+    radial-gradient(ellipse at 76% 42%, color-mix(in oklab, var(--sys-brand-bold) 48%, transparent), transparent 70%);
+  filter: blur(clamp(18px, 2.1vw, 20px));
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(8%) scale(0.86, 0.78);
+  transition: opacity 700ms ease-out, transform 1000ms ease-out;
+}
+
 .projectMedia,
 .projectMediaFallback {
   position: relative;
+  z-index: 1;
   overflow: hidden;
   background: var(--card);
+}
+
+.projectWork > a:is(:hover, :focus-visible) .projectMediaGlow {
+  opacity: 0.65;
+  transform: translateY(5%) scale(1.08, 1);
 }
 
 .projectMediaImage {
@@ -357,6 +384,10 @@
   .projectWork > a {
     transform: none !important;
     will-change: auto;
+  }
+
+  .projectMediaGlow {
+    transition: none;
   }
 
   .projectRail {

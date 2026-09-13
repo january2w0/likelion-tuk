@@ -9,38 +9,28 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default:
-          "border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)] hover:border-[color-mix(in_oklab,var(--primary)_84%,var(--foreground))] hover:bg-[color-mix(in_oklab,var(--primary)_84%,var(--foreground))]",
+          "border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)] hover:border-[var(--sys-action-hover)] hover:bg-[var(--sys-action-hover)]",
         outline:
           "border-[var(--border)] bg-transparent text-[var(--foreground)] no-underline hover:border-[color-mix(in_oklab,var(--primary)_60%,var(--border))] hover:bg-[color-mix(in_oklab,var(--accent)_20%,transparent)] hover:text-[var(--foreground)] aria-expanded:bg-[color-mix(in_oklab,var(--accent)_20%,transparent)] aria-expanded:text-[var(--foreground)]",
         secondary:
-          "border-[color-mix(in_oklab,var(--secondary)_42%,var(--border))] bg-[color-mix(in_oklab,var(--secondary)_16%,transparent)] text-[var(--foreground)] no-underline hover:border-[color-mix(in_oklab,var(--secondary)_62%,var(--border))] hover:bg-[color-mix(in_oklab,var(--secondary)_24%,transparent)] hover:text-[var(--foreground)] aria-expanded:border-[color-mix(in_oklab,var(--secondary)_62%,var(--border))] aria-expanded:bg-[color-mix(in_oklab,var(--secondary)_24%,transparent)] aria-expanded:text-[var(--foreground)]",
+          "border-[color-mix(in_oklab,var(--secondary)_42%,var(--border))] bg-[color-mix(in_oklab,var(--secondary)_12%,transparent)] text-[var(--foreground)] no-underline hover:border-[color-mix(in_oklab,var(--secondary)_62%,var(--border))] hover:bg-[color-mix(in_oklab,var(--secondary)_20%,transparent)] hover:text-[var(--foreground)] aria-expanded:border-[color-mix(in_oklab,var(--secondary)_62%,var(--border))] aria-expanded:bg-[color-mix(in_oklab,var(--secondary)_20%,transparent)] aria-expanded:text-[var(--foreground)]",
         ghost:
           "border-transparent bg-transparent text-muted-foreground no-underline shadow-none hover:border-transparent hover:bg-[color-mix(in_oklab,var(--accent)_34%,transparent)] hover:text-[var(--foreground)] hover:no-underline aria-expanded:bg-[color-mix(in_oklab,var(--accent)_34%,transparent)] aria-expanded:text-[var(--foreground)]",
         destructive:
           "border-[color-mix(in_oklab,var(--destructive)_36%,var(--border))] bg-[color-mix(in_oklab,var(--destructive)_14%,transparent)] text-destructive hover:border-[color-mix(in_oklab,var(--destructive)_58%,var(--border))] hover:bg-[color-mix(in_oklab,var(--destructive)_22%,transparent)] focus-visible:border-destructive/40 focus-visible:outline-destructive",
-        link: "text-primary underline-offset-4 hover:underline",
-        // Compatibility aliases. New code uses default/outline with a semantic size.
-        path:
-          "border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)] hover:border-[color-mix(in_oklab,var(--primary)_84%,var(--foreground))] hover:bg-[color-mix(in_oklab,var(--primary)_84%,var(--foreground))]",
-        "path-secondary":
-          "border-[var(--border)] bg-transparent text-[var(--foreground)] hover:border-[color-mix(in_oklab,var(--primary)_36%,var(--border))] hover:bg-[color-mix(in_oklab,var(--accent)_44%,transparent)]",
       },
       size: {
         default:
-          "h-9 gap-2 px-4 has-data-[icon=inline-end]:pr-3 has-data-[icon=inline-start]:pl-3",
-        xs: "h-6 gap-1 px-2 [font-size:.75rem] [font-weight:600] [line-height:1rem] has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 [&_svg:not([class*='size-'])]:size-3",
-        sm: "h-8 gap-[var(--sys-space-1-5)] px-3 [font-size:.8125rem] [font-weight:600] [line-height:1rem] has-data-[icon=inline-end]:pr-2.5 has-data-[icon=inline-start]:pl-2.5 [&_svg:not([class*='size-'])]:size-3.5",
-        lg: "h-10 gap-2 px-6 has-data-[icon=inline-end]:pr-4 has-data-[icon=inline-start]:pl-4",
-        touch: "h-11 gap-2 px-5 [font-size:.9375rem] [font-weight:600] [line-height:1.25rem] has-data-[icon=inline-end]:pr-4 has-data-[icon=inline-start]:pl-4",
-        icon: "size-9",
+          "h-[var(--sys-control-md)] gap-2 px-4 has-data-[icon=inline-end]:pr-3 has-data-[icon=inline-start]:pl-3",
+        xs: "h-[var(--sys-control-xs)] gap-1 px-2 [font-size:.75rem] [font-weight:600] [line-height:1rem] has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 [&_svg:not([class*='size-'])]:size-3",
+        sm: "h-[var(--sys-control-sm)] gap-[var(--sys-space-1-5)] px-3 [font-size:.8125rem] [font-weight:600] [line-height:1rem] has-data-[icon=inline-end]:pr-2.5 has-data-[icon=inline-start]:pl-2.5 [&_svg:not([class*='size-'])]:size-3.5",
+        touch: "h-[var(--sys-control-touch)] gap-2 px-5 [font-size:.9375rem] [font-weight:600] [line-height:1.25rem] has-data-[icon=inline-end]:pr-4 has-data-[icon=inline-start]:pl-4",
+        icon: "size-[var(--sys-control-md)]",
         "icon-xs":
-          "size-6 [&_svg:not([class*='size-'])]:size-3",
+          "size-[var(--sys-control-xs)] [&_svg:not([class*='size-'])]:size-3",
         "icon-sm":
-          "size-8 [&_svg:not([class*='size-'])]:size-3.5",
-        "icon-lg": "size-10",
-        "icon-touch": "size-11",
-        path: "h-11 gap-2 px-5 [font-size:.9375rem] [font-weight:600] [line-height:1.25rem] has-data-[icon=inline-end]:pr-4 has-data-[icon=inline-start]:pl-4",
-        "path-sm": "h-8 gap-[var(--sys-space-1-5)] px-3 [font-size:.8125rem] [font-weight:600] [line-height:1rem] has-data-[icon=inline-end]:pr-2.5 has-data-[icon=inline-start]:pl-2.5 [&_svg:not([class*='size-'])]:size-3.5",
+          "size-[var(--sys-control-sm)] [&_svg:not([class*='size-'])]:size-3.5",
+        "icon-touch": "size-[var(--sys-control-touch)]",
       },
     },
     defaultVariants: {
@@ -54,14 +44,36 @@ function Button({
   className,
   variant = "default",
   size = "default",
+  loading = false,
+  loadingLabel,
+  disabled,
+  focusableWhenDisabled,
+  children,
   ...props
-}: ButtonPrimitive.Props & VariantProps<typeof buttonVariants>) {
+}: ButtonPrimitive.Props & VariantProps<typeof buttonVariants> & {
+  loading?: boolean;
+  loadingLabel?: string;
+}) {
   return (
     <ButtonPrimitive
       data-slot="button"
       className={cn(buttonVariants({ variant, size }), className)}
       {...props}
-    />
+      disabled={disabled || loading}
+      focusableWhenDisabled={focusableWhenDisabled ?? (loading || undefined)}
+      aria-busy={loading || props["aria-busy"]}
+    >
+      {loadingLabel ? (
+        <span className="inline-grid items-center justify-items-center gap-[inherit]">
+          <span className={cn("inline-flex items-center justify-center gap-[inherit] [grid-area:1/1]", loading && "invisible")} aria-hidden={loading || undefined}>
+            {children}
+          </span>
+          <span className={cn("[grid-area:1/1]", !loading && "invisible")} aria-hidden={!loading || undefined}>
+            {loadingLabel}
+          </span>
+        </span>
+      ) : children}
+    </ButtonPrimitive>
   );
 }
 

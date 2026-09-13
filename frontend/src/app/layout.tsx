@@ -33,9 +33,25 @@ const bricolage = Bricolage_Grotesque({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://likelion-tuk.org"),
+  applicationName: "LIKELION TUK",
   title: "LIKELION TUK | 멋쟁이사자처럼 한국공학대학교",
   description:
     "멋쟁이사자처럼 한국공학대학교 지부입니다. 함께 성장하고 도전하는 IT 창업 동아리입니다.",
+  openGraph: {
+    type: "website",
+    locale: "ko_KR",
+    siteName: "LIKELION TUK",
+    title: "LIKELION TUK | 멋쟁이사자처럼 한국공학대학교",
+    description:
+      "멋쟁이사자처럼 한국공학대학교 지부입니다. 함께 성장하고 도전하는 IT 창업 동아리입니다.",
+  },
+  twitter: {
+    card: "summary",
+    title: "LIKELION TUK | 멋쟁이사자처럼 한국공학대학교",
+    description:
+      "멋쟁이사자처럼 한국공학대학교 지부입니다. 함께 성장하고 도전하는 IT 창업 동아리입니다.",
+  },
   icons: {
     icon: [
       {

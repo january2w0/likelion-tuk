@@ -1,5 +1,7 @@
 # Design QA — Projects gallery organic depth
 
+> 아래 수치·이미지·통과 판정은 당시 갤러리 구현의 비교 기록입니다. 현재 `projects-client.tsx`는 기수 탭 대신 연도 ToggleGroup을 사용하고, 카드 너비와 화면 위치로 시차를 계산하며, Lenis 콜백에서 카드와 레일의 위치를 갱신합니다. 과거의 고정 depth 값·root scroll timeline 설명과 측정치를 현재 구현의 보증으로 사용하지 않습니다.
+
 ## Comparison target
 
 - Source visual truth: `C:\likelion-tuk\frontend\output\project-gallery-depth\reference-unseen-1088x731.png` (live reference capture, 1088 × 731 px), the user-provided composition screenshot `C:\Users\SAMSUNG\AppData\Local\Temp\codex-clipboard-19171fe5-990e-4d9e-9a0b-61db904a22f5.png`, and the existing operating-team tabs captured at `C:\likelion-tuk\frontend\output\project-gallery-depth\project-gallery-year-tabs-source-1280x720.png` (1280 × 720 px).

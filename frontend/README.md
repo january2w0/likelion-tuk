@@ -18,6 +18,8 @@ pnpm lint
 pnpm exec tsc --noEmit --incremental false
 pnpm check:markdown
 pnpm check:hero-motion
+pnpm check:performance
+pnpm check:data
 pnpm build
 ~~~
 

@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { Suspense } from "react";
 
 import { ArchiveClient } from "./archive-client";
@@ -16,6 +17,12 @@ import {
   type NotionSession,
 } from "@/lib/notion";
 import { getCachedActivities, getCachedSessions } from "@/lib/notion-cache";
+
+export const metadata: Metadata = {
+  title: "활동 아카이브 | LIKELION TUK",
+  description: "멋쟁이사자처럼 한국공학대학교의 세션, 스터디와 활동 기록을 확인하세요.",
+  alternates: { canonical: "/archive" },
+};
 
 export default async function ArchivePage() {
   let sessions: NotionSession[] = [];
@@ -94,7 +101,7 @@ async function PersonalizedArchive({
 
 function ArchiveEmptyState({ loadFailed }: { loadFailed: boolean }) {
   return (
-    <main className="flex min-h-screen items-center justify-center bg-background px-[var(--sys-gutter)] py-28 text-foreground">
+    <div className="flex min-h-screen items-center justify-center bg-background px-[var(--sys-gutter)] py-28 text-foreground">
       <Empty className="max-w-lg border border-border bg-muted">
         <EmptyHeader>
           <EmptyTitle>{loadFailed ? "아카이브를 불러오지 못했습니다" : "등록된 아카이브가 없습니다"}</EmptyTitle>
@@ -105,6 +112,6 @@ function ArchiveEmptyState({ loadFailed }: { loadFailed: boolean }) {
           </EmptyDescription>
         </EmptyHeader>
       </Empty>
-    </main>
+    </div>
   );
 }

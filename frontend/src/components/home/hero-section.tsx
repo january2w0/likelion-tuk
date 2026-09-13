@@ -27,7 +27,7 @@ export function HeroSection() {
         <HeroTitle />
 
         <div className={styles.heroBottom}>
-          <div className={styles.heroBrand}>
+          <div className={styles.heroBrand} data-hero-bottom-side="">
             <Image
               src="/likelion_logo1.png"
               alt=""
@@ -42,7 +42,21 @@ export function HeroSection() {
               한국공학대학교
             </p>
           </div>
-          <a className={styles.scrollCue} href="/design-system">
+          <div className={styles.heroCenterBrand} aria-hidden="true">
+            <Image
+              src="/likelion_logo1.png"
+              alt=""
+              width={42}
+              height={42}
+              className={styles.heroCenterLogo}
+            />
+            <span>멋쟁이사자처럼 한국공학대학교</span>
+          </div>
+          <a
+            className={styles.scrollCue}
+            href="/design-system"
+            data-hero-bottom-side=""
+          >
             <span>Design System</span>
             <ArrowUpRight aria-hidden="true" />
           </a>

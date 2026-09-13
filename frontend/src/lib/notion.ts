@@ -1,16 +1,17 @@
 import "server-only";
 
-import { Client } from "@notionhq/client";
+import { Client, collectPaginatedAPI, isFullPage } from "@notionhq/client";
 import { cache } from "react";
 import type {
   PageObjectResponse,
+  QueryDataSourceParameters,
   RichTextItemResponse,
 } from "@notionhq/client/build/src/api-endpoints";
 
 import { getYouTubeVideoId } from "@/lib/youtube";
 import { normalizeNotionMarkdown } from "@/lib/notion-markdown";
+import { STUDY_TIME_OPTIONS } from "@/lib/session-fields";
 
-// 1. 커스텀 Notion SDK 클라이언트 초기화
 export const notion = new Client({ auth: process.env.NOTION_API_KEY });
 
 // .env.local에는 Notion database id를 넣습니다. SDK v5는 row query에 data source id가 필요합니다.
@@ -95,6 +96,7 @@ export type NotionActivity = {
 export type NotionProject = {
   id: string;
   title: string;
+  teamName: string;
   description: string;
   tags: string[];
   projectType: string;
@@ -112,7 +114,6 @@ export type NotionProjectDetail = NotionProject & {
   markdown: string;
 };
 
-// 2. 가독성을 높이고 안전하게 노션 프로퍼티를 파싱해오는 헬퍼 함수들
 function extractText(richText: RichTextItemResponse[]): string {
   return richText.map((t) => t.plain_text).join("");
 }
@@ -250,7 +251,6 @@ function getDataSourceId(databaseId: string): Promise<string> {
   return request;
 }
 
-// 3. 노션 데이터소스 Row -> 서비스 Member 객체 매핑
 function pageToMember(page: PageObjectResponse): Member {
   const position = getMemberPosition(page);
 
@@ -273,18 +273,15 @@ function pageToMember(page: PageObjectResponse): Member {
   };
 }
 
-// 4. 전체 멤버 가져오기 (커스텀 dataSources.query API 활용)
-export async function getAllMembers(): Promise<Member[]> {
+export const getAllMembers = cache(async (): Promise<Member[]> => {
   const dataSourceId = await getDataSourceId(NOTION_DATABASE_ID);
-  const response = await notion.dataSources.query({
+  const pages = await queryPages({
     data_source_id: dataSourceId,
     sorts: [{ property: "가입 기수", direction: "ascending" }],
   });
 
-  return (response.results as PageObjectResponse[])
-    .filter((p) => p.object === "page")
-    .map(pageToMember);
-}
+  return pages.map(pageToMember);
+});
 
 // Google OAuth 로그인은 Notion 회원 DB의 노션 계정을 허용 목록으로 사용합니다.
 export async function getMemberByEmail(email: string): Promise<Member | null> {
@@ -307,13 +304,11 @@ export async function getMemberByEmail(email: string): Promise<Member | null> {
   return page ? pageToMember(page) : null;
 }
 
-// 7. 마크다운 가져오기 (커스텀 pages.retrieveMarkdown API 활용)
 export async function getPageMarkdown(pageId: string): Promise<string> {
   const response = await notion.pages.retrieveMarkdown({ page_id: pageId });
   return normalizeNotionMarkdown(response.markdown);
 }
 
-// 8. 마크다운 업데이트하기 (커스텀 pages.updateMarkdown API 활용)
 export async function updatePageMarkdown(
   pageId: string,
   content: string,
@@ -343,20 +338,16 @@ function asPage(value: unknown): PageObjectResponse | null {
     : null;
 }
 
+async function queryPages(args: QueryDataSourceParameters): Promise<PageObjectResponse[]> {
+  return (await collectPaginatedAPI(notion.dataSources.query, args)).filter(isFullPage);
+}
+
 function normalizeStudyTime(value: string): string {
   return value.replace(/^주(?=\d)/, "주 ");
 }
 
 function getStudyTimeLevel(value: string): number {
-  return (
-    [
-      "주 1시간 미만",
-      "주 1~2시간",
-      "주 2~3시간",
-      "주 3~4시간",
-      "주 4시간 이상",
-    ].indexOf(value) + 1
-  );
+  return STUDY_TIME_OPTIONS.indexOf(value) + 1;
 }
 
 function sessionFromPage(
@@ -430,14 +421,11 @@ export async function getAllDocs(): Promise<NotionDocMeta[]> {
   const dataSourceId = await getDataSourceId(
     requiredDatabaseId(NOTION_DOCS_DATABASE_ID, "NOTION_DOCS_DATABASE_ID"),
   );
-  const response = await notion.dataSources.query({
+  const pages = await queryPages({
     data_source_id: dataSourceId,
     page_size: 100,
     filter: { property: "상태", status: { equals: "공개" } },
   });
-  const pages = response.results
-    .map(asPage)
-    .filter((page): page is PageObjectResponse => page !== null);
   const docs = pages.map((page) => ({
     id: page.id,
     title: getTitle(page, "제목"),
@@ -460,76 +448,35 @@ export async function getAllDocs(): Promise<NotionDocMeta[]> {
   );
 }
 
-export async function getAllSessions(): Promise<NotionSession[]> {
+async function querySessions(filter: QueryDataSourceParameters["filter"]): Promise<NotionSession[]> {
   const dataSourceId = await getDataSourceId(
-    requiredDatabaseId(
-      NOTION_SESSIONS_DATABASE_ID,
-      "NOTION_SESSIONS_DATABASE_ID",
-    ),
+    requiredDatabaseId(NOTION_SESSIONS_DATABASE_ID, "NOTION_SESSIONS_DATABASE_ID"),
   );
-  const [response, members] = await Promise.all([
-    notion.dataSources.query({
-      data_source_id: dataSourceId,
-      page_size: 100,
-      filter: { property: "상태", status: { equals: "공개" } },
-    }),
+  const [pages, members] = await Promise.all([
+    queryPages({ data_source_id: dataSourceId, page_size: 100, filter }),
     getAllMembers(),
   ]);
-  const memberNames = new Map(
-    members.map((member) => [member.notionPageId, member.name]),
-  );
-  return response.results
-    .map(asPage)
-    .filter(
-      (page): page is PageObjectResponse =>
-        page !== null && Boolean(getTitle(page, "세션명")),
-    )
+  const memberNames = new Map(members.map((member) => [member.notionPageId, member.name]));
+  return pages
+    .filter((page) => Boolean(getTitle(page, "세션명")))
     .map((page) => sessionFromPage(page, memberNames))
-    .sort(
-      (a, b) =>
-        b.year.localeCompare(a.year) || a.semester.localeCompare(b.semester),
-    );
+    .sort((a, b) => b.year.localeCompare(a.year) || a.semester.localeCompare(b.semester));
+}
+
+export async function getAllSessions(): Promise<NotionSession[]> {
+  return querySessions({ property: "상태", status: { equals: "공개" } });
 }
 
 export async function getEditableSessionDrafts(
   memberId: string,
   canEditAll: boolean,
 ): Promise<NotionSession[]> {
-  const dataSourceId = await getDataSourceId(
-    requiredDatabaseId(
-      NOTION_SESSIONS_DATABASE_ID,
-      "NOTION_SESSIONS_DATABASE_ID",
-    ),
-  );
-  const [response, members] = await Promise.all([
-    notion.dataSources.query({
-      data_source_id: dataSourceId,
-      page_size: 100,
-      filter: canEditAll
-        ? { property: "상태", status: { equals: "초안" } }
-        : {
-            and: [
-              { property: "상태", status: { equals: "초안" } },
-              { property: "팀장", relation: { contains: memberId } },
-            ],
-          },
-    }),
-    getAllMembers(),
-  ]);
-  const memberNames = new Map(
-    members.map((member) => [member.notionPageId, member.name]),
-  );
-  return response.results
-    .map(asPage)
-    .filter(
-      (page): page is PageObjectResponse =>
-        page !== null && Boolean(getTitle(page, "세션명")),
-    )
-    .map((page) => sessionFromPage(page, memberNames))
-    .sort(
-      (a, b) =>
-        b.year.localeCompare(a.year) || a.semester.localeCompare(b.semester),
-    );
+  return querySessions(canEditAll
+    ? { property: "상태", status: { equals: "초안" } }
+    : { and: [
+        { property: "상태", status: { equals: "초안" } },
+        { property: "팀장", relation: { contains: memberId } },
+      ] });
 }
 
 export function canEditSession(
@@ -714,7 +661,7 @@ export async function countConfirmedSessionApplications(
       "NOTION_APPLICATIONS_DATABASE_ID",
     ),
   );
-  const response = await notion.dataSources.query({
+  const pages = await queryPages({
     data_source_id: dataSourceId,
     page_size: 100,
     filter: {
@@ -724,7 +671,7 @@ export async function countConfirmedSessionApplications(
       ],
     },
   });
-  return response.results.length;
+  return pages.length;
 }
 
 export async function createConfirmedSessionApplication({
@@ -770,17 +717,13 @@ export async function getAllActivities(): Promise<NotionActivity[]> {
       "NOTION_ACTIVITIES_DATABASE_ID",
     ),
   );
-  const response = await notion.dataSources.query({
+  const pages = await queryPages({
     data_source_id: dataSourceId,
     page_size: 100,
     filter: { property: "상태", status: { equals: "공개" } },
   });
-  return response.results
-    .map(asPage)
-    .filter(
-      (page): page is PageObjectResponse =>
-        page !== null && Boolean(getTitle(page, "활동명")),
-    )
+  return pages
+    .filter((page) => Boolean(getTitle(page, "활동명")))
     .map((page) => ({
       id: page.id,
       title: getTitle(page, "활동명"),
@@ -813,6 +756,7 @@ function projectFromPage(
   return {
     id: page.id,
     title: getTitle(page, "프로젝트명"),
+    teamName: getRichText(page, "팀명"),
     description: getRichText(page, "한 줄 소개"),
     tags: getMultiSelect(page, "사용 기술"),
     projectType,
@@ -847,24 +791,19 @@ export async function getAllProjects(): Promise<NotionProject[]> {
       "NOTION_PROJECTS_DATABASE_ID",
     ),
   );
-  const [response, members] = await Promise.all([
-    notion.dataSources.query({
+  const [pages, members] = await Promise.all([
+    queryPages({
       data_source_id: dataSourceId,
       page_size: 100,
       filter: { property: "상태", status: { equals: "공개" } },
     }),
     getAllMembers(),
   ]);
-  const pages = response.results
-    .map(asPage)
-    .filter(
-      (page): page is PageObjectResponse =>
-        page !== null && Boolean(getTitle(page, "프로젝트명")),
-    );
   const memberMap = new Map(
     members.map(({ id, slug, name }) => [id, { id, slug, name }] as const),
   );
   return pages
+    .filter((page) => Boolean(getTitle(page, "프로젝트명")))
     .map((page) => projectFromPage(page, memberMap))
     .sort(
       (a, b) =>

@@ -5,7 +5,7 @@ import { cva, type VariantProps } from 'class-variance-authority'
 import { cn } from '@/lib/utils'
 
 const badgeVariants = cva(
-  'inline-flex h-6 w-fit shrink-0 items-center justify-center gap-1 overflow-hidden rounded-[var(--sys-radius-control)] border px-2 [font-size:var(--sys-type-meta-size)] [font-weight:var(--sys-type-meta-weight)] [line-height:var(--sys-type-meta-leading)] whitespace-nowrap has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 [&_svg]:pointer-events-none [&_svg]:size-3 [&_svg]:shrink-0 [a&]:touch-manipulation [a&]:[-webkit-tap-highlight-color:transparent] [a&]:transition-[background-color,border-color,color,outline-color] [a&]:duration-[var(--sys-motion-fast)] [a&]:ease-[var(--sys-ease-standard)] focus-visible:border-ring focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring aria-invalid:border-destructive aria-invalid:focus-visible:outline-destructive',
+  'inline-flex h-6 w-fit shrink-0 items-center justify-center gap-1 overflow-hidden rounded-[var(--sys-radius-control)] border px-2 [font-size:var(--sys-type-meta-size)] [font-weight:500] [line-height:var(--sys-type-meta-leading)] whitespace-nowrap has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 [&_svg]:pointer-events-none [&_svg]:size-3 [&_svg]:shrink-0 [a&]:touch-manipulation [a&]:[-webkit-tap-highlight-color:transparent] [a&]:transition-[background-color,border-color,color,outline-color] [a&]:duration-[var(--sys-motion-fast)] [a&]:ease-[var(--sys-ease-standard)] focus-visible:border-ring focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring aria-invalid:border-destructive aria-invalid:focus-visible:outline-destructive',
   {
     variants: {
       variant: {

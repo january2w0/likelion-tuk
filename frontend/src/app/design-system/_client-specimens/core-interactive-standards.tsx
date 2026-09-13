@@ -14,7 +14,6 @@ function CoreSelectionDemo() {
       <section data-surface="workbench" className={styles.workbenchControlScope}>
         <div className={styles.scenarioLabel}>
           <span>VIEW SWITCH</span>
-          <p>한 문맥 안의 관련 패널</p>
         </div>
         <Tabs defaultValue="overview" className={styles.tabsDemo}>
           <TabsList aria-label="프로젝트 상세 보기">
@@ -37,7 +36,6 @@ function CoreSelectionDemo() {
       <section data-surface="sheet" className={styles.sheetControlScope}>
         <div className={styles.scenarioLabel}>
           <span>FILTER STATE</span>
-          <p>결과 집합의 조건</p>
         </div>
         <div className={styles.filterDemo}>
           <span id="project-filter-label">공개 상태</span>

@@ -95,10 +95,16 @@ export function TeamSection({ members }: Props) {
       <div className={styles.sectionFrame}>
         <header className={styles.teamHeader}>
           <h2 id="team-title">
-            성장을 설계하고,
+            멋사의 한 해를
             <br />
-            <span>앞을 여는 사람들</span>
+            <span>같이 이끌어가는 사람들</span>
           </h2>
+          <div className={styles.teamHeaderAside}>
+            <p>
+              <strong>세션을 이끌고 활동을 준비하는 사람들입니다.</strong> 각자의 경험과
+              노하우를 나누며 아기사자들의 배움과 협업을 돕습니다.
+            </p>
+          </div>
           <div className={styles.yearTabs} role="tablist" aria-label="운영진 연도 선택">
             {displayedYears.map((year) => (
               <button

@@ -25,9 +25,7 @@
   padding-block: clamp(var(--sys-space-6), 4vw, var(--sys-space-8));
   border: var(--sys-rule-hair) solid
     color-mix(in oklab, var(--sys-rule-inverse) 68%, transparent);
-  border-radius: 0;
   background: color-mix(in oklab, var(--sys-workbench) 92%, transparent);
-  box-shadow: none;
 }
 
 .cardHeader {

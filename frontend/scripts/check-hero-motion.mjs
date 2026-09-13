@@ -6,6 +6,39 @@ import * as THREE from "three";
 // Exercise the actual render-loop tracking code without mounting React/WebGL.
 // Run: node scripts/check-hero-motion.mjs
 const source = readFileSync(new URL("../src/components/home/hero-effect.tsx", import.meta.url), "utf8");
+const scrollHandler = source.slice(source.indexOf("    const handleScroll ="), source.indexOf("    const render ="));
+assert.ok(scrollHandler.includes("const handleScroll"), "Scroll handler must exist");
+const scrollContext = createContext({ window: { scrollY: 0 }, reducedMotion: false, stageStartY: 0, lastScrollY: 0, currentMorph: 0, morphTarget: 0 });
+new Script(scrollHandler).runInContext(scrollContext);
+const scrollStep = new Script("handleScroll(); morphTarget");
+for (const positions of [[0, 0.25, 0.5, 1], [0, 300, 600], [0, 80, 79, 40, 0, 0.25]]) {
+  let previous = 0;
+  for (const y of positions) {
+    scrollContext.window.scrollY = y;
+    assert.equal(scrollStep.runInContext(scrollContext), y > previous ? 1 : 0,
+      "Downward movement gathers; upward movement releases before reaching the top");
+    previous = y;
+  }
+}
+scrollContext.reducedMotion = true;
+scrollContext.morphTarget = 1;
+scrollContext.window.scrollY = 0;
+assert.equal(scrollStep.runInContext(scrollContext), 1, "Reduced motion keeps its static state");
+console.log("Hero scroll: slow/fast entry, upward release, reset, and reduced motion passed.");
+Object.assign(scrollContext, { reducedMotion: false, currentMorph: 0, lastScrollY: 0 });
+scrollContext.window.scrollY = 2;
+scrollStep.runInContext(scrollContext);
+assert.equal(scrollContext.currentMorph, 0, "Entry triggers playback without mapping distance to progress");
+scrollContext.currentMorph = 0.35;
+for (const y of [180, 500, 480, 520, 0]) {
+  scrollContext.window.scrollY = y;
+  scrollStep.runInContext(scrollContext);
+  assert.equal(scrollContext.currentMorph, 0.35, "Exit, reversal, and re-entry must preserve the current animation position");
+}
+assert.ok(!source.includes("lenis.stop()") && !source.includes("event.preventDefault()"), "Hero must not intercept scrolling");
+assert.ok(source.includes("bottomGathered && morphTarget < 1"), "Bottom copy must leave as soon as particle return starts");
+assert.ok(!source.includes("bottomGathered && currentMorph <="), "Bottom copy must not wait for particle return progress");
+if (process.argv.includes("--scroll-only")) process.exit(0);
 const setup = source.slice(source.indexOf("    const pointerWorld ="), source.indexOf("    const disposeSimulation ="));
 const render = source.slice(source.indexOf("      if (pointerInitialized) {"), source.indexOf("      if (simulation) {"));
 assert.ok(setup && render, "Pointer tracking blocks must exist");
@@ -132,10 +165,10 @@ for (const seed of [0, 0.5, 1]) {
   context.renderedPointerInfluence = 1;
   const pointerPeak = appearance.runInContext(context);
   for (const dimension of ["length", "width"]) {
-    assert.ok(Math.abs(ambientPeak[dimension] / pointerPeak[dimension] - 0.85 * 0.9) < 1e-9, "Ambient peak dimensions should shrink another 10 percent while pointer dimensions stay unchanged");
+    assert.ok(Math.abs(ambientPeak[dimension] / pointerPeak[dimension] - 0.85 * 0.9 / 1.1) < 1e-9, "Ambient attenuation and the current 10 percent pointer enlargement must both be preserved");
   }
   const originalLength = mix(0.7, 3.78, Math.pow(0.85, 1.45)) * mix(0.82, 1.18, seed);
-  assert.ok(Math.abs(pointerPeak.length - originalLength) < 1e-9, "Pointer dimensions must retain their previous response");
+  assert.ok(Math.abs(pointerPeak.length - originalLength * 1.1) < 1e-9, "Pointer dimensions must retain their current 10 percent enlargement");
   for (const influence of [0.2, 0.5, 1]) {
     context.renderedPointerInfluence = influence;
     for (const energy of [0, 0.06, 0.15, 0.28, 0.5, 1]) {

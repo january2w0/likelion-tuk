@@ -3,6 +3,7 @@
 import { revalidatePath, updateTag } from "next/cache";
 
 import { auth } from "@/auth";
+import { parseSessionFields } from "@/lib/session-fields";
 import {
   archiveSession,
   canEditSession,
@@ -16,23 +17,6 @@ import {
   updateSessionStatus,
 } from "@/lib/notion";
 
-const STUDY_TIME_OPTIONS = [
-  "주 1시간 미만",
-  "주 1~2시간",
-  "주 2~3시간",
-  "주 3~4시간",
-  "주 4시간 이상",
-] as const;
-const WEEKDAY_OPTIONS = [
-  "월요일",
-  "화요일",
-  "수요일",
-  "목요일",
-  "금요일",
-  "토요일",
-  "일요일",
-] as const;
-const TIME_PATTERN = /^(?:[01]\d|2[0-3]):[0-5]\d$/;
 
 export type SessionApplicationState = {
   ok: boolean;
@@ -94,48 +78,16 @@ export async function updateSessionContent(
     return { ok: false, message: "작성한 내용을 확인해 주세요." };
   }
 
-  const title = String(fields?.get("title") ?? "").trim();
-  const cycleSemester = String(fields?.get("cycleSemester") ?? "").trim();
-  const scheduleDay = String(fields?.get("scheduleDay") ?? "").trim();
-  const scheduleStartTime = String(fields?.get("scheduleStartTime") ?? "").trim();
-  const scheduleEndTime = String(fields?.get("scheduleEndTime") ?? "").trim();
-  const studyTime = String(fields?.get("studyTime") ?? "").trim();
-  const summary = String(fields?.get("summary") ?? "").trim();
-  const capacity = Number(fields?.get("capacity") ?? 0);
-  const tags = [...new Set((fields?.getAll("tags") ?? [])
-    .map(String)
-    .map((tag) => tag.trim())
-    .filter(Boolean))];
-  const separatorIndex = cycleSemester.lastIndexOf("|");
-  const cycle = cycleSemester.slice(0, separatorIndex).trim();
-  const semester = cycleSemester.slice(separatorIndex + 1).trim();
-
-  if (
-    !fields
-    || !title
-    || title.length > 100
-    || !cycle
-    || !["1학기", "2학기"].includes(semester)
-    || !WEEKDAY_OPTIONS.includes(scheduleDay as (typeof WEEKDAY_OPTIONS)[number])
-    || !TIME_PATTERN.test(scheduleStartTime)
-    || !TIME_PATTERN.test(scheduleEndTime)
-    || !STUDY_TIME_OPTIONS.includes(studyTime as (typeof STUDY_TIME_OPTIONS)[number])
-    || !Number.isInteger(capacity)
-    || capacity < 1
-    || capacity > 100
-    || !tags.length
-    || tags.length > 10
-    || tags.some((tag) => tag.length > 50)
-    || summary.length > 300
-  ) {
-    return { ok: false, message: "세션 정보를 확인해 주세요." };
+  const parsed = parseSessionFields(fields, "update");
+  if (parsed.error) {
+    return {
+      ok: false,
+      message: parsed.error === "schedule"
+        ? "종료 시간은 시작 시간보다 늦어야 합니다."
+        : "세션 정보를 확인해 주세요.",
+    };
   }
-
-  if (scheduleStartTime >= scheduleEndTime) {
-    return { ok: false, message: "종료 시간은 시작 시간보다 늦어야 합니다." };
-  }
-
-  const schedule = `${scheduleDay} ${scheduleStartTime} - ${scheduleEndTime}`;
+  const { title, cycle, semester, tags, schedule, studyTime, capacity, summary } = parsed.value;
 
   try {
     const [member, session] = await Promise.all([

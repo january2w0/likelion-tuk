@@ -70,20 +70,21 @@ export function RoadmapSection() {
       className={styles.roadmap}
       aria-labelledby="roadmap-title"
     >
-      <div className={styles.sectionFrame}>
-        <header className={styles.darkHeader}>
-          <h2 id="roadmap-title">
-            배우고, 묻고,
-            <br />
-            <span>만들고, 연결하는 1년.</span>
-          </h2>
-          <div className={styles.roadmapHeaderAside}>
-            <p>
-              네 가지 활동은 한 해 동안 반복되고 겹칩니다. 모집부터 해커톤까지 이어지는
-              실제 일정 안에서 배움이 결과로 바뀝니다.
-            </p>
-          </div>
-        </header>
+        <div className={styles.sectionFrame}>
+          <header className={styles.darkHeader}>
+            <h2 id="roadmap-title">
+              배움에서 실전까지
+              <br />
+              <span>아이디어를 완성하는 1년</span>
+            </h2>
+            <div className={styles.roadmapHeaderAside}>
+              <p>
+                <strong>주간 세션에서 기초를 다지고</strong>, 아이디어톤과 두 번의 해커톤에서
+                배운 것을 서비스로 구현합니다. 배움과 실전이 한 해 동안 자연스럽게
+                이어집니다.
+              </p>
+            </div>
+          </header>
 
         <div className={styles.programmeBoard}>
           <ActivityAccordion activities={activities} />

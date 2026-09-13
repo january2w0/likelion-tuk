@@ -20,11 +20,11 @@
 
 .projectLayout {
   display: grid;
-  grid-template-columns: minmax(17rem, 0.48fr) minmax(0, 1.12fr) minmax(13rem, 0.4fr);
+  grid-template-columns: minmax(17rem, 0.5fr) minmax(0, 1.12fr) minmax(13rem, 0.4fr);
   gap: var(--sys-space-8);
   align-items: start;
   width: 100%;
-  margin-top: var(--sys-space-4);
+  margin-top: var(--sys-space-5);
 }
 
 .projectMain {
@@ -39,7 +39,7 @@
   margin-bottom: var(--sys-space-4);
   font-family: var(--font-display);
   font-size: clamp(1.75rem, 2vw, 2rem);
-  font-weight: var(--sys-type-title-weight);
+  font-weight: 600;
   line-height: 1.08;
   letter-spacing: var(--sys-type-title-tracking);
   text-wrap: balance;
@@ -50,7 +50,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: var(--sys-space-2);
-  margin-bottom: clamp(var(--sys-space-10), 3vw, var(--sys-space-12));
+  margin: var(--sys-space-5) 0 0;
 }
 
 .projectGallery {
@@ -286,11 +286,17 @@
   grid-row: 1;
   position: sticky;
   top: calc(var(--sys-navigation-height) + var(--sys-space-8));
+  display: grid;
+  gap: var(--sys-space-4);
   width: 100%;
+  line-height: var(--sys-type-body-leading);
+}
+
+.infoCard,
+.railSection {
   padding: clamp(var(--sys-space-5), 2vw, var(--sys-space-6));
   border: 1px solid var(--border);
   background: var(--card);
-  line-height: var(--sys-type-body-leading);
 }
 
 .tocRail {
@@ -323,15 +329,14 @@
   letter-spacing: var(--sys-type-ui-tracking);
 }
 
-.infoSection .railTitle {
-  font-size: var(--text-base);
-  font-weight: 600;
-  letter-spacing: -0.03em;
+.infoSection {
+  padding-bottom: var(--sys-space-6);
+  border-bottom: 1px solid var(--border);
 }
 
 .infoList {
   display: grid;
-  gap: var(--space-md);
+  gap: var(--sys-space-5);
   margin: var(--sys-space-5) 0 0;
   padding: 0;
   border: 0;
@@ -373,8 +378,8 @@
 }
 
 .railSection {
-  margin-top: var(--sys-space-12);
-  border: 0;
+  margin-top: 0;
+  padding-bottom: var(--sys-space-4);
 }
 
 .railSection .railTitle {
@@ -427,7 +432,7 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--sys-space-2);
-  margin-top: var(--sys-space-8);
+  margin-top: var(--sys-space-6);
   cursor: default;
 }
 
@@ -473,11 +478,12 @@
 
 @media (min-width: 80rem) {
   .projectLayout {
-    gap: var(--sys-space-10);
+    grid-template-columns: 19rem minmax(0, 1fr) 13rem;
+    gap: var(--sys-space-12);
   }
 
-  .infoRail {
-    width: calc(100% - var(--sys-space-2));
+  .projectMain {
+    transform: translateX(var(--sys-space-2));
   }
 }
 
@@ -508,6 +514,10 @@
   .backLink {
     margin-top: var(--sys-space-6);
   }
+
+  .projectLayout {
+    margin-top: var(--sys-space-4);
+  }
 }
 
 @media (max-width: 47.999rem) {
@@ -522,8 +532,6 @@
     min-height: 2.75rem;
   }
 
-  .titleTags { margin-bottom: var(--sys-space-6); }
-  .railSection { margin-top: var(--sys-space-6); }
   .projectMain { margin-top: 0; }
 
   .galleryNavigationPrevious {

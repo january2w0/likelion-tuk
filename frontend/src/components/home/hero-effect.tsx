@@ -400,16 +400,17 @@ const particleVertexShader = /* glsl */ `
       contourLock * 0.74
     );
     float backgroundTime = uTime * (1.2 / 0.85);
+    // Advance each phase continuously so crests and troughs travel across the field.
     float phaseA = fieldSample.x * 0.0048
       + fieldSample.y * 0.0024
-      + sin(backgroundTime * 0.81 + fieldSample.y * 0.0008) * 1.15;
+      - backgroundTime * 0.45;
     float phaseB = -fieldSample.x * 0.0025
       + fieldSample.y * 0.0045
-      + cos(backgroundTime * 0.666 + fieldSample.x * 0.0007) * 1.05
+      - backgroundTime * 0.38
       + 1.7;
     float phaseC = fieldSample.x * 0.0032
       - fieldSample.y * 0.0036
-      + sin(backgroundTime * 0.522 + 1.3) * 0.92
+      + backgroundTime * 0.32
       + 3.1;
     float waveA = sin(phaseA);
     float waveB = sin(phaseB);
@@ -586,6 +587,8 @@ const particleVertexShader = /* glsl */ `
       * mix(1.0, 1.3, renderedPointerInfluence);
     float particleLength = mix(fieldLength, textLength, textBlend);
     float particleWidth = mix(fieldWidth, textWidth, textBlend);
+    particleLength *= mix(1.0, 1.1, smoothstep(0.0, 0.72, renderedPointerInfluence));
+    particleWidth *= mix(1.0, 1.1, smoothstep(0.0, 0.72, renderedPointerInfluence));
     float projectedScale = (uPointSize / 2.17) * perspective * depthScale
       * mix(0.82, 1.0, introReveal) * (1.0 + introFront * 0.12);
     particleLength *= projectedScale;
@@ -812,7 +815,7 @@ const outlineParticleVertexShader = /* glsl */ `
     );
     vec4 mvPosition = modelViewMatrix * vec4(pointPosition, 1.0);
     gl_Position = projectionMatrix * mvPosition;
-    gl_PointSize = mix(1.05, 1.6, aSeed)
+    gl_PointSize = mix(1.05, 1.6, aSeed) * 1.15
       * uPointScale
       * uPixelRatio
       * reveal
@@ -852,6 +855,7 @@ const outlineParticleFragmentShader = /* glsl */ `
       vec3(0.1, 0.7, 1.0),
       clamp(vPointerGlow * 0.5, 0.0, 1.0)
     );
+    color *= 1.08 + clamp(vGlow, 0.0, 1.0) * 0.1;
     gl_FragColor = vec4(
       color,
       particleAlpha * vAlpha * (1.0 + vPointerGlow * 0.15)
@@ -866,6 +870,7 @@ function seededRandom(seed: number) {
 
 const HERO_REFERENCE_WIDTH = 1614;
 const HERO_REFERENCE_HEIGHT = 912 * 1.7;
+const PARTICLE_COUNT_RATIO = 0.9;
 
 type Simulation = {
   gpu: GPUComputationRenderer;
@@ -892,6 +897,7 @@ export function HeroEffect() {
     const accentLine = section?.querySelector<HTMLElement>("[data-hero-accent]");
     const firstLine = title?.children.item(0) as HTMLElement | null;
     const thirdLine = title?.children.item(2) as HTMLElement | null;
+    const bottomLink = section?.querySelector<HTMLAnchorElement>("[data-hero-bottom-side][href]");
     if (
       !root
       || !canvas
@@ -942,10 +948,11 @@ export function HeroEffect() {
     let visible = true;
     let disposed = false;
     let lastFrameAt = performance.now();
-    let lastScrollY = window.scrollY;
     let stageStartY = 0;
-    let morphTriggerDistance = 120;
+    let lastScrollY = 0;
     let exchangeStartedAt: number | null = null;
+    let bottomGathered = false;
+    let bottomLinkRestoreTimer = 0;
     const startedAt = performance.now();
     const pointerWorld = new THREE.Vector3(10000, 10000, 0);
     const pointerAnchorWorld = pointerWorld.clone();
@@ -1128,13 +1135,16 @@ export function HeroEffect() {
       const capableDevice = (navigator.hardwareConcurrency || 4) >= 8;
       const desktopTextureSize = capableDevice ? 54 : 49;
       const particleCountScale = Math.sqrt(1.08 * 0.9 * 0.9);
-      const textureSize = isMobile
+      const baseTextureSize = isMobile
         ? Math.min(60, Math.ceil(Math.sqrt(fieldWidth * fieldHeight) / 27))
         : Math.round(
             desktopTextureSize
               * Math.sqrt(fieldWidth / HERO_REFERENCE_WIDTH)
               * particleCountScale,
           );
+      const textureSize = Math.round(
+        baseTextureSize * Math.sqrt(PARTICLE_COUNT_RATIO),
+      );
       const particleCount = textureSize * textureSize;
       // A square simulation texture need not produce a square grid: keep the
       // visible spacing even on portrait screens instead of stretching rows.
@@ -1416,7 +1426,7 @@ export function HeroEffect() {
       scene.add(points);
 
       const maximumOutlineParticles = Math.round(
-        (width < 720 ? 420 : 720) * 1.2,
+        (width < 720 ? 420 : 720) * 1.2 * 1.1 * PARTICLE_COUNT_RATIO,
       );
       const outlineParticleCount = Math.min(
         maximumOutlineParticles,
@@ -1540,12 +1550,7 @@ export function HeroEffect() {
       width = Math.max(1, sectionBounds.width);
       height = Math.max(1, effectBounds.height);
       const pixelRatio = Math.min(window.devicePixelRatio || 1, width <= 768 ? 2 : 1.25);
-      const pinnedDistance = Math.max(
-        1,
-        stage.offsetHeight - section.offsetHeight,
-      );
       stageStartY = window.scrollY + stage.getBoundingClientRect().top;
-      morphTriggerDistance = Math.min(120, pinnedDistance * 0.12);
       renderer.setPixelRatio(pixelRatio);
       renderer.setSize(width, height, false);
       composer.setPixelRatio(pixelRatio);
@@ -1608,17 +1613,13 @@ export function HeroEffect() {
 
     const handleScroll = () => {
       if (reducedMotion) return;
-      const nextScrollY = window.scrollY;
-      const scrollingDown = nextScrollY > lastScrollY + 1;
-      const scrollingUp = nextScrollY < lastScrollY - 1;
-      const distanceIntoStage = nextScrollY - stageStartY;
-
-      if (scrollingUp) {
+      const nextScrollY = Math.max(0, window.scrollY);
+      // Direction triggers playback; distance never controls animation progress.
+      if (nextScrollY <= stageStartY || nextScrollY < lastScrollY) {
         morphTarget = 0;
-      } else if (scrollingDown && distanceIntoStage >= morphTriggerDistance) {
+      } else if (nextScrollY > lastScrollY) {
         morphTarget = 1;
       }
-
       lastScrollY = nextScrollY;
     };
 
@@ -1669,6 +1670,18 @@ export function HeroEffect() {
         "--hero-accent-opacity",
         `${1 - accentFadeEase}`,
       );
+      if (!bottomGathered && morphTarget >= 1 && currentMorph >= 0.36) {
+        bottomGathered = true;
+        window.clearTimeout(bottomLinkRestoreTimer);
+        section.dataset.heroGathered = "true";
+        bottomLink?.setAttribute("tabindex", "-1");
+      } else if (bottomGathered && morphTarget < 1) {
+        bottomGathered = false;
+        delete section.dataset.heroGathered;
+        bottomLinkRestoreTimer = window.setTimeout(() => {
+          bottomLink?.removeAttribute("tabindex");
+        }, 420);
+      }
       if (pointerInitialized) {
         pointerTargetWorld.copy(pointerAnchorWorld);
         pointerTargetWorld.x += Math.sin(elapsed * 0.53) * 9
@@ -1756,6 +1769,9 @@ export function HeroEffect() {
       window.removeEventListener("blur", releasePointer);
       window.removeEventListener("scroll", handleScroll);
       accentLine.style.removeProperty("--hero-accent-opacity");
+      window.clearTimeout(bottomLinkRestoreTimer);
+      delete section.dataset.heroGathered;
+      bottomLink?.removeAttribute("tabindex");
       disposeSimulation();
       composer.dispose();
       renderer.dispose();

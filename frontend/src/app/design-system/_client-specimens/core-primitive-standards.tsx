@@ -40,7 +40,6 @@ import {
 } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { SearchField } from "@/components/ui/search-field";
-import { Spinner } from "@/components/ui/spinner";
 import { StatusBadge } from "@/components/ui/status-badge";
 import {
   Table,
@@ -58,6 +57,7 @@ import styles from "../design-system.module.css";
 import { AlertDialogLiveTrigger } from "./alert-dialog-live-trigger";
 import { CoreSelectionDemo } from "./core-interactive-standards";
 import { OnThisPageDemo } from "./on-this-page-demo";
+import { LoadingButtonDemo } from "./loading-button-demo";
 
 const actionVariantLabels = {
   default: "대표 행동",
@@ -263,22 +263,19 @@ function SpecValueRail({ items }: { items: ReadonlyArray<readonly [string, strin
   );
 }
 
-function SurfaceLabel({ mode, detail }: { mode: string; detail: string }) {
+function SurfaceLabel({ mode }: { mode: string }) {
   return (
     <div className={styles.specimenSurfaceLabel}>
       <span>{mode}</span>
-      <p>{detail}</p>
     </div>
   );
 }
 
 function SurfaceExample({
   mode,
-  detail,
   children,
 }: {
   mode: "WORKBENCH" | "SHEET";
-  detail: string;
   children: ReactNode;
 }) {
   const surface = mode === "WORKBENCH" ? "workbench" : "sheet";
@@ -286,7 +283,7 @@ function SurfaceExample({
 
   return (
     <section data-surface={surface} className={`${scope} ${styles.surfaceExample}`}>
-      <SurfaceLabel mode={mode} detail={detail} />
+      <SurfaceLabel mode={mode} />
       <div className={styles.surfaceExampleBody}>{children}</div>
     </section>
   );
@@ -322,7 +319,7 @@ export function CorePrimitiveStandards() {
         />
 
         <div className={styles.surfaceSpecimenPair}>
-          <SurfaceExample mode="WORKBENCH" detail="Docs · console · dark tool">
+          <SurfaceExample mode="WORKBENCH">
             <div className={styles.actionContext}>
               <div><span>프로젝트</span><strong>12개의 결과</strong></div>
               <div>
@@ -331,7 +328,7 @@ export function CorePrimitiveStandards() {
               </div>
             </div>
           </SurfaceExample>
-          <SurfaceExample mode="SHEET" detail="Wiki · record · editorial">
+          <SurfaceExample mode="SHEET">
             <div className={styles.actionContext}>
               <div><span>개인 기록</span><strong>최근 수정 07.27</strong></div>
               <div>
@@ -344,7 +341,7 @@ export function CorePrimitiveStandards() {
         <SpecimenCodeDisclosure filename="project-actions.tsx" code={buttonUsageCode} />
 
         <div className={styles.componentCanvas} data-surface="workbench">
-          <SurfaceLabel mode="VARIANTS" detail="한 화면에서 위계 차이만 빠르게 비교합니다." />
+          <SurfaceLabel mode="VARIANTS" />
           <div className={styles.buttonVariantStage}>
             {buttonVariantStandards.map((item) => (
               <div key={item.api} className={styles.buttonVariantItem}>
@@ -432,9 +429,7 @@ export function CorePrimitiveStandards() {
         <div className={styles.stateActionRail} data-surface="workbench">
           <span>REQUIRED STATES</span>
           <Button type="button" disabled>비활성</Button>
-          <Button type="button" variant="secondary" disabled focusableWhenDisabled aria-busy="true">
-            <Spinner data-icon="inline-start" aria-hidden="true" /> 저장 중…
-          </Button>
+          <LoadingButtonDemo />
           <Button type="button" size="icon-sm" variant="outline" aria-label="검색">
             <Search data-icon="inline-start" aria-hidden="true" />
           </Button>
@@ -445,7 +440,7 @@ export function CorePrimitiveStandards() {
           ["Gap", "4 / 6 / 8px"],
           ["Icon", "12 / 14 / 16px"],
           ["Focus", "2px + 2px"],
-          ["Motion", "150ms · translateY(1px)"],
+          ["Motion", "160ms · color / border"],
         ]} />
       </article>
 
@@ -455,7 +450,7 @@ export function CorePrimitiveStandards() {
         />
 
         <div className={styles.surfaceSpecimenPair}>
-          <SurfaceExample mode="WORKBENCH" detail="아이콘·shortcut·result meta">
+          <SurfaceExample mode="WORKBENCH">
             <SearchField
               id="standard-search-workbench"
               label="프로젝트 검색"
@@ -465,7 +460,7 @@ export function CorePrimitiveStandards() {
               shortcut="/"
             />
           </SurfaceExample>
-          <SurfaceExample mode="SHEET" detail="입력값·clear affordance">
+          <SurfaceExample mode="SHEET">
             <SearchField
               id="standard-search-sheet"
               label="구성원 검색"
@@ -523,7 +518,7 @@ export function CorePrimitiveStandards() {
         <SpecValueRail items={[
           ["Trigger", "36px"],
           ["Inset X", "12px"],
-          ["Type", "14 / 20 · 600"],
+          ["Type", "14 / 20 · 500"],
           ["List / item gap", "4 / 6px"],
           ["Focus", "2px + 2px"],
         ]} />
@@ -535,13 +530,13 @@ export function CorePrimitiveStandards() {
         />
 
         <div className={styles.surfaceSpecimenPair}>
-          <SurfaceExample mode="WORKBENCH" detail="상태 1개 · 메타데이터는 neutral">
+          <SurfaceExample mode="WORKBENCH">
             <div className={styles.statusContextRow}>
               <div><strong>CampusEats</strong><span>최근 검토 07.25</span></div>
               <div><Badge variant="neutral">Product</Badge><StatusBadge tone="information">검토 중</StatusBadge></div>
             </div>
           </SurfaceExample>
-          <SurfaceExample mode="SHEET" detail="색은 좁은 면적에서만 의미 전달">
+          <SurfaceExample mode="SHEET">
             <div className={styles.statusContextRow}>
               <div><strong>StudyMate</strong><span>최근 공개 07.27</span></div>
               <div><Badge variant="neutral">Frontend</Badge><StatusBadge tone="positive">공개</StatusBadge></div>
@@ -562,7 +557,7 @@ export function CorePrimitiveStandards() {
         <SpecValueRail items={[
           ["Height", "24px"],
           ["Inset X", "8px"],
-          ["Type", "12 / 16 · 600"],
+          ["Type", "12 / 16 · 500"],
           ["Indicator", "6px round"],
           ["Border / radius", "1px / 0px"],
         ]} />
@@ -573,7 +568,7 @@ export function CorePrimitiveStandards() {
           title="Feedback / Result State"
         />
         <div className={`${styles.resultStateGrid} ${styles.sheetControlScope}`} data-surface="sheet">
-          <SurfaceLabel mode="SHEET / RESULT REGION" detail="first-use · filtered-empty · error" />
+          <SurfaceLabel mode="SHEET / RESULT REGION" />
           <article>
             <span className={styles.scenarioLabel}>FIRST USE</span>
             <Empty size="compact" className={styles.resultState}>
@@ -625,7 +620,7 @@ export function CorePrimitiveStandards() {
           title="Navigation / Link"
         />
         <div className={styles.surfaceSpecimenPair}>
-          <SurfaceExample mode="WORKBENCH" detail="inline은 본문 rhythm을 상속">
+          <SurfaceExample mode="WORKBENCH">
             <div className={styles.linkComposition}>
               <p>
                 설치 전 <TextLink href="/docs" mode="inline">환경 설정 문서</TextLink>를 확인하고 프로젝트를 시작하세요.
@@ -633,7 +628,7 @@ export function CorePrimitiveStandards() {
               <TextLink href="/docs">기술 문서 <ArrowRight aria-hidden="true" /></TextLink>
             </div>
           </SurfaceExample>
-          <SurfaceExample mode="SHEET" detail="standalone은 44px hit area">
+          <SurfaceExample mode="SHEET">
             <div className={styles.linkComposition}>
               <p>
                 색 기준은 <ExternalTextLink href="https://atlassian.design/" target="_blank" mode="inline">외부 레퍼런스<ExternalLink aria-hidden="true" /><span className={styles.visuallyHidden}>새 창에서 열림</span></ExternalTextLink>와 함께 검증합니다.
@@ -655,7 +650,7 @@ export function CorePrimitiveStandards() {
       <article id="standard-breadcrumb" className={styles.primitiveSpecimen}>
         <SpecimenHeader title="Navigation / Breadcrumb" />
         <div className={styles.surfaceSpecimenPair}>
-          <SurfaceExample mode="WORKBENCH" detail="상위 경로는 링크 · 현재 위치는 텍스트">
+          <SurfaceExample mode="WORKBENCH">
             <Breadcrumb>
               <BreadcrumbList>
                 <BreadcrumbItem><BreadcrumbLink href="/docs">문서</BreadcrumbLink></BreadcrumbItem>
@@ -666,7 +661,7 @@ export function CorePrimitiveStandards() {
               </BreadcrumbList>
             </Breadcrumb>
           </SurfaceExample>
-          <SurfaceExample mode="SHEET" detail="긴 경로는 중간 단계를 접어 유지">
+          <SurfaceExample mode="SHEET">
             <Breadcrumb>
               <BreadcrumbList>
                 <BreadcrumbItem><BreadcrumbLink href="/projects">프로젝트</BreadcrumbLink></BreadcrumbItem>
@@ -691,7 +686,7 @@ export function CorePrimitiveStandards() {
       <article id="standard-on-this-page" className={styles.primitiveSpecimen}>
         <SpecimenHeader title="Navigation / On this page" />
         <div className={styles.surfaceSpecimenPair}>
-          <SurfaceExample mode="WORKBENCH" detail="현재 섹션은 선과 텍스트로 함께 표시">
+          <SurfaceExample mode="WORKBENCH">
             <OnThisPageDemo
               className="max-w-64"
               items={[
@@ -703,7 +698,7 @@ export function CorePrimitiveStandards() {
               initialActiveId="role"
             />
           </SurfaceExample>
-          <SurfaceExample mode="SHEET" detail="하위 제목은 한 단계 들여쓰기">
+          <SurfaceExample mode="SHEET">
             <OnThisPageDemo
               className="max-w-64"
               title="Page outline"
@@ -722,7 +717,7 @@ export function CorePrimitiveStandards() {
           ["Semantics", "nav > ol"],
           ["Current", "aria-current=location"],
           ["Levels", "2 / 3"],
-          ["Type", "12.48 / 16.85 · 400"],
+          ["Type", "12 / 16 · 400"],
           ["Focus", "2px + 2px"],
         ]} />
       </article>
@@ -732,7 +727,7 @@ export function CorePrimitiveStandards() {
           title="Data / Table"
         />
         <div className={`${styles.standardTableWrap} ${styles.sheetControlScope}`} data-surface="sheet">
-          <SurfaceLabel mode="SHEET / TABLE" detail="명사형 열 · 행 hover · 숫자 정렬" />
+          <SurfaceLabel mode="SHEET / TABLE" />
           <Table
             containerClassName={styles.standardTableContainer}
             containerProps={{
@@ -792,7 +787,7 @@ export function CorePrimitiveStandards() {
           title="Dialog / Alert dialog"
         />
         <div className={`${styles.dialogSpecimenCanvas} ${styles.workbenchControlScope}`} data-surface="workbench">
-          <SurfaceLabel mode="ALERT DIALOG" detail="되돌릴 수 없는 작업에만 사용" />
+          <SurfaceLabel mode="ALERT DIALOG" />
           <div className={styles.dialogSpecimenStage}>
             <AlertDialogLiveTrigger />
           </div>

@@ -7,6 +7,7 @@ import { ArrowUpRight } from "lucide-react"
 import { useLenis } from "lenis/react"
 
 import { AmbientParticles } from "@/components/ui/ambient-particles"
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import type { NotionProject } from "@/lib/notion"
 import styles from "./page.module.css"
 
@@ -121,7 +122,7 @@ export function ProjectsClient({ projects }: { projects: NotionProject[] }) {
   }, [activeYear])
 
   return (
-    <main
+    <div
       data-surface="stage"
       className={`${styles.page} min-h-screen bg-background pt-[var(--sys-navigation-height)] text-foreground`}
     >
@@ -147,34 +148,32 @@ export function ProjectsClient({ projects }: { projects: NotionProject[] }) {
               만나보세요
             </h1>
 
-            <div
+            <ToggleGroup
               className={styles.cohortTabs}
-              role="tablist"
               aria-label="프로젝트 연도 필터"
+              value={[activeYear]}
+              onValueChange={(value) => {
+                if (value[0]) setActiveYear(value[0])
+              }}
             >
-              {years.map((year) => {
-                const isActive = activeYear === year
-
-                return (
-                  <button
-                    key={year}
-                    type="button"
-                    role="tab"
-                    aria-selected={isActive}
-                    aria-controls="projects-panel"
-                    className={styles.cohortTab}
-                    onClick={() => setActiveYear(year)}
-                  >
-                    {year}
-                  </button>
-                )
-              })}
-            </div>
+              {years.map((year) => (
+                <ToggleGroupItem
+                  key={year}
+                  value={year}
+                  aria-controls="projects-panel"
+                  className={styles.cohortTab}
+                >
+                  {year}
+                </ToggleGroupItem>
+              ))}
+            </ToggleGroup>
+            <p className="sr-only" role="status">
+              {activeYear} 프로젝트 {visibleProjects.length}개
+            </p>
           </aside>
 
           <section
             id="projects-panel"
-            role="tabpanel"
             aria-label={`${activeYear} 프로젝트`}
             className={styles.galleryColumn}
           >
@@ -193,34 +192,37 @@ export function ProjectsClient({ projects }: { projects: NotionProject[] }) {
                     aria-label={`${project.title} 프로젝트 상세 보기`}
                     className="group block min-w-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
                   >
-                    <figure
-                      className={
-                        project.image
-                          ? styles.projectMedia
-                          : styles.projectMediaFallback
-                      }
-                    >
-                      {project.image ? (
-                        <Image
-                          src={project.image}
-                          alt={`${project.title} 프로젝트 화면`}
-                          width={1600}
-                          height={900}
-                          priority={activeYear === years[0] && projectIndex < 3}
-                          sizes="(max-width: 767px) calc(100vw - 2.5rem), (max-width: 1023px) 50vw, 25vw"
-                          className={styles.projectMediaImage}
-                        />
-                      ) : (
-                        <div
-                          className="absolute inset-0 flex items-end justify-end bg-card p-5"
-                          aria-hidden="true"
-                        >
-                          <span className="text-muted-foreground [font-family:var(--font-display)] text-[clamp(3rem,6vw,5rem)] font-bold leading-none tracking-[-0.08em]">
-                            {project.title.slice(0, 2).toUpperCase()}
-                          </span>
-                        </div>
-                      )}
-                    </figure>
+                    <div className={styles.projectMediaShell}>
+                      <span className={styles.projectMediaGlow} aria-hidden="true" />
+                      <figure
+                        className={
+                          project.image
+                            ? styles.projectMedia
+                            : styles.projectMediaFallback
+                        }
+                      >
+                        {project.image ? (
+                          <Image
+                            src={project.image}
+                            alt={`${project.title} 프로젝트 화면`}
+                            width={1600}
+                            height={900}
+                            priority={activeYear === years[0] && projectIndex < 3}
+                            sizes="(max-width: 767px) calc(100vw - 2.5rem), (max-width: 1023px) 50vw, 25vw"
+                            className={styles.projectMediaImage}
+                          />
+                        ) : (
+                          <div
+                            className="absolute inset-0 flex items-end justify-end bg-card p-5"
+                            aria-hidden="true"
+                          >
+                            <span className="text-muted-foreground [font-family:var(--font-display)] text-[clamp(3rem,6vw,5rem)] font-bold leading-none tracking-[-0.08em]">
+                              {project.title.slice(0, 2).toUpperCase()}
+                            </span>
+                          </div>
+                        )}
+                      </figure>
+                    </div>
 
                     <div className="mt-4 flex min-w-0 flex-col">
                       <div className="flex items-start justify-between gap-4">
@@ -244,6 +246,6 @@ export function ProjectsClient({ projects }: { projects: NotionProject[] }) {
           </section>
         </div>
       </div>
-    </main>
+    </div>
   )
 }

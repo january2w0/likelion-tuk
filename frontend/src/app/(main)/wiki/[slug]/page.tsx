@@ -95,7 +95,7 @@ async function WikiMemberPageContent({ params }: Props) {
 
   return (
     <div className={`${styles.wikiRoot} ${styles.profileRoot}`}>
-      <main className={styles.profileSheet}>
+      <div className={styles.profileSheet} data-surface="sheet">
         <h1 className="sr-only">{member.name} 구성원 기록</h1>
         <div className={`${styles.shell} ${styles.profileBackRow}`}>
           <TextLink
@@ -205,7 +205,7 @@ async function WikiMemberPageContent({ params }: Props) {
             )}
           </article>
         </div>
-      </main>
+      </div>
     </div>
   );
 }

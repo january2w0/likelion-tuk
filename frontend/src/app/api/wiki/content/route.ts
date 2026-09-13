@@ -4,8 +4,18 @@ import { auth } from "@/auth";
 import { getMemberByEmail, updatePageMarkdown } from "@/lib/notion";
 
 export async function PATCH(req: NextRequest) {
+  let payload: unknown;
   try {
-    const { pageId, content } = await req.json();
+    payload = await req.json();
+  } catch {
+    return NextResponse.json({ error: "잘못된 요청입니다." }, { status: 400 });
+  }
+  if (!payload || typeof payload !== "object" || !("pageId" in payload) || !("content" in payload)) {
+    return NextResponse.json({ error: "잘못된 요청입니다." }, { status: 400 });
+  }
+
+  try {
+    const { pageId, content } = payload;
 
     if (typeof pageId !== "string" || typeof content !== "string") {
       return NextResponse.json({ error: "잘못된 요청입니다." }, { status: 400 });

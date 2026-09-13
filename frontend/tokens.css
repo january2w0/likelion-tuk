@@ -4,10 +4,10 @@
  */
 
 :root {
-  --color-paper: oklch(0.125 0.023 236);
-  --color-paper-2: oklch(0.16 0.028 236);
-  --color-paper-3: oklch(0.205 0.032 236);
-  --color-sheet: oklch(0.975 0.014 218);
+  --color-paper: oklch(0.115 0.018 248);
+  --color-paper-2: oklch(0.15 0.022 248);
+  --color-paper-3: oklch(0.195 0.026 248);
+  --color-sheet: oklch(0.982 0.011 218);
   --color-sheet-2: oklch(0.94 0.024 218);
   --color-ink: oklch(0.17 0.025 236);
   --color-ink-2: oklch(0.35 0.032 232);
@@ -82,15 +82,11 @@
   /*
    * Surface modes describe the role of a page, not a global light/dark theme.
    * Stage is atmospheric, Workbench is a dense dark tool surface, and Sheet
-   * is a bright reading or record surface. --sys-canvas remains as a legacy
-   * alias while existing routes migrate.
+   * is a bright reading or record surface.
    */
   --sys-stage: var(--color-paper);
   --sys-workbench: var(--color-paper-2);
   --sys-workbench-strong: var(--color-paper-3);
-  --sys-canvas: var(--sys-stage);
-  --sys-canvas-raised: var(--sys-workbench);
-  --sys-canvas-strong: var(--sys-workbench-strong);
   --sys-sheet: var(--color-sheet);
   --sys-sheet-muted: var(--color-sheet-2);
 
@@ -115,7 +111,7 @@
 
   /* Property × role × emphasis. */
   --sys-action: var(--sys-brand-bold);
-  --sys-action-hover: oklch(0.44 0.16 234);
+  --sys-action-hover: color-mix(in oklab, var(--sys-brand-bold) 84%, var(--sys-ink));
   --sys-action-subtle: color-mix(in oklab, var(--sys-brand-bold) 9%, transparent);
   --sys-action-soft: var(--sys-brand-accent);
   --sys-action-ink: var(--sys-brand-on-bold);
@@ -132,7 +128,7 @@
 
   /* Dark-surface values stay explicit because Stage and Sheet can coexist. */
   --sys-action-on-dark: var(--sys-brand-accent);
-  --sys-action-hover-on-dark: oklch(0.90 0.06 213);
+  --sys-action-hover-on-dark: color-mix(in oklab, var(--sys-action-on-dark) 84%, var(--sys-ink-inverse));
   --sys-action-subtle-on-dark: color-mix(in oklab, var(--sys-brand-accent) 10%, transparent);
   --sys-action-ink-on-dark: var(--sys-brand-on-accent);
   --sys-focus-on-dark: var(--sys-action-on-dark);
@@ -145,8 +141,7 @@
   --sys-reading-max: 46rem;
   --sys-gutter: clamp(1.25rem, 4vw, 4.5rem);
   --sys-section-space: clamp(6rem, 11vw, 10rem);
-  --sys-grid-columns: 12;
-  --sys-navigation-height: 4rem;
+  --sys-navigation-height: 3.5rem;
   --sys-navigation-rail-width: 17.28rem;
 
   --sys-space-0-5: 0.125rem;
@@ -161,13 +156,11 @@
   --sys-space-10: 2.5rem;
   --sys-space-12: 3rem;
   --sys-space-16: 4rem;
-  --sys-space-20: 5rem;
-  --sys-space-24: 6rem;
-  --sys-space-36: 9rem;
 
   /*
    * Composite typography roles. Each role fixes size, weight, leading, and
-   * tracking together; routes may choose a role but must not remix its parts.
+   * tracking together for Core UI. Home and editorial compositions may keep
+   * local display overrides; these are not new shared typography roles.
    */
   --sys-type-display-size: clamp(4rem, 10vw, 10rem);
   --sys-type-display-weight: 700;
@@ -217,7 +210,6 @@
   --sys-control-xs: 1.5rem;
   --sys-control-sm: 2rem;
   --sys-control-md: 2.25rem;
-  --sys-control-lg: 2.5rem;
   --sys-control-touch: 2.75rem;
   /*
    * Structural geometry is square. A compact Workbench may opt into the
@@ -264,6 +256,7 @@
 }
 
 :where([data-surface="stage"], [data-surface="workbench"]) {
+  color-scheme: dark;
   --foreground: var(--sys-ink-inverse);
   --card-foreground: var(--sys-ink-inverse);
   --popover: var(--sys-workbench-strong);
@@ -273,6 +266,7 @@
   --border: var(--sys-rule-inverse);
   --input: var(--sys-rule-inverse);
   --primary: var(--sys-action-on-dark);
+  --sys-action-hover: var(--sys-action-hover-on-dark);
   --primary-foreground: var(--sys-action-ink-on-dark);
   --secondary: var(--sys-action-on-dark);
   --secondary-foreground: var(--sys-brand-on-accent);
@@ -297,6 +291,7 @@
 }
 
 :where([data-surface="sheet"]) {
+  color-scheme: light;
   --background: var(--sys-sheet);
   --foreground: var(--sys-ink);
   --card: var(--sys-sheet);
@@ -308,6 +303,7 @@
   --border: var(--sys-rule);
   --input: var(--sys-rule);
   --primary: var(--sys-brand-bold);
+  --sys-action-hover: color-mix(in oklab, var(--sys-brand-bold) 84%, var(--sys-ink));
   --primary-foreground: var(--sys-brand-on-bold);
   --secondary: var(--sys-brand-accent);
   --secondary-foreground: var(--sys-brand-on-accent);

@@ -60,7 +60,7 @@ function TableFooter({ className, ...props }: React.ComponentProps<'tfoot'>) {
     <tfoot
       data-slot="table-footer"
       className={cn(
-        'bg-muted/50 border-t [font-weight:var(--sys-type-ui-weight)] [&>tr]:last:border-b-0',
+        'bg-muted/50 border-t border-border [font-weight:var(--sys-type-ui-weight)] [&>tr]:last:border-b-0',
         className,
       )}
       {...props}
@@ -78,7 +78,7 @@ function TableRow({
       data-slot="table-row"
       data-interactive={interactive || undefined}
       className={cn(
-        'border-b data-[state=selected]:bg-muted',
+        'border-b border-border data-[state=selected]:bg-muted',
         interactive &&
           'transition-[background-color,border-color,color] duration-[var(--sys-motion-fast)] ease-[var(--sys-ease-standard)] hover:bg-muted/50 focus-within:bg-muted/50',
         className,
@@ -122,7 +122,7 @@ function TableCaption({
     <caption
       data-slot="table-caption"
       className={cn(
-        'text-muted-foreground mt-4 text-left [font-size:var(--sys-type-body-size)] [font-weight:var(--sys-type-body-weight)] [line-height:var(--sys-type-body-leading)] text-pretty',
+        'border-t border-border px-3 py-3 text-muted-foreground text-left [font-size:var(--sys-type-meta-size)] [font-weight:var(--sys-type-body-weight)] [line-height:var(--sys-type-meta-leading)] text-pretty',
         className,
       )}
       {...props}

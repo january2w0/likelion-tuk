@@ -47,6 +47,7 @@ export function parseMarkdownBlocks(markdown: string): MarkdownBlock[] {
   for (let index = 0; index < lines.length; index += 1) {
     const line = lines[index];
     if (!line.trim()) continue;
+    if (/^<empty-block\s*\/>$/i.test(line.trim())) continue;
 
     if (line.trimStart().startsWith("<!--")) {
       while (index < lines.length && !lines[index].includes("-->")) index += 1;

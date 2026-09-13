@@ -1,3 +1,4 @@
+import { Table, TableHeader, TableBody, TableRow, TableHead, TableCell, TableCaption } from "@/components/ui/table"
 import type { Metadata } from "next"
 import type { CSSProperties } from "react"
 import { LayoutGrid } from "lucide-react"
@@ -26,6 +27,7 @@ import styles from "./design-system.module.css"
 export const metadata: Metadata = {
   title: "디자인 시스템 | LIKELION TUK",
   description: "메인·문서·위키에 공통으로 적용하는 LIKELION TUK의 토큰, 컴포넌트, 페이지 문법",
+  robots: { index: false, follow: true },
 }
 
 const behaviorRequirements = [
@@ -154,11 +156,6 @@ export default function DesignSystemPage() {
                 </div>
               </div>
               <section className={styles.systemManifest} aria-label="디자인 시스템 운영 기준">
-                <div className={styles.manifestPrinciple}>
-                  <span>Core principle</span>
-                  <strong>Role over value.</strong>
-                  <p>화면마다 값을 고르지 않고 의미가 있는 역할을 선택합니다.</p>
-                </div>
                 <div className={styles.manifestDetails}>
                   <div className={styles.manifestSurface}>
                     <span>Surface system</span>
@@ -265,22 +262,22 @@ export default function DesignSystemPage() {
             <div id="space-standard" className={styles.foundationExhibit}>
               <ExhibitHeading title="Spacing / 4px core" />
               <div className={styles.tokenReferenceGrid}>
-                <article role="region" tabIndex={0} aria-label="간격 토큰 표 가로 스크롤 영역">
+                <article data-surface="workbench">
                   <h4>Spacing scale</h4>
-                  <table className={styles.compactTokenTable}>
-                    <caption className={styles.visuallyHidden}>Spacing tokens</caption>
-                    <thead><tr><th scope="col">Token</th><th scope="col">Value</th><th scope="col">Preview</th><th scope="col">Use</th></tr></thead>
-                    <tbody>
+                  <Table containerProps={{ role: "region", tabIndex: 0, "aria-label": "간격 토큰 표 가로 스크롤 영역" }} className={styles.compactTokenTable}>
+                    <TableCaption className={styles.visuallyHidden}>Spacing tokens</TableCaption>
+                    <TableHeader><TableRow><TableHead scope="col">Token</TableHead><TableHead scope="col">Value</TableHead><TableHead scope="col">Preview</TableHead><TableHead scope="col">Use</TableHead></TableRow></TableHeader>
+                    <TableBody>
                       {spacingStandards.map((item) => (
-                        <tr key={item.token}>
-                          <th scope="row"><code>{item.token}</code></th>
-                          <td>{item.value}</td>
-                          <td><span className={styles.spacingPreview} style={{ width: `var(${item.token})` }} /></td>
-                          <td>{item.use}</td>
-                        </tr>
+                        <TableRow key={item.token}>
+                          <TableHead scope="row"><code>{item.token}</code></TableHead>
+                          <TableCell><code className={styles.referenceValue}>{item.value}</code></TableCell>
+                          <TableCell><span className={styles.spacingPreview} style={{ width: `var(${item.token})` }} /></TableCell>
+                          <TableCell>{item.use}</TableCell>
+                        </TableRow>
                       ))}
-                    </tbody>
-                  </table>
+                    </TableBody>
+                  </Table>
                 </article>
               </div>
             </div>
@@ -293,10 +290,7 @@ export default function DesignSystemPage() {
                     <span>DESKTOP FRAME</span>
                     <code>100rem max</code>
                   </div>
-                  <div className={styles.gridDiagram} role="img" aria-label="100rem 컨테이너 안의 12열 그리드와 46rem 읽기 영역">
-                    <div className={styles.gridColumns} aria-hidden="true">
-                      {Array.from({ length: 12 }, (_, index) => <span key={index} />)}
-                    </div>
+                  <div className={styles.gridDiagram} role="img" aria-label="100rem 최대 컨테이너 안의 46rem 최대 읽기 영역">
                     <div className={styles.readingColumn}>
                       <span>READING COLUMN</span>
                       <strong>46rem</strong>
@@ -304,7 +298,7 @@ export default function DesignSystemPage() {
                   </div>
                   <div className={styles.layoutFrameFooter}>
                     <span>GUTTER · 20–72px</span>
-                    <span>12 COLUMNS</span>
+                    <span>열 구성은 콘텐츠에 맞게</span>
                   </div>
                 </div>
                 <dl className={styles.layoutMetricGrid}>
@@ -321,7 +315,7 @@ export default function DesignSystemPage() {
             <div id="shape-standard" className={styles.foundationExhibit}>
               <ExhibitHeading title="Shape / Rule before shadow" />
               <div className={`${styles.tokenReferenceGrid} ${styles.shapeReferenceGrid}`}>
-                <article>
+                <article data-surface="workbench">
                   <h4>Radius</h4>
                   <div className={styles.radiusReferenceGrid}>
                     {radiusStandards.map((item) => (
@@ -332,40 +326,43 @@ export default function DesignSystemPage() {
                     ))}
                   </div>
                 </article>
-                <article role="region" tabIndex={0} aria-label="선과 깊이 토큰 표 가로 스크롤 영역">
+                <article data-surface="workbench">
                   <h4>Rule & depth</h4>
-                  <table className={`${styles.compactTokenTable} ${styles.depthTokenTable}`}>
-                    <caption className={styles.visuallyHidden}>Rule and depth tokens</caption>
-                    <thead><tr><th scope="col">Token</th><th scope="col">Preview</th><th scope="col">Value</th><th scope="col">Use</th></tr></thead>
-                    <tbody>
+                  <Table containerProps={{ role: "region", tabIndex: 0, "aria-label": "선과 깊이 토큰 표 가로 스크롤 영역" }} className={`${styles.compactTokenTable} ${styles.depthTokenTable}`}>
+                    <TableCaption className={styles.visuallyHidden}>Rule and depth tokens</TableCaption>
+                    <TableHeader><TableRow><TableHead scope="col">Token</TableHead><TableHead scope="col">Preview</TableHead><TableHead scope="col">Value</TableHead><TableHead scope="col">Use</TableHead></TableRow></TableHeader>
+                    <TableBody>
                       {depthStandards.map((item) => (
-                        <tr key={item.token}>
-                          <th scope="row"><code>{item.token}</code></th>
-                          <td>
+                        <TableRow key={item.token}>
+                          <TableHead scope="row"><code>{item.token}</code></TableHead>
+                          <TableCell>
                             <span
                               className={styles.depthPreview}
                               data-kind={item.kind}
                               style={{ "--depth-value": `var(${item.token})` } as CSSProperties}
                               aria-hidden="true"
                             />
-                          </td>
-                          <td><code className={styles.depthValue}>{item.value}</code></td>
-                          <td>{item.use}</td>
-                        </tr>
+                          </TableCell>
+                          <TableCell><code className={`${styles.referenceValue} ${styles.depthValue}`}>{item.value}</code></TableCell>
+                          <TableCell>{item.use}</TableCell>
+                        </TableRow>
                       ))}
-                    </tbody>
-                  </table>
+                    </TableBody>
+                  </Table>
                 </article>
-                <article>
+                <article data-surface="workbench">
                   <h4>Icon</h4>
-                  <div className={styles.iconReferenceGrid}>
-                    {iconStandards.map((item) => (
-                      <div key={item.token}>
-                        <LayoutGrid aria-hidden="true" style={{ width: `var(${item.token})`, height: `var(${item.token})` }} />
-                        <code>{item.token}</code><strong>{item.value}</strong><p>{item.use}</p>
-                      </div>
-                    ))}
-                  </div>
+                  <Table className={styles.compactTokenTable} containerProps={{ role: "region", tabIndex: 0, "aria-label": "아이콘 규격 표 가로 스크롤 영역" }}>
+                    <TableCaption className={styles.visuallyHidden}>Icon sizes</TableCaption>
+                    <TableHeader><TableRow><TableHead scope="col">Token</TableHead><TableHead scope="col">Preview</TableHead><TableHead scope="col">Value</TableHead><TableHead scope="col">Use</TableHead></TableRow></TableHeader>
+                    <TableBody>{iconStandards.map((item) => (
+                      <TableRow key={item.token}>
+                        <TableHead scope="row"><code>{item.token}</code></TableHead>
+                        <TableCell><LayoutGrid aria-hidden="true" style={{ width: `var(${item.token})`, height: `var(${item.token})` }} /></TableCell>
+                        <TableCell><code className={styles.referenceValue}>{item.value}</code></TableCell><TableCell>{item.use}</TableCell>
+                      </TableRow>
+                    ))}</TableBody>
+                  </Table>
                 </article>
               </div>
             </div>
@@ -374,7 +371,7 @@ export default function DesignSystemPage() {
           <section id="components" className={styles.section}>
             <SectionHeader
               title="Components"
-              description="프로젝트와 위키에서 사용하는 핵심 UI와 상태를 확인합니다. 이 섹션에 명시된 항목만 새 화면에서 지원하는 공개 컴포넌트 계약입니다."
+              description="프로젝트와 위키에서 사용하는 대표 UI와 상태를 확인합니다. 전체 구현은 components/ui에 있으며, 세부 예제가 없는 컴포넌트도 기존 사용처와 함께 확인합니다."
             />
 
             <CorePrimitiveStandards />
@@ -393,40 +390,34 @@ export default function DesignSystemPage() {
             <article id="interaction-standard" className={styles.behaviorExhibit}>
               <ExhibitHeading title="Interaction / Core states" />
               <div
-                className={styles.stateTableWrap}
-                role="region"
-                tabIndex={0}
-                aria-label="핵심 상호작용 상태 표 가로 스크롤 영역"
+                className={styles.stateTableWrap} data-surface="workbench"
               >
-                <table className={styles.stateTable}>
-                  <caption>Core interaction states</caption>
-                  <thead><tr><th scope="col">State</th><th scope="col">Visual</th><th scope="col">Timing</th><th scope="col">Accessibility</th></tr></thead>
-                  <tbody>
+                <Table containerProps={{ role: "region", tabIndex: 0, "aria-label": "핵심 상호작용 상태 표 가로 스크롤 영역" }} className={styles.stateTable}>
+                  <TableCaption className={styles.visuallyHidden}>Core interaction states</TableCaption>
+                  <TableHeader><TableRow><TableHead scope="col">State</TableHead><TableHead scope="col">Visual</TableHead><TableHead scope="col">Timing</TableHead><TableHead scope="col">Accessibility</TableHead></TableRow></TableHeader>
+                  <TableBody>
                     {interactionStandards.map((item) => (
-                      <tr key={item.state}><th scope="row">{item.state}</th><td>{item.visual}</td><td>{item.timing}</td><td>{item.access}</td></tr>
+                      <TableRow key={item.state}><TableHead scope="row">{item.state}</TableHead><TableCell>{item.visual}</TableCell><TableCell>{item.timing}</TableCell><TableCell>{item.access}</TableCell></TableRow>
                     ))}
-                  </tbody>
-                </table>
+                  </TableBody>
+                </Table>
               </div>
             </article>
 
             <article id="access-standard" className={styles.behaviorExhibit}>
               <ExhibitHeading title="Access / Required behavior" />
               <div
-                className={styles.definitionTableWrap}
-                role="region"
-                tabIndex={0}
-                aria-label="필수 접근성 동작 표 가로 스크롤 영역"
+                className={styles.definitionTableWrap} data-surface="workbench"
               >
-                <table className={styles.definitionTable}>
-                  <caption>Required interface behavior</caption>
-                  <thead><tr><th scope="col">Area</th><th scope="col">Requirement</th></tr></thead>
-                  <tbody>
+                <Table containerProps={{ role: "region", tabIndex: 0, "aria-label": "필수 접근성 동작 표 가로 스크롤 영역" }} className={styles.definitionTable}>
+                  <TableCaption className={styles.visuallyHidden}>Required interface behavior</TableCaption>
+                  <TableHeader><TableRow><TableHead scope="col">Area</TableHead><TableHead scope="col">Requirement</TableHead></TableRow></TableHeader>
+                  <TableBody>
                     {behaviorRequirements.map(([area, requirement]) => (
-                      <tr key={area}><th scope="row">{area}</th><td>{requirement}</td></tr>
+                      <TableRow key={area}><TableHead scope="row">{area}</TableHead><TableCell>{requirement}</TableCell></TableRow>
                     ))}
-                  </tbody>
-                </table>
+                  </TableBody>
+                </Table>
               </div>
             </article>
 
@@ -438,20 +429,17 @@ export default function DesignSystemPage() {
             <article id="responsive-standard" className={styles.behaviorExhibit}>
               <ExhibitHeading title="Responsive / Information order" />
               <div
-                className={styles.definitionTableWrap}
-                role="region"
-                tabIndex={0}
-                aria-label="반응형 동작 표 가로 스크롤 영역"
+                className={styles.definitionTableWrap} data-surface="workbench"
               >
-                <table className={styles.definitionTable}>
-                  <caption>Responsive behavior</caption>
-                  <thead><tr><th scope="col">Range</th><th scope="col">Width</th><th scope="col">Required behavior</th></tr></thead>
-                  <tbody>
+                <Table containerProps={{ role: "region", tabIndex: 0, "aria-label": "반응형 동작 표 가로 스크롤 영역" }} className={styles.definitionTable}>
+                  <TableCaption className={styles.visuallyHidden}>Responsive behavior</TableCaption>
+                  <TableHeader><TableRow><TableHead scope="col">Range</TableHead><TableHead scope="col">Width</TableHead><TableHead scope="col">Required behavior</TableHead></TableRow></TableHeader>
+                  <TableBody>
                     {breakpointStandards.map((item) => (
-                      <tr key={item.name}><th scope="row">{item.name}</th><td><code>{item.range}</code></td><td>{item.behavior}</td></tr>
+                      <TableRow key={item.name}><TableHead scope="row">{item.name}</TableHead><TableCell><code className={styles.referenceValue}>{item.range}</code></TableCell><TableCell>{item.behavior}</TableCell></TableRow>
                     ))}
-                  </tbody>
-                </table>
+                  </TableBody>
+                </Table>
               </div>
             </article>
 

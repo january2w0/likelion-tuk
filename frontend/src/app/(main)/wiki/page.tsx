@@ -7,6 +7,7 @@ import styles from "@/components/wiki/member-directory.module.css";
 export const metadata: Metadata = {
   title: "사람 위키 | LIKELION TUK",
   description: "멋쟁이사자처럼 한국공학대학교 구성원과 활동 기록을 살펴보세요.",
+  alternates: { canonical: "/wiki" },
 };
 
 export default async function WikiPage() {
@@ -23,7 +24,7 @@ export default async function WikiPage() {
     isActive: member.isActive,
   }));
   return (
-    <div className={styles.directoryPage}>
+    <div className={styles.directoryPage} data-surface="sheet">
       <MemberDirectory
         members={directoryMembers}
         isUnavailable={isUnavailable}

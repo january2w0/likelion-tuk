@@ -15,10 +15,12 @@
 
 # next.js
 /.next/
+/.next-*/
 /out/
 
 # local browser automation artifacts
 /.playwright-cli/
+/output/
 
 # production
 /build

@@ -83,7 +83,7 @@ async function getProjectsFromCache() {
 
 async function getProjectByIdFromCache(
   pageId: string,
-  schemaVersion = "project-detail-v7",
+  schemaVersion = "project-detail-v10",
 ) {
   "use cache";
   cacheLife(notionCacheLife);

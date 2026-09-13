@@ -26,7 +26,7 @@ export async function DocsPageContent({ slug }: { slug?: string }) {
 
   if (loadFailed || !docs.length) {
     return (
-      <main className="flex min-h-screen items-center justify-center bg-background px-[var(--sys-gutter)] py-28 text-foreground">
+      <div className="flex min-h-screen items-center justify-center bg-background px-[var(--sys-gutter)] py-28 text-foreground">
         <Empty className="max-w-lg border border-border bg-muted">
           <EmptyHeader>
             <EmptyTitle>{loadFailed ? "문서를 불러오지 못했습니다" : "등록된 문서가 없습니다"}</EmptyTitle>
@@ -37,7 +37,7 @@ export async function DocsPageContent({ slug }: { slug?: string }) {
             </EmptyDescription>
           </EmptyHeader>
         </Empty>
-      </main>
+      </div>
     );
   }
 
@@ -51,7 +51,7 @@ export async function DocsPageContent({ slug }: { slug?: string }) {
   } catch (error) {
     console.error("[docs:markdown]", error);
     return (
-      <main className="flex min-h-screen items-center justify-center bg-background px-[var(--sys-gutter)] py-28 text-foreground">
+      <div className="flex min-h-screen items-center justify-center bg-background px-[var(--sys-gutter)] py-28 text-foreground">
         <Empty className="max-w-lg border border-border bg-muted">
           <EmptyHeader>
             <EmptyTitle>문서를 불러오지 못했습니다</EmptyTitle>
@@ -60,7 +60,7 @@ export async function DocsPageContent({ slug }: { slug?: string }) {
             </EmptyDescription>
           </EmptyHeader>
         </Empty>
-      </main>
+      </div>
     );
   }
 

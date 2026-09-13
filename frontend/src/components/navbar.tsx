@@ -99,6 +99,14 @@ export function Navbar({ accountName }: { accountName?: string | null }) {
         for (const element of elements) {
           if (header.contains(element)) continue;
 
+          const explicitTone = element
+            .closest<HTMLElement>("[data-nav-tone]")
+            ?.dataset.navTone;
+          if (explicitTone) {
+            setIsLightSurface(explicitTone === "light");
+            return;
+          }
+
           const luminance = readLuminance(
             window.getComputedStyle(element).backgroundColor,
           );
@@ -143,17 +151,15 @@ export function Navbar({ accountName }: { accountName?: string | null }) {
       data-mobile-open={isMobileMenuOpen}
       className={cn(
         styles.header,
-        "fixed inset-x-0 top-0 z-50 border-b backdrop-blur-xl backdrop-saturate-150",
+        "fixed inset-x-0 top-0 z-50 backdrop-blur-xl",
         isDesignSystem
-          ? "border-white/20 bg-[color:var(--sys-stage)]/95"
-          : usesLightSurface
-          ? "border-slate-900/10 bg-transparent"
-          : "border-white/20 bg-transparent",
+          ? "bg-[color:var(--sys-stage)]/95"
+          : "bg-transparent",
       )}
     >
       <nav
         className={cn(
-          "mx-auto grid h-16 w-full max-w-[var(--sys-container-max)] grid-cols-[minmax(0,1fr)_auto] items-center px-[var(--sys-gutter)] md:grid-cols-[minmax(12rem,1fr)_auto_minmax(12rem,1fr)]",
+          "mx-auto grid h-[var(--sys-navigation-height)] w-full max-w-[var(--sys-container-max)] grid-cols-[minmax(0,1fr)_auto] items-center px-[var(--sys-gutter)] md:grid-cols-[minmax(12rem,1fr)_auto_minmax(12rem,1fr)]",
           usesLightSurface ? "text-slate-950" : "text-white",
         )}
       >
@@ -182,7 +188,7 @@ export function Navbar({ accountName }: { accountName?: string | null }) {
               href={link.href}
               aria-current={isActiveRoute(pathname, link.activePath) ? "page" : undefined}
               className={cn(
-                "inline-flex h-16 items-center px-4 text-sm font-normal transition-colors focus-visible:outline-2 focus-visible:outline-offset-[-4px]",
+                "inline-flex h-[var(--sys-navigation-height)] items-center px-4 text-sm font-normal transition-colors focus-visible:outline-2 focus-visible:outline-offset-[-4px]",
                 isActiveRoute(pathname, link.activePath)
                   ? usesLightSurface
                     ? "font-semibold text-slate-950 focus-visible:outline-primary"

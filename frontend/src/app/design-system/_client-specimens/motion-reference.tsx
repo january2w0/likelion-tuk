@@ -1,5 +1,6 @@
 "use client"
 
+import { Table, TableHeader, TableBody, TableRow, TableHead, TableCell, TableCaption } from "@/components/ui/table"
 import { useEffect, useRef, useState } from "react"
 
 import { motionStandards } from "../_data/core-system"
@@ -58,29 +59,27 @@ export function MotionReference() {
 
   return (
     <div
-      aria-label="모션 토큰 표 가로 스크롤 영역"
       className={`${styles.definitionTableWrap} ${styles.motionReference}`}
       ref={referenceRef}
-      role="region"
-      tabIndex={0}
+      data-surface="workbench"
     >
-      <table className={`${styles.definitionTable} ${styles.motionTable}`}>
-        <caption>Motion tokens</caption>
-        <thead>
-          <tr><th scope="col">Role</th><th scope="col">Preview</th><th scope="col">Token</th><th scope="col">Duration</th><th scope="col">Use</th></tr>
-        </thead>
-        <tbody>
+      <Table containerProps={{ role: "region", tabIndex: 0, "aria-label": "모션 토큰 표 가로 스크롤 영역" }} className={`${styles.definitionTable} ${styles.motionTable}`}>
+        <TableCaption className={styles.visuallyHidden}>Motion tokens</TableCaption>
+        <TableHeader>
+          <TableRow><TableHead scope="col">Role</TableHead><TableHead scope="col">Preview</TableHead><TableHead scope="col">Token</TableHead><TableHead scope="col">Duration</TableHead><TableHead scope="col">Use</TableHead></TableRow>
+        </TableHeader>
+        <TableBody>
           {motionStandards.map((item) => (
-            <tr key={item.id}>
-              <th scope="row">{item.name}</th>
-              <td><MotionPreview id={item.id} playing={playing} /></td>
-              <td><code>{item.token}</code></td>
-              <td><code>{item.duration}</code></td>
-              <td>{item.use}</td>
-            </tr>
+            <TableRow key={item.id}>
+              <TableHead scope="row">{item.name}</TableHead>
+              <TableCell><MotionPreview id={item.id} playing={playing} /></TableCell>
+              <TableCell><code>{item.token}</code></TableCell>
+              <TableCell><code className={styles.referenceValue}>{item.duration}</code></TableCell>
+              <TableCell>{item.use}</TableCell>
+            </TableRow>
           ))}
-        </tbody>
-      </table>
+        </TableBody>
+      </Table>
 
       <p className={styles.motionReducedNote}>Reduced motion에서는 애니메이션 대신 완료 상태를 즉시 보여줍니다.</p>
     </div>

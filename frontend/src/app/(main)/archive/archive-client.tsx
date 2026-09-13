@@ -62,15 +62,10 @@ import { cn } from "@/lib/utils";
 import type { NotionActivity, NotionSession } from "@/lib/notion";
 import { createSessionDraft } from "./actions";
 
-const semesterOptions = ["전체", "1학기", "2학기"];
-const studyTimeOptions = [
-  "전체",
-  "주 1시간 미만",
-  "주 1~2시간",
-  "주 2~3시간",
-  "주 3~4시간",
-  "주 4시간 이상",
-];
+import { SEMESTER_OPTIONS, STUDY_TIME_OPTIONS, WEEKDAY_OPTIONS as weekdayOptions } from "@/lib/session-fields";
+
+const semesterOptions = ["전체", ...SEMESTER_OPTIONS];
+const studyTimeOptions = ["전체", ...STUDY_TIME_OPTIONS];
 const semesterItems = Object.fromEntries(
   semesterOptions.map((value) => [value, value]),
 );
@@ -81,15 +76,6 @@ const sessionStudyTimeOptions = studyTimeOptions.slice(1);
 const sessionStudyTimeItems = Object.fromEntries(
   sessionStudyTimeOptions.map((value) => [value, value]),
 );
-const weekdayOptions = [
-  "월요일",
-  "화요일",
-  "수요일",
-  "목요일",
-  "금요일",
-  "토요일",
-  "일요일",
-];
 const weekdayItems = Object.fromEntries(
   weekdayOptions.map((value) => [value, value]),
 );
@@ -164,8 +150,8 @@ export function ArchiveClient({
   );
   const semestersWithActivities = [...new Set(sourceActivities.map((activity) => activity.yearSemester))]
     .sort((a, b) => b.localeCompare(a));
+  const normalizedQuery = sessionQuery.trim().toLocaleLowerCase("ko-KR");
   const filteredSessions = sourceSessions.filter((session) => {
-    const normalizedQuery = sessionQuery.trim().toLocaleLowerCase("ko-KR");
     const matchesQuery =
       !normalizedQuery ||
       [session.title, session.schedule, ...session.tags, ...session.bullets]
@@ -258,9 +244,9 @@ export function ArchiveClient({
 
   const selectedActivityImages = selectedActivity?.images ?? [];
   return (
-    <main
+    <div
       data-surface="sheet"
-      className="min-h-screen overflow-x-clip bg-background pb-[var(--sys-section-space)] pt-16 text-foreground"
+      className="min-h-screen overflow-x-clip bg-background pb-[var(--sys-section-space)] pt-[var(--sys-navigation-height)] text-foreground"
     >
       <div className="mx-auto w-full max-w-[var(--sys-container-max)] px-[var(--sys-gutter)]">
         <Tabs
@@ -1049,6 +1035,6 @@ export function ArchiveClient({
           </DialogContent>
         )}
       </Dialog>
-    </main>
+    </div>
   );
 }

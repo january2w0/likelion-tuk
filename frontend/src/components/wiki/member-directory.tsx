@@ -3,7 +3,10 @@
 import { useDeferredValue, useMemo, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, Crown, Search, X } from "lucide-react";
+import { ArrowUpRight, Crown } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Empty } from "@/components/ui/empty";
+import { SearchField } from "@/components/ui/search-field";
 import {
   Select,
   SelectContent,
@@ -120,7 +123,7 @@ export function MemberDirectory({ members, isUnavailable = false }: Props) {
   }
 
   return (
-    <main className={styles.directoryLayout}>
+    <div className={styles.directoryLayout}>
       <aside className={styles.directorySidebar} aria-label="구성원 탐색">
         <div className={styles.sidebarInner}>
           <div className={styles.sidebarHeading}>
@@ -132,22 +135,14 @@ export function MemberDirectory({ members, isUnavailable = false }: Props) {
 
           {!isUnavailable ? (
             <div className={styles.toolbar}>
-          <label className={styles.searchField}>
-            <span className={styles.visuallyHidden}>구성원 검색</span>
-            <Search aria-hidden="true" />
-            <input
-              type="search"
+          <SearchField
+              className={styles.searchField}
+              label="구성원 검색"
+              labelHidden
               value={query}
-              onChange={(event) => setQuery(event.target.value)}
+              onValueChange={setQuery}
               placeholder="이름, 학과, 파트 검색"
-              autoComplete="off"
             />
-            {query ? (
-              <button type="button" onClick={() => setQuery("")} aria-label="검색어 지우기">
-                <X aria-hidden="true" />
-              </button>
-            ) : null}
-          </label>
 
           <div className={styles.filterControls}>
             <div className={styles.filterSelect}>
@@ -201,9 +196,9 @@ export function MemberDirectory({ members, isUnavailable = false }: Props) {
             </div>
 
             {hasActiveFilter ? (
-              <button type="button" className={styles.resetButton} onClick={resetFilters}>
+              <Button type="button" variant="ghost" className={styles.resetButton} onClick={resetFilters}>
                 초기화
-              </button>
+              </Button>
             ) : null}
           </div>
             </div>
@@ -227,14 +222,14 @@ export function MemberDirectory({ members, isUnavailable = false }: Props) {
       <section className={styles.profileGallery} aria-labelledby="directory-title">
         <h2 id="directory-title" className={styles.visuallyHidden}>구성원 프로필</h2>
         {isUnavailable ? (
-          <div className={styles.noResults} role="status">
+          <Empty className={styles.noResults} role="status">
             <span>DATA CONNECTION</span>
             <h3>구성원 정보를 불러오지 못했습니다.</h3>
             <p>데이터 연결을 확인하고 잠시 후 다시 시도해주세요.</p>
-            <button type="button" onClick={() => window.location.reload()}>
+            <Button type="button" onClick={() => window.location.reload()}>
               다시 시도
-            </button>
-          </div>
+            </Button>
+          </Empty>
         ) : filteredMembers.length > 0 ? (
           <div className={styles.memberGrid}>
             {filteredMembers.map((member, index) => (
@@ -279,14 +274,14 @@ export function MemberDirectory({ members, isUnavailable = false }: Props) {
             ))}
           </div>
         ) : (
-          <div className={styles.noResults}>
+          <Empty className={styles.noResults}>
             <span>NO MATCHES</span>
             <h3>조건에 맞는 구성원이 없습니다.</h3>
             <p>검색어를 바꾸거나 필터를 초기화해보세요.</p>
-            <button type="button" onClick={resetFilters}>필터 초기화</button>
-          </div>
+            <Button type="button" onClick={resetFilters}>필터 초기화</Button>
+          </Empty>
         )}
       </section>
-    </main>
+    </div>
   );
 }

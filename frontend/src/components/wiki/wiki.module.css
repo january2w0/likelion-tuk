@@ -215,7 +215,7 @@
   grid-template-columns: minmax(17rem, 0.48fr) minmax(0, 1.52fr);
   gap: var(--sys-space-8);
   padding-block: clamp(var(--space-xl), 5vw, var(--space-2xl));
-  padding-top: var(--sys-space-6);
+  padding-top: var(--sys-space-5);
 }
 
 .profileArticle {
@@ -261,7 +261,7 @@
   position: sticky;
   top: 6rem;
   display: grid;
-  gap: var(--space-md);
+  gap: var(--sys-space-4);
 }
 
 .profileCard,
@@ -361,7 +361,7 @@
 
 .infoList {
   display: grid;
-  gap: var(--space-md);
+  gap: var(--sys-space-5);
   margin: 0;
   padding-block: 0;
 }
@@ -424,6 +424,10 @@
   margin: var(--space-xs) 0 0;
   padding: 0;
   list-style: none;
+}
+
+.profileMemberDirectory {
+  padding-bottom: var(--space-md);
 }
 
 .profileMemberDirectory li a {
@@ -508,12 +512,6 @@
 .editorButton:hover {
   border-color: var(--wiki-accent-strong) !important;
   color: var(--wiki-accent-strong) !important;
-}
-
-.editorButtonPrimary {
-  border-color: var(--wiki-sheet-ink) !important;
-  background: var(--wiki-sheet-ink) !important;
-  color: var(--wiki-sheet) !important;
 }
 
 .editorError {

@@ -22,8 +22,8 @@ export function SessionApplyButton({ sessionId }: { sessionId: string }) {
 
   return (
     <form action={action}>
-      <Button type="submit" className="w-full" disabled={pending || state.ok}>
-        {pending ? "신청 처리 중" : state.ok ? "신청 완료" : "세션 신청하기"}
+      <Button type="submit" className="w-full" disabled={state.ok} loading={pending} loadingLabel="신청 처리 중">
+        {state.ok ? "신청 완료" : "세션 신청하기"}
       </Button>
       {state.message ? (
         <p

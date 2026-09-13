@@ -343,7 +343,7 @@ export function DocsClient({
           />
         </aside>
 
-        <main className={styles.main}>
+        <div className={styles.main}>
           <article className={styles.article}>
               <Breadcrumb className={styles.breadcrumb}>
                 <BreadcrumbList>
@@ -400,7 +400,7 @@ export function DocsClient({
                 )}
               </nav>
           </article>
-        </main>
+        </div>
 
         <aside className={styles.toc}>
           <OnThisPage

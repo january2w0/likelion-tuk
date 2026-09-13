@@ -1,5 +1,16 @@
 .mobileTitle { display: none; }
 
+@media (min-width: 64rem) {
+  .information {
+    position: sticky;
+    top: 6rem;
+    max-height: calc(100svh - 7.5rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+}
+
 @media (max-width: 47.999rem) {
   .page {
     padding-top: calc(var(--sys-navigation-height) + var(--sys-space-6));
@@ -15,7 +26,7 @@
     order: -1;
     font-family: var(--font-display);
     font-size: 1.5rem;
-    font-weight: var(--sys-type-title-weight);
+    font-weight: 600;
     line-height: var(--sys-type-title-leading);
     letter-spacing: var(--sys-type-title-tracking);
     word-break: keep-all;

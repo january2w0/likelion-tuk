@@ -13,7 +13,7 @@ function InputGroup({ className, ...props }: React.ComponentProps<'div'>) {
       data-slot="input-group"
       role="group"
       className={cn(
-        'group/input-group border-input relative flex h-9 w-full min-w-0 items-center rounded-[var(--sys-radius-control)] border bg-transparent transition-colors outline-none data-[size=touch]:h-11 data-[disabled=true]:cursor-not-allowed data-[disabled=true]:bg-[color-mix(in_oklab,var(--input)_54%,transparent)] data-[disabled=true]:opacity-70 has-[>textarea]:h-auto',
+        'group/input-group border-input relative flex h-9 w-full min-w-0 items-center rounded-[var(--sys-radius-control)] border bg-transparent transition-shadow duration-[var(--sys-motion-fast)] ease-[var(--sys-ease-standard)] outline-none data-[size=touch]:h-11 data-[disabled=true]:cursor-not-allowed data-[disabled=true]:bg-[color-mix(in_oklab,var(--input)_54%,transparent)] data-[disabled=true]:opacity-70 has-[>textarea]:h-auto',
 
         // Variants based on alignment.
         'has-[>[data-align=inline-start]]:[&>input]:pl-2',

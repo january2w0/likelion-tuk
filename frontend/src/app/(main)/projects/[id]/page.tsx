@@ -6,6 +6,7 @@ import {
   ExternalLink,
   GitFork,
   Layers3,
+  UsersRound,
 } from "lucide-react"
 
 import { Badge } from "@/components/ui/badge"
@@ -27,7 +28,7 @@ import { ProjectGallery } from "./project-gallery"
 import { ProjectToc } from "./project-toc"
 import styles from "./page.module.css"
 
-const PROJECT_DETAIL_SCHEMA_VERSION = "project-detail-v7"
+const PROJECT_DETAIL_SCHEMA_VERSION = "project-detail-v10"
 
 export async function generateStaticParams() {
   try {
@@ -62,7 +63,7 @@ export default async function ProjectDetailPage({ params }: ProjectDetailPagePro
 
   if (!project) {
     return (
-      <main
+      <div
         data-surface="stage"
         className="flex min-h-screen items-center justify-center bg-background px-[var(--sys-gutter)] py-28 text-foreground"
       >
@@ -81,7 +82,7 @@ export default async function ProjectDetailPage({ params }: ProjectDetailPagePro
             목록으로 돌아가기
           </TextLink>
         </Empty>
-      </main>
+      </div>
     )
   }
 
@@ -97,7 +98,7 @@ export default async function ProjectDetailPage({ params }: ProjectDetailPagePro
   }))
 
   return (
-    <main
+    <div
       data-surface="stage"
       className={styles.page}
     >
@@ -109,29 +110,84 @@ export default async function ProjectDetailPage({ params }: ProjectDetailPagePro
 
         <section className={styles.projectLayout}>
           <aside className={styles.infoRail}>
-            <h1 className={styles.projectTitle}>{project.title}</h1>
+            <div className={styles.infoCard}>
+              <h1 className={styles.projectTitle}>{project.title}</h1>
 
-            {project.tags.length > 0 && (
-              <ul className={styles.titleTags} aria-label="사용 기술">
-                {project.tags.map((tag) => (
-                  <li key={tag}><Badge variant="neutral">{tag}</Badge></li>
-                ))}
-              </ul>
-            )}
+              <section className={styles.infoSection} aria-label="프로젝트 정보">
+                <dl className={styles.infoList}>
+                  <div>
+                    <dt><UsersRound aria-hidden="true" /><span>팀명</span></dt>
+                    <dd>{project.teamName || "미기재"}</dd>
+                  </div>
+                  <div>
+                    <dt><BookOpen aria-hidden="true" /><span>운영 회차</span></dt>
+                    <dd>{project.cycle || project.year || "미기재"}</dd>
+                  </div>
+                  <div>
+                    <dt><Layers3 aria-hidden="true" /><span>프로젝트 유형</span></dt>
+                    <dd>{project.projectType || "미기재"}</dd>
+                  </div>
+                </dl>
 
-            <section className={styles.infoSection} aria-labelledby="project-info-title">
-              <h2 id="project-info-title" className={styles.railTitle}>프로젝트 정보</h2>
-              <dl className={styles.infoList}>
-                <div>
-                  <dt><BookOpen aria-hidden="true" /><span>운영 회차</span></dt>
-                  <dd>{project.cycle || project.year || "미기재"}</dd>
-                </div>
-                <div>
-                  <dt><Layers3 aria-hidden="true" /><span>프로젝트 유형</span></dt>
-                  <dd>{project.projectType || "미기재"}</dd>
-                </div>
-              </dl>
-            </section>
+                {project.tags.length > 0 && (
+                  <ul className={styles.titleTags} aria-label="사용 기술">
+                    {project.tags.map((tag) => (
+                      <li key={tag}><Badge variant="secondary">{tag}</Badge></li>
+                    ))}
+                  </ul>
+                )}
+              </section>
+
+              <div className={styles.railActions} aria-label="프로젝트 링크">
+                {project.github ? (
+                  <a
+                    href={project.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={cn(buttonVariants({ variant: "outline" }), "w-full")}
+                  >
+                    GitHub
+                    <GitFork data-icon="inline-end" aria-hidden="true" />
+                  </a>
+                ) : (
+                  <span
+                    aria-disabled="true"
+                    className={cn(
+                      buttonVariants({ variant: "outline" }),
+                      styles.disabledOutlineLink,
+                      "w-full",
+                    )}
+                  >
+                    GitHub
+                    <GitFork data-icon="inline-end" aria-hidden="true" />
+                  </span>
+                )}
+
+                {project.demo ? (
+                    <a
+                      href={project.demo}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={cn(buttonVariants(), "w-full")}
+                    >
+                      배포 링크
+                      <ExternalLink data-icon="inline-end" aria-hidden="true" />
+                    </a>
+                ) : (
+                    <span
+                      aria-disabled="true"
+                      className={cn(
+                        buttonVariants(),
+                        styles.disabledPrimaryLink,
+                        "w-full",
+                      )}
+                    >
+                      배포 링크
+                      <ExternalLink data-icon="inline-end" aria-hidden="true" />
+                    </span>
+                )}
+              </div>
+            </div>
 
             {project.members.length > 0 && (
               <section className={styles.railSection} aria-labelledby="project-team-title">
@@ -150,56 +206,6 @@ export default async function ProjectDetailPage({ params }: ProjectDetailPagePro
                 </ul>
               </section>
             )}
-
-            <div className={styles.railActions} aria-label="프로젝트 링크">
-              {project.github ? (
-                <a
-                  href={project.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={cn(buttonVariants({ variant: "outline" }), "w-full")}
-                >
-                  GitHub
-                  <GitFork data-icon="inline-end" aria-hidden="true" />
-                </a>
-              ) : (
-                <span
-                  aria-disabled="true"
-                  className={cn(
-                    buttonVariants({ variant: "outline" }),
-                    styles.disabledOutlineLink,
-                    "w-full",
-                  )}
-                >
-                  GitHub
-                  <GitFork data-icon="inline-end" aria-hidden="true" />
-                </span>
-              )}
-
-              {project.demo ? (
-                  <a
-                    href={project.demo}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={cn(buttonVariants(), "w-full")}
-                  >
-                    배포 링크
-                    <ExternalLink data-icon="inline-end" aria-hidden="true" />
-                  </a>
-              ) : (
-                  <span
-                    aria-disabled="true"
-                    className={cn(
-                      buttonVariants(),
-                      styles.disabledPrimaryLink,
-                      "w-full",
-                    )}
-                  >
-                    배포 링크
-                    <ExternalLink data-icon="inline-end" aria-hidden="true" />
-                  </span>
-              )}
-            </div>
           </aside>
 
           <div className={styles.projectMain}>
@@ -224,7 +230,7 @@ export default async function ProjectDetailPage({ params }: ProjectDetailPagePro
           )}
         </section>
       </div>
-    </main>
+    </div>
   )
 }
 

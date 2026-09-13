@@ -31,6 +31,7 @@ const tracks = [
 export function TracksSection() {
   const sectionRef = useRef<HTMLElement>(null);
   const revealRef = useRef<HTMLDivElement>(null);
+  const titleRef = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -51,11 +52,15 @@ export function TracksSection() {
     };
 
     const update = () => {
+      // Layout can move after fonts, images, or preceding sections settle.
+      measure();
       const rawProgress = reducedMotion
         ? 0
         : Math.min(1, Math.max(0, (window.scrollY - exitStart) / exitDistance));
       const progress = rawProgress * rawProgress * (3 - 2 * rawProgress);
-      if (Math.abs(progress - previousProgress) < 0.001) return;
+      // Always commit exact endpoints so a subpixel scale cannot expose the backdrop.
+      if (progress === previousProgress) return;
+      if (progress > 0 && progress < 1 && Math.abs(progress - previousProgress) < 0.001) return;
       previousProgress = progress;
 
       const scale = 1 - progress * 0.24;
@@ -70,23 +75,75 @@ export function TracksSection() {
       frame = requestAnimationFrame(update);
     };
 
-    const handleResize = () => {
-      cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(() => {
-        measure();
-        update();
-      });
-    };
+    const handleResize = scheduleUpdate;
 
-    measure();
     update();
+    const layoutObserver = new ResizeObserver(scheduleUpdate);
+    layoutObserver.observe(document.body);
+    layoutObserver.observe(reveal);
     window.addEventListener("scroll", scheduleUpdate, { passive: true });
     window.addEventListener("resize", handleResize, { passive: true });
 
     return () => {
       cancelAnimationFrame(frame);
+      layoutObserver.disconnect();
       window.removeEventListener("scroll", scheduleUpdate);
       window.removeEventListener("resize", handleResize);
+    };
+  }, []);
+
+  useEffect(() => {
+    const title = titleRef.current;
+    if (!title) return;
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      title
+        .querySelectorAll<HTMLElement>(`.${styles.trackTitleSegment}`)
+        .forEach((segment) => segment.style.setProperty("--segment-progress", "1"));
+      return;
+    }
+
+    let animationFrame = 0;
+    const segments = Array.from(
+      title.querySelectorAll<HTMLElement>(`.${styles.trackTitleSegment}`),
+    );
+    const clamp = (value: number) => Math.min(1, Math.max(0, value));
+    const ease = (value: number) => value * value * (3 - 2 * value);
+
+    const updateReveal = () => {
+      animationFrame = 0;
+      const bounds = title.getBoundingClientRect();
+      const revealStart = window.innerHeight * 0.88;
+      const firstSegmentRevealStart = window.innerHeight * 0.96;
+      const revealDistance = window.innerHeight * 0.44;
+      const progress = clamp((revealStart - bounds.top) / revealDistance);
+      const firstSegmentProgress = clamp(
+        (firstSegmentRevealStart - bounds.top) / revealDistance,
+      );
+      const segmentProgress = [
+        clamp(firstSegmentProgress / 0.46),
+        clamp((progress - 0.66) / 0.34),
+      ].map(ease);
+
+      segments.forEach((segment, index) => {
+        segment.style.setProperty(
+          "--segment-progress",
+          `${segmentProgress[index] ?? progress}`,
+        );
+      });
+    };
+    const scheduleReveal = () => {
+      if (animationFrame) return;
+      animationFrame = window.requestAnimationFrame(updateReveal);
+    };
+
+    updateReveal();
+    window.addEventListener("scroll", scheduleReveal, { passive: true });
+    window.addEventListener("resize", scheduleReveal, { passive: true });
+    return () => {
+      if (animationFrame) window.cancelAnimationFrame(animationFrame);
+      window.removeEventListener("scroll", scheduleReveal);
+      window.removeEventListener("resize", scheduleReveal);
     };
   }, []);
 
@@ -100,15 +157,14 @@ export function TracksSection() {
       <div ref={revealRef} className={styles.tracksReveal}>
         <div className={styles.sectionFrame}>
           <header className={styles.trackHeader}>
-            <h2 id="tracks-title">
-              서로 다른 전문성,
-              <br />
-              <span>하나의 제품.</span>
+            <h2 ref={titleRef} id="tracks-title">
+              <span className={styles.trackTitleLine}>
+                <span className={styles.trackTitleSegment}>기획부터 개발까지</span>
+                <span className={`${styles.trackTitleSegment} ${styles.trackTitleAccent}`}>
+                  관심 있는 분야를 깊이 있게
+                </span>
+              </span>
             </h2>
-            <p>
-              세 개의 트랙은 따로 배우고 함께 만듭니다. 역할의 경계를 이해하는
-              사람이 더 좋은 협업을 시작할 수 있으니까요.
-            </p>
           </header>
 
           <TrackGrid tracks={tracks} />

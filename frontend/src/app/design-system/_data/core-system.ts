@@ -3,10 +3,10 @@ export const colorPaletteStandards = [
     family: "Surface",
     description: "페이지와 컴포넌트가 놓이는 다섯 단계의 기본 재질",
     colors: [
-      { name: "Stage", token: "--sys-stage", value: "oklch(0.125 0.023 236)" },
-      { name: "Workbench", token: "--sys-workbench", value: "oklch(0.17 0.028 236)" },
-      { name: "Raised", token: "--sys-workbench-strong", value: "oklch(0.205 0.032 236)" },
-      { name: "Sheet", token: "--sys-sheet", value: "oklch(0.975 0.014 218)" },
+      { name: "Stage", token: "--sys-stage", value: "oklch(0.115 0.018 248)" },
+      { name: "Workbench", token: "--sys-workbench", value: "oklch(0.15 0.022 248)" },
+      { name: "Raised", token: "--sys-workbench-strong", value: "oklch(0.195 0.026 248)" },
+      { name: "Sheet", token: "--sys-sheet", value: "oklch(0.982 0.011 218)" },
       { name: "Sheet muted", token: "--sys-sheet-muted", value: "oklch(0.94 0.024 218)" },
     ],
   },
@@ -123,26 +123,21 @@ export const spacingStandards = [
   { token: "--sys-space-10", value: "40px", use: "subsection separation" },
   { token: "--sys-space-12", value: "48px", use: "large content group" },
   { token: "--sys-space-16", value: "64px", use: "major content break" },
-  { token: "--sys-space-20", value: "80px", use: "large layout break" },
-  { token: "--sys-space-24", value: "96px", use: "page section minimum" },
-  { token: "--sys-space-36", value: "144px", use: "editorial section maximum" },
 ] as const
 
 export const buttonSizeStandards = [
   { size: "XS", api: "xs", height: "24px", type: "12 / 16px", weight: "600", padding: "8 / 6px", gap: "4px", icon: "12px", use: "비터치 dense utility" },
   { size: "SM", api: "sm", height: "32px", type: "13 / 16px", weight: "600", padding: "12 / 10px", gap: "6px", icon: "14px", use: "table·toolbar" },
-  { size: "MD", api: "default", height: "36px", type: "14 / 20px", weight: "600", padding: "16 / 12px", gap: "8px", icon: "16px", use: "기본 Button" },
-  { size: "LG", api: "lg", height: "40px", type: "14 / 20px", weight: "600", padding: "24 / 16px", gap: "8px", icon: "16px", use: "강조 action" },
+  { size: "MD", api: "default", height: "36px", type: "14 / 20px", weight: "500", padding: "16 / 12px", gap: "8px", icon: "16px", use: "기본 Button" },
   { size: "Touch", api: "touch", height: "44px", type: "15 / 20px", weight: "600", padding: "20 / 16px", gap: "8px", icon: "16px", use: "route CTA·mobile hit area" },
 ] as const
 
 export const buttonVariantStandards = [
   { variant: "Primary", api: "default", rest: "fill primary · rule primary", hover: "fill primary 84% + foreground", use: "surface가 매핑한 대표 행동 1개" },
-  { variant: "Secondary", api: "secondary", rest: "fill secondary 16% · rule secondary 42% + border", hover: "fill secondary 24% · rule secondary 62% + border", use: "대표 행동을 보조하는 안전한 행동" },
+  { variant: "Secondary", api: "secondary", rest: "fill secondary 12% · rule secondary 42% + border", hover: "fill secondary 20% · rule secondary 62% + border", use: "대표 행동을 보조하는 안전한 행동" },
   { variant: "Outline", api: "outline", rest: "fill transparent · rule border", hover: "fill accent 20% · rule primary 60% + border", use: "동일 위계의 보조 행동" },
   { variant: "Ghost", api: "ghost", rest: "fill transparent · rule transparent", hover: "fill accent 34%", use: "toolbar와 낮은 위계 행동" },
   { variant: "Destructive", api: "destructive", rest: "fill danger 14% · rule danger 36%", hover: "fill danger 22% · rule danger 58%", use: "되돌리기 어려운 행동" },
-  { variant: "Link", api: "link", rest: "fill transparent · rule none", hover: "underline · offset 4px", use: "문장 안의 action; navigation은 Link 사용" },
 ] as const
 
 export const radiusStandards = [
@@ -169,16 +164,15 @@ export const layoutStandards = [
   { token: "--sys-container-max", value: "100rem / 1600px", use: "wide 화면의 외곽선" },
   { token: "--sys-gutter", value: "clamp(1.25rem, 4vw, 4.5rem)", use: "20–72px responsive page inset" },
   { token: "--sys-reading-max", value: "46rem / 736px", use: "긴 본문 최대 폭" },
-  { token: "--sys-grid-columns", value: "12", use: "desktop composition" },
   { token: "--sys-section-space", value: "clamp(6rem, 11vw, 10rem)", use: "96–160px section rhythm" },
-  { token: "--sys-navigation-height", value: "4rem / 64px", use: "global navigation" },
+  { token: "--sys-navigation-height", value: "3.5rem / 56px", use: "global navigation" },
 ] as const
 
 export const breakpointStandards = [
   { name: "Compact", range: "320–639px", behavior: "1열, secondary navigation은 overlay로 전환, table horizontal scroll" },
   { name: "Small", range: "640–767px", behavior: "2열 허용, primary action full-width 해제" },
   { name: "Medium", range: "768–1023px", behavior: "navigation 확장, secondary rail 조건부 표시" },
-  { name: "Large", range: "1024–1279px", behavior: "12열 grid, 2–3열 composition" },
+  { name: "Large", range: "1024–1279px", behavior: "콘텐츠에 맞는 열 구성과 사이드 탐색; 공통 열 수를 강제하지 않음" },
   { name: "Wide", range: "1280px+", behavior: "100rem container, reading width 유지, 외곽 여백만 확장" },
 ] as const
 

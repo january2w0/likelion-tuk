@@ -43,23 +43,8 @@ import { SessionApplyButton } from "./session-apply-button";
 import { deleteSession, updateSessionContent } from "./actions";
 import styles from "./session-detail.module.css";
 
-const semesterOptions = ["1학기", "2학기"];
-const studyTimeOptions = [
-  "주 1시간 미만",
-  "주 1~2시간",
-  "주 2~3시간",
-  "주 3~4시간",
-  "주 4시간 이상",
-];
-const weekdayOptions = [
-  "월요일",
-  "화요일",
-  "수요일",
-  "목요일",
-  "금요일",
-  "토요일",
-  "일요일",
-];
+import { SEMESTER_OPTIONS as semesterOptions, STUDY_TIME_OPTIONS as studyTimeOptions, WEEKDAY_OPTIONS as weekdayOptions } from "@/lib/session-fields";
+
 const EDIT_SESSION_FORM_ID = "edit-session-details-form";
 const SCHEDULE_PATTERN = /^(월요일|화요일|수요일|목요일|금요일|토요일|일요일)\s+(\d{2}:\d{2})\s*-\s*(\d{2}:\d{2})$/;
 
@@ -189,7 +174,7 @@ function SessionDetailContent({
   const initialScheduleEndTime = scheduleParts?.[3] ?? "20:00";
 
   return (
-    <main
+    <div
       data-surface="sheet"
       className={cn(styles.page, "min-h-screen bg-[linear-gradient(to_bottom,var(--background)_0%,var(--background)_8rem,var(--muted)_16rem,var(--muted)_calc(100%_-_12rem),var(--background)_100%)] pb-[var(--sys-section-space)] pt-20 text-foreground")}
     >
@@ -199,7 +184,7 @@ function SessionDetailContent({
           아카이브 목록
         </TextLink>
 
-        <div className={cn(styles.layout, "mt-5 grid min-w-0 items-start gap-8 [&_[data-session-editor]]:hidden [&:has([data-wiki-editor-state=editing])_[data-session-editor]]:block [&:has([data-wiki-editor-state=editing])_[data-session-static]]:hidden lg:grid-cols-[minmax(0,1fr)_22rem] xl:gap-12")}>
+        <div className={cn(styles.layout, "mt-5 grid min-w-0 items-start gap-8 [&_[data-session-editor]]:hidden [&:has([data-wiki-editor-state=editing])_[data-session-editor]]:block [&:has([data-wiki-editor-state=editing])_[data-session-static]]:hidden lg:grid-cols-[minmax(0,1fr)_22rem] xl:gap-10")}>
           <h1 data-session-static className={styles.mobileTitle}>{session.title}</h1>
           <article
             data-surface="sheet"
@@ -223,7 +208,7 @@ function SessionDetailContent({
                 deleteRedirect="/archive"
                 editorHeader={(
                   <header className={cn(styles.articleHeader, "mb-6 mt-4 border-b border-border pb-5 sm:mb-8 sm:pb-6")}>
-                    <h1 className="max-w-5xl text-balance [font-family:var(--font-display)] [font-size:clamp(1.75rem,2.25vw,2.25rem)] [font-weight:var(--sys-type-title-weight)] [letter-spacing:var(--sys-type-title-tracking)] [line-height:var(--sys-type-title-leading)]">
+                    <h1 className="max-w-5xl text-balance [font-family:var(--font-display)] [font-size:clamp(1.75rem,2.25vw,2.25rem)] font-semibold [letter-spacing:var(--sys-type-title-tracking)] [line-height:var(--sys-type-title-leading)]">
                       {session.title}
                     </h1>
                   </header>
@@ -240,7 +225,7 @@ function SessionDetailContent({
                         defaultValue={session.title}
                         maxLength={100}
                         aria-label="세션명"
-                        className="block w-full max-w-5xl bg-transparent p-0 text-foreground outline-none [font-family:var(--font-display)] [font-size:clamp(1.75rem,2.25vw,2.25rem)] [font-weight:var(--sys-type-title-weight)] [letter-spacing:var(--sys-type-title-tracking)] [line-height:var(--sys-type-title-leading)]"
+                        className="block w-full max-w-5xl bg-transparent p-0 text-foreground outline-none [font-family:var(--font-display)] [font-size:clamp(1.75rem,2.25vw,2.25rem)] font-semibold [letter-spacing:var(--sys-type-title-tracking)] [line-height:var(--sys-type-title-leading)]"
                         required
                       />
                     </Field>
@@ -262,7 +247,7 @@ function SessionDetailContent({
           </article>
 
           <aside
-            className={cn(styles.information, "order-first min-w-0 border border-border bg-background p-6 lg:order-last lg:sticky lg:top-20")}
+            className={cn(styles.information, "order-first min-w-0 border border-border bg-background p-6 lg:order-last")}
           >
             <div className="flex items-center justify-between gap-4 border-b border-border pb-2">
               <h2 className="text-base font-semibold">
@@ -362,10 +347,10 @@ function SessionDetailContent({
               </div>
             </div>
 
-            <Separator className="my-6" />
-
             {!initialEditing && (
               <>
+                <Separator className="my-6" />
+
                 {session.applyStatus === "open" ? (
                   <SessionApplyButton sessionId={session.id} />
                 ) : (
@@ -373,25 +358,18 @@ function SessionDetailContent({
                     {session.applyStatus === "ready" ? "신청 오픈 대기 중" : "신청이 마감되었습니다"}
                   </Button>
                 )}
-
               </>
-            )}
-
-            {session.applyPeriod && (
-              <p className="mt-3 text-center [font-size:var(--sys-type-meta-size)] text-muted-foreground">
-                신청 기간: {session.applyPeriod}
-              </p>
             )}
           </aside>
         </div>
       </div>
-    </main>
+    </div>
   );
 }
 
 function SessionNotFound() {
   return (
-    <main
+    <div
       data-surface="sheet"
       className="flex min-h-screen items-center justify-center bg-background px-[var(--sys-gutter)] py-28 text-foreground"
     >
@@ -410,21 +388,21 @@ function SessionNotFound() {
           목록으로 돌아가기
         </TextLink>
       </Empty>
-    </main>
+    </div>
   );
 }
 
 function SessionDetailLoading() {
   return (
-    <main
+    <div
       data-surface="sheet"
       className="min-h-screen bg-background pb-[var(--sys-section-space)] pt-20 text-foreground"
     >
-      <div className="mx-auto grid w-full max-w-[var(--sys-container-max)] animate-pulse gap-8 px-[var(--sys-gutter)] lg:grid-cols-[minmax(0,1fr)_22rem] xl:gap-12">
+      <div className="mx-auto grid w-full max-w-[var(--sys-container-max)] animate-pulse gap-8 px-[var(--sys-gutter)] lg:grid-cols-[minmax(0,1fr)_22rem] xl:gap-10">
         <div className="min-h-[36rem] border border-border bg-background" />
         <div className="h-96 border border-border bg-muted" />
       </div>
-    </main>
+    </div>
   );
 }
 

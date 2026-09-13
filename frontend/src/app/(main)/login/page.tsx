@@ -20,6 +20,7 @@ import styles from "./login.module.css";
 export const metadata: Metadata = {
   title: "계정 로그인 | LIKELION TUK",
   description: "등록된 동아리 회원을 위한 Google 계정 로그인",
+  robots: { index: false, follow: false },
 };
 
 type LoginPageProps = {
@@ -36,7 +37,7 @@ function loginErrorMessage(error: string | undefined) {
 
 export default function LoginPage(props: LoginPageProps) {
   return (
-    <Suspense fallback={<main data-surface="stage" className={styles.page} />}>
+    <Suspense fallback={<div data-surface="stage" className={styles.page} />}>
       <LoginPageContent {...props} />
     </Suspense>
   );

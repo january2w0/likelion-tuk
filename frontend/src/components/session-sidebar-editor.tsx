@@ -28,15 +28,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 
-const WEEKDAY_OPTIONS = [
-  "월요일",
-  "화요일",
-  "수요일",
-  "목요일",
-  "금요일",
-  "토요일",
-  "일요일",
-];
+import { WEEKDAY_OPTIONS } from "@/lib/session-fields";
 const WEEKDAY_ITEMS = Object.fromEntries(
   WEEKDAY_OPTIONS.map((value) => [value, value]),
 );

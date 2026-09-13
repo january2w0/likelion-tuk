@@ -1,3 +1,5 @@
+import type { Metadata } from "next"
+
 import {
   Empty,
   EmptyDescription,
@@ -8,6 +10,12 @@ import type { NotionProject } from "@/lib/notion"
 import { getCachedProjects } from "@/lib/notion-cache"
 
 import { ProjectsClient } from "./projects-client"
+
+export const metadata: Metadata = {
+  title: "프로젝트 | LIKELION TUK",
+  description: "멋쟁이사자처럼 한국공학대학교 구성원들이 만든 프로젝트와 개발 기록을 살펴보세요.",
+  alternates: { canonical: "/projects" },
+}
 
 export default async function ProjectsPage() {
   let projects: NotionProject[] = []
@@ -21,7 +29,7 @@ export default async function ProjectsPage() {
   if (projects.length) return <ProjectsClient projects={projects} />
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-background px-[var(--sys-gutter)] py-28 text-foreground">
+    <div className="flex min-h-screen items-center justify-center bg-background px-[var(--sys-gutter)] py-28 text-foreground">
       <Empty className="max-w-lg border border-border bg-muted">
         <EmptyHeader>
           <EmptyTitle>프로젝트를 불러오지 못했습니다</EmptyTitle>
@@ -30,6 +38,6 @@ export default async function ProjectsPage() {
           </EmptyDescription>
         </EmptyHeader>
       </Empty>
-    </main>
+    </div>
   )
 }

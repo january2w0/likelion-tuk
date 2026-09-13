@@ -18,6 +18,8 @@
 
 성공 시 `{ "success": true }`를 반환합니다. 요청 필드 오류는 400, 미인증·비활동 회원은 401, 타인 위키 수정은 403, 저장 실패는 500이며 오류 내용은 `error` 필드로 반환합니다.
 
+JSON 문법 오류 또는 객체가 아닌 위키·webhook 요청 본문은 400을 반환합니다.
+
 Notion webhook은 초기 구독 검증 이후 `x-notion-signature` 헤더와 `NOTION_WEBHOOK_VERIFICATION_TOKEN`을 사용합니다. [설정 절차](../frontend/README.md#notion-webhook)를 참고하세요.
 
 ## Server Action
@@ -32,3 +34,5 @@ Notion webhook은 초기 구독 검증 이후 `x-notion-signature` 헤더와 `NO
 | 같은 파일 | `deleteSession` | 권한 확인 후 Notion 세션 페이지 보관 처리 |
 
 프로젝트·문서·활동·회원 목록은 Server Component에서 Notion 조회 함수를 호출합니다. 파일 경로는 `frontend` 기준입니다.
+
+세션 신청은 중복·정원을 조회한 뒤 Notion에 저장합니다. Notion 조회와 생성 사이에 트랜잭션이나 고유 제약이 없으므로 동시 신청의 중복·정원 초과를 원자적으로 방지하지는 못합니다.

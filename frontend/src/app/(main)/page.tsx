@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { Suspense } from "react";
 import { HeroSection } from "@/components/home/hero-section";
 import { AboutSection } from "@/components/home/about-section";
@@ -5,6 +6,7 @@ import { RoadmapSection } from "@/components/home/roadmap-section";
 import { ProjectsPreviewSection } from "@/components/home/projects-preview-section";
 import { TracksSection } from "@/components/home/tracks-section";
 import { TeamSection } from "@/components/home/team-section";
+import { ClosingCtaSection } from "@/components/home/closing-cta-section";
 import { FloatingCTA } from "@/components/home/floating-cta";
 import styles from "@/components/home/home.module.css";
 import {
@@ -12,6 +14,22 @@ import {
   type NotionProject,
 } from "@/lib/notion";
 import { getCachedMembers, getCachedProjects } from "@/lib/notion-cache";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
+
+const websiteStructuredData = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: "LIKELION TUK",
+  alternateName: [
+    "멋쟁이사자처럼 한국공학대학교",
+    "한국공학대학교 멋쟁이사자처럼",
+    "likelion-tuk.org",
+  ],
+  url: "https://likelion-tuk.org/",
+};
 
 async function NotionSections() {
   const [projects, members] = await Promise.all([
@@ -60,12 +78,19 @@ async function NotionSections() {
 export default function Home() {
   return (
     <div className={styles.page} data-page="home">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(websiteStructuredData).replace(/</g, "\\u003c"),
+        }}
+      />
       <HeroSection />
       <AboutSection />
       <RoadmapSection />
       <Suspense fallback={null}>
         <NotionSections />
       </Suspense>
+      <ClosingCtaSection />
       <FloatingCTA />
     </div>
   );
