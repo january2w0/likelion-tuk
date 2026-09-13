@@ -5,7 +5,6 @@ import {
   Geist,
   Geist_Mono,
 } from "next/font/google";
-import { Analytics } from "@vercel/analytics/next";
 import "lenis/dist/lenis.css";
 import "./globals.css";
 import { Navbar } from "@/components/navbar";
@@ -98,7 +97,6 @@ export default function RootLayout({
             >
               {children}
             </SiteFrame>
-            <Analytics />
           </SmoothScroll>
         </ThemeProvider>
       </body>
