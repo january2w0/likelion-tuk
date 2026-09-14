@@ -223,10 +223,8 @@
 .stateTable [data-slot="table-cell"],
 .definitionTable [data-slot="table-cell"],
 .compactTokenTable [data-slot="table-cell"] { color: var(--sys-ink-inverse-muted); font-weight: var(--sys-type-body-weight); }
-.paletteFamilies { display: grid; }
-.paletteFamily { display: grid; min-width: 0; padding-block: clamp(2rem, 4vw, 3rem); }
-.paletteFamily:first-child { padding-top: 0; }
-.paletteFamily:last-child { padding-bottom: 0; }
+.paletteFamilies { display: grid; gap: clamp(2rem, 4vw, 3rem); }
+.paletteFamily { display: grid; min-width: 0; }
 .paletteFamilyHeader {
   display: grid;
   align-items: start;
