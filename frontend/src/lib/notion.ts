@@ -298,9 +298,7 @@ export async function getMemberByEmail(email: string): Promise<Member | null> {
     },
   });
 
-  const page = response.results
-    .map(asPage)
-    .find((item): item is PageObjectResponse => item !== null);
+  const page = response.results.find(isFullPage);
   return page ? pageToMember(page) : null;
 }
 
@@ -326,16 +324,6 @@ export async function updatePageMarkdown(
 function requiredDatabaseId(value: string | undefined, name: string): string {
   if (!value) throw new Error(`${name} is not configured.`);
   return value;
-}
-
-function asPage(value: unknown): PageObjectResponse | null {
-  return value &&
-    typeof value === "object" &&
-    "object" in value &&
-    value.object === "page" &&
-    "properties" in value
-    ? (value as PageObjectResponse)
-    : null;
 }
 
 async function queryPages(args: QueryDataSourceParameters): Promise<PageObjectResponse[]> {
@@ -489,92 +477,48 @@ export function canEditSession(
   );
 }
 
-export async function createSessionDraft({
-  title,
-  cycle,
-  semester,
-  mentorId,
-  tags,
-  schedule,
-  studyTime,
-  capacity,
-  markdown,
-}: {
-  title: string;
-  cycle: string;
-  semester: string;
-  mentorId: string;
-  tags: string[];
-  schedule: string;
-  studyTime: string;
-  capacity: number;
-  markdown: string;
-}): Promise<string> {
+type SessionDetails = Pick<NotionSession,
+  "title" | "cycle" | "semester" | "schedule" | "studyTime" | "capacity" | "tags"
+>;
+
+function sessionProperties(details: SessionDetails) {
+  return {
+    세션명: { type: "title", title: [{ type: "text", text: { content: details.title } }] },
+    "운영 회차": { type: "select", select: { name: details.cycle } },
+    학기: { type: "select", select: { name: details.semester } },
+    일정: { type: "rich_text", rich_text: [{ type: "text", text: { content: details.schedule } }] },
+    "학습 시간": { type: "select", select: { name: details.studyTime } },
+    정원: { type: "number", number: details.capacity },
+    태그: { type: "multi_select", multi_select: details.tags.map((name) => ({ name })) },
+  } satisfies Parameters<typeof notion.pages.update>[0]["properties"];
+}
+
+export async function createSessionDraft(
+  details: SessionDetails & { mentorId: string; markdown: string },
+): Promise<string> {
   const dataSourceId = await getDataSourceId(
-    requiredDatabaseId(
-      NOTION_SESSIONS_DATABASE_ID,
-      "NOTION_SESSIONS_DATABASE_ID",
-    ),
+    requiredDatabaseId(NOTION_SESSIONS_DATABASE_ID, "NOTION_SESSIONS_DATABASE_ID"),
   );
   const page = await notion.pages.create({
     parent: { type: "data_source_id", data_source_id: dataSourceId },
     properties: {
-      세션명: {
-        type: "title",
-        title: [{ type: "text", text: { content: title } }],
-      },
-      "운영 회차": { type: "select", select: { name: cycle } },
-      학기: { type: "select", select: { name: semester } },
-      팀장: { type: "relation", relation: [{ id: mentorId }] },
-      태그: {
-        type: "multi_select",
-        multi_select: tags.map((name) => ({ name })),
-      },
-      일정: {
-        type: "rich_text",
-        rich_text: [{ type: "text", text: { content: schedule } }],
-      },
-      "학습 시간": { type: "select", select: { name: studyTime } },
-      정원: { type: "number", number: capacity },
+      ...sessionProperties(details),
+      팀장: { type: "relation", relation: [{ id: details.mentorId }] },
       상태: { type: "status", status: { name: "초안" } },
     },
   });
-  await updatePageMarkdown(page.id, markdown);
+  await updatePageMarkdown(page.id, details.markdown);
   return page.id;
 }
 
 export async function updateSessionDetails(
   pageId: string,
-  details: {
-    title: string;
-    cycle: string;
-    semester: string;
-    schedule: string;
-    studyTime: string;
-    capacity: number;
-    tags: string[];
-    summary: string;
-  },
+  details: SessionDetails & { summary: string },
 ): Promise<void> {
   await notion.pages.update({
     page_id: pageId,
     properties: {
-      세션명: {
-        type: "title",
-        title: [{ type: "text", text: { content: details.title } }],
-      },
-      "운영 회차": { type: "select", select: { name: details.cycle } },
-      학기: { type: "select", select: { name: details.semester } },
-      일정: {
-        type: "rich_text",
-        rich_text: [{ type: "text", text: { content: details.schedule } }],
-      },
-      "학습 시간": { type: "select", select: { name: details.studyTime } },
-      정원: { type: "number", number: details.capacity },
-      태그: {
-        type: "multi_select",
-        multi_select: details.tags.map((name) => ({ name })),
-      },
+      ...sessionProperties(details),
       요약: {
         type: "rich_text",
         rich_text: details.summary
@@ -606,7 +550,7 @@ export const getSessionById = cache(
     let page: PageObjectResponse;
     try {
       const response = await notion.pages.retrieve({ page_id: pageId });
-      const parsed = asPage(response);
+      const parsed = isFullPage(response) ? response : null;
       if (!parsed) return null;
       page = parsed;
     } catch {
@@ -617,7 +561,7 @@ export const getSessionById = cache(
       memberId ? notion.pages.retrieve({ page_id: memberId }) : null,
       getPageMarkdown(page.id),
     ]);
-    const memberPage = memberResponse ? asPage(memberResponse) : null;
+    const memberPage = memberResponse && isFullPage(memberResponse) ? memberResponse : null;
     const memberNames = new Map(
       memberPage ? [[memberId, getTitle(memberPage, "이름")]] : [],
     );
@@ -816,7 +760,7 @@ export const getProjectById = cache(
     let page: PageObjectResponse;
     try {
       const response = await notion.pages.retrieve({ page_id: pageId });
-      const parsed = asPage(response);
+      const parsed = isFullPage(response) ? response : null;
       if (!parsed || getStatus(parsed, "상태") !== "공개") return null;
       page = parsed;
     } catch {

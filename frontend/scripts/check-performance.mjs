@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import { runInNewContext } from "node:vm";
 import { setImmediate } from "node:timers/promises";
 import ts from "typescript";
+import { isFullPage } from "@notionhq/client";
 
 // Run: pnpm check:performance. Exercise the source without a browser or Notion calls.
 const read = (path) => readFileSync(new URL(`../src/${path}`, import.meta.url), "utf8");
@@ -54,9 +55,9 @@ const getSession = runInNewContext(`${sessionCode}\ngetSessionById`, {
   notion: { pages: { retrieve: async ({ page_id: id }) => {
     calls.push(id);
     if (id === "mentor") return mentor.promise;
-    return missing ? null : { id };
+    return missing ? { object: "page", id } : { object: "page", id, url: `https://notion.so/${id}`, properties: {} };
   } } },
-  asPage: (page) => page,
+  isFullPage,
   getRelationId: () => memberId,
   getTitle: (page) => page.name,
   getPageMarkdown: async () => { calls.push("markdown"); return "# Body"; },
@@ -65,7 +66,7 @@ const getSession = runInNewContext(`${sessionCode}\ngetSessionById`, {
 const pending = getSession("session");
 await setImmediate();
 assert.deepEqual(calls, ["session", "mentor", "markdown"]);
-mentor.resolve({ name: "Author" });
+mentor.resolve({ object: "page", url: "https://notion.so/mentor", properties: {}, name: "Author" });
 assert.deepEqual({ ...await pending }, { id: "session", mentor: "Author", markdown: "# Body" });
 memberId = "";
 assert.deepEqual({ ...await getSession("session") }, { id: "session", mentor: "", markdown: "# Body" });

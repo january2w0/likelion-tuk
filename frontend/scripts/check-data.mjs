@@ -47,6 +47,7 @@ assert.equal(parseSessionFields(tooManyTags, "update").error, "fields");
 // Exercise the real data layer with two SDK query pages, without network or writes.
 const source = readFileSync(new URL("../src/lib/notion.ts", import.meta.url), "utf8");
 const requests = [];
+const writes = [];
 const fullPage = (id) => ({
   object: "page", id, url: `https://www.notion.so/${id}`,
   properties: {
@@ -59,6 +60,11 @@ const fullPage = (id) => ({
   },
 });
 const notion = {
+  pages: {
+    create: async (args) => { writes.push(args); return { id: "created" }; },
+    update: async (args) => { writes.push(args); },
+    updateMarkdown: async (args) => { writes.push(args); },
+  },
   databases: { retrieve: async ({ database_id }) => ({ data_sources: [{ id: database_id }] }) },
   dataSources: { query: async (args) => {
     requests.push(args);
@@ -113,4 +119,39 @@ for (const [member, expected] of [
   [{ isActive: true, isExecutive: true, notionPageId: "other" }, true],
 ]) assert.equal(exports.canEditSession(member, { mentorId: "mentor" }), expected);
 
-console.log("Data checks passed: session validation, pagination, filtering, draft permissions, counts and single-row existence checks.");
+// Creation and editing must persist identical common fields, without editing ownership/status.
+const details = parseSessionFields(form(), "update").value;
+const expectedProperties = {
+  세션명: { type: "title", title: [{ type: "text", text: { content: details.title } }] },
+  "운영 회차": { type: "select", select: { name: details.cycle } },
+  학기: { type: "select", select: { name: details.semester } },
+  일정: { type: "rich_text", rich_text: [{ type: "text", text: { content: details.schedule } }] },
+  "학습 시간": { type: "select", select: { name: details.studyTime } },
+  정원: { type: "number", number: details.capacity },
+  태그: { type: "multi_select", multi_select: [{ name: "React" }] },
+};
+assert.equal(await exports.createSessionDraft({ ...details, mentorId: "mentor", markdown: "# Body" }), "created");
+assert.deepEqual(JSON.parse(JSON.stringify(writes.shift())), {
+  parent: { type: "data_source_id", data_source_id: "SESSIONS_" },
+  properties: {
+    ...expectedProperties,
+    팀장: { type: "relation", relation: [{ id: "mentor" }] },
+    상태: { type: "status", status: { name: "초안" } },
+  },
+});
+assert.deepEqual(JSON.parse(JSON.stringify(writes.shift())), {
+  page_id: "created", type: "replace_content",
+  replace_content: { new_str: "# Body", allow_deleting_content: true },
+});
+for (const summary of ["소개", ""]) {
+  await exports.updateSessionDetails("created", { ...details, summary });
+  assert.deepEqual(JSON.parse(JSON.stringify(writes.shift())), {
+    page_id: "created",
+    properties: {
+      ...expectedProperties,
+      요약: { type: "rich_text", rich_text: summary ? [{ type: "text", text: { content: summary } }] : [] },
+    },
+  });
+}
+assert.equal(writes.length, 0);
+console.log("Data checks passed: session validation, pagination, permissions, counts and session write payloads.");

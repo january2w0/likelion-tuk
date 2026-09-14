@@ -25,4 +25,9 @@ assert.deepEqual(paragraphs, [
   { type: "paragraph", text: "두 번째 노션 문단" },
 ]);
 
+const mermaid = parseMarkdownBlocks("```mermaid\nflowchart TD\n  A --> B\n```");
+assert.deepEqual(mermaid, [
+  { type: "code", language: "mermaid", code: "flowchart TD\n  A --> B" },
+]);
+
 console.log("Markdown renderer checks passed.");

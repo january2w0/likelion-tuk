@@ -27,6 +27,7 @@ import { DocsCodeBlock } from "@/components/ui/docs-code-block";
 import { Textarea } from "@/components/ui/textarea";
 import { cn } from "@/lib/utils";
 import { parseMarkdownBlocks } from "./markdown-blocks";
+import { MermaidDiagram } from "./mermaid-diagram";
 import styles from "./wiki.module.css";
 
 const RichTextEditor = dynamic(() =>
@@ -398,7 +399,12 @@ export function WikiContent({
       className={cn(styles.wikiContent, styles.compactContent, className)}
     >
       {parseMarkdownBlocks(text).map((block, index) => {
-        if (block.type === "code") return <DocsCodeBlock key={index} code={block.code} language={block.language || "plain text"} className="my-6" />;
+        if (block.type === "code") {
+          if (block.language.trim().toLowerCase() === "mermaid") {
+            return <MermaidDiagram key={index} code={block.code} />;
+          }
+          return <DocsCodeBlock key={index} code={block.code} language={block.language || "plain text"} className="my-6" />;
+        }
         if (block.type === "heading") {
           const props = { id: markdownHeadingId(block.text), children: inlineMarkdown(block.text) };
           if (block.level === 2) return <h2 key={index} {...props} />;

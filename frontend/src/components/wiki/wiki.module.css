@@ -614,6 +614,36 @@
   font-size: var(--sys-type-body-size);
 }
 
+.mermaidDiagram,
+.mermaidError {
+  margin-block: var(--space-lg);
+}
+
+.mermaidDiagram {
+  min-height: 12rem;
+  padding: var(--space-md);
+  overflow: auto;
+  border: var(--rule-hair) solid var(--wiki-sheet-rule, var(--border));
+  background: var(--wiki-sheet-muted, var(--muted));
+}
+
+.mermaidDiagram[aria-busy="false"] {
+  min-height: 0;
+}
+
+.mermaidDiagram svg {
+  display: block;
+  max-width: 100% !important;
+  height: auto;
+  margin-inline: auto;
+}
+
+.mermaidError > p {
+  margin-bottom: var(--space-xs);
+  color: var(--destructive);
+  font-weight: 600;
+}
+
 .richTextEditor {
   border: var(--rule-hair) solid var(--wiki-sheet-rule, var(--border));
   background: transparent;
