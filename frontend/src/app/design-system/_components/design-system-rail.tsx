@@ -44,17 +44,22 @@ export function DesignSystemRail({
     () => new Set(groups.map((group) => group.id)),
   )
   const [mobileOpen, setMobileOpen] = useState(false)
+  const [footerVisible, setFooterVisible] = useState(false)
 
   useEffect(() => {
     const targets = groups
       .flatMap((group) => [group.id, ...group.items.map(({ id }) => id)])
       .map((id) => document.getElementById(id))
       .filter((target): target is HTMLElement => target !== null)
+    const footer = document.querySelector("footer")
     let animationFrame = 0
 
     const syncActiveId = () => {
       let nextId = targets[0]?.id ?? ""
       const atPageEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2
+      const nextFooterVisible = footer ? footer.getBoundingClientRect().top < window.innerHeight : false
+
+      setFooterVisible(nextFooterVisible)
 
       if (atPageEnd) {
         nextId = targets.at(-1)?.id ?? nextId
@@ -196,10 +201,11 @@ export function DesignSystemRail({
             size="default"
             className={styles.mobileRailButton}
             aria-label="디자인 시스템 목차 열기"
+            data-footer-visible={footerVisible}
           />}
         >
           <Menu data-icon="inline-start" aria-hidden="true" />
-          <span>목차</span>
+          <span className={styles.mobileRailLabel}>목차</span>
         </SheetTrigger>
 
         <SheetContent

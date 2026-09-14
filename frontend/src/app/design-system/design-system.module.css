@@ -662,9 +662,11 @@
     bottom: calc(var(--sys-space-6) + env(safe-area-inset-bottom));
     z-index: 40;
     display: inline-flex;
+    min-height: var(--sys-control-touch);
     background: color-mix(in oklab, var(--secondary) 16%, var(--sys-stage));
     box-shadow: var(--sys-shadow-raised);
   }
+  .mobileRailButton[data-footer-visible="true"] { display: none; }
   .mobileRailButton:hover,
   .mobileRailButton[aria-expanded="true"] {
     background: color-mix(in oklab, var(--secondary) 24%, var(--sys-stage));
@@ -738,6 +740,8 @@
 
 @media (max-width: 639px) {
   .systemShell { width: 100%; border-inline: 0; }
+  .mobileRailButton { width: var(--sys-control-touch); padding-inline: 0; }
+  .mobileRailLabel { display: none; }
   .heroInner {
     min-height: 30rem;
     padding: var(--sys-space-8) var(--sys-space-5);

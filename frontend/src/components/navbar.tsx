@@ -165,7 +165,7 @@ export function Navbar({ accountName }: { accountName?: string | null }) {
       >
         <Link
           href="/"
-          className="group flex items-center gap-2 justify-self-start whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+          className="group flex min-h-11 items-center gap-2 justify-self-start whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
           onClick={() => setIsMobileMenuOpen(false)}
         >
           <Image
