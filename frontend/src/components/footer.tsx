@@ -1,19 +1,6 @@
-"use client";
-
 import Link from "next/link";
 import Image from "next/image";
 import { Mail } from "lucide-react";
-import { usePathname } from "next/navigation";
-import type { CSSProperties } from "react";
-
-const lightFooterTheme = {
-  "--background": "oklch(0.985 0.012 214)",
-  "--foreground": "oklch(0.20 0.035 232)",
-  "--muted-foreground": "oklch(0.48 0.035 225)",
-  "--border": "oklch(0.88 0.018 220)",
-  "--primary": "oklch(0.63 0.18 235)",
-  "--secondary": "oklch(0.94 0.045 205)",
-} as CSSProperties;
 
 function InstagramIcon({ className }: { className?: string }) {
   return (
@@ -35,16 +22,10 @@ function InstagramIcon({ className }: { className?: string }) {
 }
 
 export function Footer() {
-  const pathname = usePathname();
-  const usesLightTheme =
-    pathname === "/" ||
-    pathname.startsWith("/wiki") ||
-    pathname.startsWith("/archive");
-
   return (
     <footer
+      data-site-footer
       className="border-t border-border bg-background text-foreground"
-      style={usesLightTheme ? lightFooterTheme : undefined}
     >
       <div className="mx-auto w-full max-w-[var(--sys-container-max)] px-[var(--sys-gutter)] pb-10 pt-9">
         <div className="flex flex-col gap-8 md:flex-row md:items-start md:justify-between">

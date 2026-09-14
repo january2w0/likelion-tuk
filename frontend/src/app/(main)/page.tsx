@@ -77,7 +77,7 @@ async function NotionSections() {
 
 export default function Home() {
   return (
-    <div className={styles.page} data-page="home">
+    <div className={styles.page} data-page="home" data-footer-tone="light">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{

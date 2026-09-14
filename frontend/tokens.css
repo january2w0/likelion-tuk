@@ -290,7 +290,10 @@
   --card: var(--sys-workbench-strong);
 }
 
-:where([data-surface="sheet"]) {
+:where(
+  [data-surface="sheet"],
+  body:has([data-footer-tone="light"]) [data-site-footer]
+) {
   color-scheme: light;
   --background: var(--sys-sheet);
   --foreground: var(--sys-ink);
