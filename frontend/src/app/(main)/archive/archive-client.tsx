@@ -972,13 +972,13 @@ export function ArchiveClient({
                 <CarouselContent className="ml-0">
                   {selectedActivityImages.map((image, index) => (
                     <CarouselItem key={image} className="pl-0">
-                      <div className="relative aspect-[16/9]">
+                      <div className="relative aspect-[16/9] overflow-hidden">
                         <Image
                           src={image}
                           alt={`${selectedActivity.title} 이미지 ${index + 1}`}
                           fill
                           sizes="(max-width: 640px) calc(100vw - 2rem), 768px"
-                          className="object-cover"
+                          className="left-1/2! right-auto! h-full! w-auto! max-w-none! -translate-x-1/2 object-contain"
                         />
                         {selectedActivityImages.length > 1 && (
                           <button
