@@ -441,14 +441,18 @@ async function querySessions(filter: QueryDataSourceParameters["filter"]): Promi
     requiredDatabaseId(NOTION_SESSIONS_DATABASE_ID, "NOTION_SESSIONS_DATABASE_ID"),
   );
   const [pages, members] = await Promise.all([
-    queryPages({ data_source_id: dataSourceId, page_size: 100, filter }),
+    queryPages({
+      data_source_id: dataSourceId,
+      page_size: 100,
+      filter,
+      sorts: [{ timestamp: "created_time", direction: "descending" }],
+    }),
     getAllMembers(),
   ]);
   const memberNames = new Map(members.map((member) => [member.notionPageId, member.name]));
   return pages
     .filter((page) => Boolean(getTitle(page, "세션명")))
-    .map((page) => sessionFromPage(page, memberNames))
-    .sort((a, b) => b.year.localeCompare(a.year) || a.semester.localeCompare(b.semester));
+    .map((page) => sessionFromPage(page, memberNames));
 }
 
 export async function getAllSessions(): Promise<NotionSession[]> {

@@ -611,6 +611,7 @@ export function ArchiveClient({
                   <>
                     <div className="flex flex-col gap-4">
                       {paginatedSessions.map((session) => {
+                        const isInProgress = session.status !== "공개" || session.bullets.length === 0;
                         const introduction = session.bullets.length
                           ? `${session.bullets
                               .map((bullet) => bullet.replace(/[.!?]$/, ""))
@@ -621,7 +622,9 @@ export function ArchiveClient({
                           <article className="grid gap-6 p-5 sm:p-6 xl:grid-cols-[minmax(0,1fr)_minmax(16rem,0.56fr)] xl:gap-8">
                               <div className="min-w-0">
                                 <div className="mb-4 flex flex-wrap gap-2">
-                                  {session.status === "공개" ? (
+                                  {isInProgress ? (
+                                    <Badge variant="warning">작성 중</Badge>
+                                  ) : session.status === "공개" ? (
                                     <Badge
                                       variant={
                                         session.applyStatus === "open"
@@ -695,7 +698,10 @@ export function ArchiveClient({
                             key={session.id}
                             href={`/archive/${session.id}${session.status === "공개" ? "" : "?edit=1"}`}
                             aria-label={`${session.title} 세션 상세 보기`}
-                            className="group block border border-border bg-background transition-[background-color,border-color] duration-[var(--sys-motion-fast)] hover:border-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+                            className={cn(
+                              "group block border border-border bg-background transition-[background-color,border-color] duration-[var(--sys-motion-fast)] hover:border-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring",
+                              isInProgress && "border-dashed border-primary/60",
+                            )}
                           >
                             {card}
                           </Link>
@@ -902,7 +908,7 @@ export function ArchiveClient({
                                         : "lazy"
                                     }
                                     sizes="(max-width: 639px) calc(100vw - 2.5rem), (max-width: 1279px) 50vw, 28vw"
-                                    className="object-contain transition-opacity duration-[var(--sys-motion-state)] group-hover:opacity-90"
+                                    className="object-contain transition-transform duration-[var(--sys-motion-state)] ease-[var(--sys-ease-standard)] group-hover:scale-[1.025] motion-reduce:transform-none"
                                   />
                                 ) : (
                                   <span className="absolute inset-0 flex items-center justify-center text-sm text-muted-foreground">

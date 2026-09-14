@@ -20,7 +20,7 @@ import {
 } from "@/components/ui/empty"
 import { TextLink } from "@/components/ui/text-link"
 import { extractMarkdownHeadings } from "@/components/wiki/markdown-blocks"
-import { WikiContent } from "@/components/wiki/wiki-editor"
+import { WikiContent } from "@/components/wiki/wiki-content"
 import { getCachedProjectById, getCachedProjects } from "@/lib/notion-cache"
 import { cn } from "@/lib/utils"
 import docsStyles from "../../docs/docs.module.css"

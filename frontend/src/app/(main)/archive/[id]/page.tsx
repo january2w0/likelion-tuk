@@ -347,19 +347,17 @@ function SessionDetailContent({
               </div>
             </div>
 
-            {!initialEditing && (
-              <>
-                <Separator className="my-6" />
+            <div data-session-static>
+              <Separator className="my-6" />
 
-                {session.applyStatus === "open" ? (
-                  <SessionApplyButton sessionId={session.id} />
-                ) : (
-                  <Button type="button" variant="secondary" disabled className="w-full">
-                    {session.applyStatus === "ready" ? "신청 오픈 대기 중" : "신청이 마감되었습니다"}
-                  </Button>
-                )}
-              </>
-            )}
+              {session.applyStatus === "open" ? (
+                <SessionApplyButton sessionId={session.id} />
+              ) : (
+                <Button type="button" variant="secondary" disabled className="w-full">
+                  {session.applyStatus === "ready" ? "신청 오픈 대기 중" : "신청이 마감되었습니다"}
+                </Button>
+              )}
+            </div>
           </aside>
         </div>
       </div>
@@ -405,4 +403,3 @@ function SessionDetailLoading() {
     </div>
   );
 }
-

@@ -19,7 +19,7 @@ import {
 import type { NotionDoc, NotionDocMeta } from "@/lib/notion"
 import { DocumentationSidebar } from "@/components/documentation-sidebar"
 import { extractMarkdownHeadings } from "@/components/wiki/markdown-blocks"
-import { WikiContent } from "@/components/wiki/wiki-editor"
+import { WikiContent } from "@/components/wiki/wiki-content"
 import {
   Breadcrumb,
   BreadcrumbItem,
