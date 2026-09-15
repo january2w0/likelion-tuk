@@ -21,11 +21,11 @@ function InstagramIcon({ className }: { className?: string }) {
   );
 }
 
-export function Footer({ surface = "stage" }: { surface?: "sheet" | "stage" }) {
+export function Footer() {
   return (
     <footer
       data-site-footer
-      data-surface={surface}
+      data-surface="stage"
       className="border-t border-border bg-background text-foreground"
     >
       <div className="mx-auto w-full max-w-[var(--sys-container-max)] px-[var(--sys-gutter)] pb-10 pt-9">

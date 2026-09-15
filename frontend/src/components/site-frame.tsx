@@ -14,15 +14,12 @@ export function SiteFrame({
 }) {
   const pathname = usePathname();
   const isStandalone = pathname === "/login";
-  const footerSurface = pathname === "/" || pathname.startsWith("/archive") || pathname.startsWith("/wiki")
-    ? "sheet"
-    : "stage";
 
   return (
     <>
       {!isStandalone && navigation}
       <main className="min-h-screen flex-grow">{children}</main>
-      {!isStandalone && <Footer surface={footerSurface} />}
+      {!isStandalone && <Footer />}
     </>
   );
 }
