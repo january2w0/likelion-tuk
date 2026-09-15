@@ -109,7 +109,12 @@ async function PersonalizedArchive({
 
   return (
     <ArchiveClient
-      initialSessions={[...editableSessions, ...sessions]}
+      initialSessions={[
+        ...editableSessions,
+        ...sessions.filter(
+          (session) => !editableSessions.some((draft) => draft.id === session.id),
+        ),
+      ]}
       initialActivities={activities}
       availableTags={availableTags}
       currentMember={{ name: member.name }}

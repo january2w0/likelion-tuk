@@ -246,11 +246,13 @@ function SessionDetailContent({
                     </Field>
 
                     <Field>
-                      <FieldLabel htmlFor="edit-session-summary">한 줄 소개</FieldLabel>
+                      <FieldLabel htmlFor="edit-session-summary" className="sr-only">한 줄 소개</FieldLabel>
                       <Textarea
                         id="edit-session-summary"
                         name="summary"
                         defaultValue={session.bullets[0] ?? ""}
+                        placeholder="한 줄 소개를 작성해보세요."
+                        className="placeholder:text-muted-foreground/60"
                         maxLength={300}
                         rows={3}
                       />
