@@ -414,11 +414,11 @@ function SessionDetailLoading() {
   return (
     <div
       data-surface="sheet"
-      className="min-h-screen bg-background pb-[var(--sys-section-space)] pt-20 text-foreground"
+      className={cn(styles.page, "min-h-screen bg-[linear-gradient(to_bottom,var(--background)_0%,var(--background)_8rem,var(--muted)_16rem,var(--muted)_calc(100%_-_12rem),var(--background)_100%)] pb-[var(--sys-section-space)] pt-20 text-foreground")}
     >
       <div className="mx-auto grid w-full max-w-[var(--sys-container-max)] animate-pulse gap-8 px-[var(--sys-gutter)] lg:grid-cols-[minmax(0,1fr)_22rem] xl:gap-10">
         <div className="min-h-[36rem] border border-border bg-background" />
-        <div className="h-96 border border-border bg-muted" />
+        <div className="h-96 border border-border bg-background" />
       </div>
     </div>
   );
