@@ -286,6 +286,29 @@ export default function DesignSystemPage() {
             <div id="layout-standard" className={styles.foundationExhibit}>
               <ExhibitHeading title="Layout / Shared frame" />
               <div className={styles.layoutReference}>
+                <div className={styles.layoutFrame} role="img" aria-label="브라우저 화면 안에 좌우 여백을 둔 최대 1600px 공통 콘텐츠 영역과 최대 736px 긴 본문 영역을 배치한 예시">
+                  <div className={styles.layoutBrowserBar}>
+                    <span>브라우저 화면</span>
+                    <code>viewport</code>
+                  </div>
+                  <div className={styles.layoutCanvas}>
+                    <div className={styles.layoutContainer}>
+                      <div className={styles.layoutContainerHeader}>
+                        <span>공통 콘텐츠 영역</span>
+                        <strong>최대 1600px</strong>
+                      </div>
+                      <div className={styles.layoutContainerBody}>
+                        <span className={styles.layoutGutter}>여백<strong>20–72px</strong></span>
+                        <div className={styles.layoutReadingColumn}>
+                          <span>긴 본문 영역</span>
+                          <strong>최대 736px</strong>
+                          <div className={styles.layoutTextLines} aria-hidden="true"><i /><i /><i /></div>
+                        </div>
+                        <span className={styles.layoutGutter}>여백<strong>20–72px</strong></span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
                 <Table containerProps={{ role: "region", tabIndex: 0, "aria-label": "공통 레이아웃 토큰 표 가로 스크롤 영역" }} className={styles.definitionTable}>
                   <TableCaption className={styles.visuallyHidden}>Shared layout tokens</TableCaption>
                   <TableHeader>
