@@ -815,7 +815,7 @@ const outlineParticleVertexShader = /* glsl */ `
     );
     vec4 mvPosition = modelViewMatrix * vec4(pointPosition, 1.0);
     gl_Position = projectionMatrix * mvPosition;
-    gl_PointSize = mix(1.05, 1.6, aSeed) * 1.15
+    gl_PointSize = mix(1.05, 1.6, aSeed) * 1.265
       * uPointScale
       * uPixelRatio
       * reveal
@@ -855,7 +855,7 @@ const outlineParticleFragmentShader = /* glsl */ `
       vec3(0.1, 0.7, 1.0),
       clamp(vPointerGlow * 0.5, 0.0, 1.0)
     );
-    color *= 1.08 + clamp(vGlow, 0.0, 1.0) * 0.1;
+    color *= 1.188 + clamp(vGlow, 0.0, 1.0) * 0.11;
     gl_FragColor = vec4(
       color,
       particleAlpha * vAlpha * (1.0 + vPointerGlow * 0.15)
@@ -1426,7 +1426,7 @@ export function HeroEffect() {
       scene.add(points);
 
       const maximumOutlineParticles = Math.round(
-        (width < 720 ? 420 : 720) * 1.2 * 1.1 * PARTICLE_COUNT_RATIO,
+        (width < 720 ? 420 : 720) * 1.2 * 1.265 * PARTICLE_COUNT_RATIO,
       );
       const outlineParticleCount = Math.min(
         maximumOutlineParticles,
