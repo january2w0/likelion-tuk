@@ -292,7 +292,7 @@
 
 :where(
   [data-surface="sheet"],
-  body:has([data-footer-tone="light"]) [data-site-footer]
+  body:has(main > [data-footer-tone="light"]:not([style*="display: none"])) [data-site-footer]
 ) {
   color-scheme: light;
   --background: var(--sys-sheet);
