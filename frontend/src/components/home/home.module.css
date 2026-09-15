@@ -17,9 +17,9 @@
   --home-panel-rule: var(--sys-rule);
   --home-card-vignette: linear-gradient(
     to top,
-    color-mix(in oklab, var(--color-paper-3) 79%, transparent) 0%,
-    color-mix(in oklab, var(--sys-overlay-scrim) 65%, transparent) 34%,
-    color-mix(in oklab, var(--sys-overlay-scrim) 20%, transparent) 58%,
+    color-mix(in oklab, var(--color-paper-3) 74%, transparent) 0%,
+    color-mix(in oklab, var(--sys-overlay-scrim) 60%, transparent) 34%,
+    color-mix(in oklab, var(--sys-overlay-scrim) 15%, transparent) 58%,
     transparent 82%
   );
   --home-theme-fade: 1000ms;
