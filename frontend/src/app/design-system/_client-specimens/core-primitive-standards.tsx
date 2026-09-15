@@ -787,7 +787,6 @@ export function CorePrimitiveStandards() {
           title="Dialog / Alert dialog"
         />
         <div className={`${styles.dialogSpecimenCanvas} ${styles.workbenchControlScope}`} data-surface="workbench">
-          <SurfaceLabel mode="ALERT DIALOG" />
           <div className={styles.dialogSpecimenStage}>
             <AlertDialogLiveTrigger />
           </div>

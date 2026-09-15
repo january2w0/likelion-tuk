@@ -197,10 +197,10 @@
 .layoutFrame { min-width: 0; overflow: hidden; border: var(--sys-rule-hair) solid var(--system-line); background: var(--sys-workbench); }
 .layoutBrowserBar,
 .layoutContainerHeader { display: flex; min-width: 0; align-items: center; justify-content: space-between; gap: var(--sys-space-4); padding: var(--sys-space-3) var(--sys-space-4); font-family: var(--font-body); font-size: var(--sys-type-meta-size); line-height: var(--sys-type-meta-leading); }
-.layoutBrowserBar { border-bottom: var(--sys-rule-hair) solid var(--system-line); color: var(--sys-ink-inverse-muted); }
+.layoutBrowserBar { border-bottom: var(--sys-rule-hair) solid var(--system-line); }
 .layoutBrowserBar span,
-.layoutContainerHeader span { font-weight: var(--sys-type-meta-weight); letter-spacing: var(--sys-type-meta-tracking); }
-.layoutBrowserBar code { color: var(--system-reference); font-size: var(--sys-type-code-size); }
+.layoutContainerHeader span { color: var(--system-reference); font-weight: var(--sys-type-meta-weight); letter-spacing: var(--sys-type-meta-tracking); }
+.layoutBrowserBar p { color: var(--sys-ink-inverse-muted); font-size: var(--sys-type-meta-size); line-height: var(--sys-type-meta-leading); text-align: right; }
 .layoutCanvas { display: grid; min-height: 20rem; place-items: center; padding: clamp(1.5rem, 5vw, 4rem); background: var(--sys-workbench); }
 .layoutContainer { width: min(54rem, 100%); border: var(--sys-rule-hair) solid var(--system-line); background: var(--sys-workbench); }
 .layoutContainerHeader { border-bottom: var(--sys-rule-hair) solid var(--system-line); color: var(--system-reference); }

@@ -288,8 +288,8 @@ export default function DesignSystemPage() {
               <div className={styles.layoutReference}>
                 <div className={styles.layoutFrame} role="img" aria-label="브라우저 화면 안에 좌우 여백을 둔 최대 1600px 공통 콘텐츠 영역과 최대 736px 긴 본문 영역을 배치한 예시">
                   <div className={styles.layoutBrowserBar}>
-                    <span>브라우저 화면</span>
-                    <code>viewport</code>
+                    <span>VIEWPORT</span>
+                    <p>브라우저 화면</p>
                   </div>
                   <div className={styles.layoutCanvas}>
                     <div className={styles.layoutContainer}>

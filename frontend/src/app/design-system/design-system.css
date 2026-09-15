@@ -27,7 +27,7 @@
 .ds-showcase-frame {
   overflow: hidden;
   border: var(--sys-rule-hair) solid var(--border);
-  border-radius: var(--sys-radius-workbench);
+  border-radius: var(--sys-radius-surface);
   background: var(--sys-workbench);
 }
 
