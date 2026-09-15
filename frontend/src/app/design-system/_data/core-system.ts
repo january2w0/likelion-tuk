@@ -162,11 +162,11 @@ export const iconStandards = [
 ] as const
 
 export const layoutStandards = [
-  { token: "--sys-container-max", value: "100rem / 1600px", use: "wide 화면의 외곽선" },
-  { token: "--sys-gutter", value: "clamp(1.25rem, 4vw, 4.5rem)", use: "20–72px responsive page inset" },
+  { token: "--sys-container-max", value: "100rem / 1600px", use: "넓은 화면의 최대 콘텐츠 폭" },
+  { token: "--sys-gutter", value: "clamp(1.25rem, 4vw, 4.5rem)", use: "화면 가장자리 여백 · 20–72px" },
   { token: "--sys-reading-max", value: "46rem / 736px", use: "긴 본문 최대 폭" },
-  { token: "--sys-section-space", value: "clamp(6rem, 11vw, 10rem)", use: "96–160px section rhythm" },
-  { token: "--sys-navigation-height", value: "3.5rem / 56px", use: "global navigation" },
+  { token: "--sys-section-space", value: "clamp(6rem, 11vw, 10rem)", use: "섹션 사이 간격 · 96–160px" },
+  { token: "--sys-navigation-height", value: "3.5rem / 56px", use: "상단 내비게이션 높이" },
 ] as const
 
 export const breakpointStandards = [

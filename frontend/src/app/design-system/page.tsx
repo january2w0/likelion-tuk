@@ -286,30 +286,21 @@ export default function DesignSystemPage() {
             <div id="layout-standard" className={styles.foundationExhibit}>
               <ExhibitHeading title="Layout / Shared frame" />
               <div className={styles.layoutReference}>
-                <div className={styles.layoutFrame}>
-                  <div className={styles.layoutFrameHeader}>
-                    <span>DESKTOP FRAME</span>
-                    <code>100rem max</code>
-                  </div>
-                  <div className={styles.gridDiagram} role="img" aria-label="100rem 최대 컨테이너 안의 46rem 최대 읽기 영역">
-                    <div className={styles.readingColumn}>
-                      <span>READING COLUMN</span>
-                      <strong>46rem</strong>
-                    </div>
-                  </div>
-                  <div className={styles.layoutFrameFooter}>
-                    <span>GUTTER · 20–72px</span>
-                    <span>열 구성은 콘텐츠에 맞게</span>
-                  </div>
-                </div>
-                <dl className={styles.layoutMetricGrid}>
-                  {layoutStandards.map((item) => (
-                    <div key={item.token}>
-                      <dt><code>{item.token}</code><span>{item.use}</span></dt>
-                      <dd>{item.value}</dd>
-                    </div>
-                  ))}
-                </dl>
+                <Table containerProps={{ role: "region", tabIndex: 0, "aria-label": "공통 레이아웃 토큰 표 가로 스크롤 영역" }} className={styles.definitionTable}>
+                  <TableCaption className={styles.visuallyHidden}>Shared layout tokens</TableCaption>
+                  <TableHeader>
+                    <TableRow><TableHead scope="col">Token</TableHead><TableHead scope="col">Value</TableHead><TableHead scope="col">Use</TableHead></TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    {layoutStandards.map((item) => (
+                      <TableRow key={item.token}>
+                        <TableHead scope="row"><code>{item.token}</code></TableHead>
+                        <TableCell><code className={styles.referenceValue}>{item.value}</code></TableCell>
+                        <TableCell>{item.use}</TableCell>
+                      </TableRow>
+                    ))}
+                  </TableBody>
+                </Table>
               </div>
             </div>
 
