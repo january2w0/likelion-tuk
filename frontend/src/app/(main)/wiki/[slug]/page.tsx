@@ -232,6 +232,7 @@ async function PersonalizedWikiEditor({
       isAuthenticated={Boolean(login?.user)}
       editorName={canEdit ? member.name : undefined}
       showEditHint={false}
+      visualEditing
     />
   );
 }

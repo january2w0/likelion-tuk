@@ -490,7 +490,7 @@
 }
 
 .editorIdentity strong {
-  color: var(--wiki-accent-strong);
+  color: var(--wiki-accent-strong, var(--primary));
 }
 
 .editorActions {
