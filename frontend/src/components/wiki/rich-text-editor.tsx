@@ -8,7 +8,7 @@ import { TableKit } from "@tiptap/extension-table";
 import { TaskItem } from "@tiptap/extension-task-item";
 import { TaskList } from "@tiptap/extension-task-list";
 import { Placeholder } from "@tiptap/extensions";
-import { Bold, Grid2X2, Italic, List, ListChecks, ListOrdered, Plus } from "lucide-react";
+import { Bold, Grid2X2, Italic, List, ListChecks, ListOrdered, Plus, Quote } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   Select,
@@ -54,7 +54,7 @@ export function RichTextEditor({
       Placeholder.configure({ placeholder }),
       Markdown.configure({ markedOptions: { gfm: true } }),
     ],
-    content: initialMarkdown,
+    content: initialMarkdown.replace(/^(>.*)\r?\n(?=[^>\r\n])/gm, "$1\n\n"),
     contentType: "markdown",
     immediatelyRender: false,
     shouldRerenderOnTransaction: false,
@@ -82,6 +82,7 @@ export function RichTextEditor({
       bulletList: currentEditor?.isActive("bulletList") ?? false,
       orderedList: currentEditor?.isActive("orderedList") ?? false,
       taskList: currentEditor?.isActive("taskList") ?? false,
+      blockquote: currentEditor?.isActive("blockquote") ?? false,
       table: currentEditor?.isActive("table") ?? false,
     }),
   });
@@ -152,6 +153,13 @@ export function RichTextEditor({
           onClick={() => editor?.chain().focus().toggleTaskList().run()}
         >
           <ListChecks />
+        </ToolbarButton>
+        <ToolbarButton
+          label="인용문"
+          active={state?.blockquote}
+          onClick={() => editor?.chain().focus().toggleBlockquote().run()}
+        >
+          <Quote />
         </ToolbarButton>
 
         <span className={styles.richTextToolbarDivider} aria-hidden="true" />

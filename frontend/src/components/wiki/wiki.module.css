@@ -1039,6 +1039,7 @@
   font-size: 0.82em;
 }
 
+.richTextContent blockquote,
 .markdownBlockquote {
   margin: 1.5rem 0;
   padding: 0.875rem 1.125rem;
