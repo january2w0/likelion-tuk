@@ -1,10 +1,10 @@
 ---
 version: v2
 name: LikeLion TUK
-description: 멋쟁이사자처럼 한국공학대학교 웹사이트. 파란 브랜드 색과 Stage·Workbench·Sheet 표면을 사용한다. 기본 UI는 각진 경계와 명확한 상태를 공유하고, 홈과 프로젝트 쇼케이스는 별도의 타이포그래피·그래픽·모션을 유지한다. 값의 기준은 frontend/tokens.css이며 이 문서는 사용 원칙을 설명한다.
+description: 멋쟁이사자처럼 한국공학대학교 웹사이트. 파란 브랜드 색과 Stage·Workbench·Sheet 세 표면 모드를 사용하고, 각 모드 안에서 기본·강조·보조 단계를 구분한다. 기본 UI는 각진 경계와 명확한 상태를 공유하고, 홈과 프로젝트 쇼케이스는 별도의 타이포그래피·그래픽·모션을 유지한다. 값의 기준은 frontend/tokens.css이며 이 문서는 사용 원칙을 설명한다.
 
 colors:
-  background: "var(--background); 표면에 따라 Stage / Workbench / Sheet"
+  background: "var(--background); 표면에 따라 Stage / Workbench / Sheet, 밝은 푸터는 --sys-sheet-bright"
   foreground: "var(--foreground); 표면별 기본 텍스트"
   card: "var(--card)"
   card-foreground: "var(--card-foreground)"
@@ -121,11 +121,11 @@ components:
     height: "var(--sys-navigation-height)"
   footer:
     base: "Footer"
-    surface: "페이지 맥락에 따른 기존 정적 표면"
+    surface: "어두운 페이지는 --sys-workbench, 밝은 페이지는 --sys-sheet-bright"
 ---
 ## Overview
 
-현재 시스템은 **Stage·Workbench·Sheet 세 표면**을 사용한다. 홈의 어두운 브랜드 장면, 문서의 밀도 높은 작업면, 위키·아카이브의 밝은 기록 화면이 한 사이트 안에서 공존한다.
+현재 시스템은 **Stage·Workbench·Sheet 세 표면 모드**를 사용한다. 홈의 어두운 브랜드 장면, 문서의 밀도 높은 작업면, 위키·아카이브의 밝은 기록 화면이 한 사이트 안에서 공존한다. 팔레트는 `Stage → Workbench → Workbench Strong`과 `Sheet Muted → Sheet → Sheet Bright`의 여섯 단계로 관리한다.
 
 - **기준 값**: `frontend/tokens.css`의 `--sys-*` 토큰.
 - **컴포넌트 연결**: `frontend/src/app/globals.css`의 Tailwind 매핑과 `components/ui`.
@@ -149,9 +149,11 @@ components:
 | --- | --- | --- |
 | Stage | `--sys-stage` | 홈·쇼케이스의 어두운 브랜드 장면 |
 | Workbench | `--sys-workbench`, `--sys-workbench-strong` | 문서·도구의 밀도 높은 어두운 작업면 |
-| Sheet | `--sys-sheet`, `--sys-sheet-muted` | 밝은 읽기·기록·목록 화면 |
+| Sheet | `--sys-sheet-muted`, `--sys-sheet`, `--sys-sheet-bright` | 밝은 목록 배경·읽기 표면·가장 밝은 푸터 |
 
 밝은 화면 안에서도 포털은 DOM 부모의 변수를 자동 상속하지 않는다. `DialogContent`, `SelectContent`, `PopoverContent`, `AlertDialogContent`, `SheetContent`에는 필요한 `data-surface`를 명시한다. 새로운 context나 테마 엔진을 추가하기 전에 이 규칙으로 해결한다.
+
+밝은 표면의 명도 순서는 `Sheet Muted < Sheet < Sheet Bright`다. `Sheet Muted`는 위키 갤러리와 홈 패널처럼 넓은 보조 배경, `Sheet`는 읽기·사이드바·카드의 기본 표면, `Sheet Bright`는 밝은 페이지의 공통 Footer에 사용한다. 페이지별 색상값을 따로 복제하지 않고 이 토큰을 수정해 모든 사용처에 반영한다.
 
 ### Text
 
@@ -264,7 +266,7 @@ Navbar는 현재 경로에 따른 표면과 활성 링크를 표현하고, 모�
 
 ### Footer
 
-현재 페이지에 맞는 기존 Footer 표면을 사용한다. 홈 하단의 밝은 정적 그라데이션은 브랜드 구성으로 유지한다. 공통 컴포넌트 정리 때문에 새로운 스크롤 전환 효과를 추가하지 않는다.
+어두운 페이지의 Footer는 `--sys-workbench`, 밝은 페이지의 Footer는 `--sys-sheet-bright`를 사용한다. 밝은 매핑은 `data-footer-tone="light"`가 있는 홈·아카이브·위키에 공통 적용한다. 홈 CTA의 정적 그라데이션은 Footer 색이 아니라 `--sys-sheet`와 `--sys-brand-accent`의 혼합으로 유지한다. 공통 컴포넌트 정리 때문에 새로운 스크롤 전환 효과를 추가하지 않는다.
 
 ### Empty State
 
@@ -276,7 +278,7 @@ Empty를 기본으로 빈 이유와 다음 행동을 함께 제시한다. 위키
 
 ## Gradient System
 
-브랜드 구간의 기존 로컬 그라데이션을 유지한다. 색 보간 방식은 표현 목적에 맞게 명시하고, 기본 Button·Badge·Card에 그라데이션을 의무화하지 않는다. `gradient-text`, `glow-orange` 등 옛 이름은 새 브랜드 규정이 아니다.
+브랜드 구간의 기존 로컬 그라데이션을 유지한다. 홈 CTA는 `--sys-sheet`를 시작색으로 두고 아래쪽에서 `--sys-brand-accent`를 혼합하며, `--sys-sheet-muted` 또는 `--sys-sheet-bright` 변경에 연동하지 않는다. 색 보간 방식은 표현 목적에 맞게 명시하고, 기본 Button·Badge·Card에 그라데이션을 의무화하지 않는다. `gradient-text`, `glow-orange` 등 옛 이름은 새 브랜드 규정이 아니다.
 
 ## Do's and Don'ts
 
