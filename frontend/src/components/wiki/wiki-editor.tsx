@@ -159,7 +159,7 @@ export function WikiEditor({
       setSavedContent(content);
       setFieldsDirty(false);
       setPreviewing(false);
-      if (publish || !publishable) setEditing(false);
+      setEditing(false);
       if (saveAction) router.refresh();
     } catch {
       setError("저장 중 오류가 발생했습니다.");
