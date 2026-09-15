@@ -201,7 +201,7 @@
 .layoutBrowserBar span,
 .layoutContainerHeader span { font-weight: var(--sys-type-meta-weight); letter-spacing: var(--sys-type-meta-tracking); }
 .layoutBrowserBar code { color: var(--system-reference); font-size: var(--sys-type-code-size); }
-.layoutCanvas { display: grid; min-height: 20rem; place-items: center; padding: clamp(1.5rem, 5vw, 4rem); background: var(--sys-stage); }
+.layoutCanvas { display: grid; min-height: 20rem; place-items: center; padding: clamp(1.5rem, 5vw, 4rem); background: var(--sys-workbench); }
 .layoutContainer { width: min(54rem, 100%); border: var(--sys-rule-hair) solid var(--system-line); background: var(--sys-workbench); }
 .layoutContainerHeader { border-bottom: var(--sys-rule-hair) solid var(--system-line); color: var(--system-reference); }
 .layoutContainerHeader strong { color: var(--sys-action-soft); font-size: var(--sys-type-meta-size); font-weight: var(--sys-type-meta-weight); }
