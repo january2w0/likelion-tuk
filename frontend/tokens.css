@@ -89,7 +89,7 @@
   --sys-workbench-strong: var(--color-paper-3);
   --sys-sheet: var(--color-sheet);
   --sys-sheet-muted: var(--color-sheet-2);
-  --sys-sheet-bright: oklch(0.994 0.006 218);
+  --sys-sheet-bright: oklch(0.993 0.006 218);
 
   --sys-ink: var(--color-ink);
   --sys-ink-muted: var(--color-ink-2);
