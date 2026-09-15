@@ -25,7 +25,7 @@ export function Footer() {
   return (
     <footer
       data-site-footer
-      data-surface="stage"
+      data-surface="workbench"
       className="border-t border-border bg-background text-foreground"
     >
       <div className="mx-auto w-full max-w-[var(--sys-container-max)] px-[var(--sys-gutter)] pb-10 pt-9">

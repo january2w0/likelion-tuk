@@ -89,6 +89,7 @@
   --sys-workbench-strong: var(--color-paper-3);
   --sys-sheet: var(--color-sheet);
   --sys-sheet-muted: var(--color-sheet-2);
+  --sys-sheet-subtle: color-mix(in oklab, var(--sys-sheet) 72%, var(--sys-sheet-muted));
 
   --sys-ink: var(--color-ink);
   --sys-ink-muted: var(--color-ink-2);
@@ -318,4 +319,8 @@
   --status-positive: var(--sys-positive-bold);
   --status-warning: var(--sys-warning-bold);
   --status-danger: var(--sys-danger-bold);
+}
+
+body:has(main > [data-footer-tone="light"]:not([style*="display: none"])) [data-site-footer] {
+  --background: var(--sys-sheet-subtle);
 }

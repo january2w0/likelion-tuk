@@ -1,12 +1,13 @@
 export const colorPaletteStandards = [
   {
     family: "Surface",
-    description: "페이지와 컴포넌트가 놓이는 다섯 단계의 기본 재질",
+    description: "페이지와 컴포넌트가 놓이는 여섯 단계의 기본 재질",
     colors: [
       { name: "Stage", token: "--sys-stage", value: "oklch(0.115 0.018 248)" },
       { name: "Workbench", token: "--sys-workbench", value: "oklch(0.15 0.022 248)" },
       { name: "Raised", token: "--sys-workbench-strong", value: "oklch(0.195 0.026 248)" },
       { name: "Sheet", token: "--sys-sheet", value: "oklch(0.982 0.011 218)" },
+      { name: "Sheet subtle", token: "--sys-sheet-subtle", value: "72% Sheet + 28% Sheet muted" },
       { name: "Sheet muted", token: "--sys-sheet-muted", value: "oklch(0.94 0.024 218)" },
     ],
   },

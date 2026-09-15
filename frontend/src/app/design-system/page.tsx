@@ -159,9 +159,10 @@ export default function DesignSystemPage() {
                 <div className={styles.manifestDetails}>
                   <div className={styles.manifestSurface}>
                     <span>Surface system</span>
-                    <div className={styles.surfaceScale} role="img" aria-label="Stage, Workbench, Sheet 표면 스케일">
+                    <div className={styles.surfaceScale} role="img" aria-label="Stage, Workbench, Sheet Subtle, Sheet 표면 스케일">
                       <div><i data-surface="stage" /><small>Stage</small></div>
                       <div><i data-surface="workbench" /><small>Workbench</small></div>
+                      <div><i data-surface="sheet-subtle" /><small>Sheet Subtle</small></div>
                       <div><i data-surface="sheet" /><small>Sheet</small></div>
                     </div>
                   </div>
