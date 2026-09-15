@@ -357,6 +357,12 @@ function SessionDetailContent({
                   {session.applyStatus === "ready" ? "신청 오픈 대기 중" : "신청이 마감되었습니다"}
                 </Button>
               )}
+
+              {session.applyPeriod && (
+                <p className="mt-3 text-center [font-size:var(--sys-type-meta-size)] text-muted-foreground">
+                  신청 기간: {session.applyPeriod}
+                </p>
+              )}
             </div>
           </aside>
         </div>
