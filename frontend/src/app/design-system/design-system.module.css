@@ -204,13 +204,13 @@
 .layoutCanvas { display: grid; min-height: 20rem; place-items: center; padding: clamp(1.5rem, 5vw, 4rem); background: var(--sys-stage); }
 .layoutContainer { width: min(54rem, 100%); border: var(--sys-rule-hair) solid var(--system-line); background: var(--sys-workbench); }
 .layoutContainerHeader { border-bottom: var(--sys-rule-hair) solid var(--system-line); color: var(--system-reference); }
-.layoutContainerHeader strong { color: var(--sys-action-soft); font-family: var(--font-mono); font-size: var(--sys-type-code-size); }
+.layoutContainerHeader strong { color: var(--sys-action-soft); font-size: var(--sys-type-meta-size); font-weight: var(--sys-type-meta-weight); }
 .layoutContainerBody { display: grid; min-height: 12rem; grid-template-columns: minmax(0, .65fr) minmax(0, 2.7fr) minmax(0, .65fr); }
 .layoutGutter { display: grid; min-width: 0; place-content: center; gap: var(--sys-space-1); color: var(--sys-ink-inverse-muted); font-size: var(--sys-type-meta-size); line-height: var(--sys-type-meta-leading); text-align: center; }
-.layoutGutter strong { color: var(--system-reference); font-family: var(--font-mono); font-size: var(--sys-type-code-size); font-weight: var(--sys-type-code-weight); overflow-wrap: anywhere; }
+.layoutGutter strong { color: var(--system-reference); font-size: var(--sys-type-meta-size); font-weight: var(--sys-type-meta-weight); overflow-wrap: anywhere; }
 .layoutReadingColumn { display: grid; min-width: 0; align-content: center; gap: var(--sys-space-2); padding: clamp(1rem, 3vw, 2rem); border-inline: var(--sys-rule-hair) solid var(--system-line); background: var(--sys-workbench-strong); }
 .layoutReadingColumn > span { color: var(--sys-ink-inverse); font-size: var(--sys-type-ui-size); font-weight: var(--sys-type-ui-weight); line-height: var(--sys-type-ui-leading); }
-.layoutReadingColumn > strong { color: var(--sys-action-soft); font-family: var(--font-mono); font-size: var(--sys-type-code-size); line-height: var(--sys-type-code-leading); }
+.layoutReadingColumn > strong { color: var(--sys-action-soft); font-size: var(--sys-type-meta-size); font-weight: var(--sys-type-meta-weight); line-height: var(--sys-type-meta-leading); }
 .layoutTextLines { display: grid; gap: var(--sys-space-2); margin-top: var(--sys-space-3); }
 .layoutTextLines i { display: block; width: 100%; height: var(--sys-rule-hair); background: var(--sys-rule-inverse); }
 .layoutTextLines i:nth-child(2) { width: 82%; }
