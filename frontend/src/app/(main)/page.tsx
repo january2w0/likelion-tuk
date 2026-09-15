@@ -24,6 +24,8 @@ const websiteStructuredData = {
   "@type": "WebSite",
   name: "LIKELION TUK",
   alternateName: [
+    "한국공대 멋사",
+    "멋사 한국공대",
     "멋쟁이사자처럼 한국공학대학교",
     "한국공학대학교 멋쟁이사자처럼",
   ],

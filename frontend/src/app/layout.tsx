@@ -31,25 +31,32 @@ const bricolage = Bricolage_Grotesque({
   display: "swap",
 });
 
+const siteDescription =
+  "한국공대 멋사(멋사 한국공대), 멋쟁이사자처럼 한국공학대학교 지부입니다. 함께 성장하고 도전하는 IT 창업 동아리입니다.";
+
 export const metadata: Metadata = {
   metadataBase: new URL("https://likelion-tuk.org"),
   applicationName: "LIKELION TUK",
   title: "LIKELION TUK | 멋쟁이사자처럼 한국공학대학교",
-  description:
-    "멋쟁이사자처럼 한국공학대학교 지부입니다. 함께 성장하고 도전하는 IT 창업 동아리입니다.",
+  description: siteDescription,
+  keywords: [
+    "한국공대 멋사",
+    "멋사 한국공대",
+    "한국공학대학교 멋쟁이사자처럼",
+    "멋쟁이사자처럼 한국공학대학교",
+    "LIKELION TUK",
+  ],
   openGraph: {
     type: "website",
     locale: "ko_KR",
     siteName: "LIKELION TUK",
     title: "LIKELION TUK | 멋쟁이사자처럼 한국공학대학교",
-    description:
-      "멋쟁이사자처럼 한국공학대학교 지부입니다. 함께 성장하고 도전하는 IT 창업 동아리입니다.",
+    description: siteDescription,
   },
   twitter: {
     card: "summary",
     title: "LIKELION TUK | 멋쟁이사자처럼 한국공학대학교",
-    description:
-      "멋쟁이사자처럼 한국공학대학교 지부입니다. 함께 성장하고 도전하는 IT 창업 동아리입니다.",
+    description: siteDescription,
   },
   icons: {
     icon: [
