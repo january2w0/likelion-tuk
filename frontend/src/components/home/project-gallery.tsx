@@ -154,11 +154,15 @@ export function ProjectGallery({ projects }: { projects: readonly ProjectGallery
                       fill
                       sizes="(max-width: 639px) 86vw, (max-width: 959px) 64vw, 44vw"
                       className={homeStyles.coverImage}
-                      data-frame-fit={
-                        project.image.includes("/hackathon-2026/borderless-ai-proxy/")
-                          ? "cover"
-                          : undefined
-                      }
+                      onLoad={(event) => {
+                        const image = event.currentTarget
+                        const imageRatio = image.naturalWidth / image.naturalHeight
+                        const frameRatio = 16 / 9
+
+                        if (Math.abs(imageRatio - frameRatio) / frameRatio <= 0.01) {
+                          image.dataset.frameFit = "cover"
+                        }
+                      }}
                     />
                   </figure>
                   <div className={homeStyles.projectStoryCopy}>
