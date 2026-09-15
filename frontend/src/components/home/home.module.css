@@ -1833,6 +1833,10 @@
   object-fit: contain;
 }
 
+.projectStoryMedia .coverImage[data-frame-fit="cover"] {
+  object-fit: cover;
+}
+
 .projectStoryMedia::after {
   position: absolute;
   z-index: var(--z-base);
