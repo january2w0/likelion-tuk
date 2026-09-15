@@ -819,7 +819,7 @@ const outlineParticleVertexShader = /* glsl */ `
       * uPointScale
       * uPixelRatio
       * reveal
-      * (1.0 + idleGlow * reveal * 1.35)
+      * (1.0 + idleGlow * reveal * 1.115)
       * (
         1.0
           + pointerInfluence * 0.06
