@@ -496,7 +496,21 @@
 .editorActions {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: var(--space-xs);
+}
+
+.editorStatus {
+  margin-inline-end: var(--space-sm);
+  color: var(--wiki-sheet-subtle);
+  font-size: var(--text-xs);
+  white-space: nowrap;
+  animation: editorStatusLifecycle 3s var(--sys-ease-standard) forwards;
+}
+
+@keyframes editorStatusLifecycle {
+  0%, 90% { opacity: 1; }
+  100% { opacity: 0; }
 }
 
 .editorButton {
@@ -1136,5 +1150,9 @@
 @media (prefers-reduced-motion: reduce) {
   .profileNav a {
     transition-duration: var(--dur-micro);
+  }
+
+  .editorStatus {
+    animation: none;
   }
 }

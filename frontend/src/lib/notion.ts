@@ -11,6 +11,7 @@ import type {
 import { getYouTubeVideoId } from "@/lib/youtube";
 import { normalizeNotionMarkdown } from "@/lib/notion-markdown";
 import { STUDY_TIME_OPTIONS } from "@/lib/session-fields";
+import { getProjectImage } from "@/lib/project-image";
 
 export const notion = new Client({ auth: process.env.NOTION_API_KEY });
 
@@ -700,7 +701,7 @@ function projectFromPage(
     getUrl(page, "유튜브 링크") ||
     getFiles(page, "유튜브 링크").find((url) => getYouTubeVideoId(url)) ||
     mediaFiles.find((url) => getYouTubeVideoId(url));
-  const images = mediaFiles.filter((url) => !getYouTubeVideoId(url));
+  const images = mediaFiles.filter((url) => !getYouTubeVideoId(url)).map(getProjectImage);
   return {
     id: page.id,
     title: getTitle(page, "프로젝트명"),

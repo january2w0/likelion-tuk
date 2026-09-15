@@ -54,9 +54,9 @@ export const metadata: Metadata = {
   icons: {
     icon: [
       {
-        url: "/likelion-icon-32x32.png",
+        url: "/likelion-apple-icon.png",
         type: "image/png",
-        sizes: "32x32",
+        sizes: "180x180",
       },
     ],
     apple: [

@@ -118,7 +118,11 @@ export async function updateSessionContent(
     revalidatePath(`/archive/${sessionId}`);
     return {
       ok: true,
-      message: publish ? "세션을 공개했습니다." : "임시 저장했습니다.",
+      message: publish
+        ? "세션을 공개했습니다."
+        : session.status === "공개"
+          ? "저장했습니다."
+          : "임시 저장했습니다.",
     };
   } catch (error) {
     console.error("[session/update]", error);

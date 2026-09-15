@@ -14,7 +14,9 @@ import styles from "./page.module.css"
 const projectDrifts = [-4, 4, -3, 5, -4, 3, 5, -3, 4, 4, -5, 3]
 const railScrollCompensation = 0.95
 
-export function ProjectsClient({ projects }: { projects: NotionProject[] }) {
+type ProjectCard = Pick<NotionProject, "id" | "title" | "description" | "year" | "image">
+
+export function ProjectsClient({ projects }: { projects: ProjectCard[] }) {
   const years = [
     "전체",
     ...Array.from(new Set(projects.map((project) => project.year))),

@@ -26,7 +26,6 @@ const websiteStructuredData = {
   alternateName: [
     "멋쟁이사자처럼 한국공학대학교",
     "한국공학대학교 멋쟁이사자처럼",
-    "likelion-tuk.org",
   ],
   url: "https://likelion-tuk.org/",
 };

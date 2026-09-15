@@ -4,6 +4,7 @@ import { runInNewContext } from "node:vm";
 import { collectPaginatedAPI, isFullPage } from "@notionhq/client";
 import ts from "typescript";
 import { parseSessionFields, STUDY_TIME_OPTIONS } from "../src/lib/session-fields.ts";
+import { getProjectImage } from "../src/lib/project-image.ts";
 
 const valid = {
   title: "  함께 공부하기  ", cycleSemester: "2026 14기|1학기",
@@ -82,6 +83,7 @@ const dependencies = {
   "@/lib/youtube": { getYouTubeVideoId: () => null },
   "@/lib/notion-markdown": { normalizeNotionMarkdown: (value) => value },
   "@/lib/session-fields": { STUDY_TIME_OPTIONS },
+  "@/lib/project-image": { getProjectImage },
 };
 runInNewContext(ts.transpileModule(source, {
   compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },

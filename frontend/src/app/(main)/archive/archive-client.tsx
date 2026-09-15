@@ -611,12 +611,14 @@ export function ArchiveClient({
                   <>
                     <div className="flex flex-col gap-4">
                       {paginatedSessions.map((session) => {
-                        const isInProgress = session.status !== "공개" || session.bullets.length === 0;
+                        const isInProgress = session.status !== "공개";
                         const introduction = session.bullets.length
                           ? `${session.bullets
                               .map((bullet) => bullet.replace(/[.!?]$/, ""))
                               .join(". ")}.`
-                          : "상세 내용을 작성 중인 초안입니다.";
+                          : isInProgress
+                            ? "상세 내용을 작성 중인 초안입니다."
+                            : "세션 상세 내용을 확인해 보세요.";
 
                         const card = (
                           <article className="grid gap-6 p-5 sm:p-6 xl:grid-cols-[minmax(0,1fr)_minmax(16rem,0.56fr)] xl:gap-8">

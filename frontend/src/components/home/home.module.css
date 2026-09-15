@@ -1829,6 +1829,10 @@
   isolation: isolate;
 }
 
+.projectStoryMedia .coverImage {
+  object-fit: contain;
+}
+
 .projectStoryMedia::after {
   position: absolute;
   z-index: var(--z-base);

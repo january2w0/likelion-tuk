@@ -118,6 +118,12 @@ export function WikiEditor({
     return () => form.removeEventListener("wiki-editor-fields-dirty", markFieldsDirty);
   }, [editing]);
 
+  useEffect(() => {
+    if (!message) return;
+    const timeoutId = window.setTimeout(() => setMessage(""), 3000);
+    return () => window.clearTimeout(timeoutId);
+  }, [message]);
+
   async function handleSave(publish = false) {
     if (!canEdit || saving || deleting) return;
     if (editorFieldsRef.current && !editorFieldsRef.current.reportValidity()) return;
@@ -210,10 +216,14 @@ export function WikiEditor({
           {showEditHint && isAuthenticated && !canEdit && (
             <span className={styles.editorIdentity}>본인의 위키만 편집할 수 있습니다.</span>
           )}
-          {message ? <span className={styles.editorIdentity} role="status">{message}</span> : null}
         </div>
 
         <div className={styles.editorActions}>
+          {message ? (
+            <span className={styles.editorStatus} role="status">
+              {message}
+            </span>
+          ) : null}
           {showEditHint && !isAuthenticated ? (
             <Link
               href="/login"

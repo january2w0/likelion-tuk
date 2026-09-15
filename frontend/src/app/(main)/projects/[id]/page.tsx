@@ -131,7 +131,7 @@ export default async function ProjectDetailPage({ params }: ProjectDetailPagePro
 
                 {project.tags.length > 0 && (
                   <ul className={styles.titleTags} aria-label="사용 기술">
-                    {project.tags.map((tag) => (
+                    {project.tags.slice(0, 5).map((tag) => (
                       <li key={tag}><Badge variant="secondary">{tag}</Badge></li>
                     ))}
                   </ul>

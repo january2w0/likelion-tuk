@@ -1,9 +1,30 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { runInNewContext } from "node:vm";
 import { setImmediate } from "node:timers/promises";
 import ts from "typescript";
 import { isFullPage } from "@notionhq/client";
+
+const projectImageSource = readFileSync(new URL('../src/lib/project-image.ts', import.meta.url), 'utf8');
+const projectImageCode = ts.transpile(projectImageSource, { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.CommonJS });
+const imageExports = {};
+runInNewContext(projectImageCode, { exports: imageExports, URL });
+const knownPaths = [...projectImageSource.matchAll(/"(\/33bf[^\"]+\.(?:png|webp))":/g)].map(match => match[1]);
+assert.equal(knownPaths.length, 26);
+for (const pathname of knownPaths) {
+  const original = `https://prod-files-secure.s3.us-west-2.amazonaws.com${pathname}`;
+  const local = imageExports.getProjectImage(`${original}?X-Amz-Signature=first`);
+  assert.equal(local, imageExports.getProjectImage(`${original}?X-Amz-Signature=renewed`));
+  assert.ok(existsSync(new URL(`../public${local}`, import.meta.url)), `Missing asset: ${local}`);
+  const replacement = original.replace(/\/[^/]+\.(?:png|webp)$/, '/replacement.png');
+  assert.equal(imageExports.getProjectImage(replacement), replacement, 'New uploads must not show the old local image');
+  const otherHost = original.replace('prod-files-secure.s3.us-west-2.amazonaws.com', 'example.com');
+  assert.equal(imageExports.getProjectImage(otherHost), otherHost);
+}
+for (const value of ['/images/local.webp', 'invalid-url', 'https://example.com/photo.png']) {
+  assert.equal(imageExports.getProjectImage(value), value);
+}
+console.log(`Project images: ${knownPaths.length} assets, stable signatures, replacement/host/local fallbacks passed.`);
 
 // Run: pnpm check:performance. Exercise the source without a browser or Notion calls.
 const read = (path) => readFileSync(new URL(`../src/${path}`, import.meta.url), "utf8");

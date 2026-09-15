@@ -35,7 +35,12 @@ pnpm dev
 
 각 DB를 Notion 연결에 공유하고 `src/lib/notion.ts`가 읽는 속성 이름·타입과 맞춰야 합니다. DB ID를 입력하면 서버가 data source ID를 조회합니다.
 
-Google OAuth의 로컬 리디렉션 URI는 `http://localhost:3000/api/auth/callback/google`입니다. 로그인에는 Google에서 검증된 이메일, 회원 DB의 동일한 `노션 계정`, 활성화된 `활동여부`가 필요합니다.
+Google Cloud Console의 웹 애플리케이션 OAuth 클라이언트에 다음 리디렉션 URI를 정확히 등록합니다.
+
+- 로컬: `http://localhost:3000/api/auth/callback/google`
+- 프로덕션: `https://likelion-tuk.org/api/auth/callback/google`
+
+프로토콜, 도메인, 경로와 마지막 슬래시 유무까지 실제 요청과 일치해야 합니다. 로그인에는 Google에서 검증된 이메일, 회원 DB의 동일한 `노션 계정`, 활성화된 `활동여부`가 필요합니다.
 
 ## 검사와 프로덕션 실행
 

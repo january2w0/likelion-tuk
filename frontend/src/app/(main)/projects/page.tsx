@@ -26,7 +26,15 @@ export default async function ProjectsPage() {
     console.error("[projects]", error)
   }
 
-  if (projects.length) return <ProjectsClient projects={projects} />
+  if (projects.length) {
+    return (
+      <ProjectsClient
+        projects={projects.map(({ id, title, description, year, image }) => ({
+          id, title, description, year, image,
+        }))}
+      />
+    )
+  }
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-[var(--sys-gutter)] py-28 text-foreground">
