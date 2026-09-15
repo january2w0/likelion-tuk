@@ -81,8 +81,8 @@
 .surfaceScale i { display: block; height: .9rem; border: var(--sys-rule-hair) solid var(--system-line); }
 .surfaceScale i[data-surface="stage"] { background: var(--sys-stage); }
 .surfaceScale i[data-surface="workbench"] { background: var(--sys-workbench); }
-.surfaceScale i[data-surface="sheet-subtle"] { background: var(--sys-sheet-subtle); }
 .surfaceScale i[data-surface="sheet"] { background: var(--sys-sheet); }
+.surfaceScale i[data-surface="sheet-bright"] { background: var(--sys-sheet-bright); }
 .surfaceScale small { color: var(--sys-ink-inverse-muted); font-family: var(--font-body); font-size: var(--sys-type-meta-size); line-height: var(--sys-type-meta-leading); white-space: nowrap; }
 .manifestBuild > div { display: flex; flex-wrap: wrap; gap: var(--sys-space-2); }
 .manifestBuild code { padding: .25rem .4rem; border: var(--sys-rule-hair) solid var(--system-line); color: var(--sys-ink-inverse-muted); background: var(--sys-stage); font-size: var(--sys-type-meta-size); line-height: var(--sys-type-meta-leading); }
