@@ -18,6 +18,10 @@ assert.equal(markdown, [
 assert.equal(table.type, "table");
 assert.deepEqual(table.type === "table" ? table.headers : [], ["주차", "주제", "내용"]);
 assert.equal(normalizeNotionMarkdown("## 제목\n\n본문"), "## 제목\n\n본문");
+assert.equal(
+  normalizeNotionMarkdown('<span color="yellow_bg">예시 안내</span><br><br>본문'),
+  "예시 안내\n\n본문",
+);
 
 const paragraphs = parseMarkdownBlocks("첫 번째 노션 문단\n두 번째 노션 문단");
 assert.deepEqual(paragraphs, [

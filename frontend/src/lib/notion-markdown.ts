@@ -7,7 +7,11 @@ function tableCell(value: string) {
 }
 
 export function normalizeNotionMarkdown(markdown: string) {
-  return markdown.replace(
+  const normalizedInlineHtml = markdown
+    .replace(/<\/?span\b[^>]*>/gi, "")
+    .replace(/<br\s*\/?\s*>/gi, "\n");
+
+  return normalizedInlineHtml.replace(
     /<table\b([^>]*)>([\s\S]*?)<\/table>/gi,
     (source, attributes: string, body: string) => {
       const rows = [...body.matchAll(/<tr\b[^>]*>([\s\S]*?)<\/tr>/gi)]
