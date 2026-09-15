@@ -362,7 +362,7 @@
 .controlScaleMeta strong { color: var(--system-reference); font-family: var(--font-mono); font-size: var(--sys-type-code-size); font-weight: var(--sys-type-code-weight); line-height: var(--sys-type-code-leading); }
 .controlScaleMeta code { color: var(--sys-ink-inverse); font-size: var(--sys-type-code-size); line-height: var(--sys-type-code-leading); }
 .controlScaleMeta p { color: var(--sys-ink-inverse-muted); font-size: var(--sys-type-meta-size); line-height: var(--sys-type-meta-leading); }
-.stateActionRail { display: flex; flex-wrap: wrap; gap: var(--sys-space-3); align-items: center; margin-top: clamp(1rem, 2vw, 1.5rem); padding: var(--sys-space-4); border: var(--sys-rule-hair) solid var(--system-line); border-radius: var(--sys-radius-surface); background: var(--sys-workbench-strong); }
+.stateActionRail { display: flex; flex-wrap: wrap; gap: var(--sys-space-3); align-items: center; margin-top: clamp(1rem, 2vw, 1.5rem); padding: var(--sys-space-4); border: var(--sys-rule-hair) solid var(--system-line); border-radius: var(--sys-radius-surface); background: var(--sys-workbench); }
 .stateActionRail > span { margin-right: auto; color: var(--system-reference); font-family: var(--font-body); font-size: var(--sys-type-meta-size); font-weight: var(--sys-type-meta-weight); line-height: var(--sys-type-meta-leading); letter-spacing: var(--sys-type-meta-tracking); }
 
 .specimenDisclosure { margin-top: var(--sys-space-3); overflow: hidden; border: var(--sys-rule-hair) solid var(--system-line); border-radius: var(--sys-radius-surface); background: var(--sys-stage); }
