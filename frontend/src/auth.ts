@@ -2,6 +2,7 @@ import NextAuth, { type Session } from "next-auth";
 import Google from "next-auth/providers/google";
 
 import { getMemberByEmail, type Member } from "@/lib/notion";
+import { getCachedMemberByEmail } from "@/lib/notion-cache";
 
 export const { handlers, auth, signIn, signOut } = NextAuth({
   providers: [Google],
@@ -65,6 +66,6 @@ export async function getAuthContext(): Promise<{
     };
   }
 
-  const member = await getMemberByEmail(user.email).catch(() => null);
+  const member = await getCachedMemberByEmail(user.email).catch(() => null);
   return { session, member: member?.isActive ? member : null };
 }

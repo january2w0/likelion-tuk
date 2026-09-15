@@ -8,6 +8,7 @@ import {
   getAllMembers,
   getAllProjects,
   getAllSessions,
+  getMemberByEmail,
   getPageMarkdown,
   getProjectById,
   getSessionById,
@@ -68,6 +69,13 @@ async function getSessionByIdFromCache(pageId: string) {
   return getSessionById(pageId);
 }
 
+async function getMemberByEmailFromCache(email: string) {
+  "use cache";
+  cacheLife(notionCacheLife);
+  cacheTag("notion-members");
+  return getMemberByEmail(email);
+}
+
 async function getSessionTagOptionsFromCache() {
   "use cache";
   cacheLife(notionCacheLife);
@@ -101,6 +109,7 @@ async function getProjectByIdFromCache(
 
 export const getCachedMembers = getMembersFromCache;
 export const getCachedMemberBySlug = getMemberBySlugFromCache;
+export const getCachedMemberByEmail = getMemberByEmailFromCache;
 export const getCachedMemberMarkdown = getMemberMarkdownFromCache;
 export const getCachedDocs = getDocsFromCache;
 export const getCachedDocMarkdown = getDocMarkdownFromCache;
