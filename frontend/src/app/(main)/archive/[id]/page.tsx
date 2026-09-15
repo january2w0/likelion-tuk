@@ -10,7 +10,7 @@ import {
   UsersRound,
 } from "lucide-react";
 
-import { auth } from "@/auth";
+import { getAuthContext } from "@/auth";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { SessionSidebarEditor } from "@/components/session-sidebar-editor";
@@ -34,7 +34,6 @@ import { WikiEditor } from "@/components/wiki/wiki-editor";
 import { cn } from "@/lib/utils";
 import {
   canEditSession,
-  getMemberByEmail,
   type NotionSession,
 } from "@/lib/notion";
 import {
@@ -120,12 +119,10 @@ async function PersonalizedSessionDetail({
   availableTags: string[];
   searchParams: SessionDetailPageProps["searchParams"];
 }) {
-  const [{ edit }, login] = await Promise.all([
+  const [{ edit }, { session: login, member }] = await Promise.all([
     searchParams,
-    auth(),
+    getAuthContext(),
   ]);
-  const email = login?.user?.email;
-  const member = email ? await getMemberByEmail(email).catch(() => null) : null;
   const canEdit = canEditSession(member, session);
 
   if (session.status !== "공개" && !canEdit) return <SessionNotFound />;

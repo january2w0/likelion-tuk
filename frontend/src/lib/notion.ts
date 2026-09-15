@@ -488,7 +488,7 @@ export async function getEditableSessionDrafts(
 }
 
 export function canEditSession(
-  member: Member | null,
+  member: Pick<Member, "isActive" | "isExecutive" | "notionPageId"> | null,
   session: Pick<NotionSession, "mentorId">,
 ): boolean {
   return Boolean(

@@ -1,7 +1,7 @@
-import NextAuth from "next-auth";
+import NextAuth, { type Session } from "next-auth";
 import Google from "next-auth/providers/google";
 
-import { getMemberByEmail } from "@/lib/notion";
+import { getMemberByEmail, type Member } from "@/lib/notion";
 
 export const { handlers, auth, signIn, signOut } = NextAuth({
   providers: [Google],
@@ -21,10 +21,50 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
         if (!member?.isActive) return false;
 
         user.name = member.name;
+        user.memberId = member.notionPageId;
+        user.isExecutive = member.isExecutive;
         return true;
       } catch {
         return false;
       }
     },
+    jwt({ token, user }) {
+      if (user?.memberId) {
+        token.memberId = user.memberId;
+        token.isExecutive = Boolean(user.isExecutive);
+      }
+      return token;
+    },
+    session({ session, token }) {
+      session.user.memberId = typeof token.memberId === "string" ? token.memberId : undefined;
+      session.user.isExecutive = Boolean(token.isExecutive);
+      return session;
+    },
   },
 });
+
+type SessionMember = Pick<Member, "name" | "notionPageId" | "isExecutive" | "isActive">;
+
+export async function getAuthContext(): Promise<{
+  session: Session | null;
+  member: SessionMember | null;
+}> {
+  const session = await auth();
+  const user = session?.user;
+
+  if (!user?.email) return { session, member: null };
+  if (user.memberId) {
+    return {
+      session,
+      member: {
+        name: user.name ?? "회원",
+        notionPageId: user.memberId,
+        isExecutive: user.isExecutive,
+        isActive: true,
+      },
+    };
+  }
+
+  const member = await getMemberByEmail(user.email).catch(() => null);
+  return { session, member: member?.isActive ? member : null };
+}

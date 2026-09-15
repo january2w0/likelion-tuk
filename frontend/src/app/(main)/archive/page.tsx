@@ -3,7 +3,7 @@ import { Suspense } from "react";
 
 import { ArchiveClient } from "./archive-client";
 
-import { auth } from "@/auth";
+import { getAuthContext } from "@/auth";
 import {
   Empty,
   EmptyDescription,
@@ -12,7 +12,6 @@ import {
 } from "@/components/ui/empty";
 import {
   getEditableSessionDrafts,
-  getMemberByEmail,
   type NotionActivity,
   type NotionSession,
 } from "@/lib/notion";
@@ -81,9 +80,7 @@ async function PersonalizedArchive({
   activities: NotionActivity[];
   availableTags: string[];
 }) {
-  const login = await auth();
-  const email = login?.user?.email;
-  const member = email ? await getMemberByEmail(email).catch(() => null) : null;
+  const { member } = await getAuthContext();
 
   if (!member?.isActive) {
     return (
