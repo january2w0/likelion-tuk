@@ -95,10 +95,12 @@ const getServerCompactActivities = () => false;
 export function ArchiveClient({
   initialSessions,
   initialActivities,
+  availableTags,
   currentMember,
 }: {
   initialSessions: NotionSession[];
   initialActivities: NotionActivity[];
+  availableTags: string[];
   currentMember: { name: string } | null;
 }) {
   const yearOptions = ["전체", ...new Set(initialSessions.map((session) => session.year))];
@@ -145,9 +147,9 @@ export function ArchiveClient({
   const cycleSemesterItems = Object.fromEntries(
     cycleSemesterOptions.map((option) => [option.value, option.label]),
   );
-  const tagOptions = [...new Set(sourceSessions.flatMap((session) => session.tags))].sort((a, b) =>
-    a.localeCompare(b, "ko"),
-  );
+  const tagOptions = [
+    ...new Set([...availableTags, ...sourceSessions.flatMap((session) => session.tags)]),
+  ].sort((a, b) => a.localeCompare(b, "ko"));
   const semestersWithActivities = [...new Set(sourceActivities.map((activity) => activity.yearSemester))]
     .sort((a, b) => b.localeCompare(a));
   const normalizedQuery = sessionQuery.trim().toLocaleLowerCase("ko-KR");

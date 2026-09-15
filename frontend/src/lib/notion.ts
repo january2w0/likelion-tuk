@@ -460,6 +460,21 @@ export async function getAllSessions(): Promise<NotionSession[]> {
   return querySessions({ property: "상태", status: { equals: "공개" } });
 }
 
+export async function getSessionTagOptions(): Promise<string[]> {
+  const dataSourceId = await getDataSourceId(
+    requiredDatabaseId(NOTION_SESSIONS_DATABASE_ID, "NOTION_SESSIONS_DATABASE_ID"),
+  );
+  const dataSource = await notion.dataSources.retrieve({ data_source_id: dataSourceId });
+  const tagProperty = dataSource.properties["태그"];
+
+  if (tagProperty?.type !== "multi_select") return [];
+
+  return tagProperty.multi_select.options
+    .map((option) => option.name)
+    .filter(Boolean)
+    .sort((a, b) => a.localeCompare(b, "ko"));
+}
+
 export async function getEditableSessionDrafts(
   memberId: string,
   canEditAll: boolean,

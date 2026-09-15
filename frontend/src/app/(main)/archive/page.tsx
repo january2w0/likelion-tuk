@@ -16,7 +16,11 @@ import {
   type NotionActivity,
   type NotionSession,
 } from "@/lib/notion";
-import { getCachedActivities, getCachedSessions } from "@/lib/notion-cache";
+import {
+  getCachedActivities,
+  getCachedSessions,
+  getCachedSessionTagOptions,
+} from "@/lib/notion-cache";
 
 export const metadata: Metadata = {
   title: "활동 아카이브 | LIKELION TUK",
@@ -27,12 +31,17 @@ export const metadata: Metadata = {
 export default async function ArchivePage() {
   let sessions: NotionSession[] = [];
   let activities: NotionActivity[] = [];
+  let availableTags: string[] = [];
   let loadFailed = false;
 
   try {
-    [sessions, activities] = await Promise.all([
+    [sessions, activities, availableTags] = await Promise.all([
       getCachedSessions(),
       getCachedActivities(),
+      getCachedSessionTagOptions().catch((error) => {
+        console.error("[archive:tag-options]", error);
+        return [];
+      }),
     ]);
   } catch (error) {
     console.error("[archive]", error);
@@ -49,11 +58,16 @@ export default async function ArchivePage() {
         <ArchiveClient
           initialSessions={sessions}
           initialActivities={activities}
+          availableTags={availableTags}
           currentMember={null}
         />
       )}
     >
-      <PersonalizedArchive sessions={sessions} activities={activities} />
+      <PersonalizedArchive
+        sessions={sessions}
+        activities={activities}
+        availableTags={availableTags}
+      />
     </Suspense>
   );
 }
@@ -61,9 +75,11 @@ export default async function ArchivePage() {
 async function PersonalizedArchive({
   sessions,
   activities,
+  availableTags,
 }: {
   sessions: NotionSession[];
   activities: NotionActivity[];
+  availableTags: string[];
 }) {
   const login = await auth();
   const email = login?.user?.email;
@@ -74,6 +90,7 @@ async function PersonalizedArchive({
       <ArchiveClient
         initialSessions={sessions}
         initialActivities={activities}
+        availableTags={availableTags}
         currentMember={null}
       />
     );
@@ -94,6 +111,7 @@ async function PersonalizedArchive({
     <ArchiveClient
       initialSessions={[...editableSessions, ...sessions]}
       initialActivities={activities}
+      availableTags={availableTags}
       currentMember={{ name: member.name }}
     />
   );

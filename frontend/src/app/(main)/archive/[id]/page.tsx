@@ -37,7 +37,11 @@ import {
   getMemberByEmail,
   type NotionSession,
 } from "@/lib/notion";
-import { getCachedSessionById, getCachedSessions } from "@/lib/notion-cache";
+import {
+  getCachedSessionById,
+  getCachedSessions,
+  getCachedSessionTagOptions,
+} from "@/lib/notion-cache";
 
 import { SessionApplyButton } from "./session-apply-button";
 import { deleteSession, updateSessionContent } from "./actions";
@@ -69,9 +73,13 @@ export default async function SessionDetailPage({
   searchParams,
 }: SessionDetailPageProps) {
   const { id } = await params;
-  const [session, sessions] = await Promise.all([
+  const [session, sessions, availableTags] = await Promise.all([
     getCachedSessionById(id),
     getCachedSessions(),
+    getCachedSessionTagOptions().catch((error) => {
+      console.error("[archive/session:tag-options]", error);
+      return [];
+    }),
   ]);
 
   if (!session) return <SessionNotFound />;
@@ -83,6 +91,7 @@ export default async function SessionDetailPage({
             <SessionDetailContent
               session={session}
               sessions={sessions}
+              availableTags={availableTags}
               canEdit={false}
               isAuthenticated={false}
               initialEditing={false}
@@ -93,6 +102,7 @@ export default async function SessionDetailPage({
       <PersonalizedSessionDetail
         session={session}
         sessions={sessions}
+        availableTags={availableTags}
         searchParams={searchParams}
       />
     </Suspense>
@@ -102,10 +112,12 @@ export default async function SessionDetailPage({
 async function PersonalizedSessionDetail({
   session,
   sessions,
+  availableTags,
   searchParams,
 }: {
   session: SessionDetail;
   sessions: NotionSession[];
+  availableTags: string[];
   searchParams: SessionDetailPageProps["searchParams"];
 }) {
   const [{ edit }, login] = await Promise.all([
@@ -122,6 +134,7 @@ async function PersonalizedSessionDetail({
     <SessionDetailContent
       session={session}
       sessions={sessions}
+      availableTags={availableTags}
       canEdit={canEdit}
       isAuthenticated={Boolean(login?.user)}
       editorName={canEdit ? member?.name : undefined}
@@ -133,6 +146,7 @@ async function PersonalizedSessionDetail({
 function SessionDetailContent({
   session,
   sessions,
+  availableTags,
   canEdit,
   isAuthenticated,
   editorName,
@@ -140,6 +154,7 @@ function SessionDetailContent({
 }: {
   session: SessionDetail;
   sessions: NotionSession[];
+  availableTags: string[];
   canEdit: boolean;
   isAuthenticated: boolean;
   editorName?: string;
@@ -166,7 +181,7 @@ function SessionDetailContent({
       label: `${cycle} · ${semester}`,
     })),
   );
-  const tagOptions = [...new Set(sessions.flatMap((item) => item.tags))]
+  const tagOptions = [...new Set([...availableTags, ...sessions.flatMap((item) => item.tags)])]
     .sort((a, b) => a.localeCompare(b, "ko"));
   const scheduleParts = session.schedule.match(SCHEDULE_PATTERN);
   const initialScheduleDay = scheduleParts?.[1] ?? weekdayOptions[0];

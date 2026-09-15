@@ -11,6 +11,7 @@ import {
   getPageMarkdown,
   getProjectById,
   getSessionById,
+  getSessionTagOptions,
 } from "@/lib/notion";
 
 // Keep Notion reads cacheable during prerendering. Fresh Notion changes are
@@ -67,6 +68,13 @@ async function getSessionByIdFromCache(pageId: string) {
   return getSessionById(pageId);
 }
 
+async function getSessionTagOptionsFromCache() {
+  "use cache";
+  cacheLife(notionCacheLife);
+  cacheTag("notion-sessions");
+  return getSessionTagOptions();
+}
+
 async function getActivitiesFromCache() {
   "use cache";
   cacheLife(notionCacheLife);
@@ -98,6 +106,7 @@ export const getCachedDocs = getDocsFromCache;
 export const getCachedDocMarkdown = getDocMarkdownFromCache;
 export const getCachedSessions = getSessionsFromCache;
 export const getCachedSessionById = getSessionByIdFromCache;
+export const getCachedSessionTagOptions = getSessionTagOptionsFromCache;
 export const getCachedActivities = getActivitiesFromCache;
 export const getCachedProjects = getProjectsFromCache;
 export const getCachedProjectById = getProjectByIdFromCache;
