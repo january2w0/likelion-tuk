@@ -1576,23 +1576,33 @@
 
 .projectCarousel {
   --project-swap-ease: cubic-bezier(0.45, 0.05, 0.55, 0.95);
+  --project-rail-space: calc(clamp(var(--space-lg), 3.5vw, var(--space-2xl)) + var(--sys-space-1));
 
   width: 100%;
   overflow: hidden;
 }
 
 .projectPagination {
+  position: absolute;
+  z-index: var(--z-raised);
+  bottom: calc(
+    (var(--project-rail-space) - var(--sys-space-1-5)) / 2
+    - var(--sys-space-1-5)
+    - var(--rule-hair)
+  );
+  left: 50%;
   display: flex;
   width: max-content;
-  margin: var(--sys-space-4) auto;
+  margin: 0;
   align-items: center;
   gap: var(--sys-space-1);
   padding-inline: var(--sys-space-2);
+  transform: translateX(-50%);
 }
 
 .projectPagination button {
-  width: var(--sys-space-2);
-  height: var(--sys-space-2);
+  width: var(--sys-space-1-5);
+  height: var(--sys-space-1-5);
   padding: 0;
   border: 0;
   background: color-mix(in oklab, var(--home-panel-muted) 58%, transparent);
@@ -1603,7 +1613,7 @@
 }
 
 .projectPagination button[aria-current="true"] {
-  width: var(--sys-space-8);
+  width: var(--sys-space-6);
   background: var(--home-panel-accent);
 }
 
@@ -1615,7 +1625,8 @@
 .projectRail {
   align-items: center;
   margin-left: 0;
-  padding-block: clamp(var(--space-lg), 3.5vw, var(--space-2xl));
+  padding-top: var(--project-rail-space);
+  padding-bottom: var(--project-rail-space);
   touch-action: pan-y pinch-zoom;
 }
 

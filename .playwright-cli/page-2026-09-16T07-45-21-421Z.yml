@@ -1,0 +1,345 @@
+- generic [ref=f2e1]:
+  - banner [ref=f2e2]:
+    - navigation [ref=f2e3]:
+      - link "멋쟁이사자처럼 로고 LIKELION TUK" [ref=f2e4] [cursor=pointer]:
+        - /url: /
+        - img "멋쟁이사자처럼 로고" [ref=f2e5]
+        - generic [ref=f2e6]: LIKELION TUK
+      - generic [ref=f2e7]:
+        - link "프로젝트" [ref=f2e8] [cursor=pointer]:
+          - /url: /projects
+        - link "아카이브" [ref=f2e9] [cursor=pointer]:
+          - /url: /archive
+        - link "문서" [ref=f2e10] [cursor=pointer]:
+          - /url: /docs
+        - link "위키" [ref=f2e11] [cursor=pointer]:
+          - /url: /wiki
+      - link "계정 / 로그인" [ref=f2e12] [cursor=pointer]:
+        - /url: /login
+  - main [ref=f2e13]:
+    - generic [ref=f2e14]:
+      - region [ref=f2e16]:
+        - heading "상상을 코드로 바꾸는 사람들" [level=1] [ref=f2e18]:
+          - generic [aria-hidden] [ref=f2e19]: 상상을
+          - generic [aria-hidden] [ref=f2e21]: 사람들
+        - generic [ref=f2e22]:
+          - paragraph [ref=f2e24]: 멋쟁이사자처럼한국공학대학교
+          - generic [aria-hidden]:
+            - generic: 멋쟁이사자처럼 한국공학대학교
+          - link "Design System" [ref=f2e25] [cursor=pointer]:
+            - /url: /design-system
+      - region [ref=f2e30]:
+        - generic [ref=f2e32]:
+          - generic [ref=f2e33]:
+            - heading "좋은 아이디어는 함께일 때 움직입니다" [level=2] [ref=f2e34]:
+              - generic [ref=f2e35]: 좋은 아이디어는
+              - generic [ref=f2e36]: 함께일 때 움직입니다
+            - button "14기 지원하기" [ref=f2e38] [cursor=pointer]
+          - generic [ref=f2e39]:
+            - tablist "멋쟁이사자처럼 주요 경험" [ref=f2e40]:
+              - tab [ref=f2e41] [cursor=pointer]:
+                - strong [ref=f2e42]: LEARN
+                - generic [aria-hidden] [ref=f2e43]: ↗
+              - tab [selected] [ref=f2e44] [cursor=pointer]:
+                - strong [ref=f2e45]: BUILD
+                - generic [aria-hidden] [ref=f2e46]: ↗
+              - tab [ref=f2e47] [cursor=pointer]:
+                - strong [ref=f2e48]: CONNECT
+                - generic [aria-hidden] [ref=f2e49]: ↗
+            - tabpanel "BUILD" [ref=f2e410]:
+              - img "서로 다른 역할로, 하나의 팀에서" [ref=f2e411]
+              - generic [ref=f2e413]:
+                - heading "서로 다른 역할로, 하나의 팀에서" [level=3] [ref=f2e414]
+                - paragraph [ref=f2e415]: 기획·디자인·개발을 맡은 동료들과 의견을 맞추고 각자의 작업을 연결합니다. 기획부터 배포까지 함께하며 팀으로 일하는 과정을 경험합니다.
+      - region [ref=f2e56]:
+        - generic [ref=f2e57]:
+          - generic [ref=f2e58]:
+            - heading "배움에서 실전까지 아이디어를 완성하는 1년" [level=2] [ref=f2e59]: 배움에서 실전까지아이디어를 완성하는 1년
+            - paragraph [ref=f2e61]:
+              - strong [ref=f2e62]: 주간 세션에서 기초를 다지고
+              - text: ", 아이디어톤과 두 번의 해커톤에서 배운 것을 서비스로 구현합니다. 배움과 실전이 한 해 동안 자연스럽게 이어집니다."
+          - group "주요 활동 네 가지" [ref=f2e64]:
+            - button "주간 세션 각 학교의 트랙별 스터디에서 기초부터 실습까지 배우고, 매주 직접 코드를 작성하며 서비스 구현 역량을 쌓습니다." [pressed] [ref=f2e65] [cursor=pointer]:
+              - generic [ref=f2e66]:
+                - strong [ref=f2e67]: 주간 세션
+                - generic [ref=f2e68]: 각 학교의 트랙별 스터디에서 기초부터 실습까지 배우고, 매주 직접 코드를 작성하며 서비스 구현 역량을 쌓습니다.
+            - button [ref=f2e69] [cursor=pointer]:
+              - strong [ref=f2e71]: 아이디어톤
+            - button [ref=f2e72] [cursor=pointer]:
+              - strong [ref=f2e74]: 중앙 해커톤
+            - button [ref=f2e75] [cursor=pointer]:
+              - strong [ref=f2e77]: 연합 해커톤
+          - region "2026년 연간 일정" [ref=f2e78]:
+            - region "2026년 월별 일정 가로 스크롤 영역" [ref=f2e79]:
+              - generic [ref=f2e80]:
+                - list "2026년 월별 일정" [ref=f2e81]:
+                  - listitem [ref=f2e82]:
+                    - strong [ref=f2e83]: 1월
+                  - listitem [ref=f2e84]:
+                    - strong [ref=f2e85]: 2월
+                  - listitem [ref=f2e86]:
+                    - strong [ref=f2e87]: 3월
+                  - listitem [ref=f2e88]:
+                    - strong [ref=f2e89]: 4월
+                  - listitem [ref=f2e90]:
+                    - strong [ref=f2e91]: 5월
+                  - listitem [ref=f2e92]:
+                    - strong [ref=f2e93]: 6월
+                  - listitem [ref=f2e94]:
+                    - strong [ref=f2e95]: 7월
+                  - listitem [ref=f2e96]:
+                    - strong [ref=f2e97]: 8월
+                  - listitem [ref=f2e98]:
+                    - strong [ref=f2e99]: 9월
+                  - listitem [ref=f2e100]:
+                    - strong [ref=f2e101]: 10월
+                  - listitem [ref=f2e102]:
+                    - strong [ref=f2e103]: 11월
+                  - listitem [ref=f2e104]:
+                    - strong [ref=f2e105]: 12월
+                - list "2026년 연간 주요 일정" [ref=f2e119]:
+                  - listitem [ref=f2e120]:
+                    - strong [ref=f2e121]: 참여 대학 모집
+                  - listitem [ref=f2e122]:
+                    - strong [ref=f2e123]: 운영진 가입 마감
+                  - listitem [ref=f2e124]:
+                    - strong [ref=f2e125]: 대표 LT
+                  - listitem [ref=f2e126]:
+                    - strong [ref=f2e127]: 아기사자 가입 마감
+                  - listitem [ref=f2e128]:
+                    - strong [ref=f2e129]: 전체 OT
+                  - listitem [ref=f2e130]:
+                    - strong [ref=f2e131]: 교육 자료 지급
+                  - listitem [ref=f2e132]:
+                    - strong [ref=f2e133]: 1학기 스터디
+                  - listitem [ref=f2e134]:
+                    - strong [ref=f2e135]: 중앙 아이디어톤
+                  - listitem [ref=f2e136]:
+                    - strong [ref=f2e137]: 중앙 해커톤
+                  - listitem [ref=f2e138]:
+                    - strong [ref=f2e139]: 2학기 스터디
+                  - listitem [ref=f2e140]:
+                    - strong [ref=f2e141]: 권역별 연합 해커톤 & 기업 연계 해커톤
+          - paragraph [ref=f2e142]: "* 연간 일정은 변경될 수 있으며, 해당 시점에 상세 공지 및 가이드가 배포될 예정입니다."
+      - region [ref=f2e143]:
+        - heading "우리의 아이디어로 직접 만든 프로젝트" [level=2] [ref=f2e146]:
+          - generic [ref=f2e147]:
+            - generic [ref=f2e148]: 우리의 아이디어로
+            - generic [ref=f2e149]: 직접 만든 프로젝트
+        - region "프로젝트 갤러리" [ref=f2e151]:
+          - generic [ref=f2e153]:
+            - 'group "1 / 6: 불침번" [ref=f2e154]':
+              - article [ref=f2e155]:
+                - link "불침번 프로젝트 상세 보기" [ref=f2e156] [cursor=pointer]:
+                  - /url: /projects/3dbf6a73-e1d2-812c-bb3e-f0bde877eb71
+                  - figure [ref=f2e157]:
+                    - img "불침번 프로젝트 화면" [ref=f2e158]
+                  - generic [ref=f2e160]:
+                    - heading "불침번" [level=3] [ref=f2e161]
+                    - paragraph [ref=f2e162]: 담당자가 자는 동안 문서 기반 AI가 답하고, 불확실한 질문은 사람에게 넘기는 비동기 Q&A 협업 서비스입니다.
+            - 'group "2 / 6: 짐로그: JIMLOG" [ref=f2e163]':
+              - article [ref=f2e164]:
+                - 'link "짐로그: JIMLOG 프로젝트 상세 보기" [ref=f2e165] [cursor=pointer]':
+                  - /url: /projects/3dbf6a73-e1d2-8141-ac92-c6b9b5d7139c
+                  - figure [ref=f2e166]:
+                    - 'img "짐로그: JIMLOG 프로젝트 화면" [ref=f2e167]'
+                  - generic [ref=f2e169]:
+                    - 'heading "짐로그: JIMLOG" [level=3] [ref=f2e170]'
+                    - paragraph [ref=f2e171]: 소비자·이사업체·현장기사가 같은 작업 범위와 금액을 확인하고 변경을 승인·기록하는 이사 관리 서비스입니다.
+            - 'group "3 / 6: Borderless AI Proxy" [ref=f2e172]':
+              - article [ref=f2e173]:
+                - link "Borderless AI Proxy 프로젝트 상세 보기" [ref=f2e174] [cursor=pointer]:
+                  - /url: /projects/3dbf6a73-e1d2-8115-a1eb-e4be42573ce7
+                  - figure [ref=f2e175]:
+                    - img "Borderless AI Proxy 프로젝트 화면" [ref=f2e176]
+                  - generic [ref=f2e178]:
+                    - heading "Borderless AI Proxy" [level=3] [ref=f2e179]
+                    - paragraph [ref=f2e180]: 언어별 토큰 비용 차이를 줄이고 팀의 LLM 사용량을 관리하는 AI 프록시입니다.
+            - 'group "4 / 6: LyricFit" [ref=f2e181]':
+              - article [ref=f2e182]:
+                - link "LyricFit 프로젝트 상세 보기" [ref=f2e183] [cursor=pointer]:
+                  - /url: /projects/3dbf6a73-e1d2-818a-9a13-d23e9ddd7720
+                  - figure [ref=f2e184]:
+                    - img "LyricFit 프로젝트 화면" [ref=f2e185]
+                  - generic [ref=f2e187]:
+                    - heading "LyricFit" [level=3] [ref=f2e188]
+                    - paragraph [ref=f2e189]: 한국어 가사를 의미·음절·강세에 맞는 영어 커버 가사로 번안하고 검증하는 AI 도구입니다.
+            - 'group "5 / 6: PRODUCT CARE" [ref=f2e190]':
+              - article [ref=f2e191]:
+                - link "PRODUCT CARE 프로젝트 상세 보기" [ref=f2e192] [cursor=pointer]:
+                  - /url: /projects/3dbf6a73-e1d2-8194-a02b-e6b273da264b
+                  - figure [ref=f2e193]:
+                    - img "PRODUCT CARE 프로젝트 화면" [ref=f2e194]
+                  - generic [ref=f2e196]:
+                    - heading "PRODUCT CARE" [level=3] [ref=f2e197]
+                    - paragraph [ref=f2e198]: 사진으로 명품 가방의 브랜드·모델·소재를 분석하고 관리 방법과 주변 수선업체를 안내하는 서비스입니다.
+            - 'group "6 / 6: Timezone Relay" [ref=f2e199]':
+              - article [ref=f2e200]:
+                - link "Timezone Relay 프로젝트 상세 보기" [ref=f2e201] [cursor=pointer]:
+                  - /url: /projects/3dbf6a73-e1d2-81fb-a2b1-dc9e6095225b
+                  - figure [ref=f2e202]:
+                    - img "Timezone Relay 프로젝트 화면" [ref=f2e203]
+                  - generic [ref=f2e205]:
+                    - heading "Timezone Relay" [level=3] [ref=f2e206]
+                    - paragraph [ref=f2e207]: 시차·언어·문화 차이를 반영해 글로벌 팀의 업무 인수인계를 정리하는 AI 협업 서비스입니다.
+          - group "프로젝트 슬라이드 선택" [ref=f2e208]:
+            - 'button "1번째 프로젝트: 불침번" [ref=f2e209] [cursor=pointer]'
+            - 'button "2번째 프로젝트: 짐로그: JIMLOG" [ref=f2e210] [cursor=pointer]'
+            - 'button "3번째 프로젝트: Borderless AI Proxy" [active] [ref=f2e211] [cursor=pointer]'
+            - 'button "4번째 프로젝트: LyricFit" [ref=f2e212] [cursor=pointer]'
+            - 'button "5번째 프로젝트: PRODUCT CARE" [ref=f2e213] [cursor=pointer]'
+            - 'button "6번째 프로젝트: Timezone Relay" [ref=f2e214] [cursor=pointer]'
+        - button "모든 프로젝트 보기" [ref=f2e216] [cursor=pointer]
+      - region [ref=f2e217]:
+        - generic [ref=f2e219]:
+          - heading "기획부터 개발까지 관심 있는 분야를 깊이 있게" [level=2] [ref=f2e221]:
+            - generic [ref=f2e222]:
+              - generic [ref=f2e223]: 기획부터 개발까지
+              - generic [ref=f2e224]: 관심 있는 분야를 깊이 있게
+          - generic [ref=f2e225]:
+            - article [ref=f2e226]:
+              - generic [ref=f2e227]:
+                - heading "기획 · 디자인" [level=3] [ref=f2e228]
+                - paragraph [ref=f2e229]: 사용자의 문제를 발견하고 제품의 방향을 세운 뒤, 관찰과 프로토타이핑을 통해 사용하기 좋은 경험으로 구체화합니다.
+                - list "기획 · 디자인 주요 학습 영역" [ref=f2e230]:
+                  - listitem [ref=f2e231]: Research
+                  - listitem [ref=f2e232]: Strategy
+                  - listitem [ref=f2e233]: UX/UI
+                  - listitem [ref=f2e234]: Figma
+              - link "기획 · 디자인 트랙 자세히 보기" [ref=f2e235] [cursor=pointer]:
+                - /url: /docs/product-strategy
+            - article [ref=f2e236]:
+              - generic [ref=f2e237]:
+                - heading "프론트엔드" [level=3] [ref=f2e238]
+                - paragraph [ref=f2e239]: 디자인과 데이터를 연결해 빠르고 안정적인 사용자 인터페이스를 구현합니다.
+                - list "프론트엔드 주요 학습 영역" [ref=f2e240]:
+                  - listitem [ref=f2e241]: React
+                  - listitem [ref=f2e242]: Next.js
+                  - listitem [ref=f2e243]: TypeScript
+              - link "프론트엔드 트랙 자세히 보기" [ref=f2e244] [cursor=pointer]:
+                - /url: /docs/html-css
+            - article [ref=f2e245]:
+              - generic [aria-hidden]:
+                - generic:
+                  - generic:
+                    - generic: projects
+                    - generic: /api/projects
+                  - generic:
+                    - generic: members
+                    - generic: /api/members
+                  - generic:
+                    - generic: sessions
+                    - generic: /api/sessions
+                  - generic:
+                    - generic: articles
+                    - generic: /api/articles
+              - generic [ref=f2e246]:
+                - heading "백엔드" [level=3] [ref=f2e247]
+                - paragraph [ref=f2e248]: 서비스의 데이터와 비즈니스 로직을 안전하게 지탱하는 서버 구조를 설계합니다.
+                - list "백엔드 주요 학습 영역" [ref=f2e249]:
+                  - listitem [ref=f2e250]: API
+                  - listitem [ref=f2e251]: Database
+                  - listitem [ref=f2e252]: Cloud
+              - link "백엔드 트랙 자세히 보기" [ref=f2e253] [cursor=pointer]:
+                - /url: /docs/django
+      - region [ref=f2e254]:
+        - generic [ref=f2e255]:
+          - generic [ref=f2e256]:
+            - heading "멋사의 한 해를 같이 이끌어가는 사람들" [level=2] [ref=f2e257]: 멋사의 한 해를같이 이끌어가는 사람들
+            - paragraph [ref=f2e259]:
+              - strong [ref=f2e260]: 세션을 이끌고 활동을 준비하는 사람들입니다.
+              - text: 각자의 경험과 노하우를 나누며 아기사자들의 배움과 협업을 돕습니다.
+            - tablist "운영진 연도 선택" [ref=f2e261]:
+              - tab "2026" [selected] [ref=f2e262] [cursor=pointer]
+              - tab "2025" [disabled] [ref=f2e263]
+              - tab "2024" [disabled] [ref=f2e264]
+          - tabpanel [ref=f2e265]:
+            - group "운영진 조직 구성" [ref=f2e266]:
+              - generic [ref=f2e267]:
+                - button "회장단 Leaders" [expanded] [ref=f2e268] [cursor=pointer]:
+                  - generic [ref=f2e269]:
+                    - strong [ref=f2e270]: 회장단
+                    - generic [ref=f2e271]: Leaders
+                - region "회장단 멤버" [ref=f2e273]:
+                  - generic [ref=f2e274]:
+                    - generic [ref=f2e275]:
+                      - button "유연우 / 회장 · 14기" [expanded] [ref=f2e276] [cursor=pointer]:
+                        - generic [ref=f2e277]:
+                          - strong [ref=f2e278]: 유연우
+                          - generic [ref=f2e279]:
+                            - text: /
+                            - generic [ref=f2e280]: 회장
+                            - generic [ref=f2e281]: · 14기
+                      - region "유연우 상세 정보" [ref=f2e282]:
+                        - paragraph [ref=f2e283]: 새로운 2026년, 한계를 돌파하는 창의적인 도전과 성장의 여정을 시작합니다.
+                    - generic [ref=f2e284]:
+                      - button "황건하 / 부회장 · 14기" [expanded] [ref=f2e285] [cursor=pointer]:
+                        - generic [ref=f2e286]:
+                          - strong [ref=f2e287]: 황건하
+                          - generic [ref=f2e288]:
+                            - text: /
+                            - generic [ref=f2e289]: 부회장
+                            - generic [ref=f2e290]: · 14기
+                      - region "황건하 상세 정보" [ref=f2e291]:
+                        - paragraph [ref=f2e292]: 혁신은 작은 도전에서 출발합니다. 언제나 여러분 곁에서 최고의 파트너가 되겠습니다.
+              - generic [ref=f2e293]:
+                - button "기획 · 디자인 Planning & Design" [ref=f2e294] [cursor=pointer]:
+                  - generic [ref=f2e295]:
+                    - strong [ref=f2e296]: 기획 · 디자인
+                    - generic [ref=f2e297]: Planning & Design
+                - region "기획 · 디자인 멤버" [ref=f2e299]:
+                  - button [ref=f2e302] [cursor=pointer]:
+                    - strong [ref=f2e304]: 선호윤
+              - generic [ref=f2e305]:
+                - button "프론트엔드 Frontend" [ref=f2e306] [cursor=pointer]:
+                  - generic [ref=f2e307]:
+                    - strong [ref=f2e308]: 프론트엔드
+                    - generic [ref=f2e309]: Frontend
+                - region "프론트엔드 멤버" [ref=f2e311]:
+                  - button [ref=f2e314] [cursor=pointer]:
+                    - strong [ref=f2e316]: 송정훈
+              - generic [ref=f2e317]:
+                - button "백엔드 Backend" [ref=f2e318] [cursor=pointer]:
+                  - generic [ref=f2e319]:
+                    - strong [ref=f2e320]: 백엔드
+                    - generic [ref=f2e321]: Backend
+                - region "백엔드 멤버" [ref=f2e323]:
+                  - generic [ref=f2e324]:
+                    - button [ref=f2e326] [cursor=pointer]:
+                      - strong [ref=f2e328]: 김성준
+                    - button [ref=f2e330] [cursor=pointer]:
+                      - strong [ref=f2e332]: 송현수
+      - region "혼자서는 망설였던 도전 멋사에서 함께 시작해 보세요" [ref=f2e333]:
+        - generic [ref=f2e335]:
+          - generic [aria-hidden]:
+            - img [ref=f2e336]:
+              - generic [ref=f2e354]: Design
+            - img [ref=f2e358]:
+              - generic [ref=f2e369]: Build
+          - generic:
+            - heading "혼자서는 망설였던 도전 멋사에서 함께 시작해 보세요" [level=2]:
+              - generic: 혼자서는 망설였던 도전
+              - generic: 멋사에서 함께 시작해 보세요
+            - generic [ref=f2e373]:
+              - button "14기 지원하기" [ref=f2e374] [cursor=pointer]
+              - button "프로젝트 보기" [ref=f2e375] [cursor=pointer]
+      - link "14기 지원하기" [ref=f2e404] [cursor=pointer]:
+        - /url: https://app.notion.com/p/81ea44ee6ca840e28aa3913547b02808?pvs=106
+  - contentinfo [ref=f2e376]:
+    - generic [ref=f2e377]:
+      - generic [ref=f2e378]:
+        - generic [ref=f2e379]:
+          - link "멋쟁이사자처럼 로고 LIKELION TUK" [ref=f2e380] [cursor=pointer]:
+            - /url: /
+            - img "멋쟁이사자처럼 로고" [ref=f2e381]
+            - generic [ref=f2e382]: LIKELION TUK
+          - paragraph [ref=f2e383]: 함께 성장하고, 함께 도전하는 IT 창업 동아리
+        - navigation "푸터 이동" [ref=f2e384]:
+          - link "문의하기" [ref=f2e385] [cursor=pointer]:
+            - /url: https://occipital-show-f17.notion.site/3bbf6a73e1d280638a47f59111f62014?pvs=105
+          - link "Instagram" [ref=f2e389] [cursor=pointer]:
+            - /url: https://instagram.com/likelion_tuk
+      - generic [ref=f2e394]:
+        - paragraph [ref=f2e395]: 한국공학대학교 · 멋쟁이사자처럼
+        - paragraph [ref=f2e396]: Copyright © 2026 LIKELION TUK
+  - alert [ref=f2e409]
