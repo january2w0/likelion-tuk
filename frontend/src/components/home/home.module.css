@@ -1583,42 +1583,28 @@
 
 .projectPagination {
   display: flex;
-  min-height: var(--sys-control-touch);
+  width: max-content;
+  margin: var(--sys-space-4) auto;
   align-items: center;
-  justify-content: center;
-  gap: 0;
+  gap: var(--sys-space-1);
+  padding-inline: var(--sys-space-2);
 }
 
 .projectPagination button {
-  display: grid;
-  width: var(--sys-control-touch);
-  height: var(--sys-control-touch);
-  flex: 0 0 var(--sys-control-touch);
-  place-items: center;
-  margin-inline: calc(var(--sys-space-1) * -1);
-  padding: 0;
-  border: 0;
-  border-radius: var(--sys-radius-round);
-  background: transparent;
-  cursor: pointer;
-}
-
-.projectPagination button::before {
-  content: "";
-  display: block;
   width: var(--sys-space-2);
   height: var(--sys-space-2);
-  border-radius: var(--sys-radius-round);
-  background: color-mix(in oklab, var(--sys-ink-inverse-muted) 58%, transparent);
+  padding: 0;
+  border: 0;
+  background: color-mix(in oklab, var(--home-panel-muted) 58%, transparent);
+  cursor: pointer;
   transition:
     width var(--sys-motion-fast) var(--sys-ease-standard),
     background-color var(--sys-motion-fast) var(--sys-ease-standard);
 }
 
-.projectPagination button[aria-current="true"]::before {
-  width: var(--sys-space-6);
-  height: var(--sys-space-2);
-  background: var(--sys-ink-inverse);
+.projectPagination button[aria-current="true"] {
+  width: var(--sys-space-8);
+  background: var(--home-panel-accent);
 }
 
 .projectPagination button:focus-visible {
