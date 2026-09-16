@@ -177,6 +177,17 @@ export function ProjectGallery({ projects }: { projects: readonly ProjectGallery
           ))}
         </CarouselContent>
       </Carousel>
+      <div className={homeStyles.projectPagination} role="group" aria-label="프로젝트 슬라이드 선택">
+        {projects.map((project, index) => (
+          <button
+            key={project.id}
+            type="button"
+            aria-current={activeIndex === index ? "true" : undefined}
+            aria-label={`${index + 1}번째 프로젝트: ${project.title}`}
+            onClick={() => api?.scrollTo(index)}
+          />
+        ))}
+      </div>
     </div>
   )
 }
