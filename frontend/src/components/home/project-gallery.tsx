@@ -126,8 +126,11 @@ export function ProjectGallery({ projects }: { projects: readonly ProjectGallery
         className={homeStyles.projectCarousel}
         opts={{
           align: "center",
-          duration: 40,
+          duration: 44,
           loop: projects.length > 1,
+          breakpoints: {
+            "(prefers-reduced-motion: reduce)": { duration: 0 },
+          },
         }}
         setApi={setApi}
         aria-label="프로젝트 갤러리"

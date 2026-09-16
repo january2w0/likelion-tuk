@@ -1575,7 +1575,7 @@
 }
 
 .projectCarousel {
-  --project-swap-ease: cubic-bezier(0.45, 0.05, 0.55, 0.95);
+  --project-swap-ease: cubic-bezier(0.7, 0, 0.3, 1);
   --project-rail-space: calc(clamp(var(--space-lg), 3.5vw, var(--space-2xl)) + var(--sys-space-1));
 
   width: 100%;
@@ -1633,8 +1633,35 @@
 .projectSlide {
   --project-copy-gap: calc(var(--space-sm) * 1.1905);
 
+  position: relative;
+  isolation: isolate;
   flex: 0 0 86vw;
   padding-inline: clamp(0.3rem, 1vw, var(--space-sm));
+}
+
+.projectSlide::before {
+  position: absolute;
+  z-index: 0;
+  inset: 6% 4% 24%;
+  border-radius: 28%;
+  background: linear-gradient(
+    135deg,
+    var(--sys-brand-accent),
+    color-mix(in oklab, var(--sys-brand-accent) 42%, var(--sys-brand-bold)),
+    var(--sys-brand-bold)
+  );
+  content: "";
+  filter: blur(clamp(1.125rem, 1.65vw, 1.5rem));
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0.94);
+  transition: opacity 200ms ease-out, transform 1000ms ease-out;
+}
+
+.projectSlide[aria-current="true"]::before {
+  opacity: 0.65;
+  transform: scale(1.08);
+  transition-duration: 1000ms;
 }
 
 /* Schedule refinement · exhibition field + signal timeline */
@@ -1802,6 +1829,7 @@
 
 .projectStory {
   position: relative;
+  z-index: 1;
   display: block;
   width: 100%;
   min-height: 0;
@@ -1815,10 +1843,10 @@
   transform: scale(0.84);
   transform-origin: center;
   transition:
-    border-color 520ms var(--project-swap-ease),
-    filter 560ms var(--project-swap-ease),
-    opacity 520ms var(--project-swap-ease),
-    transform 720ms var(--project-swap-ease);
+    border-color 600ms var(--project-swap-ease),
+    filter 720ms var(--project-swap-ease),
+    opacity 600ms var(--project-swap-ease),
+    transform 860ms var(--project-swap-ease);
   filter: saturate(0.58) brightness(0.68);
 }
 
@@ -2055,6 +2083,7 @@
   .activityPanel::after,
   .activityPanel .coverImage,
   .activityPanelCopy,
+  .projectSlide::before,
   .projectStory,
   .projectStoryMedia .coverImage,
   .projectStoryMedia::after,
