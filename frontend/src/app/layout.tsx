@@ -12,6 +12,7 @@ import { SiteFrame } from "@/components/site-frame";
 import { SmoothScroll } from "@/components/smooth-scroll";
 import { ThemeProvider } from "@/components/theme-provider";
 import { auth } from "@/auth";
+import { SITE_URL } from "@/lib/site";
 
 const geistSans = Geist({
   variable: "--font-geist",
@@ -35,27 +36,20 @@ const siteDescription =
   "한국공대 멋사(멋사 한국공대), 멋쟁이사자처럼 한국공학대학교 지부입니다. 함께 성장하고 도전하는 IT 창업 동아리입니다.";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://likelion-tuk.org"),
+  metadataBase: new URL(SITE_URL),
   applicationName: "LIKELION TUK",
-  title: "LIKELION TUK | 멋쟁이사자처럼 한국공학대학교",
+  title: "한국공대 멋사 | 멋쟁이사자처럼 한국공학대학교",
   description: siteDescription,
-  keywords: [
-    "한국공대 멋사",
-    "멋사 한국공대",
-    "한국공학대학교 멋쟁이사자처럼",
-    "멋쟁이사자처럼 한국공학대학교",
-    "LIKELION TUK",
-  ],
   openGraph: {
     type: "website",
     locale: "ko_KR",
     siteName: "LIKELION TUK",
-    title: "LIKELION TUK | 멋쟁이사자처럼 한국공학대학교",
+    title: "한국공대 멋사 | 멋쟁이사자처럼 한국공학대학교",
     description: siteDescription,
   },
   twitter: {
     card: "summary",
-    title: "LIKELION TUK | 멋쟁이사자처럼 한국공학대학교",
+    title: "한국공대 멋사 | 멋쟁이사자처럼 한국공학대학교",
     description: siteDescription,
   },
   icons: {

@@ -14,9 +14,10 @@ import {
   type NotionProject,
 } from "@/lib/notion";
 import { getCachedMembers, getCachedProjects } from "@/lib/notion-cache";
+import { SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
-  alternates: { canonical: "/" },
+  alternates: { canonical: SITE_URL },
 };
 
 const websiteStructuredData = {
@@ -29,7 +30,7 @@ const websiteStructuredData = {
     "멋쟁이사자처럼 한국공학대학교",
     "한국공학대학교 멋쟁이사자처럼",
   ],
-  url: "https://likelion-tuk.org/",
+  url: SITE_URL,
 };
 
 async function NotionSections() {

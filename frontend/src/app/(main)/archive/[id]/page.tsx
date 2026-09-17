@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { Suspense } from "react";
 
 import {
@@ -66,6 +67,23 @@ type SessionDetailPageProps = {
 };
 
 type SessionDetail = NonNullable<Awaited<ReturnType<typeof getCachedSessionById>>>;
+
+export async function generateMetadata({
+  params,
+}: Pick<SessionDetailPageProps, "params">): Promise<Metadata> {
+  const { id } = await params;
+  const session = await getCachedSessionById(id);
+
+  if (!session || session.status !== "공개") {
+    return { title: "세션을 찾을 수 없음 | LIKELION TUK", robots: { index: false } };
+  }
+
+  return {
+    title: `${session.title} | LIKELION TUK`,
+    description: session.bullets[0] || `${session.title} 세션 안내`,
+    alternates: { canonical: `/archive/${encodeURIComponent(id)}` },
+  };
+}
 
 export default async function SessionDetailPage({
   params,

@@ -48,12 +48,13 @@ export async function generateMetadata({ params }: ProjectDetailPageProps): Prom
   const project = await getCachedProjectById(id, PROJECT_DETAIL_SCHEMA_VERSION)
 
   if (!project) {
-    return { title: "프로젝트 | LIKELION TUK" }
+    return { title: "프로젝트 | LIKELION TUK", robots: { index: false } }
   }
 
   return {
     title: `${project.title} | LIKELION TUK`,
     description: project.description,
+    alternates: { canonical: `/projects/${encodeURIComponent(id)}` },
   }
 }
 

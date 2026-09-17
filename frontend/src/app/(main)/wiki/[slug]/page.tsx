@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { Suspense } from "react";
 
 import { auth } from "@/auth";
@@ -34,7 +35,7 @@ export async function generateStaticParams() {
   }
 }
 
-export async function generateMetadata({ params }: Props) {
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   let member: Awaited<ReturnType<typeof getCachedMemberBySlug>>;
 
@@ -43,13 +44,15 @@ export async function generateMetadata({ params }: Props) {
   } catch {
     return {
       title: "구성원 기록 | 멋사 TUK 위키",
+      robots: { index: false },
     };
   }
 
-  if (!member) return {};
+  if (!member) return { robots: { index: false } };
   return {
     title: `${member.name} | 멋사 TUK 위키`,
     description: `${member.name} — ${member.department} ${member.cohort}기 ${member.part}`,
+    alternates: { canonical: `/wiki/${encodeURIComponent(slug)}` },
   };
 }
 
