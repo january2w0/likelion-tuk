@@ -14,7 +14,7 @@ import {
   type NotionProject,
 } from "@/lib/notion";
 import { getCachedMembers, getCachedProjects } from "@/lib/notion-cache";
-import { SITE_URL } from "@/lib/site";
+import { SITE_NAME, SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
   alternates: { canonical: SITE_URL },
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
 const websiteStructuredData = {
   "@context": "https://schema.org",
   "@type": "WebSite",
-  name: "LIKELION TUK",
+  name: SITE_NAME,
   alternateName: [
     "한국공대 멋사",
     "멋사 한국공대",

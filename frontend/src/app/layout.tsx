@@ -12,7 +12,7 @@ import { SiteFrame } from "@/components/site-frame";
 import { SmoothScroll } from "@/components/smooth-scroll";
 import { ThemeProvider } from "@/components/theme-provider";
 import { auth } from "@/auth";
-import { SITE_URL } from "@/lib/site";
+import { HOME_TITLE, SITE_NAME, SITE_URL } from "@/lib/site";
 
 const geistSans = Geist({
   variable: "--font-geist",
@@ -37,19 +37,19 @@ const siteDescription =
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  applicationName: "LIKELION TUK",
-  title: "한국공대 멋사 | 멋쟁이사자처럼 한국공학대학교",
+  applicationName: SITE_NAME,
+  title: HOME_TITLE,
   description: siteDescription,
   openGraph: {
     type: "website",
     locale: "ko_KR",
-    siteName: "LIKELION TUK",
-    title: "한국공대 멋사 | 멋쟁이사자처럼 한국공학대학교",
+    siteName: SITE_NAME,
+    title: HOME_TITLE,
     description: siteDescription,
   },
   twitter: {
     card: "summary",
-    title: "한국공대 멋사 | 멋쟁이사자처럼 한국공학대학교",
+    title: HOME_TITLE,
     description: siteDescription,
   },
   icons: {
