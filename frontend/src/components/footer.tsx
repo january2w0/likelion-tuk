@@ -21,10 +21,11 @@ function InstagramIcon({ className }: { className?: string }) {
   );
 }
 
-export function Footer() {
+export function Footer({ tone }: { tone: "light" | "dark" }) {
   return (
     <footer
       data-site-footer
+      data-footer-tone={tone}
       data-surface="workbench"
       className="border-t border-border bg-background text-foreground"
     >

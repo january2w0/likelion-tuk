@@ -28,7 +28,63 @@ console.log(`Project images: ${knownPaths.length} assets, stable signatures, rep
 
 // Run: pnpm check:performance. Exercise the source without a browser or Notion calls.
 const read = (path) => readFileSync(new URL(`../src/${path}`, import.meta.url), "utf8");
+// Exercise the rendered footer decision, including retained pages and 404 routes.
+let activeSegments = [];
+let activePathname = "/";
+const frameExports = {};
+const jsx = (type, props) => ({ type, props });
+runInNewContext(ts.transpile(read("components/site-frame.tsx"), {
+  target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.CommonJS, jsx: ts.JsxEmit.ReactJSX,
+}), {
+  exports: frameExports,
+  require: (id) => {
+    if (id === "next/navigation") return {
+      usePathname: () => activePathname,
+      useSelectedLayoutSegments: () => activeSegments,
+    };
+    if (id === "@/components/footer") return { Footer: "footer" };
+    if (id === "react/jsx-runtime") return { jsx, jsxs: jsx, Fragment: "fragment" };
+    throw new Error(`Unexpected import: ${id}`);
+  },
+});
+for (const [pathname, segments, expected] of [
+  ["/", ["(main)"], "light"],
+  ["/archive", ["(main)", "archive"], "light"],
+  ["/archive/session", ["(main)", "archive", "session"], "light"],
+  ["/wiki/member", ["(main)", "wiki", "member"], "light"],
+  ["/projects/project", ["(main)", "projects", "project"], "dark"],
+  ["/docs/introduction", ["(main)", "docs", "introduction"], "dark"],
+  ["/design-system", ["design-system"], "dark"],
+  ["/archive/unknown/path", ["_not-found"], "dark"],
+  ["/login", ["login"], null],
+]) {
+  activeSegments = segments;
+  activePathname = pathname;
+  const footer = frameExports.SiteFrame({ children: null, navigation: null }).props.children.at(-1);
+  assert.equal(footer ? footer.props.tone : null, expected, pathname);
+}
+
 const hero = read("components/home/hero-effect.tsx");
+const resizeGuard = hero.slice(hero.indexOf("    const applySize ="), hero.indexOf("      renderer.setPixelRatio(pixelRatio);"));
+for (const [nextWidth, nextHeight, dpr, forceRebuild, expected] of [
+  [1440, 1530, 1, false, undefined],
+  [1440, 1530, 1, true, true], // A newly loaded font still changes the glyph target.
+  [1280, 1530, 1, false, true],
+  [1440, 1360, 1, false, true],
+  [1440, 1530, 2, false, true],
+]) {
+  const rebuilt = runInNewContext(`let width = 1440, height = 1530, stageStartY = 0;
+    ${resizeGuard} return true; }; applySize(forceRebuild);`, {
+    section: { getBoundingClientRect: () => ({ width: nextWidth }) },
+    root: { getBoundingClientRect: () => ({ height: nextHeight }) },
+    stage: { getBoundingClientRect: () => ({ top: 0 }) },
+    window: { devicePixelRatio: dpr, scrollY: 0 },
+    renderer: { getPixelRatio: () => 1 },
+    simulation: {}, forceRebuild,
+  });
+  assert.equal(rebuilt, expected, `Resize ${nextWidth}x${nextHeight}, DPR ${dpr}, force ${forceRebuild}`);
+}
+console.log("Home performance: active-route footer colors and particle resize reuse passed.");
 const fontSetup = hero.slice(hero.indexOf('    if (document.fonts.status'), hero.indexOf('    render(performance.now());'));
 assert.ok(fontSetup.includes("document.fonts.ready"));
 for (const [status, disposed, expected] of [["loaded", false, 0], ["loading", false, 1], ["loading", true, 0]]) {
@@ -36,7 +92,7 @@ for (const [status, disposed, expected] of [["loaded", false, 0], ["loading", fa
   runInNewContext(fontSetup, {
     document: { fonts: { status, ready: Promise.resolve() } },
     disposed,
-    applySize: () => rebuilds++,
+    applySize: (forceRebuild) => { assert.equal(forceRebuild, true); rebuilds++; },
   });
   await Promise.resolve();
   assert.equal(rebuilds, expected, `Font state ${status}, disposed ${disposed}`);

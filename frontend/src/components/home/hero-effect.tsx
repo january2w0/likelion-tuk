@@ -1544,13 +1544,18 @@ export function HeroEffect() {
       return baseline + (actualDescent - actualAscent) / 2;
     };
 
-    const applySize = () => {
+    const applySize = (forceRebuild = false) => {
       const sectionBounds = section.getBoundingClientRect();
       const effectBounds = root.getBoundingClientRect();
-      width = Math.max(1, sectionBounds.width);
-      height = Math.max(1, effectBounds.height);
-      const pixelRatio = Math.min(window.devicePixelRatio || 1, width <= 768 ? 2 : 1.25);
+      const nextWidth = Math.max(1, sectionBounds.width);
+      const nextHeight = Math.max(1, effectBounds.height);
+      const pixelRatio = Math.min(window.devicePixelRatio || 1, nextWidth <= 768 ? 2 : 1.25);
       stageStartY = window.scrollY + stage.getBoundingClientRect().top;
+      // Keep the running particle field when a resize does not change its size.
+      if (!forceRebuild && simulation && nextWidth === width && nextHeight === height
+        && pixelRatio === renderer.getPixelRatio()) return;
+      width = nextWidth;
+      height = nextHeight;
       renderer.setPixelRatio(pixelRatio);
       renderer.setSize(width, height, false);
       composer.setPixelRatio(pixelRatio);
@@ -1583,7 +1588,7 @@ export function HeroEffect() {
 
     const resize = () => {
       cancelAnimationFrame(resizeFrame);
-      resizeFrame = requestAnimationFrame(applySize);
+      resizeFrame = requestAnimationFrame(() => applySize());
     };
 
     const handlePointer = (event: PointerEvent) => {
@@ -1752,7 +1757,7 @@ export function HeroEffect() {
     window.addEventListener("scroll", handleScroll, { passive: true });
     if (document.fonts.status !== "loaded") {
       void document.fonts.ready.then(() => {
-        if (!disposed) applySize();
+        if (!disposed) applySize(true);
       });
     }
     render(performance.now());
