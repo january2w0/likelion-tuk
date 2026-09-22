@@ -194,3 +194,34 @@ for (const seed of [0, 0.5, 1]) {
   }
 }
 console.log("Particle appearance: coupled dimensions/opacity, range, and text-morph checks passed.");
+
+// Run the real field setup: preserve smaller screens and the particle budget,
+// and cover the inverse-rotated corners on large desktop canvases.
+const fieldSetup = source.slice(source.indexOf('      const isMobile = width <= 768;'), source.indexOf('      const gpu = new GPUComputationRenderer'));
+const fieldScript = new Script(`${fieldSetup}; ({ fieldWidth, fieldHeight, particleCount, fieldColumns, fieldRows })`);
+for (const cores of [4, 18]) {
+  for (const [width, viewportHeight] of [[390, 844], [768, 1024], [1280, 720], [1440, 900], [1614, 912], [1920, 1080], [2560, 1440], [3440, 1440], [3840, 2160], [1024, 1366]]) {
+    const height = viewportHeight * 1.7;
+    const constants = source.slice(source.indexOf('const HERO_REFERENCE_WIDTH ='), source.indexOf('type Simulation'));
+    const context = createContext({ width, height, navigator: { hardwareConcurrency: cores } });
+    new Script(constants).runInContext(context);
+    const actual = fieldScript.runInContext(context);
+    const originalSetup = fieldSetup
+      .replace(/const fieldWidth = isMobile[\s\S]*?const capableDevice =/, `const fieldWidth = isMobile ? width * Math.cos(rotation) + height * Math.sin(rotation) : Math.max(width, HERO_REFERENCE_WIDTH);\nconst fieldHeight = isMobile ? height * Math.cos(rotation) + width * Math.sin(rotation) : HERO_REFERENCE_HEIGHT;\nconst capableDevice =`)
+      .replace('Math.sqrt(desktopFieldWidth / HERO_REFERENCE_WIDTH)', 'Math.sqrt(fieldWidth / HERO_REFERENCE_WIDTH)');
+    const baseline = new Script(`{ ${originalSetup}; ({ fieldWidth, fieldHeight, particleCount, fieldColumns, fieldRows }) }`).runInContext(context);
+    assert.equal(actual.particleCount, baseline.particleCount, `${width}: particle count must not increase`);
+    if (width <= 768 || (width <= 1614 && height <= 912 * 1.7)) {
+      assert.deepEqual(actual, baseline, `${width}: smaller-screen placement must stay unchanged`);
+    } else {
+      const angle = Math.PI / 6;
+      for (const x of [-width / 2, width / 2]) for (const y of [-height / 2, height / 2]) {
+        const localX = x * Math.cos(angle) - y * Math.sin(angle);
+        const localY = x * Math.sin(angle) + y * Math.cos(angle);
+        assert.ok(Math.abs(localX) <= actual.fieldWidth / 2 + 1e-8, `${width}: horizontal corner coverage`);
+        assert.ok(Math.abs(localY) <= actual.fieldHeight / 2 + 1e-8, `${width}: vertical corner coverage`);
+      }
+    }
+  }
+}
+console.log('Hero field: large-screen coverage, unchanged smaller screens and particle budgets passed.');

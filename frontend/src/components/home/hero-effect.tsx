@@ -1126,12 +1126,19 @@ export function HeroEffect() {
       // Cover the viewport after rotating the field. Rotating a narrow portrait
       // rectangle directly leaves large empty wedges at its opposite corners.
       const rotation = Math.PI / 6;
+      const desktopFieldWidth = Math.max(width, HERO_REFERENCE_WIDTH);
+      const expandDesktopField = !isMobile
+        && (width > HERO_REFERENCE_WIDTH || height > HERO_REFERENCE_HEIGHT);
       const fieldWidth = isMobile
         ? width * Math.cos(rotation) + height * Math.sin(rotation)
-        : Math.max(width, HERO_REFERENCE_WIDTH);
+        : expandDesktopField
+          ? Math.max(desktopFieldWidth, width * Math.cos(rotation) + height * Math.sin(rotation))
+          : desktopFieldWidth;
       const fieldHeight = isMobile
         ? height * Math.cos(rotation) + width * Math.sin(rotation)
-        : HERO_REFERENCE_HEIGHT;
+        : expandDesktopField
+          ? Math.max(HERO_REFERENCE_HEIGHT, height * Math.cos(rotation) + width * Math.sin(rotation))
+          : HERO_REFERENCE_HEIGHT;
       const capableDevice = (navigator.hardwareConcurrency || 4) >= 8;
       const desktopTextureSize = capableDevice ? 54 : 49;
       const particleCountScale = Math.sqrt(1.08 * 0.9 * 0.9);
@@ -1139,7 +1146,8 @@ export function HeroEffect() {
         ? Math.min(60, Math.ceil(Math.sqrt(fieldWidth * fieldHeight) / 27))
         : Math.round(
             desktopTextureSize
-              * Math.sqrt(fieldWidth / HERO_REFERENCE_WIDTH)
+              // Expand coverage without increasing the existing particle budget.
+              * Math.sqrt(desktopFieldWidth / HERO_REFERENCE_WIDTH)
               * particleCountScale,
           );
       const textureSize = Math.round(
@@ -1167,7 +1175,8 @@ export function HeroEffect() {
       }> = [];
       const falloffScale = Math.max(
         targetData.localHeight * 1.92,
-        Math.min(fieldWidth, fieldHeight) * 0.1875,
+        // Wider coverage must not enlarge the text's gathering radius.
+        Math.min(fieldWidth, isMobile ? fieldHeight : HERO_REFERENCE_HEIGHT) * 0.1875,
       );
       const exchangeRadius = falloffScale * 0.95;
       const glyphSampleX = new Float32Array(
